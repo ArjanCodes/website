@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    @font-face {
+        font-family: "Cabin";
+        src: url("");
+    }
+
+
+  body {
+    @apply bg-fog;
+    @apply text-primaryDark;
+  }
+
+
+  h1 {
+    @apply text-3xl;
+  }
+  h2 {
+    @apply text-2xl;
+  }
+}
