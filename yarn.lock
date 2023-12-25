@@ -457,6 +457,11 @@
   resolved "https://registry.yarnpkg.com/@fontsource/cabin/-/cabin-5.0.16.tgz#1ceceb4746d410659a47d5861e1f80ca677bcaea"
   integrity sha512-oBuQRDMo/MPy5MDCxcNqTvG4cOZ8+/y6VZpLY0EaNDslHxIt3qsdF8aWGDL+iHBb4WeKU2izeUVPlWdS3y0IAg==
 
+"@fontsource/mulish@^5.0.16":
+  version "5.0.16"
+  resolved "https://registry.yarnpkg.com/@fontsource/mulish/-/mulish-5.0.16.tgz#f655bd65a32449e6073d2295af20b1492107ed4a"
+  integrity sha512-NM1LDZRDBWzK+9iVzgINGHVkGrSHVCJsGAK8PKrnyQ+rt99vYPGz7JOtBkEQZQbP6+Zn0uV+ie3SdETNzBAJtA==
+
 "@jridgewell/gen-mapping@^0.3.0", "@jridgewell/gen-mapping@^0.3.2":
   version "0.3.3"
   resolved "https://registry.yarnpkg.com/@jridgewell/gen-mapping/-/gen-mapping-0.3.3.tgz#7e02e6eb5df901aaedb08514203b096614024098"

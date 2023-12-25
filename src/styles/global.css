@@ -3,22 +3,23 @@
 @tailwind utilities;
 
 @layer base {
-    @font-face {
-        font-family: "Cabin";
-        src: url("");
-    }
-
-
   body {
-    @apply bg-fog;
-    @apply text-primaryDark;
+    @apply font-mulish font-normal text-lg bg-fog text-primaryDark;
   }
-
 
   h1 {
-    @apply text-3xl;
+    @apply text-3xl font-cabin font-semibold tracking-normal;
   }
+
   h2 {
-    @apply text-2xl;
+    @apply text-2xl font-cabin font-medium;
+  }
+
+  h3 {
+    @apply text-xl font-mulish uppercase tracking-wide;
+  }
+
+  a {
+    cursor: pointer;
   }
 }
