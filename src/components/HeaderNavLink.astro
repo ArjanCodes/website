@@ -1,22 +1,21 @@
 ---
 type Props = {
-    href: string;
-    text: string;
-}
+  href: string;
+  text: string;
+};
 
-const {text, href} = Astro.props
+const { text, href } = Astro.props;
 
-const currentPath = Astro.url.pathname
+const currentPath = Astro.url.pathname;
 
-const isActive = currentPath === href
+const isActive = currentPath === href;
 ---
 
-<a href={href} class={
-    `underline-offset-4 hover:underline ${isActive ? 'underline text-secondaryDark border-secondaryDark ' : ''}}`
-}
-    
-       
+<a
+  href={href}
+  class={`underline-offset-4 hover:underline ${
+    isActive ? "underline text-secondaryDark border-secondaryDark " : ""
+  }}`}
 >
-    {text}
+  {text}
 </a>
-

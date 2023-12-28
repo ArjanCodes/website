@@ -1,0 +1,41 @@
+---
+import Card from "../../components/Card.astro";
+
+type Testimonial = {
+  title?: string;
+  description: string;
+  name: string;
+};
+
+const testimonials: Testimonial[] = [
+  {
+    description:
+      '"I was formerly a Java Developer, this course assisted me in adjusting to the Python environment quickly and effectively. Many of the concepts taught in this course have found their way into my daily development."',
+    name: "Gary, Software developer",
+  },
+  {
+    description:
+      '"I dont think I fully understood what a design principle was when I first started watching your channel. Between your YouTube channel and this course I definitely have a much better foundation to build on. Having this stuff explained in the context of a familiar language is invaluable."',
+    name: "Jake, Software developer",
+  },
+  {
+    description:
+      '"I havent completed the course yet, but I have already been able to apply some principles to my software planning and development at work"',
+    name: "Raul, Software developer",
+  },
+];
+---
+
+<section id="testimonials" class="">
+  <div class="flex flex-col max-w-screen-xl mx-auto pt-24 pb-48">
+    <h2 class="self-center">What my students say about my courses</h2>
+    <div class="flex gap-4 pt-16">
+      {
+        testimonials.map((testimonial) => {
+          const { description, name } = testimonial;
+          return <Card description={description} footer={name} />;
+        })
+      }
+    </div>
+  </div>
+</section>

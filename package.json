@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro check && astro build",
+    "format": "prettier --write .",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -16,6 +17,8 @@
     "@fontsource/cabin": "^5.0.16",
     "@fontsource/mulish": "^5.0.16",
     "astro": "^4.0.7",
+    "prettier": "^3.1.1",
+    "prettier-plugin-astro": "^0.12.3",
     "tailwindcss": "^3.4.0",
     "typescript": "^5.3.3"
   }

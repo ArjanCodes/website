@@ -8,13 +8,15 @@ const links = [
 ];
 ---
 
-<header
-  class="container px-6 sm:px-0 mx-auto flex items-center justify-between h-20"
->
-  <Brand />
-  <nav class="flex space-x-6">
-   {
-    links.map(link => <NavigationLink href={link.href} text={link.text} />)
-   }
+<header class="max-w-screen-xl w-full mx-auto">
+  <nav class="flex w-full items-center justify-between h-20 max-auto">
+    <Brand />
+    <div class="flex space-x-6">
+      {
+        links.map((link) => (
+          <NavigationLink href={link.href} text={link.text} />
+        ))
+      }
+    </div>
   </nav>
 </header>
