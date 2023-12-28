@@ -1,6 +1,4 @@
 ---
-import Card from "../../components/Card.astro";
-
 type Testimonial = {
   title?: string;
   description: string;
@@ -28,12 +26,19 @@ const testimonials: Testimonial[] = [
 
 <section id="testimonials" class="">
   <div class="flex flex-col max-w-screen-xl mx-auto pt-24 pb-48">
-    <h2 class="self-center">What my students say about my courses</h2>
-    <div class="flex gap-4 pt-16">
+    <h2 class="self-center text-[2.5rem]">
+      What my students say about my courses
+    </h2>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-2 pt-16 mx-4 lg:mx-0">
       {
         testimonials.map((testimonial) => {
           const { description, name } = testimonial;
-          return <Card description={description} footer={name} />;
+          return (
+            <div class="bg-neutral-100 p-6 rounded-md col-span-1">
+              <div class="text-justify text-md font-light">{description}</div>
+              <div class="text-lg font-semibold pt-4">{name}</div>
+            </div>
+          );
         })
       }
     </div>
