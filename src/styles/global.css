@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply font-mulish font-normal text-lg bg-fog text-primaryDark;
+    @apply font-mulish font-normal text-lg bg-fog text-primary-dark;
   }
 
   h1 {

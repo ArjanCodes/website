@@ -1,7 +1,10 @@
 ---
-import BaseLayout from "../layouts/Layout.astro";
+import Layout from "../layouts/Layout.astro";
+import Testimon from "./_components/Testimon.astro";
 
 const pageTitle = "About";
 ---
 
-<BaseLayout pageTitle={pageTitle}>About</BaseLayout>
+<Layout pageTitle={pageTitle}>
+  <Testimon />
+</Layout>

@@ -1,12 +1,12 @@
 ---
-import BaseLayout from "../layouts/Layout.astro";
+import Layout from "../layouts/Layout.astro";
 import Hero from "./_components/Hero.astro";
 import Testimonials from "./_components/Testimonials.astro";
 
 const pageTitle = "Home";
 ---
 
-<BaseLayout pageTitle={pageTitle}>
+<Layout pageTitle={pageTitle}>
   <Hero />
   <Testimonials />
-</BaseLayout>
+</Layout>
