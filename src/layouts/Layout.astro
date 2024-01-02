@@ -17,19 +17,24 @@ import "../styles/global.css";
 // Props
 type Props = {
   pageTitle?: string;
+  description?: string;
 };
 
-const { pageTitle = "" } = Astro.props;
+const {
+  pageTitle = "Home",
+  description = "I'm Arjan Egges, a software developer and educator with a passion for building beautiful, efficient, and reliable software. My goal is to help people and businesses write better software.",
+} = Astro.props;
 ---
 
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <title>ArjanCodes | {pageTitle}</title>
+    <meta name="description" content={description} />
   </head>
   <body class="flex flex-col min-h-screen">
     <HeaderNav />
