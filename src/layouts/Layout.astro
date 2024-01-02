@@ -34,16 +34,23 @@ const {
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <title>ArjanCodes | {pageTitle}</title>
+    <meta name="description" content={description} />
+    <link
+      rel="preload"
+      fetchpriority="high"
+      as="image"
+      href="/images/hero.webp"
+      type="image/webp"
+    />
     <link
       rel="stylesheet"
       media="all"
       href="https://kajabi-app-assets.kajabi-cdn.com/assets/form_embed-70ab594381937fc46cadbbaab29c12b724dc077086662f2bbd495c08e46bb08d.css"
     />
-    <meta name="description" content={description} />
   </head>
   <body class="flex flex-col min-h-screen">
     <HeaderNav />
-    <main class="grow">
+    <main class="grow h-full">
       <slot />
     </main>
     <Footer />

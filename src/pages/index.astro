@@ -1,5 +1,7 @@
 ---
+import SocialMediaIcons from "../components/SocialMediaIcons.astro";
 import Layout from "../layouts/Layout.astro";
+import AboutAC from "./_components/AboutAC.astro";
 import Hero from "./_components/Hero.astro";
 import LatestVideo from "./_components/LatestVideo.astro";
 import NewsletterForm from "./_components/NewsletterForm.astro";
@@ -10,6 +12,7 @@ const pageTitle = "Home";
 
 <Layout pageTitle={pageTitle}>
   <Hero />
+  <AboutAC />
   <Testimonials />
   <LatestVideo />
   <NewsletterForm />

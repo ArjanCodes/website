@@ -4,19 +4,19 @@
 
 @layer base {
   body {
-    @apply font-mulish font-normal text-lg bg-fog text-primary-dark;
+    @apply font-mulish font-normal  bg-fog text-primary-dark;
   }
 
   h1 {
-    @apply text-3xl font-cabin font-semibold tracking-normal;
+    @apply font-cabin font-semibold tracking-normal;
   }
 
   h2 {
-    @apply text-2xl font-cabin font-medium;
+    @apply font-cabin font-medium;
   }
 
   h3 {
-    @apply text-xl font-mulish uppercase tracking-wide;
+    @apply font-mulish uppercase tracking-wide;
   }
 
   a {
