@@ -7,8 +7,6 @@ import "@fontsource-variable/cabin/wght.css";
 import "@fontsource-variable/mulish";
 import "@fontsource-variable/mulish/wght.css";
 
-import "../styles/global.css";
-
 // Props
 type Props = {
   pageTitle?: string;
@@ -28,8 +26,10 @@ const {
     <link rel="icon" href="/images/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
+
     <title>ArjanCodes | {pageTitle}</title>
     <meta name="description" content={description} />
+
     <link
       rel="preload"
       fetchpriority="high"
@@ -37,17 +37,24 @@ const {
       href="/images/hero.webp"
       type="image/webp"
     />
-    <link
-      rel="stylesheet"
-      media="all"
-      href="https://kajabi-app-assets.kajabi-cdn.com/assets/form_embed-70ab594381937fc46cadbbaab29c12b724dc077086662f2bbd495c08e46bb08d.css"
-    />
   </head>
-  <body class="flex flex-col min-h-screen">
+  <body class="flex min-h-screen flex-col font-mulish text-lg font-normal">
     <HeaderNav />
-    <main class="grow h-full">
+    <main class="h-full grow">
       <slot />
     </main>
     <Footer />
   </body>
 </html>
+
+<style is:global>
+  h1 {
+    @apply font-cabin;
+    @apply font-semibold;
+  }
+
+  h2 {
+    @apply font-cabin;
+    @apply font-semibold;
+  }
+</style>

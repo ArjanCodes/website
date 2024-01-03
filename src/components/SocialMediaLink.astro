@@ -1,15 +1,17 @@
 ---
 type Props = {
   href: string;
+  title: string;
 };
 
-const { href } = Astro.props;
+const { href, title } = Astro.props;
 ---
 
 <a
-  class="w-8 h-8 inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-full border border-transparent text-primary-dark hover:brightness-200 disabled:opacity-50 disabled:pointer-events-none dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+  class="inline-flex h-8 w-8 items-center justify-center gap-x-2 rounded-full border border-transparent text-sm font-semibold text-primary-dark hover:brightness-200 disabled:pointer-events-none disabled:opacity-50 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
   href={href}
   target="_blank"
+  title={title}
 >
   <slot />
 </a>
