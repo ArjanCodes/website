@@ -8,15 +8,15 @@
   }
 
   h1 {
-    @apply font-cabin font-semibold tracking-normal;
+    @apply font-cabin;
   }
 
   h2 {
-    @apply font-cabin font-medium;
+    @apply font-cabin;
   }
 
   h3 {
-    @apply font-mulish uppercase tracking-wide;
+    @apply font-mulish;
   }
 
   a {

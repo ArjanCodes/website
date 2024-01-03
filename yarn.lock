@@ -472,15 +472,15 @@
   resolved "https://registry.yarnpkg.com/@esbuild/win32-x64/-/win32-x64-0.19.10.tgz#bd123a74f243d2f3a1f046447bb9b363ee25d072"
   integrity sha512-whqLG6Sc70AbU73fFYvuYzaE4MNMBIlR1Y/IrUeOXFrWHxBEjjbZaQ3IXIQS8wJdAzue2GwYZCjOrgrU1oUHoA==
 
-"@fontsource/cabin@^5.0.16":
-  version "5.0.16"
-  resolved "https://registry.yarnpkg.com/@fontsource/cabin/-/cabin-5.0.16.tgz#1ceceb4746d410659a47d5861e1f80ca677bcaea"
-  integrity sha512-oBuQRDMo/MPy5MDCxcNqTvG4cOZ8+/y6VZpLY0EaNDslHxIt3qsdF8aWGDL+iHBb4WeKU2izeUVPlWdS3y0IAg==
+"@fontsource-variable/cabin@^5.0.17":
+  version "5.0.17"
+  resolved "https://registry.yarnpkg.com/@fontsource-variable/cabin/-/cabin-5.0.17.tgz#a5c32212da35dd88d39a453c2a484b0a39286181"
+  integrity sha512-iabCsDQL4BBnJmzHNDpl5N6IHJDCRkbLIoOdzEvvc4j1AE9Fep7tV8i9CuNL5ZpsPeYq5oWi21JRT9vU7if5Yg==
 
-"@fontsource/mulish@^5.0.16":
-  version "5.0.16"
-  resolved "https://registry.yarnpkg.com/@fontsource/mulish/-/mulish-5.0.16.tgz#f655bd65a32449e6073d2295af20b1492107ed4a"
-  integrity sha512-NM1LDZRDBWzK+9iVzgINGHVkGrSHVCJsGAK8PKrnyQ+rt99vYPGz7JOtBkEQZQbP6+Zn0uV+ie3SdETNzBAJtA==
+"@fontsource-variable/mulish@^5.0.17":
+  version "5.0.17"
+  resolved "https://registry.yarnpkg.com/@fontsource-variable/mulish/-/mulish-5.0.17.tgz#4dc120b2c26fff62e56917054f0a55f523a79e3e"
+  integrity sha512-oGgP/xSFBT1ijiyvYsNarnEFSp6SbNUzCSa1WdyAtwgvNwkR6RMYz9AdxleEP+4zYFxH40xVCZ0jVmB0YnY2Ug==
 
 "@img/sharp-darwin-arm64@0.33.1":
   version "0.33.1"
@@ -647,11 +647,6 @@
   dependencies:
     "@nodelib/fs.scandir" "2.1.5"
     fastq "^1.6.0"
-
-"@popperjs/core@^2.11.2":
-  version "2.11.8"
-  resolved "https://registry.yarnpkg.com/@popperjs/core/-/core-2.11.8.tgz#6b79032e760a0899cd4204710beede972a3a185f"
-  integrity sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==
 
 "@rollup/rollup-android-arm-eabi@4.9.1":
   version "4.9.1"
@@ -2848,13 +2843,6 @@ preferred-pm@^3.1.2:
     find-yarn-workspace-root2 "1.2.16"
     path-exists "^4.0.0"
     which-pm "2.0.0"
-
-preline@^2.0.3:
-  version "2.0.3"
-  resolved "https://registry.yarnpkg.com/preline/-/preline-2.0.3.tgz#48b460b7f0b9fadeb1f8bbb0bba70832516716c4"
-  integrity sha512-V/sLmRIHd23UCdvJNRKKszntgUqA0381erVzRpQ48NjjMOgI7DyFW4mr+lg387V0oeBc5Dx9Jxa5voppVoH9GA==
-  dependencies:
-    "@popperjs/core" "^2.11.2"
 
 prettier-plugin-astro@^0.12.3:
   version "0.12.3"

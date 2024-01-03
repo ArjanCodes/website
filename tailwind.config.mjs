@@ -16,8 +16,8 @@ export default {
         fog: "#EDEDF0",
       },
       fontFamily: {
-        mulish: ['"Mulish"', "sans-serif"],
-        cabin: ['"Cabin"', "sans-serif"],
+        mulish: ['"Mulish Variable"', "sans-serif"],
+        cabin: ['"Cabin Variable"', "sans-serif"],
       },
       fontSize: {
         "3xl": ["3rem", "4rem"],
