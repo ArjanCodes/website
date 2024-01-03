@@ -1,17 +1,19 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}",'./node_modules/preline/preline.js'],
-  darkMode: 'class',
+  content: [
+    "./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}",
+  ],
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
-        primary:{
-            light: "#2A5677",
-            dark: "#142D45",
+        primary: {
+          light: "#2A5677",
+          dark: "#142D45",
         },
-        secondary:{
-            light: "#A1F7DB",
-            dark: "#00D396",
+        secondary: {
+          light: "#A1F7DB",
+          dark: "#00D396",
         },
         fog: "#EDEDF0",
       },
@@ -26,7 +28,5 @@ export default {
       },
     },
   },
-  plugins: [
-    require("preline/plugin")
-  ],
+  plugins: [],
 };
