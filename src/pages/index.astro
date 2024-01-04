@@ -1,18 +1,18 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import MainLayout from "../layouts/MainLayout.astro";
 import About from "./_components/_home/About.astro";
 import Hero from "./_components/_home/Hero.astro";
 import LatestVideo from "./_components/_home/LatestVideo.astro";
 import NewsletterForm from "./_components/_home/NewsletterForm.astro";
 import Testimonials from "./_components/_home/Testimonials.astro";
 
-const pageTitle = "Home";
+const title = "Home";
 ---
 
-<Layout pageTitle={pageTitle}>
+<MainLayout title={title}>
   <Hero />
   <About />
   <Testimonials />
   <LatestVideo />
   <NewsletterForm />
-</Layout>
+</MainLayout>

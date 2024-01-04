@@ -13,8 +13,10 @@ const isActive = currentPath === href;
 
 <a
   href={href}
-  class={`underline-offset-4 hover:underline text-base sm:text-lg ${
-    isActive ? "underline text-secondary-dark border-secondary-dark " : ""
+  class={`underline-offset-8 hover:underline text-base sm:text-lg ${
+    isActive
+      ? "underline underline-offset-8 text-secondary-dark border-secondary-dark "
+      : ""
   }}`}
 >
   {text}

@@ -6,15 +6,16 @@ import "@fontsource-variable/cabin";
 import "@fontsource-variable/cabin/wght.css";
 import "@fontsource-variable/mulish";
 import "@fontsource-variable/mulish/wght.css";
+import BaseHead from "../components/BaseHead.astro";
 
 // Props
 type Props = {
-  pageTitle?: string;
+  title?: string;
   description?: string;
 };
 
 const {
-  pageTitle = "Home",
+  title = "Home",
   description = "I'm Arjan Egges, a software developer and educator with a passion for building beautiful, efficient, and reliable software. My goal is to help people and businesses write better software.",
 } = Astro.props;
 ---
@@ -22,10 +23,8 @@ const {
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="/images/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
+    <BaseHead title={title} description={description} />
+    <!-- Image preloads -->
     <link
       rel="preload"
       fetchpriority="high"
@@ -33,9 +32,8 @@ const {
       href="/images/hero.webp"
       type="image/webp"
     />
-    <title>ArjanCodes | {pageTitle}</title>
-    <meta name="description" content={description} />
   </head>
+
   <body class="flex min-h-screen flex-col font-mulish text-lg font-normal">
     <HeaderNav />
     <main class="h-full grow">
