@@ -21,8 +21,12 @@ export async function getStaticPaths() {
   );
 }
 
+if (!Astro.props.tag) {
+  return Astro.redirect("/404");
+}
+
 const allPostsWithTag = await getCollection("blog", (blog) =>
-  blog.data.tags.includes(Astro.props.tag),
+  (blog?.data?.tags || []).includes(Astro.props.tag),
 );
 
 if (!allPostsWithTag) {

@@ -5,5 +5,9 @@ import tailwind from "@astrojs/tailwind";
 // https://astro.build/config
 export default defineConfig({
   site: "https://arjancodes.pages.dev",
-  integrations: [tailwind(), sitemap()],
+  integrations: [tailwind(
+    {
+        applyBaseStyles:false
+    }
+  ), sitemap()],
 });

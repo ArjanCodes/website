@@ -1,0 +1,33 @@
+/* The integration's default injected base.css file */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Cabin Variable";
+  src: url("/fonts/cabin-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mulish Variable";
+  src: url("/fonts/mulish-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  @apply bg-fog text-primary-dark;
+}
+
+h1 {
+  @apply font-cabin;
+  @apply font-semibold;
+}
+
+h2 {
+  @apply font-cabin;
+  @apply font-semibold;
+}
