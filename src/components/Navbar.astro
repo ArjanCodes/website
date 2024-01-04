@@ -1,21 +1,31 @@
 ---
 import Brand from "./Brand.astro";
-import NavigationLink from "./NavLink.astro";
 const links = [
   { href: "/about/", text: "About" },
   { href: "/blog/", text: "Blog" },
   { href: "/courses/", text: "Courses" },
   { href: "https://academy.arjancodes.com/login", text: "Login" },
 ];
+
+const currentPath = Astro.url.pathname;
 ---
 
 <header class="mx-auto w-full max-w-[85rem]">
-  <nav class="flex h-20 w-full items-center justify-between px-4">
+  <nav class="flex h-20 items-center justify-between">
     <Brand />
     <div class="flex gap-6">
       {
         links.map((link) => (
-          <NavigationLink href={link.href} text={link.text} />
+          <a
+            href={link.href}
+            class={`text-base underline-offset-8 hover:underline sm:text-lg ${
+              link.href === currentPath
+                ? "border-secondary-dark text-secondary-dark underline underline-offset-8 "
+                : ""
+            }}`}
+          >
+            {link.text}
+          </a>
         ))
       }
     </div>

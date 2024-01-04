@@ -26,14 +26,14 @@ const {
   <body class="bg-fog text-primary-dark dark:bg-primary-dark dark:text-fog">
     <Navbar />
     <main>
-      <article class="max-w-[80rem] w-full mx-auto">
+      <article class="mx-auto w-full max-w-[80rem]">
         <div class="py-10">
           <a
-            class="inline-flex items-center gap-x-1.5 text-sm decoration-2 hover:underline mb-10"
+            class="mb-10 inline-flex items-center gap-x-1.5 text-sm decoration-2 hover:underline"
             href="/blog"
           >
             <svg
-              class="flex-shrink-0 w-4 h-4"
+              class="h-4 w-4 flex-shrink-0"
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
@@ -58,7 +58,7 @@ const {
             )
           }
         </div>
-        <div class="prose dark:prose-invert lg:prose-xl max-w-none">
+        <div class="prose max-w-none lg:prose-xl dark:prose-invert">
           <div>
             <div>
               <FormattedDate date={pubDate} />
@@ -69,7 +69,7 @@ const {
                 tags.map((tag) => (
                   <a
                     href={`/blog/tags/${tag}`}
-                    class="px-6 py-2 bg-secondary-dark rounded-full text-base font-semibold no-underline hover:brightness-110"
+                    class="rounded-full bg-secondary-dark px-6 py-2 text-base font-semibold no-underline hover:brightness-110"
                   >
                     {tag}
                   </a>

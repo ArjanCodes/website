@@ -26,16 +26,14 @@ export default {
         "2xl": ["2rem", "2.5rem"],
         xl: ["1.5rem", "2rem"],
       },
-      typography:(theme) => ({
+      typography: (theme) => ({
         DEFAULT: {
           css: {
-            fontFamily: theme('fontFamily.mulish').join(','),
+            fontFamily: theme("fontFamily.mulish").join(","),
           },
         },
       }),
     },
   },
-  plugins: [
-    require('@tailwindcss/typography'),
-  ],
+  plugins: [require("@tailwindcss/typography")],
 };
