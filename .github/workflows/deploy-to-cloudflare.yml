@@ -3,6 +3,13 @@ on:
   push:
     branches:
       - main
+    paths:
+      - "src/**"
+      - "public/**"
+      - "package.json"
+      - "yarn.lock"
+      - "astro.config.mjs"
+      - "tailwind.config.js"
 
 jobs:
   publish:
