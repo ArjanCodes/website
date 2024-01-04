@@ -1,3 +1,5 @@
+/** @type  */
+const defaultTheme = require("tailwindcss/defaultTheme");
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
@@ -16,8 +18,8 @@ export default {
         fog: "#EDEDF0",
       },
       fontFamily: {
-        mulish: ['"Mulish Variable"', "sans-serif"],
-        cabin: ['"Cabin Variable"', "sans-serif"],
+        mulish: ['"Mulish Variable"', ...defaultTheme.fontFamily.sans],
+        cabin: ['"Cabin Variable"', ...defaultTheme.fontFamily.sans],
       },
       fontSize: {
         "3xl": ["3rem", "4rem"],
