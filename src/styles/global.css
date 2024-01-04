@@ -19,15 +19,13 @@
 }
 
 body {
-  @apply bg-fog text-primary-dark;
+  @apply bg-fog font-mulish text-lg text-primary-dark;
 }
 
 h1 {
-  @apply font-cabin;
-  @apply font-semibold;
+  @apply font-cabin text-3xl font-semibold;
 }
 
 h2 {
-  @apply font-cabin;
-  @apply font-semibold;
+  @apply font-cabin font-semibold;
 }

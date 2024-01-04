@@ -18,7 +18,7 @@ const currentPath = Astro.url.pathname;
         links.map((link) => (
           <a
             href={link.href}
-            class={`text-base underline-offset-8 hover:underline sm:text-lg ${
+            class={`underline-offset-8 hover:underline ${
               link.href === currentPath
                 ? "border-secondary-dark text-secondary-dark underline underline-offset-8 "
                 : ""

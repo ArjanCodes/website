@@ -21,7 +21,6 @@ const {
 <html lang="en">
   <head>
     <BaseHead title={title} description={description} />
-    <!-- Image preloads -->
     <link
       rel="preload"
       fetchpriority="high"
@@ -31,7 +30,7 @@ const {
     />
   </head>
 
-  <body class="flex min-h-screen flex-col font-mulish text-lg font-normal">
+  <body class="flex min-h-screen flex-col">
     <HeaderNav />
     <main class="h-full grow">
       <slot />
