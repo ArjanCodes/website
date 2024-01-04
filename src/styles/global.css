@@ -27,5 +27,5 @@ h1 {
 }
 
 h2 {
-  @apply font-cabin font-semibold;
+  @apply font-cabin text-2xl font-semibold;
 }
