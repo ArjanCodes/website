@@ -1,6 +1,6 @@
 ---
 title: "Third post"
-description: "Lorem ipsum dolor sit amet"
+description: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Asperiores, alias explicabo velit aliquam impedit repudiandae, officiis libero dignissimos perferendis laboriosam sunt!"
 pubDate: "Jul 15 2022"
 heroImage: "/images/hero.webp"
 heroImageAlt: "Hero"

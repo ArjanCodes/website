@@ -1,6 +1,6 @@
 ---
 title: "First post"
-description: "Lorem ipsum dolor sit amet"
+description: "Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ratione cum impedit at ipsa odio facilis molestiae et officia eum blanditiis?"
 pubDate: "Jul 08 2022"
 heroImage: "/images/code.webp"
 heroImageAlt: "Code"
