@@ -1,7 +1,63 @@
 ---
+import { getCollection } from "astro:content";
 import MainLayout from "../layouts/MainLayout.astro";
+import CourseCard from "./_components/_courses/CourseCard.astro";
 
 const title = "Courses";
+
+const courses = await getCollection("courses");
+
+const mindsetSeries = courses.filter(
+  (course) => course.data.series === "mindset",
+);
+const otherCourses = courses.filter(
+  (course) => course.data.series !== "mindset",
+);
 ---
 
-<MainLayout title={title} />
+<MainLayout title={title}>
+  <section class="max-w-[85rem] bg-primary-dark px-4 text-fog sm:px-8">
+    <div class="px-4 py-10">
+      <h1 class="text-xl">
+        I offer several online <span class="text-secondary-dark">
+          courses that help intermediate-level developers
+        </span>
+        become senior software developers.
+      </h1>
+    </div>
+  </section>
+  <!-- Mindset Series -->
+  <section
+    id="mindset"
+    class="max-w-[85rem] bg-primary-dark px-4 text-fog sm:px-8"
+  >
+    <div class="px-4 py-8">
+      <h2>Mindset Series</h2>
+      <p>
+        The Mindset Series is a collection of courses that help you develop the
+        mindset of a senior software developer. These courses are designed to
+        help you develop the skills you need to become a senior software
+        developer.
+      </p>
+    </div>
+    <div class="grid gap-6 lg:grid-cols-2">
+      {mindsetSeries.map((course) => <CourseCard {...course} />)}
+    </div>
+  </section>
+  <!-- Other courses -->
+  <section
+    id="other-courses"
+    class="max-w-[85rem] bg-primary-dark px-4 text-fog sm:px-8"
+  >
+    <div class="px-4 py-8">
+      <h2>Other Courses</h2>
+      <p>
+        I also offer other courses that help you develop the skills you need to
+        become a senior software developer.
+      </p>
+    </div>
+    <div class="grid gap-6 lg:grid-cols-2">
+      {otherCourses.map((course) => <CourseCard {...course} />)}
+    </div>
+  </section>
+</MainLayout>

@@ -15,4 +15,15 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+const courses = defineCollection({
+  type: "data",
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    image: z.string(),
+    price: z.number().optional(),
+    series: z.string(),
+  }),
+});
+
+export const collections = { blog, courses };
