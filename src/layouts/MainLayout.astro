@@ -1,6 +1,6 @@
 ---
 // Imports
-import HeaderNav from "../components/Navbar.astro";
+import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import BaseHead from "../components/BaseHead.astro";
 import "../styles/global.css";
@@ -31,7 +31,7 @@ const {
   </head>
 
   <body class="flex min-h-screen flex-col">
-    <HeaderNav />
+    <Header />
     <main class="h-full grow">
       <slot />
     </main>

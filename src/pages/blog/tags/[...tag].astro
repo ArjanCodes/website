@@ -11,6 +11,7 @@ type Props = {
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
 
+  // Get all tags from all posts and remove duplicates
   return [...new Set(posts.map((post) => post.data.tags).flat())].map(
     (tag) => ({
       params: { tag },
@@ -22,10 +23,7 @@ export async function getStaticPaths() {
   );
 }
 
-if (!Astro.props.tag) {
-  return Astro.redirect("/404");
-}
-
+// Get all posts with the tag
 const allPostsWithTag = await getCollection("blog", (blog) =>
   (blog?.data?.tags || []).includes(Astro.props.tag),
 );
@@ -42,7 +40,6 @@ const title = tag.toString();
 <MainLayout title={title}>
   <div class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
     <BlogHeader />
-
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {allPostsWithTag.map((post) => <BlogCard {...post} />)}
     </div>

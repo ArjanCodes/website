@@ -1,9 +1,14 @@
+---
+// import the Image component and the image
+import { Image } from "astro:assets";
+import brand from "../../public/images/logo.webp";
+---
+
 <a
   href="/"
   title="Home"
-  class="hover:brightness-[0.95]"
-  data-astro-prefetch
+  class="max-w-[155px] hover:brightness-[0.95] sm:max-w-[200px]"
   data-home-link
 >
-  <img src="/images/logo.webp" alt="logo" height="48px" width="200px" />
+  <Image src={brand} alt="logo" />
 </a>
