@@ -16,9 +16,9 @@ const otherCourses = courses.filter(
 ---
 
 <MainLayout title={title}>
-  <section class="max-w-[85rem] bg-primary-dark px-4 text-fog sm:px-8">
-    <div class="px-4 py-10">
-      <h1 class="text-xl">
+  <section class="bg-primary-dark px-4 text-fog sm:px-8">
+    <div class="mx-auto max-w-[85rem] py-8">
+      <h1 class="text-xl sm:text-2xl">
         I offer several online <span class="text-secondary-dark">
           courses that help intermediate-level developers
         </span>
@@ -27,37 +27,23 @@ const otherCourses = courses.filter(
     </div>
   </section>
   <!-- Mindset Series -->
-  <section
-    id="mindset"
-    class="max-w-[85rem] bg-primary-dark px-4 text-fog sm:px-8"
-  >
-    <div class="px-4 py-8">
-      <h2>Mindset Series</h2>
-      <p>
-        The Mindset Series is a collection of courses that help you develop the
-        mindset of a senior software developer. These courses are designed to
-        help you develop the skills you need to become a senior software
-        developer.
-      </p>
-    </div>
-    <div class="grid gap-6 lg:grid-cols-2">
-      {mindsetSeries.map((course) => <CourseCard {...course} />)}
+  <section id="mindset" class="bg-primary-dark px-4 text-fog sm:px-8">
+    <div class="mx-auto max-w-[85rem] py-8">
+      <div class="py-8">
+        <h2>Mindset Series</h2>
+      </div>
+      <div class="grid gap-6 lg:grid-cols-2">
+        {mindsetSeries.map((course) => <CourseCard {...course} />)}
+      </div>
     </div>
   </section>
   <!-- Other courses -->
-  <section
-    id="other-courses"
-    class="max-w-[85rem] bg-primary-dark px-4 text-fog sm:px-8"
-  >
-    <div class="px-4 py-8">
+  <section id="other-courses" class="bg-primary-dark px-4 text-fog sm:px-8">
+    <div class="mx-auto max-w-[85rem] py-8">
       <h2>Other Courses</h2>
-      <p>
-        I also offer other courses that help you develop the skills you need to
-        become a senior software developer.
-      </p>
-    </div>
-    <div class="grid gap-6 lg:grid-cols-2">
-      {otherCourses.map((course) => <CourseCard {...course} />)}
+      <div class="grid gap-6 lg:grid-cols-2">
+        {otherCourses.map((course) => <CourseCard {...course} />)}
+      </div>
     </div>
   </section>
 </MainLayout>
