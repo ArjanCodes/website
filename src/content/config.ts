@@ -27,6 +27,7 @@ const courses = defineCollection({
 });
 
 const legal = defineCollection({
-    type: "content",})
+  type: "content",
+});
 
 export const collections = { blog, courses, legal };
