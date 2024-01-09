@@ -10,6 +10,7 @@ on:
       - "yarn.lock"
       - "astro.config.mjs"
       - "tailwind.config.js"
+      - ".github/workflows/deploy-to-cloudflare.yml"
 
 jobs:
   publish:
