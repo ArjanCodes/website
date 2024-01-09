@@ -4,6 +4,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import BaseHead from "../components/BaseHead.astro";
 import "../styles/global.css";
+// import Navbar from "../components/Navbar";
 
 // Props
 type Props = {
@@ -15,6 +16,8 @@ const {
   title = "Home",
   description = "I'm Arjan Egges, a software developer and educator with a passion for building beautiful, efficient, and reliable software. My goal is to help people and businesses write better software.",
 } = Astro.props;
+
+// const currentPath = Astro.url.pathname;
 ---
 
 <!doctype html>
@@ -32,6 +35,7 @@ const {
 
   <body class="flex min-h-screen flex-col">
     <Header />
+    <!-- <Navbar currentPath={currentPath} client:load /> -->
     <main class="h-full grow">
       <slot />
     </main>

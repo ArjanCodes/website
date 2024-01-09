@@ -8,9 +8,13 @@ import react from "@astrojs/react";
 export default defineConfig({
   site: "https://arjancodes.pages.dev",
   image: {
-    service: squooshImageService()
+    service: squooshImageService(),
   },
-  integrations: [tailwind({
-    applyBaseStyles: false
-  }), sitemap(), react()]
+  integrations: [
+    tailwind({
+      applyBaseStyles: false,
+    }),
+    sitemap(),
+    react(),
+  ],
 });
