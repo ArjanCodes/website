@@ -1,5 +1,16 @@
 ---
+import LegalLayout from "../../layouts/LegalLayout.astro";
 import MainLayout from "../../layouts/MainLayout.astro";
+
+import { getEntryBySlug } from "astro:content";
+
+const privacyPolicy = await getEntryBySlug("legal", "privacy");
+
+const { Content } = await privacyPolicy.render();
 ---
 
-<MainLayout title="Privacy" />
+<MainLayout title="Privacy">
+  <LegalLayout>
+    <Content />
+  </LegalLayout>
+</MainLayout>

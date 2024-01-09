@@ -1,5 +1,16 @@
 ---
+import LegalLayout from "../../layouts/LegalLayout.astro";
 import MainLayout from "../../layouts/MainLayout.astro";
+
+import { getEntryBySlug } from "astro:content";
+
+const termsAndConditions = await getEntryBySlug("legal", "tc");
+
+const { Content } = await termsAndConditions.render();
 ---
 
-<MainLayout title="Terms and Conditions" />
+<MainLayout title="Terms and Conditions">
+  <LegalLayout>
+    <Content />
+  </LegalLayout>
+</MainLayout>

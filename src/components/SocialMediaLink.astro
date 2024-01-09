@@ -13,6 +13,7 @@ const { href, title } = Astro.props;
   target="_blank"
   title={title}
 >
+  <span class="sr-only">{title}</span>
   <slot />
 </a>
 
