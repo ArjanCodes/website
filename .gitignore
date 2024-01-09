@@ -21,4 +21,10 @@ pnpm-debug.log*
 .DS_Store
 
 # yarn v4 generated files
-.yarn*
+.yarn/*
+!.yarn/cache
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
