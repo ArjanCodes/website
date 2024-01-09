@@ -2,4 +2,40 @@
 import MainLayout from "../layouts/MainLayout.astro";
 ---
 
-<MainLayout title="Culture" />
+<MainLayout title="Culture">
+  <section
+    id="culture"
+    class="flex flex-grow flex-col bg-[url('/images/culture.jpeg')] text-fog"
+  >
+    <div
+      id="overlay"
+      class="flex-grow bg-primary-dark/30 backdrop-brightness-50"
+    >
+      <div class="flex flex-col items-center space-y-8 px-6 py-48 text-center">
+        <h1>Culture: Our Shared Beliefs, Values and Practices</h1>
+
+        <div
+          class="w-full max-w-md space-y-4 font-light sm:max-w-2xl sm:text-[1.25rem]"
+        >
+          <p>
+            ArjanCodes wants to help people and businesses write better
+            software. Specifically, we want to help build a world where
+            education, business processes and supporting tools are aligned to
+            make building software a more predictable process with better
+            outcomes.
+          </p>
+          <p>
+            If you want to learn more about our culture, download our culture
+            document below.
+          </p>
+        </div>
+
+        <a
+          class="rounded bg-secondary-dark px-16 py-4 text-primary-dark hover:brightness-110"
+          href="/ac_culture.pdf"
+          target="_blank">Read our culture document</a
+        >
+      </div>
+    </div>
+  </section>
+</MainLayout>
