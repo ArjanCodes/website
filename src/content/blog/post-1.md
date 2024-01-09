@@ -2,7 +2,7 @@
 title: "First post"
 description: "Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ratione cum impedit at ipsa odio facilis molestiae et officia eum blanditiis?"
 pubDate: "Jul 08 2022"
-heroImage: "/images/code.webp"
+heroImage: "/images/home/code.webp"
 heroImageAlt: "Code"
 tags: ["first", "post"]
 ---

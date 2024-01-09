@@ -1,0 +1,27 @@
+---
+import CourseCard from "./CourseCard.astro";
+import { getCollection } from "astro:content";
+
+const courses = (await getCollection("courses")).filter(
+  (course) => course.data.series === "mindset",
+);
+---
+
+<section
+  id="mindset"
+  class="bg-fog px-4 py-4 text-primary-dark sm:px-8 sm:py-8"
+>
+  <div class="mx-auto max-w-[85rem] space-y-4">
+    <h2 class="uppercase">The Mindset Series</h2>
+
+    <p>
+      Text about mindset series. Lorem ipsum dolor sit amet consectetur
+      adipisicing elit. Illo non repellendus error culpa, optio omnis nemo at ut
+      quo est?
+    </p>
+
+    <div class="grid gap-6 lg:grid-cols-2">
+      {courses.map((course) => <CourseCard {...course} />)}
+    </div>
+  </div>
+</section>

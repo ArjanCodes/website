@@ -2,7 +2,7 @@
 title: "Markdown Style Guide"
 description: "Here is a sample of some basic Markdown syntax that can be used when writing Markdown content in Astro."
 pubDate: "Jul 01 2022"
-heroImage: "/images/code2.webp"
+heroImage: "/images/about/code2.webp"
 heroImageAlt: "blog placeholder"
 tags: ["markdown", "syntax"]
 ---
@@ -41,7 +41,7 @@ Itatur? Quiatae cullecum rem ent aut odis in re eossequodi nonsequ idebis ne sap
 
 #### Output
 
-![blog placeholder](/images/code.webp)
+![blog placeholder](/images/home/code.webp)
 
 ## Blockquotes
 
