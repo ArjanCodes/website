@@ -21,7 +21,7 @@ const courses = defineCollection({
     title: z.string(),
     description: z.string(),
     image: z.string(),
-    price: z.number().optional(),
+    priceText: z.string(),
     series: z.string(),
   }),
 });
