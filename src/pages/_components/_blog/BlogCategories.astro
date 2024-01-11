@@ -29,11 +29,11 @@ const currentPath = Astro.url.pathname;
   {
     [...tags].map((tag) => (
       <a
-        href={`/blog/tags/${tag}`}
+        href={`/blog/tags/${tag}/`}
         class:list={[
           "mr-2 mt-4 inline-block rounded-full px-3 py-1 text-sm font-medium text-gray-700",
           "hover:bg-gray-200",
-          currentPath === `/blog/tags/${tag}` &&
+          currentPath === `/blog/tags/${tag}/` &&
             "cursor-default bg-secondary-dark hover:bg-secondary-dark",
         ]}
       >

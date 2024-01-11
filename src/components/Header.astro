@@ -4,7 +4,7 @@ const links = [
   { href: "/about/", text: "About" },
   { href: "/blog/", text: "Blog" },
   { href: "/courses/", text: "Courses" },
-  { href: "https://academy.arjancodes.com/login", text: "Login" },
+  { href: "/login/", text: "Login" },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -18,11 +18,11 @@ const currentPath = Astro.url.pathname;
         links.map((link) => (
           <a
             href={link.href}
-            class={`underline-offset-8 hover:underline ${
-              link.href === currentPath
-                ? "border-secondary-dark text-secondary-dark underline underline-offset-8 "
-                : ""
-            }}`}
+            class:list={[
+              "underline-offset-8 hover:underline",
+              link.href === currentPath &&
+                "border-secondary-dark text-secondary-dark underline underline-offset-8 ",
+            ]}
           >
             {link.text}
           </a>
