@@ -33,3 +33,8 @@ h2 {
 h3 {
   @apply text-lg font-semibold sm:text-xl;
 }
+
+a,
+button {
+  @apply hover:cursor-pointer disabled:cursor-not-allowed;
+}
