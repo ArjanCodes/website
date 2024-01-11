@@ -35,7 +35,7 @@ const currentPath = Astro.url.pathname;
         <a
           href={link.href}
           class:list={[
-            "w-2/3 bg-primary-light underline-offset-8 hover:underline",
+            "underline-offset-8 hover:underline",
             link.href === currentPath &&
               "border-secondary-dark text-secondary-dark underline",
           ]}
