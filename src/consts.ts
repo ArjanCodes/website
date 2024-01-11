@@ -2,3 +2,10 @@
 // You can import this data from anywhere in your site by using the `import` keyword.
 
 export const url = "https://arjancodes.pages.dev";
+
+export const headerLinks = [
+  { href: "/about/", text: "About" },
+  { href: "/blog/", text: "Blog" },
+  { href: "/courses/", text: "Courses" },
+  { href: "/login/", text: "Login" },
+];

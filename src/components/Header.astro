@@ -1,11 +1,8 @@
 ---
 import Brand from "./Brand.astro";
-const links = [
-  { href: "/about/", text: "About" },
-  { href: "/blog/", text: "Blog" },
-  { href: "/courses/", text: "Courses" },
-  { href: "/login/", text: "Login" },
-];
+
+import { headerLinks } from "../consts";
+import MobileNav from "./MobileNav";
 
 const currentPath = Astro.url.pathname;
 ---
@@ -13,15 +10,18 @@ const currentPath = Astro.url.pathname;
 <header class="mx-auto w-full max-w-[85rem] px-4 sm:px-0">
   <nav class="flex h-20 items-center justify-between">
     <Brand />
-    <div class="flex gap-4 sm:gap-6">
+    <div class="block sm:hidden">
+      <MobileNav client:visible currentPath={currentPath} />
+    </div>
+    <div id="desktop-nav" class="hidden gap-4 sm:flex sm:gap-6">
       {
-        links.map((link) => (
+        headerLinks.map((link) => (
           <a
             href={link.href}
             class:list={[
               "underline-offset-8 hover:underline",
               link.href === currentPath &&
-                "border-secondary-dark text-secondary-dark underline underline-offset-8 ",
+                "border-secondary-dark text-secondary-dark underline",
             ]}
           >
             {link.text}
