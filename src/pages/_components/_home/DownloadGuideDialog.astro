@@ -7,11 +7,11 @@
 
 <dialog
   id="downloadDialog"
-  class="rounded-sm bg-primary-dark px-16 py-20 text-center text-fog backdrop:bg-black/90"
+  class="rounded-md bg-primary-dark px-8 py-10 text-center text-fog backdrop:bg-black/90 sm:px-16 sm:py-20 md:max-w-3xl"
 >
-  <div class="space-y-6">
-    <h2 class="text-xl">FREE Code Diagnosis Workshop</h2>
-    <p class="mb-5 mt-3">
+  <div class="space-y-4 sm:space-y-6">
+    <h2 class="text-xl sm:text-2xl">FREE Code Diagnosis Workshop</h2>
+    <p class="mb-5 mt-3 text-base sm:text-lg">
       Quickly detect problems in your code and review code more effectively with
       the 3-Part Code Diagnosis Framework.
     </p>
@@ -32,19 +32,18 @@
       />
       <button
         type="submit"
-        class="inline-block h-12 whitespace-nowrap rounded-md bg-secondary-dark px-4 font-semibold uppercase text-primary-dark focus:outline-none focus:ring-2 focus:ring-fog focus:ring-offset-1 focus:ring-offset-primary-dark"
+        class="inline-block h-12 w-full whitespace-nowrap rounded-md bg-secondary-dark px-4 font-semibold uppercase text-primary-dark focus:outline-none focus:ring-2 focus:ring-fog focus:ring-offset-1 focus:ring-offset-primary-dark sm:w-fit"
       >
         Watch Now
       </button>
     </form>
-    <div class="text-base font-light">
+    <div class="text-sm font-light sm:text-base">
       When you sign up, you'll get an email from me regularly with additional
       free content. You can unsubscribe at any time.
     </div>
     <button
-      class="absolute right-[10px] top-[10px] inline-flex h-[25px] w-[25px] appearance-none items-center justify-center rounded-full bg-fog text-primary-dark hover:bg-fog/75"
+      class="absolute right-2 top-0 h-6 appearance-none rounded-full bg-fog text-primary-dark hover:bg-fog/75 sm:-top-4"
       aria-label="Close"
-      onclick="closeDialog()"
       id="closeDialogButton"
     >
       <svg
