@@ -1,0 +1,85 @@
+<button
+  class="h-12 w-full rounded bg-secondary-dark text-gray-800 hover:bg-secondary-dark/90 sm:h-16 sm:w-1/3"
+  onclick="openDialog()"
+>
+  Download the guide
+</button>
+
+<dialog
+  id="downloadDialog"
+  class="rounded-sm bg-primary-dark px-16 py-20 text-center text-fog backdrop:bg-black/90"
+>
+  <div class="space-y-6">
+    <h2 class="text-xl">FREE Code Diagnosis Workshop</h2>
+    <p class="mb-5 mt-3">
+      Quickly detect problems in your code and review code more effectively with
+      the 3-Part Code Diagnosis Framework.
+    </p>
+    <form
+      class="mb-2 flex flex-wrap items-center gap-3 sm:flex-nowrap"
+      action="https://www.arjancodes.com/forms/2148380190/form_submissions"
+      accept-charset="UTF-8"
+      method="post"
+      target="hiddenFrame"
+    >
+      <input
+        class="focus:ring-offset-3 h-12 w-full rounded-md bg-fog px-4 text-base text-primary-dark focus:outline-none focus:ring-2 focus:ring-secondary-dark/55 focus:ring-offset-primary-dark"
+        name="form_submission[email]"
+        id="form_submission_email"
+        type="email"
+        placeholder="Your email"
+        required
+      />
+      <button
+        type="submit"
+        class="inline-block h-12 whitespace-nowrap rounded-md bg-secondary-dark px-4 font-semibold uppercase text-primary-dark focus:outline-none focus:ring-2 focus:ring-fog focus:ring-offset-1 focus:ring-offset-primary-dark"
+      >
+        Watch Now
+      </button>
+    </form>
+    <div class="text-base font-light">
+      When you sign up, you'll get an email from me regularly with additional
+      free content. You can unsubscribe at any time.
+    </div>
+    <button
+      class="absolute right-[10px] top-[10px] inline-flex h-[25px] w-[25px] appearance-none items-center justify-center rounded-full bg-fog text-primary-dark hover:bg-fog/75"
+      aria-label="Close"
+      onclick="closeDialog()"
+    >
+      <svg
+        id="menu-icon"
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-6 w-6"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-width="2"
+          stroke-line-cap="round"
+          stroke-line-join="round"
+          d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+</dialog>
+
+<iframe
+  name="hiddenFrame"
+  class="hidden border-none"
+  width={0}
+  height={0}
+  id="hiddenFrame"></iframe>
+
+<script is:inline>
+  const downloadDialog = document.getElementById("downloadDialog");
+
+  // Define props and any needed JavaScript functions here
+  const openDialog = () => {
+    downloadDialog.showModal();
+  };
+
+  const closeDialog = () => {
+    downloadDialog.close();
+  };
+</script>

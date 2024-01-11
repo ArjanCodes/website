@@ -1,5 +1,5 @@
 ---
-import DownloadGuideDialog from "./DownloadGuideDialog";
+import DownloadGuideDialog from "./DownloadDialog.astro";
 ---
 
 <section
@@ -26,8 +26,7 @@ import DownloadGuideDialog from "./DownloadGuideDialog";
       <div
         class="flex flex-wrap justify-center gap-2 pt-5 sm:flex-nowrap sm:justify-normal"
       >
-        <DownloadGuideDialog client:visible />
-
+        <DownloadGuideDialog />
         <button
           class="h-12 w-full rounded border hover:bg-white/10 sm:h-16 sm:w-1/3"
         >
