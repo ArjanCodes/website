@@ -1,0 +1,66 @@
+---
+import { headerLinks } from "../consts";
+
+const currentPath = Astro.url.pathname;
+---
+
+<div>
+  <!-- Hamburger menu button -->
+  <div class="flex justify-end">
+    <button
+      id="menu-toggle"
+      class="p-4 text-primary-dark transition-colors duration-300 ease-in-out hover:text-secondary-dark focus:outline-none"
+    >
+      <!-- SVG Icons: Use Astro's way of conditional rendering -->
+      <svg
+        id="menu-icon"
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-6 w-6"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path d="M4 6h16M4 12h16m-7 6h7"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile navigation menu -->
+  <div
+    id="mobile-nav"
+    class="fixed left-0 top-20 flex hidden w-full flex-col items-center gap-4 rounded-b-xl bg-fog py-10 text-lg shadow-md transition-all duration-500 ease-in-out"
+  >
+    {
+      headerLinks.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            "w-2/3 bg-primary-light underline-offset-8 hover:underline",
+            link.href === currentPath &&
+              "border-secondary-dark text-secondary-dark underline",
+          ]}
+        >
+          {link.text}
+        </a>
+      ))
+    }
+  </div>
+</div>
+
+<script is:inline>
+  // Client-side JavaScript to handle menu toggle
+  document.addEventListener("DOMContentLoaded", () => {
+    const menuButton = document.getElementById("menu-toggle");
+    const mobileNav = document.getElementById("mobile-nav");
+    const menuIcon = document.getElementById("menu-icon");
+    let isOpen = false;
+
+    menuButton.addEventListener("click", () => {
+      isOpen = !isOpen;
+      mobileNav.classList.toggle("hidden");
+      menuIcon.innerHTML = isOpen
+        ? '<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />'
+        : '<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16m-7 6h7" />';
+    });
+  });
+</script>

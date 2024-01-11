@@ -2,7 +2,7 @@
 import Brand from "./Brand.astro";
 
 import { headerLinks } from "../consts";
-import MobileNav from "./MobileNav";
+import MobileNavbar from "./MobileNavbar.astro";
 
 const currentPath = Astro.url.pathname;
 ---
@@ -11,7 +11,7 @@ const currentPath = Astro.url.pathname;
   <nav class="flex h-20 items-center justify-between">
     <Brand />
     <div class="block sm:hidden">
-      <MobileNav client:visible currentPath={currentPath} />
+      <MobileNavbar />
     </div>
     <div id="desktop-nav" class="hidden gap-4 sm:flex sm:gap-6">
       {
