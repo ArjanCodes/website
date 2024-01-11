@@ -47,12 +47,14 @@ const currentPath = Astro.url.pathname;
   </div>
 </div>
 
-<script is:inline>
+<script>
   // Client-side JavaScript to handle menu toggle
   document.addEventListener("DOMContentLoaded", () => {
-    const menuButton = document.getElementById("menu-toggle");
-    const mobileNav = document.getElementById("mobile-nav");
-    const menuIcon = document.getElementById("menu-icon");
+    const menuButton = document.getElementById(
+      "menu-toggle",
+    ) as HTMLButtonElement;
+    const mobileNav = document.getElementById("mobile-nav") as HTMLDivElement;
+    const menuIcon = document.getElementById("menu-icon") as HTMLElement;
     let isOpen = false;
 
     menuButton.addEventListener("click", () => {

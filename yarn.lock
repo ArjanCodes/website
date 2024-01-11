@@ -166,6 +166,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@astrojs/ts-plugin@npm:^1.4.0":
+  version: 1.4.0
+  resolution: "@astrojs/ts-plugin@npm:1.4.0"
+  dependencies:
+    "@astrojs/compiler": "npm:^2.4.0"
+    "@jridgewell/sourcemap-codec": "npm:^1.4.15"
+    "@volar/language-core": "npm:~1.10.9"
+    "@volar/typescript": "npm:~1.10.9"
+    semver: "npm:^7.3.8"
+    vscode-languageserver-textdocument: "npm:^1.0.11"
+  checksum: 7cee100305acfa33eff4162576fce96c043d8b6c2750f825b5acc64ac3111dd4f79558d2159c78ccc3bb198b16139c172432faecd9d627dbf034b0916b0e5585
+  languageName: node
+  linkType: hard
+
 "@babel/code-frame@npm:^7.22.13, @babel/code-frame@npm:^7.23.5":
   version: 7.23.5
   resolution: "@babel/code-frame@npm:7.23.5"
@@ -987,6 +1001,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@volar/language-core@npm:1.10.10, @volar/language-core@npm:~1.10.9":
+  version: 1.10.10
+  resolution: "@volar/language-core@npm:1.10.10"
+  dependencies:
+    "@volar/source-map": "npm:1.10.10"
+  checksum: 286f43bffd8b67230f4a66211d14bb6a15f7adbcd88342a1b2c2a2f283dae33c7aa4be62f58d8e268aee808c0ebe32cf135f76b4f4f952d542ccef2accba7efd
+  languageName: node
+  linkType: hard
+
 "@volar/language-core@npm:1.11.1, @volar/language-core@npm:~1.11.1":
   version: 1.11.1
   resolution: "@volar/language-core@npm:1.11.1"
@@ -1027,6 +1050,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@volar/source-map@npm:1.10.10":
+  version: 1.10.10
+  resolution: "@volar/source-map@npm:1.10.10"
+  dependencies:
+    muggle-string: "npm:^0.3.1"
+  checksum: 9ef9b3411ef4281c5fe0d57c04e4c54d5d1ccaaab2355359169789e2b2ee43d2f60774b43104825bbd80bbe934619437c74cfdde6f2a06bd7b499ba4f19a4c26
+  languageName: node
+  linkType: hard
+
 "@volar/source-map@npm:1.11.1, @volar/source-map@npm:~1.11.1":
   version: 1.11.1
   resolution: "@volar/source-map@npm:1.11.1"
@@ -1043,6 +1075,16 @@ __metadata:
     "@volar/language-core": "npm:1.11.1"
     path-browserify: "npm:^1.0.1"
   checksum: 86fe153db3a14d8eb3632784a1d7fcbfbfb51fa5517c3878bfdd49ee8d15a83b1a09f9c589454b7396454c104d3a8e2db3a987dc99b37c33816772fc3e292bf2
+  languageName: node
+  linkType: hard
+
+"@volar/typescript@npm:~1.10.9":
+  version: 1.10.10
+  resolution: "@volar/typescript@npm:1.10.10"
+  dependencies:
+    "@volar/language-core": "npm:1.10.10"
+    path-browserify: "npm:^1.0.1"
+  checksum: 055bb5c377fcd7298653fa13f945046100ca3976132c6a0e779b5d8f6dec9911789e5ae8e5710479d5611002506b1735e0f9b4e7f17695fc4de39dc78d6ee7fd
   languageName: node
   linkType: hard
 
@@ -1080,6 +1122,7 @@ __metadata:
     "@astrojs/check": "npm:^0.3.4"
     "@astrojs/sitemap": "npm:^3.0.4"
     "@astrojs/tailwind": "npm:^5.1.0"
+    "@astrojs/ts-plugin": "npm:^1.4.0"
     "@tailwindcss/typography": "npm:^0.5.10"
     astro: "npm:^4.0.9"
     prettier: "npm:^3.1.1"

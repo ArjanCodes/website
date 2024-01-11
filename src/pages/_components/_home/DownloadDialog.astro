@@ -1,6 +1,6 @@
 <button
+  id="downloadButton"
   class="h-12 w-full rounded bg-secondary-dark text-gray-800 hover:bg-secondary-dark/90 sm:h-16 sm:w-1/3"
-  onclick="openDialog()"
 >
   Download the guide
 </button>
@@ -45,6 +45,7 @@
       class="absolute right-[10px] top-[10px] inline-flex h-[25px] w-[25px] appearance-none items-center justify-center rounded-full bg-fog text-primary-dark hover:bg-fog/75"
       aria-label="Close"
       onclick="closeDialog()"
+      id="closeDialogButton"
     >
       <svg
         id="menu-icon"
@@ -71,15 +72,22 @@
   height={0}
   id="hiddenFrame"></iframe>
 
-<script is:inline>
-  const downloadDialog = document.getElementById("downloadDialog");
+<script>
+  const downloadButton = document.getElementById(
+    "downloadButton",
+  ) as HTMLButtonElement;
+  const closeDialogButton = document.getElementById(
+    "closeDialogButton",
+  ) as HTMLButtonElement;
+  const downloadDialog = document.getElementById(
+    "downloadDialog",
+  ) as HTMLDialogElement;
 
-  // Define props and any needed JavaScript functions here
-  const openDialog = () => {
+  downloadButton.addEventListener("click", () => {
     downloadDialog.showModal();
-  };
+  });
 
-  const closeDialog = () => {
+  closeDialogButton.addEventListener("click", () => {
     downloadDialog.close();
-  };
+  });
 </script>
