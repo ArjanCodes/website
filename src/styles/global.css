@@ -19,7 +19,7 @@
 }
 
 body {
-  @apply bg-fog font-mulish text-base text-primary-dark sm:text-lg;
+  @apply overflow-y-scroll bg-fog font-mulish text-base text-primary-dark sm:text-lg;
 }
 
 h1 {

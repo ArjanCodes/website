@@ -1,4 +1,5 @@
 ---
+import { ViewTransitions } from "astro:transitions";
 interface Props {
   title?: string;
   description?: string;
@@ -19,6 +20,7 @@ const {
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="icon" href="/images/favicon.png" type="image/png" />
 <meta name="generator" content={Astro.generator} />
+<meta name="author" content="ArjanCodes" />
 
 <!-- Font preloads -->
 <link
@@ -57,3 +59,5 @@ const {
 <meta property="twitter:title" content={`ArjanCodes |${title}`} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={new URL(image, Astro.url)} />
+
+<ViewTransitions fallback="animate" />
