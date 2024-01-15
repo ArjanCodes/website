@@ -10,7 +10,7 @@ const currentPath = Astro.url.pathname;
 
   <button
     data-mobile-nav-open
-    class="text-[2rem] text-primary-dark transition-colors duration-300 ease-in-out hover:text-secondary-dark focus:outline-none"
+    class="text-2xl text-primary-dark transition-colors duration-300 ease-in-out hover:text-secondary-dark focus:outline-none"
   >
     &#9776;
   </button>
@@ -23,7 +23,7 @@ const currentPath = Astro.url.pathname;
   >
     <button
       data-mobile-nav-close
-      class="mx-4 mt-4 self-end text-5xl text-primary-dark hover:text-secondary-dark"
+      class="mx-4 mt-5 self-end text-4xl text-primary-dark hover:text-secondary-dark"
     >
       &times;
     </button>
@@ -34,7 +34,7 @@ const currentPath = Astro.url.pathname;
       <a
         href="/"
         class:list={[
-          "text-2xl underline-offset-8 hover:underline",
+          "text-3xl underline-offset-8 hover:underline",
           currentPath === "/" &&
             "border-secondary-dark text-secondary-dark underline",
         ]}
@@ -47,7 +47,7 @@ const currentPath = Astro.url.pathname;
           <a
             href={link.href}
             class:list={[
-              "text-2xl underline-offset-8 hover:underline",
+              "text-3xl underline-offset-8 hover:underline",
               link.href === currentPath &&
                 "border-secondary-dark text-secondary-dark underline",
             ]}
