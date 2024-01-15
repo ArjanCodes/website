@@ -11,6 +11,7 @@ const { title, description, tags = [], heroImage, heroImageAlt } = data;
   class="group flex flex-col overflow-hidden rounded-xl border bg-white shadow-sm transition hover:shadow-md"
 >
   <a href={`/blog/${slug}`} class="h-64 overflow-hidden rounded-t-xl">
+    <span class="sr-only">{heroImageAlt}</span>
     <img
       src={heroImage}
       alt={heroImageAlt}
