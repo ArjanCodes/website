@@ -1,72 +1,92 @@
 ---
 import { headerLinks } from "../consts";
+import Brand from "./Brand.astro";
 
 const currentPath = Astro.url.pathname;
 ---
 
 <div>
   <!-- Hamburger menu button -->
-  <div class="flex justify-end">
-    <button
-      id="menu-toggle"
-      class="p-4 text-primary-dark transition-colors duration-300 ease-in-out hover:text-secondary-dark focus:outline-none"
-    >
-      <!-- SVG Icons: Use Astro's way of conditional rendering -->
-      <svg
-        id="menu-icon"
-        xmlns="http://www.w3.org/2000/svg"
-        class="h-6 w-6"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width={2}
-          d="M4 6h16M4 12h16m-7 6h7"></path>
-      </svg>
-    </button>
-  </div>
+
+  <button
+    data-mobile-nav-open
+    class="text-[2rem] text-primary-dark transition-colors duration-300 ease-in-out hover:text-secondary-dark focus:outline-none"
+  >
+    &#9776;
+  </button>
 
   <!-- Mobile navigation menu -->
   <div
-    id="mobile-nav"
-    class="fixed left-0 top-20 flex hidden w-full flex-col items-center gap-4 rounded-b-xl bg-fog py-10 text-lg shadow-md transition-all duration-500 ease-in-out"
+    data-mobile-nav
+    aria-label="Mobile navigation menu"
+    class="fixed left-0 top-0 z-50 hidden h-screen w-full flex-col items-center overflow-y-hidden bg-fog transition-all duration-500 ease-in-out"
   >
-    {
-      headerLinks.map((link) => (
-        <a
-          href={link.href}
-          class:list={[
-            "underline-offset-8 hover:underline",
-            link.href === currentPath &&
-              "border-secondary-dark text-secondary-dark underline",
-          ]}
-        >
-          {link.text}
-        </a>
-      ))
-    }
+    <button
+      data-mobile-nav-close
+      class="mx-4 mt-4 self-end text-5xl text-primary-dark hover:text-secondary-dark"
+    >
+      &times;
+    </button>
+    <nav
+      aria-label="Mobile navigation menu"
+      class="flex w-full flex-col items-center justify-center gap-10 py-8"
+    >
+      <a
+        href="/"
+        class:list={[
+          "text-2xl underline-offset-8 hover:underline",
+          currentPath === "/" &&
+            "border-secondary-dark text-secondary-dark underline",
+        ]}
+        data-mobile-link
+      >
+        Home
+      </a>
+      {
+        headerLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              "text-2xl underline-offset-8 hover:underline",
+              link.href === currentPath &&
+                "border-secondary-dark text-secondary-dark underline",
+            ]}
+            data-mobile-link
+          >
+            {link.text}
+          </a>
+        ))
+      }
+
+      <div class="w-2/3 pt-8">
+        <Brand />
+      </div>
+    </nav>
   </div>
 </div>
 
 <script>
-  // Client-side JavaScript to handle menu toggle
-  document.addEventListener("DOMContentLoaded", () => {
-    const menuButton = document.getElementById(
-      "menu-toggle",
+  const initApp = () => {
+    // Get elements
+    const mobileNavOpenButton = document.querySelector(
+      "[data-mobile-nav-open]",
     ) as HTMLButtonElement;
-    const mobileNav = document.getElementById("mobile-nav") as HTMLDivElement;
-    const menuIcon = document.getElementById("menu-icon") as HTMLElement;
-    let isOpen = false;
+    const mobileNavCloseButton = document.querySelector(
+      "[data-mobile-nav-close]",
+    ) as HTMLButtonElement;
+    const mobileNav = document.querySelector(
+      "[data-mobile-nav]",
+    ) as HTMLElement;
 
-    menuButton.addEventListener("click", () => {
-      isOpen = !isOpen;
+    const toggleMenu = () => {
       mobileNav.classList.toggle("hidden");
-      menuIcon.innerHTML = isOpen
-        ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width={2} d="M6 18L18 6M6 6l12 12" />'
-        : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width={2} d="M4 6h16M4 12h16m-7 6h7" />';
-    });
-  });
+      mobileNav.classList.toggle("flex");
+    };
+
+    // Toggle menu on click
+    mobileNavOpenButton.addEventListener("click", toggleMenu);
+    mobileNavCloseButton.addEventListener("click", toggleMenu);
+  };
+
+  document.addEventListener("astro:page-load", initApp);
 </script>
