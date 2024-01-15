@@ -13,7 +13,15 @@ const title = "Blog";
       <BlogHeader />
 
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {posts.map((post) => <BlogCard {...post} />)}
+        {
+          posts
+            .sort(
+              (a, b) =>
+                new Date(b.data.pubDate).getTime() -
+                new Date(a.data.pubDate).getTime(),
+            )
+            .map((post) => <BlogCard {...post} />)
+        }
       </div>
     </div>
   </section>
