@@ -72,21 +72,38 @@
   id="hiddenFrame"></iframe>
 
 <script>
-  const downloadButton = document.getElementById(
-    "downloadButton",
-  ) as HTMLButtonElement;
-  const closeDialogButton = document.getElementById(
-    "closeDialogButton",
-  ) as HTMLButtonElement;
-  const downloadDialog = document.getElementById(
-    "downloadDialog",
-  ) as HTMLDialogElement;
+  document.addEventListener("DOMContentLoaded", () => {
+    const downloadButton = document.getElementById(
+      "downloadButton",
+    ) as HTMLButtonElement;
+    const closeDialogButton = document.getElementById(
+      "closeDialogButton",
+    ) as HTMLButtonElement;
+    const downloadDialog = document.getElementById(
+      "downloadDialog",
+    ) as HTMLDialogElement;
 
-  downloadButton.addEventListener("click", () => {
-    downloadDialog.showModal();
-  });
+    // Open dialog when clicking on download button
+    downloadButton.addEventListener("click", () => {
+      downloadDialog.showModal();
+    });
 
-  closeDialogButton.addEventListener("click", () => {
-    downloadDialog.close();
+    // Close dialog when clicking on close button
+    closeDialogButton.addEventListener("click", () => {
+      downloadDialog.close();
+    });
+
+    // Close dialog when clicking outside of it
+    downloadDialog.addEventListener("click", (event) => {
+      const rect = downloadDialog.getBoundingClientRect();
+      const isInDialog =
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width;
+      if (!isInDialog) {
+        downloadDialog.close();
+      }
+    });
   });
 </script>
