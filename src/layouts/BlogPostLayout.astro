@@ -26,10 +26,10 @@ const {
   <body class="bg-fog text-primary-dark dark:bg-primary-dark dark:text-fog">
     <Header />
     <main>
-      <article class="mx-auto w-full max-w-[80rem]">
-        <div class="py-10">
+      <article class="mx-auto w-full max-w-[80rem] px-6">
+        <div class="py-4 sm:py-10">
           <a
-            class="mb-10 inline-flex items-center gap-x-1.5 rounded border border-gray-300 px-2 py-2 text-base no-underline hover:bg-gray-300/25"
+            class="mb-4 inline-flex items-center gap-x-1.5 rounded border border-gray-300 px-2 py-2 text-sm no-underline hover:bg-gray-300/25 sm:mb-10 sm:text-base"
             href="/blog/"
           >
             <svg
@@ -69,7 +69,7 @@ const {
                 tags.map((tag) => (
                   <a
                     href={`/blog/tags/${tag}/`}
-                    class="rounded-full bg-secondary-dark px-6 py-2 text-base font-semibold no-underline hover:brightness-110"
+                    class="rounded-full bg-secondary-dark px-4 py-1 text-base font-semibold no-underline hover:brightness-110 sm:px-6 sm:py-2"
                   >
                     {tag}
                   </a>
