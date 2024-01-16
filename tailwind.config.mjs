@@ -21,11 +21,6 @@ export default {
         mulish: ['"Mulish Variable"', ...defaultTheme.fontFamily.sans],
         cabin: ['"Cabin Variable"', ...defaultTheme.fontFamily.sans],
       },
-      //   fontSize: {
-      //     "3xl": ["3rem", "4rem"],
-      //     "2xl": ["2rem", "2.5rem"],
-      //     xl: ["1.5rem", "2rem"],
-      //   },
       typography: (theme) => ({
         DEFAULT: {
           css: {
