@@ -25,16 +25,16 @@ export default {
         DEFAULT: {
           css: {
             fontFamily: theme("fontFamily.mulish").join(","),
-            "code::before": {content: ''},
-            "code::after": {content: ''},
+            "code::before": { content: "" },
+            "code::after": { content: "" },
             code: {
-                backgroundColor: theme("colors.gray.300"), 
-                borderRadius: theme("borderRadius.sm"),
-                padding: theme("padding.1"),
+              backgroundColor: theme("colors.gray.300"),
+              borderRadius: theme("borderRadius.sm"),
+              padding: theme("padding.1"),
             },
-            "p code" :{
-                fontWeight: theme("fontWeight.light"),
-            }
+            "p code": {
+              fontWeight: theme("fontWeight.light"),
+            },
           },
         },
       }),
