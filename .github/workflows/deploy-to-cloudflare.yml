@@ -30,11 +30,11 @@ jobs:
         with:
           node-version: 20
 
-      - name: Run script
-        run: node ./scripts/get_md_files.js
-
       - name: Install dependencies
         run: yarn install
+
+      - name: Run script
+        run: node ./scripts/get_md_files.js
 
       - name: Build Astro
         run: yarn build
