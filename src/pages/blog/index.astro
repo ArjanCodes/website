@@ -2,7 +2,6 @@
 import MainLayout from "../../layouts/MainLayout.astro";
 import BlogCard from "../_components/_blog/BlogCard.astro";
 import { getCollection } from "astro:content";
-import type { Page } from "astro";
 import BlogHeader from "../_components/_blog/BlogHeader.astro";
 
 export const posts = (await getCollection("blog")).sort(

@@ -5,6 +5,14 @@ type Props = CollectionEntry<"blog">;
 const { data, slug } = Astro.props;
 
 const { title, description, tags = [], heroImage, heroImageAlt } = data;
+
+function ellipsis(str: string, maxLength = 20): string {
+  if (str.length > maxLength) {
+    return str.substring(0, maxLength - 3) + "...";
+  } else {
+    return str;
+  }
+}
 ---
 
 <div
@@ -21,7 +29,9 @@ const { title, description, tags = [], heroImage, heroImageAlt } = data;
   <div class="flex h-56 flex-col justify-between p-4">
     <a href={`/blog/${slug}`} class="block">
       <h3 class="text-primary-dark">{title}</h3>
-      <p class="mt-2 text-base text-gray-600">{description}</p>
+      <p class="mt-2 text-ellipsis text-base text-gray-600">
+        {ellipsis(description, 100)}
+      </p>
     </a>
     <div class="flex items-center gap-x-3">
       {
