@@ -34,7 +34,7 @@ jobs:
         run: yarn install
 
       - name: Create env file
-        run: echo "${{secrets.ENV_FILE}}" | base64 --decode > frontend/.env
+        run: echo "${{secrets.ENV_FILE}}" | base64 --decode > .env
 
       - name: Run deployment script
         run: yarn scripts
