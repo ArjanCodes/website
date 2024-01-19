@@ -33,8 +33,11 @@ jobs:
       - name: Install dependencies
         run: yarn install
 
-      - name: Run script
-        run: node ./scripts/get_md_files.js
+      - name: Create env file
+        run: echo "${{secrets.ENV_FILE}}" | base64 --decode > frontend/.env
+
+      - name: Run deployment script
+        run: yarn scripts
 
       - name: Build Astro
         run: yarn build

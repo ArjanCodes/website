@@ -1,14 +1,42 @@
-import fs from "fs";
-import path from "path";
+import * as fs from "fs";
+import * as path from "path";
 import axios from "axios";
+import * as mongodb from "mongodb";
+import * as dotenv from "dotenv";
 
-const fetchFiles = async (url) => {
-  const response = await fetch(url);
-  const data = await response.json();
-  return data;
+dotenv.config();
+
+type Image = {
+  tag: string;
+  url: string;
 };
 
-const downloadImage = async (url, filepath) => {
+type Metadata = {
+  slug: string;
+  markdown: string;
+  images: Image[];
+};
+
+export const getMarkdownFromDatabase = async (): Promise<Metadata[]> => {
+  const MongoClient = mongodb.MongoClient;
+
+  const url = String(process.env.MONGO_DB_CONNECTION_STRING);
+  const client = await MongoClient.connect(url, {});
+
+  const db = client.db("website");
+
+  try {
+    const posts = (await db.collection("posts").find({}).toArray()) as unknown;
+    return posts as Metadata[];
+  } catch (err) {
+    console.log(err);
+    return [];
+  } finally {
+    await client.close();
+  }
+};
+
+const downloadImage = async (url: string, filepath: string) => {
   try {
     const response = await axios({
       url,
@@ -29,7 +57,7 @@ const downloadImage = async (url, filepath) => {
   }
 };
 
-const createImageFiles = async (data) => {
+export const createImageFiles = async (data: Metadata[]) => {
   const imageDir = "./public";
   if (!fs.existsSync(imageDir)) {
     fs.mkdirSync(imageDir);
@@ -49,11 +77,7 @@ const createImageFiles = async (data) => {
   }
 };
 
-const createMdFiles = (data) => {
-  // Data format is a key value store with the following structure:
-  // {title - string
-  // markdown - string}
-
+export const createMdFiles = (data: Metadata[]) => {
   // Create a directory to store the markdown files
   const blogDir = "./src/content/blog";
 
@@ -73,10 +97,8 @@ const createMdFiles = (data) => {
   }
 };
 
-const main = async () => {
-  const data = await fetchFiles("https://eotpzb1dee7nx7t.m.pipedream.net");
+export default async () => {
+  const data = await getMarkdownFromDatabase();
   await createImageFiles(data);
   createMdFiles(data);
 };
-
-main();

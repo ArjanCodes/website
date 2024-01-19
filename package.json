@@ -1,6 +1,5 @@
 {
   "name": "ac-website",
-  "type": "module",
   "version": "0.0.1",
   "private": true,
   "scripts": {
@@ -9,18 +8,22 @@
     "format": "prettier --write .",
     "build": "yarn format && astro check && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "scripts": "tsc scripts/deployment/index.ts && node scripts/deployment/index.js"
   },
   "dependencies": {
     "@astrojs/check": "^0.4.1",
-    "@astrojs/sitemap": "^3.0.4",
+    "@astrojs/sitemap": "^3.0.5",
     "@astrojs/tailwind": "^5.1.0",
     "@astrojs/ts-plugin": "^1.4.0",
     "@tailwindcss/typography": "^0.5.10",
-    "astro": "^4.1.2",
+    "@types/node": "^20.11.5",
+    "astro": "^4.2.1",
     "axios": "^1.6.5",
-    "prettier": "^3.2.2",
-    "prettier-plugin-astro": "^0.12.3",
+    "dotenv": "^16.3.2",
+    "mongodb": "^6.3.0",
+    "prettier": "^3.2.4",
+    "prettier-plugin-astro": "^0.13.0",
     "prettier-plugin-tailwindcss": "^0.5.11",
     "tailwindcss": "^3.4.1",
     "typescript": "^5.3.3"
