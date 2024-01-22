@@ -11,6 +11,8 @@ on:
       - "astro.config.mjs"
       - "tailwind.config.js"
       - ".github/workflows/deploy-to-cloudflare.yml"
+  repository_dispatch:
+    types: [trigger_build]
 
 jobs:
   publish:
