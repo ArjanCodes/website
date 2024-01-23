@@ -9,11 +9,10 @@ const mindsetCourses = courses.filter(
 );
 ---
 
-<section
-  id="mindset"
-  class="bg-fog px-4 py-4 text-primary-dark sm:px-8 sm:py-8"
->
-  <div class="mx-auto max-w-[85rem] space-y-4 sm:space-y-6">
+<section id="mindset">
+  <div
+    class="mx-auto max-w-[85rem] space-y-4 px-4 py-4 sm:space-y-6 sm:px-8 sm:py-8"
+  >
     <h2 class="uppercase">The Mindset Series</h2>
     <div class="grid gap-6 lg:grid-cols-2">
       {mindsetCourses.map((course) => <CourseCard {...course} />)}

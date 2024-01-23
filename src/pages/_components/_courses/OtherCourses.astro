@@ -7,11 +7,10 @@ const courses = await getCollection("courses");
 const otherCourses = courses.filter((course) => course.data.series === "other");
 ---
 
-<section
-  id="other-courses"
-  class="bg-fog px-4 py-4 text-primary-dark sm:px-8 sm:py-8"
->
-  <div class="mx-auto max-w-[85rem] space-y-4 sm:space-y-6">
+<section id="other-courses">
+  <div
+    class="mx-auto max-w-[85rem] space-y-4 px-4 py-4 sm:space-y-6 sm:px-8 sm:py-8"
+  >
     <h2 class="uppercase">Other Courses</h2>
 
     <div class="grid gap-6 lg:grid-cols-2">
