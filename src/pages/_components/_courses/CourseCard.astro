@@ -9,7 +9,7 @@ const { title, image, priceText } = data;
 
 const { Content } = await render();
 
-const href = `/courses/${id}`;
+const href = `/courses/${id.replace(/\.md$/, "")}`;
 ---
 
 <div
