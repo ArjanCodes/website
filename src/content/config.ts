@@ -16,10 +16,9 @@ const blog = defineCollection({
 });
 
 const courses = defineCollection({
-  type: "data",
+  type: "content",
   schema: z.object({
     title: z.string(),
-    description: z.string(),
     image: z.string(),
     priceText: z.string(),
     series: z.string(),
