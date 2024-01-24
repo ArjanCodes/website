@@ -1,13 +1,20 @@
 ---
-import brand from "../../public/images/logo.webp";
+import { Image } from "astro:assets";
+import brand from "../../public/images/logo.png";
 ---
 
 <a
   href="/"
   title="Home"
-  class="max-w-[155px] hover:brightness-[0.95] sm:max-w-[240px]"
+  class="max-w-[155px] hover:brightness-[0.95] sm:max-w-[220px]"
   data-home-link
 >
   <span class="sr-only">Home</span>
-  <img src={brand.src} alt="logo" width={brand.width} height={brand.height} />
+  <Image
+    src={brand}
+    alt="logo"
+    width={brand.width}
+    height={brand.height}
+    decoding="sync"
+  />
 </a>
