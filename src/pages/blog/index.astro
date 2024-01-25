@@ -3,7 +3,7 @@ import MainLayout from "../../layouts/MainLayout.astro";
 
 import { getCollection } from "astro:content";
 
-import SearchBar from "../../components/SearchFilter";
+import SearchFilter from "../_components/_blog/SearchFilter.tsx";
 import BlogHeader from "../_components/_blog/BlogHeader.astro";
 
 const posts = (await getCollection("blog")).sort(
@@ -27,7 +27,7 @@ const title = "Blog";
   <section>
     <div class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <BlogHeader />
-      <SearchBar client:load searchList={searchList} showFilter />
+      <SearchFilter client:load searchList={searchList} showFilter />
     </div>
   </section>
 </MainLayout>

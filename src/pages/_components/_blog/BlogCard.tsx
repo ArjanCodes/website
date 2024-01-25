@@ -5,7 +5,7 @@ export interface Props {
   data: CollectionEntry<"blog">["data"];
 }
 
-export default function Card({ href, data }: Props) {
+export default function BlogCard({ href, data }: Props) {
   const { title, description, heroImage, heroImageAlt, tags = [] } = data;
 
   function ellipsis(str: string, maxLength = 20): string {

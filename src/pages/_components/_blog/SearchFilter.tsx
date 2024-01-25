@@ -1,7 +1,7 @@
 import Fuse, { type FuseResult } from "fuse.js";
 import { createSignal, createEffect, createMemo, Show } from "solid-js";
 import type { CollectionEntry } from "astro:content";
-import Card from "./Card";
+import BlogCard from "./BlogCard";
 
 export type SearchItem = {
   title: string;
@@ -122,7 +122,7 @@ export default function SearchFilter(props: Props) {
         <Show when={searchResults().length > 0}>
           <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {searchResults().map(({ item }) => (
-              <Card href={`/blog/${item.slug}`} data={item.data} />
+              <BlogCard href={`/blog/${item.slug}`} data={item.data} />
             ))}
           </ul>
         </Show>
@@ -133,7 +133,7 @@ export default function SearchFilter(props: Props) {
           class={`grid gap-6 sm:grid-cols-2 lg:grid-cols-3 ${!props.showFilter && "mt-8"}`}
         >
           {props.searchList.map((item) => (
-            <Card href={`/blog/${item.slug}`} data={item.data} />
+            <BlogCard href={`/blog/${item.slug}`} data={item.data} />
           ))}
         </ul>
       </Show>
