@@ -1,7 +1,7 @@
 ---
 import MainLayout from "../../../layouts/MainLayout.astro";
 import { getCollection } from "astro:content";
-import BlogCard from "../../_components/_blog/BlogCard.astro";
+import SearchBar from "../../../components/SearchFilter";
 import BlogHeader from "../../_components/_blog/BlogHeader.astro";
 
 type Props = {
@@ -28,6 +28,15 @@ const allPostsWithTag = await getCollection("blog", (blog) =>
   (blog?.data?.tags || []).includes(Astro.props.tag),
 );
 
+const searchList = allPostsWithTag.map(({ data, slug }) => {
+  return {
+    title: data.title,
+    description: data.description,
+    data,
+    slug,
+  };
+});
+
 if (!allPostsWithTag) {
   return Astro.redirect("/404");
 }
@@ -40,8 +49,6 @@ const title = tag.toString();
 <MainLayout title={title}>
   <div class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
     <BlogHeader />
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {allPostsWithTag.map((post) => <BlogCard {...post} />)}
-    </div>
+    <SearchBar client:load searchList={searchList} showFilter />
   </div>
 </MainLayout>

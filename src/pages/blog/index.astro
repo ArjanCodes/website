@@ -1,13 +1,24 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";
-import BlogCard from "../_components/_blog/BlogCard.astro";
+
 import { getCollection } from "astro:content";
+
+import SearchBar from "../../components/SearchFilter";
 import BlogHeader from "../_components/_blog/BlogHeader.astro";
 
-export const posts = (await getCollection("blog")).sort(
+const posts = (await getCollection("blog")).sort(
   (a, b) =>
     new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
 );
+
+const searchList = posts.map(({ data, slug }) => {
+  return {
+    title: data.title,
+    description: data.description,
+    data,
+    slug,
+  };
+});
 
 const title = "Blog";
 ---
@@ -16,10 +27,7 @@ const title = "Blog";
   <section>
     <div class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <BlogHeader />
-
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {posts.map((post) => <BlogCard {...post} />)}
-      </div>
+      <SearchBar client:load searchList={searchList} showFilter />
     </div>
   </section>
 </MainLayout>
