@@ -8,7 +8,7 @@ dotenv.config();
 
 type Image = {
   tag: string;
-  url: string;
+  encoding: string;
 };
 
 type Metadata = {
@@ -36,6 +36,21 @@ export const getMarkdownFromDatabase = async (): Promise<Metadata[]> => {
   }
 };
 
+const writeImageToFile = async (encoding: string, filepath: string) => {
+  try {
+    const writer = fs.createWriteStream(filepath);
+    writer.write(encoding, "base64");
+
+    return new Promise((resolve, reject) => {
+      writer.on("finish", resolve);
+      writer.on("error", reject);
+    });
+  } catch (err) {
+    console.log(err);
+  }
+};
+
+// TODO: Remove if not needed
 const downloadImage = async (url: string, filepath: string) => {
   try {
     const response = await axios({
@@ -70,9 +85,10 @@ export const createImageFiles = async (data: Metadata[]) => {
       const fileName = image.tag;
       const filePath = path.join(imageDir, fileName);
 
-      console.log(filePath);
+      console.log("Writing file to" + filePath);
 
-      await downloadImage(image.url, filePath);
+      //   await downloadImage(image.url, filePath);
+      await writeImageToFile(image.encoding, filePath);
     }
   }
 };
