@@ -5,6 +5,13 @@ import { headerLinks } from "../consts";
 import MobileNavbar from "./MobileNavbar.astro";
 
 const currentPath = Astro.url.pathname;
+
+const isActivePath = (path: string) => {
+  if (currentPath.startsWith("/blog")) {
+    return path.startsWith("/blog");
+  }
+  return currentPath === path;
+};
 ---
 
 <header class="mx-auto w-full max-w-[85rem] px-8">
@@ -20,7 +27,7 @@ const currentPath = Astro.url.pathname;
             href={link.href}
             class:list={[
               "underline-offset-8 hover:underline",
-              link.href === currentPath &&
+              isActivePath(link.href) &&
                 "border-secondary-dark text-secondary-dark underline",
             ]}
           >
