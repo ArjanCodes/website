@@ -54,28 +54,6 @@ const writeImageToFile = async (image: Image, filepath: string) => {
   }
 };
 
-// TODO: Remove if not needed
-const downloadImage = async (url: string, filepath: string) => {
-  try {
-    const response = await axios({
-      url,
-      method: "GET",
-      responseType: "stream",
-    });
-
-    const writer = fs.createWriteStream(filepath);
-
-    response.data.pipe(writer);
-
-    return new Promise((resolve, reject) => {
-      writer.on("finish", resolve);
-      writer.on("error", reject);
-    });
-  } catch (err) {
-    console.log(err);
-  }
-};
-
 export const createImageFiles = async (data: Metadata[]) => {
   const imageDir = "./public";
   if (!fs.existsSync(imageDir)) {
@@ -89,9 +67,8 @@ export const createImageFiles = async (data: Metadata[]) => {
       const fileName = image.tag;
       const filePath = path.join(imageDir, fileName);
 
-      console.log("Writing file to" + filePath);
+      console.log("Writing image file to " + filePath);
 
-      //   await downloadImage(image.url, filePath);
       await writeImageToFile(image, filePath);
     }
   }
@@ -112,7 +89,7 @@ export const createMdFiles = (data: Metadata[]) => {
 
     fs.writeFile(filePath, fileContent, (err) => {
       if (err) throw err;
-      console.log(`${fileName}.md created`);
+      console.log(`Writing markdown file to ${filePath}`);
     });
   }
 };
