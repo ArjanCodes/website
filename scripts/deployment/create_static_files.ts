@@ -1,6 +1,5 @@
 import * as fs from "fs";
 import * as path from "path";
-import axios from "axios";
 import * as mongodb from "mongodb";
 import * as dotenv from "dotenv";
 
