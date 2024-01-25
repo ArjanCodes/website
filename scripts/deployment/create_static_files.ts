@@ -36,10 +36,14 @@ export const getMarkdownFromDatabase = async (): Promise<Metadata[]> => {
   }
 };
 
-const writeImageToFile = async (encoding: string, filepath: string) => {
+const writeImageToFile = async (image: Image, filepath: string) => {
   try {
+    const { encoding } = image;
+
     const writer = fs.createWriteStream(filepath);
-    writer.write(encoding, "base64");
+
+    writer.write(Buffer.from(encoding, "base64"));
+    writer.end();
 
     return new Promise((resolve, reject) => {
       writer.on("finish", resolve);
@@ -88,7 +92,7 @@ export const createImageFiles = async (data: Metadata[]) => {
       console.log("Writing file to" + filePath);
 
       //   await downloadImage(image.url, filePath);
-      await writeImageToFile(image.encoding, filePath);
+      await writeImageToFile(image, filePath);
     }
   }
 };
