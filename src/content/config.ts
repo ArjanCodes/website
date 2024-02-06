@@ -22,6 +22,7 @@ const courses = defineCollection({
     image: z.string(),
     priceText: z.string(),
     series: z.string(),
+    href: z.string(),
   }),
 });
 

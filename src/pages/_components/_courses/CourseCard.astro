@@ -5,11 +5,9 @@ type Props = CollectionEntry<"courses">;
 
 const { id, data, render } = Astro.props;
 
-const { title, image, priceText } = data;
+const { title, image, priceText, href } = data;
 
 const { Content } = await render();
-
-const href = `/courses/${id.replace(/\.md$/, "")}`;
 ---
 
 <div
