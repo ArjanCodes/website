@@ -1,3 +1,7 @@
+---
+import DesignGuideForm from "../../../components/DesignGuideForm.astro";
+---
+
 <button
   id="downloadButton"
   class="h-12 w-full rounded bg-secondary-dark text-gray-800 hover:bg-secondary-dark/90 sm:h-16 sm:w-1/3"
@@ -15,28 +19,7 @@
       Get the free guide that will help you consistently design better software
       in 7 steps.
     </p>
-    <form
-      class="mb-2 flex flex-wrap items-center gap-3 sm:flex-nowrap"
-      action="https://www.arjancodes.com/forms/2147672016/form_submissions"
-      accept-charset="UTF-8"
-      method="post"
-      target="hiddenFrame"
-    >
-      <input
-        class="focus:ring-offset-3 h-12 w-full rounded-md bg-fog px-4 text-base text-primary-dark focus:outline-none focus:ring-2 focus:ring-secondary-dark/55 focus:ring-offset-primary-dark"
-        name="form_submission[email]"
-        id="form_submission_email"
-        type="email"
-        placeholder="Your email"
-        required
-      />
-      <button
-        type="submit"
-        class="inline-block h-12 w-full whitespace-nowrap rounded-md bg-secondary-dark px-4 font-semibold uppercase text-primary-dark focus:outline-none focus:ring-2 focus:ring-fog focus:ring-offset-1 focus:ring-offset-primary-dark sm:w-fit"
-      >
-        Send guide
-      </button>
-    </form>
+    <DesignGuideForm />
     <div class="text-sm font-light sm:text-base">
       When you sign up, you'll get an email from me regularly with additional
       free content. You can unsubscribe at any time.

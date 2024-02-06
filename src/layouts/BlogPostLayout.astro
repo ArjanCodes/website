@@ -5,6 +5,8 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import FormattedDate from "../components/FormattedDate.astro";
 import "../styles/global.css";
+import { Image } from "astro:assets";
+import CodeDiagnosisCard from "../components/CodeDiagnosisCard.astro";
 
 type Props = CollectionEntry<"blog">["data"];
 
@@ -25,62 +27,87 @@ const {
 
   <body class="bg-fog text-primary-dark dark:bg-primary-dark dark:text-fog">
     <Header />
-    <main>
-      <article class="mx-auto w-full max-w-[80rem] px-6">
-        <div class="py-4 sm:py-10">
-          <a
-            class="mb-4 inline-flex items-center gap-x-1.5 rounded border border-gray-300 px-2 py-2 text-sm no-underline hover:bg-gray-300/25 sm:mb-10 sm:text-base"
-            href="/blog/"
-          >
-            <svg
-              class="h-4 w-4 flex-shrink-0"
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg
-            >
-            Back to Blog
-          </a>
-          {
-            heroImage && (
-              <img
-                width={1020}
-                height={510}
-                src={heroImage}
-                alt={heroImageAlt}
-                class="rounded-xl"
-              />
-            )
-          }
-        </div>
-        <div class="prose max-w-none lg:prose-xl">
+    <div
+      class="mx-auto grid w-full max-w-[80rem] grid-cols-8 px-8 xl:gap-8 xl:px-0"
+    >
+      <main class="col-span-8 xl:col-span-6">
+        <article class="py-4 sm:py-10">
           <div>
-            <div>
-              <FormattedDate date={pubDate} />
-            </div>
-            <h1>{title}</h1>
-            <div class="mt-auto flex items-center gap-x-3">
-              {
-                tags.map((tag) => (
-                  <a
-                    href={`/blog/tags/${tag}/`}
-                    class="rounded-full bg-secondary-dark px-4 py-1 text-base font-semibold no-underline hover:brightness-110 sm:px-6 sm:py-2"
-                  >
-                    {tag}
-                  </a>
-                ))
-              }
-            </div>
+            <a
+              class="mb-4 inline-flex items-center gap-x-1.5 rounded border border-gray-300 px-2 py-2 text-sm no-underline hover:bg-gray-300/25 sm:text-base md:mb-6 lg:mb-10 xl:hidden"
+              href="/blog/"
+            >
+              <svg
+                class="h-4 w-4 flex-shrink-0"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg
+              >
+              Back to Posts
+            </a>
+            {
+              heroImage && (
+                <img
+                  width={1020}
+                  height={510}
+                  src={heroImage}
+                  alt={heroImageAlt}
+                  class="rounded-xl"
+                />
+              )
+            }
           </div>
-          <slot />
-        </div>
-      </article>
-    </main>
+          <div class="prose max-w-none lg:prose-xl">
+            <div>
+              <div class="mt-8">
+                <FormattedDate date={pubDate} />
+              </div>
+              <h1>{title}</h1>
+              <div class="flex items-center gap-x-3">
+                {
+                  tags.map((tag) => (
+                    <a
+                      href={`/blog/tags/${tag}/`}
+                      class="rounded-full bg-secondary-dark px-4 py-1 text-sm font-semibold no-underline hover:brightness-110 "
+                    >
+                      {tag}
+                    </a>
+                  ))
+                }
+              </div>
+            </div>
+            <slot />
+          </div>
+        </article>
+      </main>
+      <aside class="hidden py-4 sm:py-10 xl:col-span-2 xl:block">
+        <a
+          class="mb-4 inline-flex items-center gap-x-1.5 rounded border border-gray-300 px-2 py-2 text-sm no-underline hover:bg-gray-300/25 sm:mb-8 sm:text-base"
+          href="/blog/"
+        >
+          <svg
+            class="h-4 w-4 flex-shrink-0"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg
+          >
+          Back to Posts
+        </a>
+        <CodeDiagnosisCard />
+      </aside>
+    </div>
     <Footer />
   </body>
 </html>
