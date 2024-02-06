@@ -6,6 +6,8 @@ import Footer from "../components/Footer.astro";
 import FormattedDate from "../components/FormattedDate.astro";
 import "../styles/global.css";
 import CodeDiagnosisCard from "../components/CodeDiagnosisCard.astro";
+import LatestBlogPosts from "../components/LatestBlogPosts.astro";
+import CodeDiagnosisForm from "../components/CodeDiagnosisForm.astro";
 
 type Props = CollectionEntry<"blog">["data"];
 
@@ -27,7 +29,7 @@ const {
   <body class="bg-fog text-primary-dark dark:bg-primary-dark dark:text-fog">
     <Header />
     <div
-      class="mx-auto grid w-full max-w-[80rem] grid-cols-8 px-8 xl:gap-8 xl:px-0"
+      class="mx-auto grid w-full max-w-[80rem] grid-cols-8 px-8 pb-10 xl:gap-8 xl:px-0"
     >
       <main class="col-span-8 xl:col-span-6">
         <article class="py-4 sm:py-10">
@@ -107,6 +109,32 @@ const {
         <CodeDiagnosisCard />
       </aside>
     </div>
+    <section id="diagnosis-form" class="bg-primary-dark">
+      <div
+        class="mx-auto flex max-w-[80rem] flex-col items-center justify-center px-8 py-20 xl:px-0"
+      >
+        <div
+          class="mx-4 max-w-4xl rounded-md bg-fog/80 p-8 text-center text-primary-dark shadow-md sm:px-10 sm:py-20"
+        >
+          <div class="space-y-2 sm:space-y-4">
+            <h2 class="text-3xl sm:text-4xl">
+              Improve your code with my 3-part code diagnosis framework
+            </h2>
+            <p class="mb-5 text-base sm:text-lg">
+              Watch my free 30 minutes code diagnosis workshop on how to quickly
+              detect problems in your code and review your code more
+              effectively.
+            </p>
+            <CodeDiagnosisForm />
+            <div class="text-sm font-light sm:text-base">
+              When you sign up, you'll get an email from me regularly with
+              additional free content. You can unsubscribe at any time.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <LatestBlogPosts />
     <Footer />
   </body>
 </html>

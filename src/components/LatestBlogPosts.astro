@@ -1,0 +1,26 @@
+---
+import { getCollection } from "astro:content";
+import BlogCard from "../pages/_components/_blog/BlogCard";
+
+const latestPosts = (await getCollection("blog"))
+  .sort(
+    (a, b) =>
+      new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
+  )
+  .slice(0, 3);
+---
+
+<section id="latest-blog-posts">
+  <div class="mx-auto w-full max-w-[80rem] px-8 py-20 xl:px-0">
+    <h2 class="mb-8 text-center text-primary-dark">
+      Check out our latest blogs!
+    </h2>
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        latestPosts.map((post) => (
+          <BlogCard href={`/blog/${post.slug}`} {...post} />
+        ))
+      }
+    </ul>
+  </div>
+</section>
