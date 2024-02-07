@@ -1,8 +1,9 @@
 ---
 import MainLayout from "../../../layouts/MainLayout.astro";
 import { getCollection } from "astro:content";
-import SearchFilter from "../../_components/_blog/SearchFilter.tsx";
-import BlogHeader from "../../_components/_blog/BlogHeader.astro";
+import BlogContainer from "../../_components/_blog/BlogContainer.tsx";
+import BlogCategories from "../../_components/_blog/BlogCategories.astro";
+import CodeDiagnosisCard from "../../../components/CodeDiagnosisCard.astro";
 
 type Props = {
   tag: string;
@@ -48,9 +49,15 @@ const title = tag.toString();
 
 <MainLayout title={title}>
   <section>
-    <div class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <BlogHeader />
-      <SearchFilter client:load searchList={searchList} showFilter />
+    <div class="mx-auto max-w-[85rem] px-4 py-4 sm:px-6 lg:px-8 lg:py-14">
+      <BlogContainer client:load searchList={searchList} showFilter>
+        <div class="mx-auto flex w-full justify-center">
+          <BlogCategories />
+        </div>
+        <div class="hidden xl:block">
+          <CodeDiagnosisCard />
+        </div>
+      </BlogContainer>
     </div>
   </section>
 </MainLayout>

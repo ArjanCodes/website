@@ -14,11 +14,11 @@ const tags = new Set(
 const currentPath = Astro.url.pathname;
 ---
 
-<div>
+<div class="my-4 flex flex-wrap items-center justify-center gap-4 sm:my-8">
   <a
     href={`/blog/`}
     class:list={[
-      "mr-2 mt-4 inline-block rounded-full px-3 py-1 text-sm font-medium text-gray-700",
+      "inline-block rounded-full px-3 py-1 text-sm font-medium text-gray-700",
       "hover:bg-gray-200",
       currentPath === `/blog/` &&
         "cursor-default bg-secondary-dark hover:bg-secondary-dark",
@@ -31,7 +31,7 @@ const currentPath = Astro.url.pathname;
       <a
         href={`/blog/tags/${tag}/`}
         class:list={[
-          "mr-2 mt-4 inline-block rounded-full px-3 py-1 text-sm font-medium text-gray-700",
+          "inline-block rounded-full px-3 py-1 text-sm font-medium text-gray-700",
           "hover:bg-gray-200",
           currentPath === `/blog/tags/${tag}/` &&
             "cursor-default bg-secondary-dark hover:bg-secondary-dark",
