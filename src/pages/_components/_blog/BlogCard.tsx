@@ -38,7 +38,7 @@ export default function BlogCard({ href, data }: Props) {
             {tags.map((tag) => (
               <a
                 href={`/blog/tags/${tag}/`}
-                class="z-20 rounded-full bg-secondary-dark px-3 py-1 text-sm font-medium hover:brightness-110"
+                class="z-20 rounded-full border-2 border-secondary-dark px-3 py-1 text-sm font-medium  hover:brightness-110"
               >
                 {tag}
               </a>
