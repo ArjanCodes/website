@@ -1,0 +1,35 @@
+---
+import DesignGuideForm from "../components/DesignGuideForm.astro";
+import MainLayout from "../layouts/MainLayout.astro";
+
+const title = "Software Design Guide";
+---
+
+<MainLayout title={title}>
+  <section
+    id="culture"
+    class="flex grow flex-col bg-[url('/images/home/code.webp')]"
+  >
+    <div
+      id="overlay"
+      class="flex flex-grow flex-col items-center justify-center bg-black/20 backdrop-brightness-50"
+    >
+      <div
+        class="mx-4 max-w-4xl rounded-md bg-fog/80 p-8 text-center text-primary-dark shadow-md sm:px-10 sm:py-20"
+      >
+        <div class="space-y-2 sm:space-y-4">
+          <h2 class="text-3xl sm:text-4xl">Become A Software Design Expert</h2>
+          <p class="mb-5 text-base sm:text-lg">
+            Get your free guide that will help you consistently design better
+            software in 7 steps.
+          </p>
+          <DesignGuideForm />
+          <div class="text-sm font-light sm:text-base">
+            When you sign up, you'll get an email from me regularly with
+            additional free content. You can unsubscribe at any time.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

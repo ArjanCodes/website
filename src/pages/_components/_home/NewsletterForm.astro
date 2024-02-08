@@ -23,7 +23,7 @@
       accept-charset="UTF-8"
       method="post"
       class="w-full max-w-3xl"
-      target="hiddenFrame"
+      target="_blank"
     >
       <div class="w-full">
         <fieldset class="flex gap-2">
@@ -53,18 +53,3 @@
     </form>
   </div>
 </section>
-
-<iframe
-  name="hiddenFrame"
-  class="hidden"
-  aria-hidden="true"
-  tabindex="-1"
-  width={0}
-  height={0}
-  title="Hidden Frame"></iframe>
-
-<!-- <script is:inline>
-  document.getElementById("submit-btn").addEventListener("click", function () {
-    window.location.href = "/newsletter-subscribed/";
-  });
-</script> -->
