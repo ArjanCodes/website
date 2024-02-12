@@ -1,54 +1,47 @@
+require("dotenv").config();
 const { Client } = require("@notionhq/client");
 const { NotionToMarkdown } = require("notion-to-md");
-const dotenv = require("dotenv");
 const axios = require("axios");
 const mongodb = require("mongodb");
 
-dotenv.config();
-
-const notionClient = new Client({
-  auth: process.env.NOTION_API_KEY || "",
-});
-
-const addBlogToMongoDB = async (pageId, updateData, base64Images) => {
-  const MongoClient = mongodb.MongoClient;
-
-  const url = process.env.MONGO_DB_CONNECTION_STRING;
-  const client = await MongoClient.connect(url, {
+const notionClient = new Client({ auth: process.env.NOTION_API_KEY || "" });
+const mongoClient = new mongodb.MongoClient(
+  process.env.MONGO_DB_CONNECTION_STRING,
+  {
     useNewUrlParser: true,
     useUnifiedTopology: true,
-  });
+  },
+);
 
+const insertBlogToDB = async (pageId, { updateData, images }) => {
   console.log("Successfully connected to DB");
 
-  const db = client.db("website");
-
+  const db = mongoClient.db("website");
+  const collection = db.collection("posts");
   const filter = {
     pageId,
   };
   const update = {
-    $set: { updateData, ...base64Images },
+    $set: { ...updateData, images },
   };
   const options = {
     upsert: true,
   };
 
   try {
-    const results = await db
-      .collection("posts")
-      .updateOne(filter, update, options);
+    const results = await collection.updateOne(filter, update, options);
     console.log(
-      `Successfully created/updated ${results.modifiedCount} document.`,
+      `Successfully created/updated ${results.upsertedCount || results.modifiedCount} document.`,
     );
   } catch (e) {
     console.error(e);
   } finally {
-    await client.close();
+    await mongoClient.close();
     console.log("Closed DB connection");
   }
 };
 
-const getBlogDatabase = async () => {
+const fetchPublishedBlogs = async () => {
   const params = {
     database_id: process.env.NOTION_DATABASE_ID,
     filter: {
@@ -61,41 +54,39 @@ const getBlogDatabase = async () => {
 
   try {
     const database = await notionClient.databases.query(params);
-    const res = database.results;
+    const results = database.results;
 
-    if (!res || !res.length) {
-      console.error("No blogs found");
-      return;
-    }
-
-    const blogs = res.map((b) => ({
-      pageId: b.id,
-      properties: b.properties,
-    }));
-
-    return blogs;
+    return results.map((b) => ({ pageId: b.id, properties: b.properties }));
   } catch (error) {
     console.error(error);
   }
 };
 
-const convertImageToBase64 = async (url) => {
+const processImage = async (image) => {
   try {
     const response = await axios({
-      url,
+      url: image.url,
       responseType: "arraybuffer",
       method: "get",
     });
 
-    const base64Image = Buffer.from(response.data, "binary").toString("base64");
+    const encodedImage = Buffer.from(response.data, "binary").toString(
+      "base64",
+    );
 
-    return base64Image;
+    return {
+      url: image.url,
+      tag: image.tag,
+      encoding: encodedImage,
+    };
   } catch (error) {
+    console.log(image.tag);
     console.error(error);
   }
 };
 
-const generateMarkdownFrontmatter = async (properties) => {
+const generateMarkdownFrontmatter = async (blog) => {
+  const properties = blog.properties;
   const title = properties["Name"]?.title[0].plain_text;
 
   const slug =
@@ -111,27 +102,33 @@ const generateMarkdownFrontmatter = async (properties) => {
     properties["Leading image"]?.files[0]?.external?.url ||
     "https://source.unsplash.com/random/1920x1080/";
 
-  const heroImage = await convertImageToBase64(heroImageUrl);
+  const heroImageTag = `/images/blog/${slug}/leading`;
 
-  const heroImageAlt =
+  const leadingImage = await processImage({
+    url: heroImageUrl,
+    tag: heroImageTag,
+  });
+
+  const leadingImageAlt =
     properties["Leading image alt-text"]?.rich_text[0]?.plain_text ||
     "Image alt-text.";
 
   const tags = properties["Category"]["multi_select"]?.map((c) => c.name) || [
-    "python",
+    "programming",
   ];
 
   const videoUrl = properties["Video URL"].url || "";
 
-  const frontMatter = `---\ntitle: "${title}"\ndescription: "${description}"\npubDate: "${pubDate}"\nheroImage: "${heroImageUrl}"\nheroImageAlt: "${heroImageAlt}"\nvideoUrl: "${videoUrl}"\ntags: ["${tags.join(", ")}"]\n---\n`;
+  const frontMatter = `---\ntitle: "${title}"\ndescription: "${description}"\npubDate: "${pubDate}"\nheroImage: "${heroImageTag}"\nheroImageAlt: "${leadingImageAlt}"\nvideoUrl: "${videoUrl}"\ntags: ["${tags.join(", ")}"]\n---\n`;
 
   return {
     slug,
     frontMatter,
+    leadingImage,
   };
 };
 
-const blogToMarkdown = async (blog) => {
+const processBlog = async (blog) => {
   // passing notion client to the option
   const n2m = new NotionToMarkdown({ notionClient });
 
@@ -159,48 +156,44 @@ const blogToMarkdown = async (blog) => {
   });
 
   const mdString = n2m.toMarkdownString(mdblocks).parent;
-  const metadata = await generateMarkdownFrontmatter(blog.properties);
+  const metadata = await generateMarkdownFrontmatter(blog);
   const markdown = metadata.frontMatter + mdString;
 
   return {
     slug: metadata.slug,
     markdown,
-    images,
+    images: [metadata.leadingImage, ...images],
   };
 };
 
-(async () => {
-  const blogs = await getBlogDatabase();
+async function main() {
+  try {
+    await mongoClient.connect();
+    console.log("Successfully connected to MongoDB.");
+    const blogs = await fetchPublishedBlogs();
+    for (const blog of blogs.slice(0, 1)) {
+      const { images, ...rest } = await processBlog(blog);
 
-  for (const blog of blogs) {
-    const { images: existingImages, ...rest } = await blogToMarkdown(blog);
+      const processedImages = await Promise.all(
+        images.map(async (image) => {
+          const encodedImage = await processImage(image);
+          // Return a new object without the url property
+          const { url, ...restOfImage } = encodedImage;
+          return restOfImage;
+        }),
+      );
 
-    const updatedImages = await Promise.all(
-      existingImages.map(async (image) => {
-        const response = await axios({
-          url: image.url,
-          responseType: "arraybuffer",
-          method: "get",
-        });
-
-        const base64Image = Buffer.from(response.data, "binary").toString(
-          "base64",
-        );
-
-        // Return a new object without the url property
-        const { url, ...restOfImage } = image;
-        return {
-          ...restOfImage,
-          encoding: base64Image,
-        };
-      }),
-    );
-
-    const updateData = {
-      images: updatedImages,
-      ...rest,
-    };
-
-    // await addBlogToMongoDB(blog.pageId, updateData);
+      await insertBlogToDB(blog.pageId, {
+        updateData: { ...rest },
+        images: processedImages,
+      });
+    }
+  } catch (error) {
+    console.error("An error occurred:", error);
+  } finally {
+    await mongoClient.close();
+    console.log("MongoDB connection closed.");
   }
-})();
+}
+
+main().catch(console.error);
