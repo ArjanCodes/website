@@ -26,16 +26,18 @@ const title = "Blog";
 ---
 
 <MainLayout title={title}>
-  <section>
-    <div class="mx-auto max-w-[85rem] px-4 py-4 sm:px-6 lg:px-8 lg:py-10">
-      <BlogContainer client:load searchList={searchList} showFilter>
-        <div class="mx-auto flex w-full justify-center">
-          <BlogCategories />
-        </div>
-        <div class="hidden xl:block">
-          <CodeDiagnosisCard />
-        </div>
-      </BlogContainer>
+  <section class="mx-auto max-w-[85rem] px-4 py-4 sm:px-6 lg:px-8 lg:py-10">
+    <div class="grid grid-cols-8 gap-8">
+      <div class="col-span-8 xl:col-span-6">
+        <BlogContainer client:load searchList={searchList} showFilter>
+          <div class="mx-auto flex w-full justify-center">
+            <BlogCategories />
+          </div>
+        </BlogContainer>
+      </div>
+      <aside class="my-4 hidden xl:col-span-2 xl:block">
+        <CodeDiagnosisCard />
+      </aside>
     </div>
   </section>
 </MainLayout>
