@@ -3,6 +3,7 @@ const { Client } = require("@notionhq/client");
 const { NotionToMarkdown } = require("notion-to-md");
 const axios = require("axios");
 const mongodb = require("mongodb");
+const yaml = require("js-yaml");
 
 const notionClient = new Client({ auth: process.env.NOTION_API_KEY || "" });
 const mongoClient = new mongodb.MongoClient(
@@ -12,34 +13,6 @@ const mongoClient = new mongodb.MongoClient(
     useUnifiedTopology: true,
   },
 );
-
-const insertBlogToDB = async (pageId, { updateData, images }) => {
-  console.log("Successfully connected to DB");
-
-  const db = mongoClient.db("website");
-  const collection = db.collection("posts");
-  const filter = {
-    pageId,
-  };
-  const update = {
-    $set: { ...updateData, images },
-  };
-  const options = {
-    upsert: true,
-  };
-
-  try {
-    const results = await collection.updateOne(filter, update, options);
-    console.log(
-      `Successfully created/updated ${results.upsertedCount || results.modifiedCount} document.`,
-    );
-  } catch (e) {
-    console.error(e);
-  } finally {
-    await mongoClient.close();
-    console.log("Closed DB connection");
-  }
-};
 
 const fetchPublishedBlogs = async () => {
   const params = {
@@ -56,7 +29,10 @@ const fetchPublishedBlogs = async () => {
     const database = await notionClient.databases.query(params);
     const results = database.results;
 
-    return results.map((b) => ({ pageId: b.id, properties: b.properties }));
+    return results.map((page) => ({
+      pageId: page.id,
+      properties: page.properties,
+    }));
   } catch (error) {
     console.error(error);
   }
@@ -70,17 +46,18 @@ const processImage = async (image) => {
       method: "get",
     });
 
+    const imageType = response.headers["content-type"].split("/")[1];
+
     const encodedImage = Buffer.from(response.data, "binary").toString(
       "base64",
     );
 
     return {
       url: image.url,
-      tag: image.tag,
+      tag: image.tag + "." + imageType,
       encoding: encodedImage,
     };
   } catch (error) {
-    console.log(image.tag);
     console.error(error);
   }
 };
@@ -102,12 +79,15 @@ const generateMarkdownFrontmatter = async (blog) => {
     properties["Leading image"]?.files[0]?.external?.url ||
     "https://source.unsplash.com/random/1920x1080/";
 
-  const heroImageTag = `/images/blog/${slug}/leading`;
+  const heroImageTag = `/images/blog/${slug}-leading`;
 
-  const leadingImage = await processImage({
+  const leadingImage = {
     url: heroImageUrl,
     tag: heroImageTag,
-  });
+  };
+
+  const encodedImage = await processImage(leadingImage);
+  const { url, ...restOfImage } = encodedImage;
 
   const leadingImageAlt =
     properties["Leading image alt-text"]?.rich_text[0]?.plain_text ||
@@ -119,12 +99,20 @@ const generateMarkdownFrontmatter = async (blog) => {
 
   const videoUrl = properties["Video URL"].url || "";
 
-  const frontMatter = `---\ntitle: "${title}"\ndescription: "${description}"\npubDate: "${pubDate}"\nheroImage: "${heroImageTag}"\nheroImageAlt: "${leadingImageAlt}"\nvideoUrl: "${videoUrl}"\ntags: ["${tags.join(", ")}"]\n---\n`;
+  const frontMatter = `---\n${yaml.dump({
+    title,
+    description,
+    pubDate,
+    heroImage: encodedImage.tag,
+    heroImageAlt: leadingImageAlt,
+    tags,
+    videoUrl,
+  })}---`;
 
   return {
     slug,
     frontMatter,
-    leadingImage,
+    leadingImage: restOfImage,
   };
 };
 
@@ -134,26 +122,31 @@ const processBlog = async (blog) => {
 
   const mdblocks = await n2m.pageToMarkdown(blog.pageId);
 
-  const imageElements = mdblocks.filter((block) => block.type === "image");
-
-  const images = imageElements.map((image) => {
-    const urlMatch = image.parent.match(/\((.*?)\)/);
-    const tagMatch = image.parent.match(/\!\[(.*?)\]\(/);
-    return {
-      url: urlMatch ? urlMatch[1] : "",
-      tag: `/images/blog/${tagMatch ? tagMatch[1] : ""}`,
-    };
-  });
-
+  let images = [];
   // Replace image tags with local urls
-  mdblocks.forEach((block) => {
-    if (block.type === "image") {
-      const tagMatch = block.parent.match(/\!\[(.*?)\]\(/);
-      const tag = tagMatch ? tagMatch[1] : "";
-      const newUrl = `/images/blog/${tag}`;
-      block.parent = block.parent.replace(/\(https:\/\/.*?\)/, `(${newUrl})`);
-    }
-  });
+  try {
+    mdblocks.forEach(async (block, index) => {
+      if (block.type === "image") {
+        const urlMatch = block.parent.match(/\((.*?)\)/);
+        const image = {
+          url: urlMatch ? urlMatch[1] : "",
+          tag: `/images/blog/${blog.properties["Slug"].url}-${index}`,
+        };
+
+        const encodedImage = await processImage(image);
+        const { url, ...restOfImage } = encodedImage;
+
+        block.parent = block.parent.replace(
+          /\(https:\/\/.*?\)/,
+          `(${encodedImage.tag})`,
+        );
+
+        images.push(restOfImage);
+      }
+    });
+  } catch (error) {
+    console.error(error);
+  }
 
   const mdString = n2m.toMarkdownString(mdblocks).parent;
   const metadata = await generateMarkdownFrontmatter(blog);
@@ -166,26 +159,42 @@ const processBlog = async (blog) => {
   };
 };
 
+const insertBlogToDB = async (pageId, { updateData, images }) => {
+  console.log("Successfully connected to DB");
+
+  const db = mongoClient.db("website");
+  const collection = db.collection("posts");
+  const filter = {
+    pageId,
+  };
+  const update = {
+    $set: { ...updateData, images },
+  };
+  const options = {
+    upsert: true,
+  };
+
+  try {
+    console.log(`Inserting blog with pageId: ${pageId}`);
+    const results = await collection.updateOne(filter, update, options);
+    console.log(
+      `Successfully created/updated ${results.upsertedCount || results.modifiedCount} document.`,
+    );
+  } catch (e) {
+    console.error(e);
+  }
+};
+
 async function main() {
   try {
     await mongoClient.connect();
     console.log("Successfully connected to MongoDB.");
     const blogs = await fetchPublishedBlogs();
-    for (const blog of blogs.slice(0, 1)) {
+    for (const blog of blogs) {
       const { images, ...rest } = await processBlog(blog);
-
-      const processedImages = await Promise.all(
-        images.map(async (image) => {
-          const encodedImage = await processImage(image);
-          // Return a new object without the url property
-          const { url, ...restOfImage } = encodedImage;
-          return restOfImage;
-        }),
-      );
-
       await insertBlogToDB(blog.pageId, {
         updateData: { ...rest },
-        images: processedImages,
+        images,
       });
     }
   } catch (error) {
