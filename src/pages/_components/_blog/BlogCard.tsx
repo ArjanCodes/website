@@ -37,8 +37,8 @@ export default function BlogCard({ href, data }: Props) {
           <div class="flex items-center gap-x-3">
             {tags.map((tag) => (
               <a
-                href={`/blog/tags/${tag}/`}
-                class="z-20 rounded-full  bg-secondary-dark px-3 py-1 text-sm font-medium  hover:brightness-110"
+                href={`/blog/tags/${encodeURIComponent(tag as string)}/`}
+                class="z-20 rounded-full bg-secondary-dark px-3 py-1 text-sm font-medium capitalize  hover:brightness-110"
               >
                 {tag}
               </a>

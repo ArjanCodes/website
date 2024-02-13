@@ -59,7 +59,7 @@ export const createImageFiles = async (data: Metadata[]) => {
     fs.mkdirSync(imageDir);
   }
 
-  for (const [_key, value] of Object.entries(data.slice(0, 1))) {
+  for (const [_key, value] of Object.entries(data)) {
     const images = value.images || [];
 
     for (const image of images) {
@@ -81,7 +81,7 @@ export const createMdFiles = (data: Metadata[]) => {
     fs.mkdirSync(blogDir);
   }
 
-  for (const [_key, value] of Object.entries(data.slice(0, 1))) {
+  for (const [_key, value] of Object.entries(data)) {
     const fileName = value.slug;
     const filePath = path.join(blogDir, `${fileName}.md`);
     const fileContent = value.markdown;

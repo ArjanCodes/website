@@ -53,7 +53,6 @@ const processImage = async (image) => {
     );
 
     return {
-      url: image.url,
       tag: image.tag + "." + imageType,
       encoding: encodedImage,
     };
@@ -87,15 +86,14 @@ const generateMarkdownFrontmatter = async (blog) => {
   };
 
   const encodedImage = await processImage(leadingImage);
-  const { url, ...restOfImage } = encodedImage;
 
   const leadingImageAlt =
     properties["Leading image alt-text"]?.rich_text[0]?.plain_text ||
     "Image alt-text.";
 
-  const tags = properties["Category"]["multi_select"]?.map((c) => c.name) || [
-    "programming",
-  ];
+  const tags = properties["Category"]["multi_select"]?.map((c) =>
+    c.name.toLowerCase(),
+  ) || ["programming"];
 
   const videoUrl = properties["Video URL"].url || "";
 
@@ -112,44 +110,43 @@ const generateMarkdownFrontmatter = async (blog) => {
   return {
     slug,
     frontMatter,
-    leadingImage: restOfImage,
+    leadingImage: encodedImage,
   };
 };
 
 const processBlog = async (blog) => {
   // passing notion client to the option
   const n2m = new NotionToMarkdown({ notionClient });
-
+  const metadata = await generateMarkdownFrontmatter(blog);
   const mdblocks = await n2m.pageToMarkdown(blog.pageId);
 
-  let images = [];
-  // Replace image tags with local urls
-  try {
-    mdblocks.forEach(async (block, index) => {
-      if (block.type === "image") {
-        const urlMatch = block.parent.match(/\((.*?)\)/);
-        const image = {
-          url: urlMatch ? urlMatch[1] : "",
-          tag: `/images/blog/${blog.properties["Slug"].url}-${index}`,
-        };
+  const images = [];
+  // Map through mdblocks and create a promise for each block that needs processing
+  const promises = mdblocks.map(async (block, index) => {
+    if (block.type === "image") {
+      const urlMatch = block.parent.match(/\((.*?)\)/);
+      const image = {
+        url: urlMatch ? urlMatch[1] : "",
+        tag: `/images/blog/${metadata.slug}-${index + 1}`,
+      };
 
-        const encodedImage = await processImage(image);
-        const { url, ...restOfImage } = encodedImage;
+      const encodedImage = await processImage(image);
 
-        block.parent = block.parent.replace(
-          /\(https:\/\/.*?\)/,
-          `(${encodedImage.tag})`,
-        );
+      // Replace the URL in the block with the new tag
+      block.parent = block.parent.replace(
+        /\(https:\/\/.*?\)/,
+        `(${encodedImage.tag})`,
+      );
 
-        images.push(restOfImage);
-      }
-    });
-  } catch (error) {
-    console.error(error);
-  }
+      // Push the processed image to the images array
+      images.push(encodedImage);
+    }
+  });
+
+  // Wait for all the image processing promises to resolve
+  await Promise.all(promises);
 
   const mdString = n2m.toMarkdownString(mdblocks).parent;
-  const metadata = await generateMarkdownFrontmatter(blog);
   const markdown = metadata.frontMatter + mdString;
 
   return {
@@ -159,16 +156,14 @@ const processBlog = async (blog) => {
   };
 };
 
-const insertBlogToDB = async (pageId, { updateData, images }) => {
-  console.log("Successfully connected to DB");
-
+const insertBlogToDB = async (pageId, updateInput) => {
   const db = mongoClient.db("website");
   const collection = db.collection("posts");
   const filter = {
     pageId,
   };
   const update = {
-    $set: { ...updateData, images },
+    $set: { ...updateInput },
   };
   const options = {
     upsert: true,
@@ -190,13 +185,15 @@ async function main() {
     await mongoClient.connect();
     console.log("Successfully connected to MongoDB.");
     const blogs = await fetchPublishedBlogs();
-    for (const blog of blogs) {
-      const { images, ...rest } = await processBlog(blog);
-      await insertBlogToDB(blog.pageId, {
-        updateData: { ...rest },
-        images,
-      });
-    }
+    console.log("Fetched published blogs from Notion.", blogs.length);
+    await Promise.all(
+      blogs.map(async (blog) => {
+        const updateData = await processBlog(blog);
+        await insertBlogToDB(blog.pageId, {
+          ...updateData,
+        });
+      }),
+    );
   } catch (error) {
     console.error("An error occurred:", error);
   } finally {

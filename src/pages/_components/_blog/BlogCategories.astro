@@ -29,11 +29,11 @@ const currentPath = Astro.url.pathname;
   {
     [...tags].map((tag) => (
       <a
-        href={`/blog/tags/${tag}/`}
+        href={`/blog/tags/${encodeURIComponent(tag as string)}/`}
         class:list={[
-          "inline-block rounded-full px-3 py-1 text-sm font-medium text-gray-700",
+          "inline-block rounded-full px-3 py-1 text-sm font-medium capitalize text-gray-700",
           "hover:bg-gray-200",
-          currentPath === `/blog/tags/${tag}/` &&
+          currentPath === `/blog/tags/${encodeURIComponent(tag as string)}/` &&
             "cursor-default bg-secondary-dark hover:bg-secondary-dark",
         ]}
       >
