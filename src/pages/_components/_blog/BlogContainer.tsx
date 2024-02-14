@@ -51,13 +51,13 @@ export default function BlogContainer(props: Props) {
 
   return (
     <>
-      <div class="my-4">
+      <div class="my-1 sm:my-2">
         <Show when={props.showFilter}>
           <Search inputVal={inputVal} setInputVal={setInputVal} />
         </Show>
         {props.children}
       </div>
-      <div class="my-4">
+      <div class="my-1 sm:my-2">
         <Show when={inputVal().length > 2}>
           <div class="text-center sm:text-left">
             Found {searchResults().length}

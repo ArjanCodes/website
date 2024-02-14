@@ -3,6 +3,7 @@ import MainLayout from "../../../layouts/MainLayout.astro";
 import { getCollection } from "astro:content";
 import BlogContainer from "../../_components/_blog/BlogContainer.tsx";
 import BlogCategories from "../../_components/_blog/BlogCategories.astro";
+import CodeDiagnosisForm from "../../../components/CodeDiagnosisForm.astro";
 
 type Props = {
   tag: string;
@@ -48,15 +49,39 @@ const title = tag.toString().charAt(0).toUpperCase() + tag.toString().slice(1);
 ---
 
 <MainLayout title={title}>
-  <section>
+  <section id="blog-posts">
     <div
-      class="mx-auto flex max-w-[85rem] flex-col px-4 py-4 sm:px-6 lg:px-8 lg:py-10"
+      class="mx-auto flex max-w-[85rem] flex-col px-4 pb-16 pt-4 sm:px-6 lg:px-8 lg:pb-28 lg:pt-10"
     >
       <BlogContainer client:load searchList={searchList} showFilter>
         <div class="mx-auto flex w-full grow justify-center">
           <BlogCategories />
         </div>
       </BlogContainer>
+    </div>
+  </section>
+  <section id="diagnosis-form" class="bg-primary-dark">
+    <div
+      class="mx-auto flex max-w-[80rem] flex-col items-center justify-center px-8 py-20 xl:px-0"
+    >
+      <div
+        class="mx-4 max-w-4xl rounded-md bg-fog/80 p-8 text-center text-primary-dark shadow-md sm:px-10 sm:py-20"
+      >
+        <div class="space-y-2 sm:space-y-4">
+          <h2 class="text-3xl sm:text-4xl">
+            Improve your code with my 3-part code diagnosis framework
+          </h2>
+          <p class="mb-5 text-base sm:text-lg">
+            Watch my free 30 minutes code diagnosis workshop on how to quickly
+            detect problems in your code and review your code more effectively.
+          </p>
+          <CodeDiagnosisForm />
+          <div class="text-sm font-light sm:text-base">
+            When you sign up, you'll get an email from me regularly with
+            additional free content. You can unsubscribe at any time.
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 </MainLayout>
