@@ -2,7 +2,7 @@ import { defineConfig, squooshImageService } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwind from "@astrojs/tailwind";
 import solid from "@astrojs/solid-js";
-import serviceWorker from "astrojs-service-worker";
+// import serviceWorker from "astrojs-service-worker";
 
 // https://astro.build/config
 export default defineConfig({
@@ -34,6 +34,6 @@ export default defineConfig({
     }),
     sitemap(),
     solid(),
-    serviceWorker(),
+    // serviceWorker(),
   ],
 });

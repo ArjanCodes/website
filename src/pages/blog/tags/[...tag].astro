@@ -44,7 +44,8 @@ if (!allPostsWithTag) {
 
 const { tag } = Astro.props;
 
-const title = tag.toString();
+// Make title capitalized
+const title = tag.toString().charAt(0).toUpperCase() + tag.toString().slice(1);
 ---
 
 <MainLayout title={title}>
