@@ -20,7 +20,6 @@
     "@notionhq/client": "^2.2.14",
     "@tailwindcss/typography": "^0.5.10",
     "astro": "^4.3.5",
-    "astrojs-service-worker": "^2.0.0",
     "axios": "^1.6.7",
     "dotenv": "^16.4.2",
     "fuse.js": "^7.0.0",

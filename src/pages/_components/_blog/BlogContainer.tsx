@@ -29,7 +29,7 @@ export default function BlogContainer(props: Props) {
         keys: ["title", "description", "tags"],
         includeMatches: true,
         minMatchCharLength: 3,
-        threshold: 0.2,
+        threshold: 0.3,
         shouldSort: false,
       }),
   );
