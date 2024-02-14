@@ -16,43 +16,45 @@ const { Content } = await post.render();
 ---
 
 <script>
-  let copyButtonLabel = "Copy Code";
-  let codeBlocks = Array.from(document.querySelectorAll("pre"));
+  document.addEventListener("astro:page-load", () => {
+    let copyButtonLabel = "Copy Code";
+    let codeBlocks = Array.from(document.querySelectorAll("pre"));
 
-  for (let codeBlock of codeBlocks) {
-    let wrapper = document.createElement("div");
-    wrapper.style.position = "relative";
+    for (let codeBlock of codeBlocks) {
+      let wrapper = document.createElement("div");
+      wrapper.style.position = "relative";
 
-    let copyButton = document.createElement("button");
-    copyButton.style.position = "absolute";
-    copyButton.className =
-      "hidden sm:block absolute top-0 right-0 px-2 py-1 bg-secondary-dark text-primary-dark hover:brightness-110 rounded-bl-md text-xs";
-    copyButton.innerHTML = copyButtonLabel;
+      let copyButton = document.createElement("button");
+      copyButton.style.position = "absolute";
+      copyButton.className =
+        "hidden sm:block absolute top-0 right-0 px-2 py-1 bg-secondary-dark text-primary-dark hover:brightness-110 rounded-bl-md text-xs";
+      copyButton.innerHTML = copyButtonLabel;
 
-    codeBlock.setAttribute("tabindex", "0");
-    codeBlock.appendChild(copyButton);
-    // wrap codebock with relative parent element
-    codeBlock?.parentNode?.insertBefore(wrapper, codeBlock);
-    wrapper.appendChild(codeBlock);
+      codeBlock.setAttribute("tabindex", "0");
+      codeBlock.appendChild(copyButton);
+      // wrap codebock with relative parent element
+      codeBlock?.parentNode?.insertBefore(wrapper, codeBlock);
+      wrapper.appendChild(codeBlock);
 
-    copyButton.addEventListener("click", async () => {
-      await copyCode(codeBlock, copyButton);
-    });
-  }
+      copyButton.addEventListener("click", async () => {
+        await copyCode(codeBlock, copyButton);
+      });
+    }
 
-  async function copyCode(block: HTMLPreElement, button: HTMLButtonElement) {
-    let code = block.querySelector("code");
-    let text = code?.innerText || "";
+    async function copyCode(block: HTMLPreElement, button: HTMLButtonElement) {
+      let code = block.querySelector("code");
+      let text = code?.innerText || "";
 
-    await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(text);
 
-    // visual feedback that task is completed
-    button.innerText = "Code Copied";
+      // visual feedback that task is completed
+      button.innerText = "Code Copied";
 
-    setTimeout(() => {
-      button.innerText = copyButtonLabel;
-    }, 700);
-  }
+      setTimeout(() => {
+        button.innerText = copyButtonLabel;
+      }, 700);
+    }
+  });
 </script>
 
 <BlogPostLayout {...post.data}>
