@@ -4,7 +4,6 @@ import MainLayout from "../../layouts/MainLayout.astro";
 import { getCollection } from "astro:content";
 
 import BlogContainer from "../_components/_blog/BlogContainer.tsx";
-import CodeDiagnosisCard from "../../components/CodeDiagnosisCard.astro";
 import BlogCategories from "../_components/_blog/BlogCategories.astro";
 
 const posts = (await getCollection("blog")).sort(
@@ -26,18 +25,15 @@ const title = "Blog";
 ---
 
 <MainLayout title={title}>
-  <section class="mx-auto max-w-[85rem] px-4 py-4 sm:px-6 lg:px-8 lg:py-10">
-    <div class="grid grid-cols-8 gap-8">
-      <div class="col-span-8 xl:col-span-6">
-        <BlogContainer client:load searchList={searchList} showFilter>
-          <div class="mx-auto flex w-full justify-center">
-            <BlogCategories />
-          </div>
-        </BlogContainer>
-      </div>
-      <aside class="my-4 hidden xl:col-span-2 xl:block">
-        <CodeDiagnosisCard />
-      </aside>
+  <section>
+    <div
+      class="mx-auto flex max-w-[85rem] flex-col px-4 py-4 sm:px-6 lg:px-8 lg:py-10"
+    >
+      <BlogContainer client:load searchList={searchList} showFilter>
+        <div class="mx-auto flex w-full grow justify-center">
+          <BlogCategories />
+        </div>
+      </BlogContainer>
     </div>
   </section>
 </MainLayout>
