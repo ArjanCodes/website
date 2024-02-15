@@ -24,7 +24,7 @@ export default function BlogCard({ href, data }: Props) {
           <img
             src={heroImage}
             alt={heroImageAlt}
-            class="h-full w-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+            class="object-cover  transition-transform duration-500 ease-in-out group-hover:scale-105"
           />
         </a>
         <div class="flex h-56 flex-col justify-between bg-white p-4">
