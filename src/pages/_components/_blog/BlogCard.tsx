@@ -18,16 +18,16 @@ export default function BlogCard({ href, data }: Props) {
 
   return (
     <li class="group overflow-hidden backdrop-blur-lg transition">
-      <div class="flex flex-col overflow-hidden rounded-xl">
+      <div class="flex flex-col rounded-xl">
         <a href={href} class="h-64 overflow-hidden rounded-t-xl">
           <span class="sr-only">{heroImageAlt}</span>
           <img
             src={heroImage}
             alt={heroImageAlt}
-            class="object-cover  transition-transform duration-500 ease-in-out group-hover:scale-105"
+            class="h-full w-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
           />
         </a>
-        <div class="flex h-56 flex-col justify-between bg-white p-4">
+        <div class="flex h-56 flex-col justify-between rounded-b-xl bg-white p-4">
           <a href={href} class="block">
             <h3 class="text-primary-dark">{title}</h3>
             <p class="mt-2 text-ellipsis text-base text-gray-600">
