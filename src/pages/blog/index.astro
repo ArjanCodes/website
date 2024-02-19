@@ -6,11 +6,14 @@ import { getCollection } from "astro:content";
 import BlogContainer from "../_components/_blog/BlogContainer.tsx";
 import BlogCategories from "../_components/_blog/BlogCategories.astro";
 import CodeDiagnosisForm from "../../components/CodeDiagnosisForm.astro";
+import { isAfter } from "date-fns";
 
-const posts = (await getCollection("blog")).sort(
-  (a, b) =>
-    new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
-);
+const posts = (await getCollection("blog"))
+  .filter((post) => isAfter(new Date(), post.data.pubDate))
+  .sort(
+    (a, b) =>
+      new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
+  );
 
 const searchList = posts.map(({ data, slug }) => {
   return {

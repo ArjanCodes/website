@@ -1206,6 +1206,7 @@ __metadata:
     "@types/node": "npm:^20.11.17"
     astro: "npm:^4.3.5"
     axios: "npm:^1.6.7"
+    date-fns: "npm:^3.3.1"
     dotenv: "npm:^16.4.2"
     fuse.js: "npm:^7.0.0"
     js-yaml: "npm:^4.1.0"
@@ -1943,6 +1944,13 @@ __metadata:
   version: 3.1.3
   resolution: "csstype@npm:3.1.3"
   checksum: 80c089d6f7e0c5b2bd83cf0539ab41474198579584fa10d86d0cafe0642202343cbc119e076a0b1aece191989477081415d66c9fefbf3c957fc2fc4b7009f248
+  languageName: node
+  linkType: hard
+
+"date-fns@npm:^3.3.1":
+  version: 3.3.1
+  resolution: "date-fns@npm:3.3.1"
+  checksum: e04ff79244010e03b912d791cd3250af5f18866ce868604958d76bd87e5fb0b79f0a810b8e7066248452b41779b288c4fd21de1cac2cd4b6d384e9dd931c9674
   languageName: node
   linkType: hard
 
