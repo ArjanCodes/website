@@ -16,7 +16,7 @@ export async function getStaticPaths() {
   // Get all tags from all posts and remove duplicates
   return [...new Set(posts.map((post) => post.data.tags).flat())].map(
     (tag) => ({
-      params: { tag },
+      params: { tag: tag?.replace(/ /g, "-").replace(/&/g, "and") },
       props: {
         posts,
         tag,

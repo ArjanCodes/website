@@ -8,14 +8,6 @@ export interface Props {
 export default function BlogCard({ href, data }: Props) {
   const { title, description, heroImage, heroImageAlt, tags = [] } = data;
 
-  function ellipsis(str: string, maxLength = 20): string {
-    if (str.length > maxLength) {
-      return str.substring(0, maxLength - 3) + "...";
-    } else {
-      return str;
-    }
-  }
-
   return (
     <li class="group overflow-hidden backdrop-blur-lg transition">
       <div class="flex flex-col rounded-xl">
@@ -37,7 +29,7 @@ export default function BlogCard({ href, data }: Props) {
           <div class="flex items-center gap-x-3">
             {tags.map((tag) => (
               <a
-                href={`/blog/tags/${encodeURIComponent(tag as string)}/`}
+                href={`/blog/tags/${tag.replace(/ /g, "-").replace(/&/g, "and")}/`}
                 class="z-20 rounded-full bg-secondary-dark px-3 py-1 text-center text-sm font-medium capitalize hover:brightness-110"
               >
                 {tag}

@@ -75,7 +75,7 @@ const {
                   {
                     tags.map((tag) => (
                       <a
-                        href={`/blog/tags/${encodeURIComponent(tag as string)}/`}
+                        href={`/blog/tags/${tag.replace(/ /g, "-").replace(/&/g, "and")}/`}
                         class="rounded-full bg-secondary-dark px-4 py-1 text-sm font-semibold capitalize no-underline hover:brightness-110"
                       >
                         {tag}

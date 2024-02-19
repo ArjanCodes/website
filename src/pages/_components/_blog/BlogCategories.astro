@@ -4,7 +4,7 @@ import { getCollection } from "astro:content";
 // Get all tags from posts
 const blog = await getCollection("blog");
 
-const tags = new Set(
+const tagSet = new Set(
   blog
     .map((post) => post.data.tags)
     .flat()
@@ -29,13 +29,14 @@ const currentPath = Astro.url.pathname;
     Show all
   </a>
   {
-    [...tags].map((tag) => (
+    [...tagSet].map((tag) => (
       <a
-        href={`/blog/tags/${encodeURIComponent(tag as string)}/`}
+        href={`/blog/tags/${tag?.replace(/ /g, "-").replace(/&/g, "and")}/`}
         class:list={[
           "inline-block rounded-full px-3 py-1 text-sm font-medium capitalize text-gray-700",
           "hover:bg-gray-200",
-          currentPath === `/blog/tags/${encodeURIComponent(tag as string)}/` &&
+          currentPath ===
+            `/blog/tags/${tag?.replace(/ /g, "-").replace(/&/g, "and")}/` &&
             "cursor-default bg-secondary-dark hover:bg-secondary-dark",
         ]}
       >
