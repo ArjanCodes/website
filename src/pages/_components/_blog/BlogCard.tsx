@@ -27,11 +27,11 @@ export default function BlogCard({ href, data }: Props) {
             class="h-full w-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
           />
         </a>
-        <div class="flex h-56 flex-col justify-between rounded-b-xl bg-white p-4">
+        <div class="flex h-64 flex-col justify-between rounded-b-xl bg-white p-4">
           <a href={href} class="block">
             <h3 class="text-primary-dark">{title}</h3>
             <p class="mt-2 text-ellipsis text-base text-gray-600">
-              {ellipsis(description, 100)}
+              {description}
             </p>
           </a>
           <div class="flex items-center gap-x-3">
