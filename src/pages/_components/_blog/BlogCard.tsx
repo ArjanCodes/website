@@ -13,10 +13,10 @@ export default function BlogCard({ href, data }: Props) {
       <div class="flex flex-col overflow-hidden rounded-xl sm:flex-row">
         <a
           href={href}
-          class="h-64 rounded-t-xl sm:w-64 sm:rounded-bl-xl sm:rounded-tr-none lg:h-72 lg:w-96"
+          class="block h-64 rounded-t-xl sm:w-64 sm:rounded-bl-xl sm:rounded-tr-none lg:w-96"
         >
           <span class="sr-only">{heroImageAlt}</span>
-          <div class="h-64 sm:h-72 sm:w-64 lg:w-96">
+          <div class="h-64 sm:h-80 sm:w-64 lg:w-96">
             <img
               src={heroImage}
               alt={heroImageAlt}
@@ -24,7 +24,7 @@ export default function BlogCard({ href, data }: Props) {
             />
           </div>
         </a>
-        <div class="flex flex-col justify-between space-y-2 bg-white p-6 sm:space-y-0 sm:rounded-r-xl">
+        <div class="flex flex-col justify-around space-y-4 overflow-hidden bg-white p-6 sm:rounded-r-xl">
           <a href={href} class="block">
             <h3 class="font-bold text-primary-dark lg:text-3xl">{title}</h3>
             <p class="mt-2 text-ellipsis text-base text-gray-600 lg:text-xl lg:font-light">
@@ -33,7 +33,7 @@ export default function BlogCard({ href, data }: Props) {
           </a>
           <a
             href={href}
-            class="font-semibold text-primary-dark underline-offset-[6px] hover:underline"
+            class="text-base font-semibold text-primary-dark underline-offset-2 hover:underline lg:text-lg lg:underline-offset-[6px]"
           >
             Continue Reading...
           </a>
@@ -48,7 +48,7 @@ export default function BlogCard({ href, data }: Props) {
             ))}
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2 rounded-b-xl bg-white p-6 pt-0 sm:hidden">
+        <div class="flex flex-wrap items-center gap-2 overflow-hidden rounded-b-xl bg-white p-6 pt-0 sm:hidden">
           {tags.map((tag) => (
             <a
               href={`/blog/tags/${tag.replace(/ /g, "-").replace(/&/g, "and")}/`}
