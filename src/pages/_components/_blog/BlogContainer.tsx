@@ -69,7 +69,7 @@ export default function BlogContainer(props: Props) {
         </Show>
       </div>
       <Show when={props.showFilter && searchResults().length > 0}>
-        <ul class="grid gap-6 sm:grid-cols-2">
+        <ul class="mt-4 flex flex-col gap-4">
           {searchResults().map(({ item }) => (
             <BlogCard href={`/blog/${item.slug}`} data={item.data} />
           ))}
@@ -77,7 +77,7 @@ export default function BlogContainer(props: Props) {
       </Show>
 
       <Show when={inputVal().length < 3 && !searchResults().length}>
-        <ul class={`grid gap-6 sm:grid-cols-2 ${!props.showFilter && "mt-8"}`}>
+        <ul class={`flex flex-col gap-4 ${!props.showFilter && "mt-8"}`}>
           {props.searchList.map((item) => (
             <BlogCard href={`/blog/${item.slug}`} data={item.data} />
           ))}
