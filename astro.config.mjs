@@ -6,7 +6,7 @@ import solid from "@astrojs/solid-js";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://arjancodes.pages.dev",
+  site: "https://arjancodes.com",
   image: {
     service: squooshImageService(),
   },
