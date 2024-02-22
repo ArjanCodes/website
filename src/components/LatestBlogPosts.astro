@@ -1,6 +1,5 @@
 ---
 import { getCollection } from "astro:content";
-import BlogCard from "../pages/_components/_blog/BlogCard";
 import { isAfter } from "date-fns";
 
 const latestPosts = (await getCollection("blog"))
