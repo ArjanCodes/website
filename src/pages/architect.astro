@@ -1,0 +1,52 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Hero from "./_components/_landing/Hero.astro";
+import Testimonials from "./_components/_landing/Testimonials.astro";
+import SalesCopy from "./_components/_landing/SalesCopy.astro";
+
+const metadata = {
+  title: "The Software Architect Mindset",
+  description:
+    "The Software Architect Mindset is a course that teaches you all about software architecture and shows you practical tips for building software products that are ready to operate at scale.",
+};
+
+const pageData = {
+  title: "Build software that scales beautifully",
+  description:
+    "Learn the mindset that will allow you to effortlessly build and maintain scalable software systems. Become a software architect.",
+  imageUrl: "/images/landing/tsam-hero.png",
+  imageAlt: "The Software Architect Mindset",
+};
+
+const { title, description, imageUrl, imageAlt } = pageData;
+
+const testimonials = [
+  {
+    name: "Anonymous student",
+    description:
+      "I liked the examples supplied to the concepts. I also liked how you approach the concepts from a practical but also theoretical perspective and always viewing pros and cons.",
+  },
+  {
+    name: "Anonymous student",
+    description:
+      "I liked the way you show off and present concepts making them look 'easy to understand'. I have been able to strengthen and expand my knowledge.",
+  },
+  {
+    name: "David",
+    title: "A recent graduate",
+    description:
+      "I've recently purchased the 'Software Architect Mindset [Early Bird]' course, and I must say, it's been an incredible experience diving into the content. I've found it immensely beneficial and am eager to explore more of what you offer.",
+  },
+];
+---
+
+<MainLayout title={metadata.title} description={metadata.description}>
+  <Hero
+    title={title}
+    description={description}
+    imageUrl={imageUrl}
+    imageAlt={imageAlt}
+  />
+  <Testimonials testimonials={testimonials} />
+  <SalesCopy />
+</MainLayout>
