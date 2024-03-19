@@ -31,4 +31,35 @@ const legal = defineCollection({
   type: "content",
 });
 
-export const collections = { blog, courses, legal };
+const landing = defineCollection({
+  type: "content",
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    imageUrl: z.string(),
+    imageAlt: z.string(),
+    metadata: z.object({
+      title: z.string(),
+      description: z.string(),
+    }),
+    testimonials: z.array(
+      z.object({
+        name: z.string(),
+        title: z.string().optional(),
+        description: z.string(),
+      }),
+    ),
+    prices: z.array(
+      z.object({
+        type: z.string(),
+        price: z.string(),
+        description: z.string(),
+        features: z.array(z.string()),
+        installmentsLink: z.string().optional(),
+        buyLink: z.string().optional(),
+      }),
+    ),
+  }),
+});
+
+export const collections = { blog, courses, legal, landing };

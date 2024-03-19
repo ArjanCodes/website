@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import MainLayout from "../layouts/MainLayout.astro";
+import Hero from "./_components/_landing/Hero.astro";
+import Testimonials from "./_components/_landing/Testimonials.astro";
+
+export async function getStaticPaths() {
+  const pages = await getCollection("landing");
+  return pages.map((page) => ({
+    params: { slug: page.slug },
+    props: page,
+  }));
+}
+
+type Props = CollectionEntry<"landing">;
+
+const page = Astro.props;
+
+const { title, description, metadata, testimonials, imageUrl, imageAlt } =
+  page.data;
+---
+
+<MainLayout title={metadata.title} description={metadata.description}>
+  <Hero
+    title={title}
+    description={description}
+    imageUrl={imageUrl}
+    imageAlt={imageAlt}
+  />
+  <Testimonials testimonials={testimonials} />
+</MainLayout>
