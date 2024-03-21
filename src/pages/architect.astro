@@ -2,10 +2,12 @@
 import MainLayout from "../layouts/MainLayout.astro";
 import Hero from "./_components/_landing/Hero.astro";
 import Testimonials from "./_components/_landing/Testimonials.astro";
-import SalesCopy from "./_components/_landing/SalesCopy.astro";
+import SalesCopy1 from "./_components/_landing/SalesCopy1.astro";
+import SalesCopy2 from "./_components/_landing/SalesCopy2.astro";
 import AboutArjan from "./_components/_landing/AboutArjan.astro";
 import CourseInfo from "./_components/_landing/CourseInfo.astro";
 import Curriculum from "./_components/_landing/Curriculum.astro";
+import Reviews from "./_components/_landing/Reviews.astro";
 
 const metadata = {
   title: "The Software Architect Mindset",
@@ -51,8 +53,10 @@ const testimonials = [
     imageAlt={imageAlt}
   />
   <Testimonials testimonials={testimonials} />
-  <SalesCopy />
+  <SalesCopy1 />
   <AboutArjan />
   <CourseInfo />
   <Curriculum />
+  <SalesCopy2 />
+  <Reviews />
 </MainLayout>
