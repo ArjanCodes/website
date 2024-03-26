@@ -12,13 +12,13 @@ const { title, description, imageUrl, imageAlt } = Astro.props;
 ---
 
 <section id="hero" class="bg-primary-dark px-8 py-8 text-fog sm:py-16">
-  <div class="mx-auto flex w-full max-w-[80rem] flex-col items-center">
+  <div class="mx-auto flex w-full max-w-[85rem] flex-col items-center">
     <img class="pb-10" alt={imageAlt} src={imageUrl} />
     <div class="flex flex-col items-center gap-10">
       <h1>
         {title}
       </h1>
-      <p>{description}</p>
+      <p class="max-w-3xl text-center">{description}</p>
       <div class="flex w-full flex-wrap justify-center gap-2 sm:flex-nowrap">
         <Button href="#offers" text="Get the course" intent="primary" />
         <Button href="#" text="Enroll your team" intent="outlined" />
