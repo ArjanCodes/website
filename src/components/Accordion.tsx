@@ -41,12 +41,12 @@ const Accordion = (props: { items: AccordionItem[] }) => {
     };
   }
   return (
-    <div class="flex w-full flex-col place-content-center items-center gap-7">
+    <div class="flex w-full flex-col place-content-center items-center gap-4 sm:gap-7">
       <Index each={items()}>
         {(q, index) => (
-          <section class="w-full rounded-md bg-white text-primary-dark">
+          <section class="w-full rounded-md border-2 bg-white text-primary-dark">
             <button
-              class={`m-0 flex w-full cursor-pointer items-center justify-between rounded-lg p-4 font-bold text-inherit`}
+              class={`m-0 flex w-full cursor-pointer items-center justify-between rounded-lg p-4 text-left font-bold text-inherit hover:underline hover:underline-offset-2`}
               onClick={() => handleAccordion(index)}
               {...getToggleAriaAttrs(index, q().isExpanded)}
             >
