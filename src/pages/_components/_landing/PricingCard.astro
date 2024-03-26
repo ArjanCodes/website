@@ -32,9 +32,11 @@ if (everythingIn) {
 }
 ---
 
-<div class="w-full rounded-md bg-white p-8 text-primary-dark lg:max-w-sm">
-  <!-- Header -->
-  <div class="mx-auto flex h-full flex-col md:max-w-md lg:max-w-sm">
+<div
+  class="w-full rounded-md bg-white p-8 text-primary-dark lg:max-w-[26.25rem]"
+>
+  <div class="mx-auto flex h-full flex-col sm:max-w-lg lg:max-w-sm">
+    <!-- Header -->
     <div class="space-y-2 lg:h-32">
       <h4 class="text-center text-2xl font-bold uppercase text-secondary-dark">
         {name}
@@ -63,13 +65,12 @@ if (everythingIn) {
     </div>
     <!-- Links -->
     <div class="mt-auto space-y-2">
-      <a
+      <Button
+        class="w-full text-center"
         href={installmentsLink}
-        class="block text-center text-base font-bold uppercase text-secondary-dark underline"
-      >
-        Click here to pay in 3 monthly installments
-      </a>
-
+        text="Click here to pay in 3 monthly installments"
+        intent="text"
+      />
       <Button
         class="w-full"
         href={buyNowLink}
