@@ -32,8 +32,8 @@ if (everythingIn) {
 
 <div class="w-full rounded-md bg-white p-8 text-primary-dark lg:max-w-sm">
   <!-- Header -->
-  <div class="mx-auto md:max-w-sm">
-    <div class="space-y-2">
+  <div class="mx-auto flex h-full flex-col md:max-w-md lg:max-w-sm">
+    <div class="space-y-2 lg:h-32">
       <h4 class="text-center text-2xl font-bold uppercase text-secondary-dark">
         {name}
       </h4>
@@ -59,8 +59,8 @@ if (everythingIn) {
         {features.map((feature) => <li class="">{feature}</li>)}
       </ul>
     </div>
-    <div class="space-y-2">
-      <!-- Links -->
+    <!-- Links -->
+    <div class="mt-auto space-y-2">
       <a
         href={installmentsLink}
         class="block text-center text-base font-bold uppercase text-secondary-dark underline"
