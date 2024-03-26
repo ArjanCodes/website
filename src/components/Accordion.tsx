@@ -43,16 +43,16 @@ const Accordion = (props: { items: AccordionItem[] }) => {
   return (
     <div class="flex w-full flex-col place-content-center items-center gap-4 sm:gap-7">
       <Index each={items()}>
-        {(q, index) => (
-          <section class="w-full rounded-md border-2 bg-white text-primary-dark">
+        {(question, index) => (
+          <section class="w-full rounded-md  bg-white text-primary-dark">
             <button
-              class={`m-0 flex w-full cursor-pointer items-center justify-between rounded-lg p-4 text-left font-bold text-inherit hover:underline hover:underline-offset-2 sm:text-xl`}
+              class={`m-0 flex w-full cursor-pointer items-center justify-between rounded-lg p-4 text-left font-bold text-inherit ${question().isExpanded ? "shadow-none" : "shadow-md"} transition-shadow duration-300 ease-in-out hover:underline hover:underline-offset-2 sm:text-xl`}
               onClick={() => handleAccordion(index)}
-              {...getToggleAriaAttrs(index, q().isExpanded)}
+              {...getToggleAriaAttrs(index, question().isExpanded)}
             >
-              {q().title}
+              {question().title}
               <span
-                class={`ChevronButton ${q().isExpanded ? "rotate-180" : "rotate-0"}`}
+                class={`ChevronButton ${question().isExpanded ? "rotate-180" : "rotate-0"}`}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -70,12 +70,12 @@ const Accordion = (props: { items: AccordionItem[] }) => {
               </span>
             </button>
             <Collapse
-              value={q().isExpanded}
-              class="overflow-hidden transition-[height] duration-300 ease-in-out"
+              value={question().isExpanded}
+              class={`overflow-hidden transition-all duration-300 ease-in-out ${question().isExpanded ? "shadow-md" : "shadow-none"}`}
               {...getCollapseAriaAttrs(index)}
             >
               <p class="block text-base text-primary-light sm:text-lg">
-                {q().content}
+                {question().content}
               </p>
             </Collapse>
           </section>
