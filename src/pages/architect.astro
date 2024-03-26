@@ -13,6 +13,7 @@ import Reviews from "./_components/_landing/Reviews.astro";
 import MoneyBackGuarantee from "./_components/_landing/MoneyBackGuarantee.astro";
 import FAQ from "./_components/_landing/FAQ.astro";
 import B2BOffer from "./_components/_landing/B2BOffer.astro";
+import SuggestedCourses from "./_components/_landing/SuggestedCourses.astro";
 
 const metadata = {
   title: "The Software Architect Mindset",
@@ -48,6 +49,19 @@ const testimonials = [
       "I've recently purchased the 'Software Architect Mindset [Early Bird]' course, and I must say, it's been an incredible experience diving into the content. I've found it immensely beneficial and am eager to explore more of what you offer.",
   },
 ];
+
+const suggestedCourses = [
+  {
+    title: "The Software Designer Mindset",
+    image: "/images/courses/tsdm.webp",
+    href: "/mindset",
+  },
+  {
+    title: "Next-Level Python",
+    image: "/images/courses/nlp.webp",
+    href: "/next-level-python",
+  },
+];
 ---
 
 <MainLayout title={metadata.title} description={metadata.description}>
@@ -71,4 +85,5 @@ const testimonials = [
     href="https://academy.arjancodes.com/resource_redirect/landing_pages/2149139215"
   />
   <FAQ />
+  <SuggestedCourses courses={suggestedCourses} />
 </MainLayout>
