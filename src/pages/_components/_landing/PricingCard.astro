@@ -1,4 +1,6 @@
 ---
+import Button from "./Button.astro";
+
 type Props = {
   name: string;
   price: string;
@@ -68,25 +70,12 @@ if (everythingIn) {
         Click here to pay in 3 monthly installments
       </a>
 
-      {
-        mostPopular ? (
-          <a
-            href={buyNowLink}
-            role="button"
-            class="flex h-12 w-full items-center justify-center rounded  bg-secondary-dark text-center font-bold uppercase tracking-wide text-white hover:brightness-110"
-          >
-            Buy now
-          </a>
-        ) : (
-          <a
-            href={buyNowLink}
-            role="button"
-            class="flex h-12 w-full items-center justify-center rounded border-2 border-secondary-dark text-center font-semibold uppercase tracking-wide text-secondary-dark hover:bg-secondary-dark/10"
-          >
-            Buy now
-          </a>
-        )
-      }
+      <Button
+        class="w-full"
+        href={buyNowLink}
+        text="Buy now"
+        intent={mostPopular ? "primary" : "outlined"}
+      />
     </div>
   </div>
 </div>

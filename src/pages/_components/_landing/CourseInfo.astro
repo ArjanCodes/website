@@ -1,3 +1,7 @@
+---
+import Button from "./Button.astro";
+---
+
 <section class="bg-fog text-primary-dark">
   <div
     class="mx-auto flex max-w-[85rem] flex-col items-center space-y-8 px-8 py-10"
@@ -66,11 +70,7 @@
     </div>
 
     <div class="flex w-full items-center justify-center">
-      <a
-        href="#offers"
-        class="flex h-12 w-full items-center justify-center rounded border-2 border-secondary-dark text-center font-bold uppercase tracking-wide text-secondary-dark hover:bg-secondary-dark/10 sm:w-1/4"
-        >Get the course</a
-      >
+      <Button href="#offers" text="Get the course" intent="outlined" />
     </div>
 
     <div class="space-y-4 md:space-y-6">

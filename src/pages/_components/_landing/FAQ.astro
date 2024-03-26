@@ -1,5 +1,6 @@
 ---
 import FAQAccordion from "./FAQAccordion";
+import Button from "./Button.astro";
 ---
 
 <section id="faq" class="bg-white text-primary-dark">
@@ -10,10 +11,6 @@ import FAQAccordion from "./FAQAccordion";
     <div class="w-full py-4">
       <FAQAccordion client:load />
     </div>
-    <a
-      href="#offers"
-      class="flex h-12 w-full items-center justify-center rounded border-2 border-secondary-dark text-center font-bold uppercase tracking-wide text-secondary-dark hover:bg-secondary-dark/10 sm:w-1/4"
-      >Get the course</a
-    >
+    <Button href="#offers" text="Get the course" />
   </div>
 </section>
