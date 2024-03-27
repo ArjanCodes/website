@@ -6,7 +6,7 @@
     placeholder="Email"
     type="email"
     name="email"
-    id="form_submission_email_newsletter"
+    id="newsletter-email"
     required
     class="w-full rounded-md bg-primary-light px-4 py-3 text-base text-fog focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-primary-dark"
   />
@@ -33,9 +33,7 @@
       ?.addEventListener("submit", function (e) {
         e.preventDefault();
         const email = (
-          document.getElementById(
-            "form_submission_email_newsletter",
-          ) as HTMLInputElement
+          document.getElementById("newsletter-email") as HTMLInputElement
         )?.value;
 
         fetch(formUrl, {
