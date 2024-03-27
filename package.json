@@ -30,11 +30,13 @@
     "mongodb": "^6.3.0",
     "notion-to-md": "^3.1.1",
     "solid-js": "^1.8.14",
-    "tailwindcss": "^3.4.1"
+    "tailwindcss": "^3.4.1",
+    "toastify-js": "^1.12.0"
   },
   "devDependencies": {
     "@types/js-yaml": "^4",
     "@types/node": "^20.11.17",
+    "@types/toastify-js": "^1",
     "prettier": "^3.2.5",
     "prettier-plugin-astro": "^0.13.0",
     "prettier-plugin-tailwindcss": "^0.5.11",

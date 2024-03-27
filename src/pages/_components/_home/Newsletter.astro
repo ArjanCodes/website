@@ -1,0 +1,32 @@
+---
+import NewsletterForm from "../../../components/NewsletterForm.astro";
+---
+
+<section id="newsletter-form" class="bg-primary-dark text-fog">
+  <div
+    class="mx-auto flex max-w-[85rem] flex-col items-center px-4 py-8 sm:px-8 sm:py-16"
+  >
+    <h2 class="mb-4 text-center sm:mb-10 sm:text-left">
+      📫 Subscribe to my weekly newsletter
+    </h2>
+    <div class="mb-8 font-light sm:max-w-3xl">
+      <ul class="list-inside list-none space-y-4">
+        <li>
+          Every Friday, I send out a weekly newsletter with a recap of the most
+          important and exciting Python and coding news.
+        </li>
+        <li>
+          I also keep everyone posted on my new ArjanCodes courses and any
+          limited offers coming up.
+        </li>
+      </ul>
+    </div>
+    <div class="w-full max-w-3xl">
+      <NewsletterForm />
+      <p class="mt-4 text-center text-sm font-light text-gray-400 sm:text-base">
+        When you sign up, you'll get an email from me regularly with additional
+        free content. You can unsubscribe at any time.
+      </p>
+    </div>
+  </div>
+</section>
