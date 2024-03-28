@@ -1,5 +1,20 @@
 ---
-import PricingCard from "./PricingCard.astro";
+import PricingCard from "../../../../components/PricingCard.astro";
+
+type Props = {
+  prices: {
+    name: string;
+    price: string;
+    heading: string;
+    features: string[];
+    euroLink?: string;
+    installmentsLink?: string;
+    buyNowLink: string;
+    mostPopular?: boolean;
+  }[];
+};
+
+const { prices } = Astro.props;
 ---
 
 <section class="bg-primary-dark text-fog" id="pricing">
@@ -7,23 +22,20 @@ import PricingCard from "./PricingCard.astro";
     class="mx-auto flex max-w-[85rem] flex-col items-center space-y-8 px-8 py-10"
   >
     <div class="flex w-full flex-wrap justify-center gap-4" id="offers">
-      <PricingCard
-        name="next-level python"
-        price="$49"
-        heading="Gain a deeper understanding of Python"
-        features={[
-          "Everything included in this course:",
-          "1.5 hours of video training material",
-          "Quizzes and exercises",
-          "Practical code examples",
-          "Exercises",
-          "Certificate of Completion",
-          "Lifetime access (including any future updates) ",
-        ]}
-        euroLink="https://academy.arjancodes.com/offers/aYpZsrEA"
-        buyNowLink="https://academy.arjancodes.com/resource_redirect/offers/ocfJmSiu"
-        mostPopular
-      />
+      {
+        prices.map((price) => (
+          <PricingCard
+            name={price.name}
+            price={price.price}
+            heading={price.heading}
+            features={price.features}
+            euroLink={price.euroLink}
+            installmentsLink={price.installmentsLink}
+            buyNowLink={price.buyNowLink}
+            mostPopular={price.mostPopular}
+          />
+        ))
+      }
     </div>
   </div>
 </section>
