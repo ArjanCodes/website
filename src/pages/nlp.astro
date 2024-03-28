@@ -1,0 +1,78 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Hero from "./_components/_landing/next-level-python/Hero.astro";
+import Testimonials from "./_components/_landing/next-level-python/Testimonials.astro";
+import SalesCopy from "./_components/_landing/next-level-python/SalesCopy.astro";
+import Pricing from "./_components/_landing/next-level-python/Pricing.astro";
+import Reviews from "./_components/_landing/next-level-python/Reviews.astro";
+import MoneyBackGuarantee from "./_components/_landing/next-level-python/MoneyBackGuarantee.astro";
+import FAQ from "./_components/_landing/next-level-python/FAQ.astro";
+import SuggestedCourses from "./_components/_landing/next-level-python/SuggestedCourses.astro";
+
+const metadata = {
+  title: "Next Level Python: Become a Python Expert",
+  description:
+    "Become a Python expert with this short course full of quizzes and exercises to help you practice.",
+};
+
+const pageData = {
+  title: "Become a Python Expert ",
+  description:
+    "Expand your Python knowledge and learn benefit from the many possibilities that the language offers. Take your Python coding skills to the next level.",
+  imageUrl: "/images/landing/next-level-python-hero.png",
+  imageAlt: "Next Level Python: Become a Python Expert",
+};
+
+const { title, description, imageUrl, imageAlt } = pageData;
+
+const testimonials = [
+  {
+    name: "Franco",
+    title: "Senior Software Developer",
+    description:
+      "I really appreciated alternating video lectures, with practical examples, I love working on everyday programming examples. In other courses I have found a very academic approach that is often very detached from the issues that a developer faces on a daily basis.",
+  },
+  {
+    name: "Carter",
+    title: "Researcher",
+    description:
+      "The content quality. The video quality. The quizzes. Finding a course that is better suited toward intermediate to advanced developers is really tough. This class nails it.",
+  },
+  {
+    name: "Larry",
+    title: "System Administrator",
+    description:
+      "The explanations are clear and to the point. Arjan's experience as a teacher is clearly evident.",
+  },
+];
+
+const suggestedCourses = [
+  {
+    title: "The Software Architect Mindset",
+    image: "/images/courses/tsam.webp",
+    href: "/designer",
+  },
+  {
+    title: "30-Day Design Challenge",
+    image: "/images/courses/30ddc.webp",
+    href: "/30ddc",
+  },
+];
+---
+
+<MainLayout title={metadata.title} description={metadata.description}>
+  <Hero
+    title={title}
+    description={description}
+    imageUrl={imageUrl}
+    imageAlt={imageAlt}
+    href="https://academy.arjancodes.com/offers/CgAs2NF5/checkout"
+  />
+  <SalesCopy />
+  <Testimonials testimonials={testimonials} />
+  <Reviews />
+  <Pricing />
+  <MoneyBackGuarantee />
+  <FAQ />
+  <SuggestedCourses courses={suggestedCourses} />
+</MainLayout>

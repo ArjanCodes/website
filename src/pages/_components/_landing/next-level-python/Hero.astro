@@ -1,0 +1,33 @@
+---
+import Button from "../../../../components/Button.astro";
+
+type Props = {
+  title: string;
+  description: string;
+  imageUrl: string;
+  imageAlt: string;
+  href: string;
+};
+
+const { title, description, imageUrl, imageAlt, href } = Astro.props;
+---
+
+<section id="hero" class="bg-primary-dark px-8 py-8 text-fog sm:py-16">
+  <div class="mx-auto flex w-full max-w-[85rem] flex-col items-center">
+    <img class="pb-10" alt={imageAlt} src={imageUrl} />
+    <div class="flex flex-col items-center gap-10">
+      <h1>
+        {title}
+      </h1>
+      <p class="max-w-3xl text-center">{description}</p>
+      <div class="flex w-full flex-wrap justify-center gap-2 sm:flex-nowrap">
+        <Button
+          href={href}
+          text="Take me to the next level"
+          intent="primary"
+          size="large"
+        />
+      </div>
+    </div>
+  </div>
+</section>
