@@ -72,15 +72,17 @@ const { prices } = Astro.props;
     <div class="flex flex-wrap justify-center gap-4" id="offers">
       {
         prices.map((price) => (
-          <PricingCard
-            name={price.name}
-            price={price.price}
-            heading={price.heading}
-            features={price.features}
-            installmentsLink={price.installmentsLink}
-            buyNowLink={price.buyNowLink}
-            mostPopular={price.mostPopular}
-          />
+          <div class="sm:max-w-[calc(50%-.5rem)] lg:max-w-[calc(33%-.5rem)]">
+            <PricingCard
+              name={price.name}
+              price={price.price}
+              heading={price.heading}
+              features={price.features}
+              installmentsLink={price.installmentsLink}
+              buyNowLink={price.buyNowLink}
+              mostPopular={price.mostPopular}
+            />
+          </div>
         ))
       }
     </div>
