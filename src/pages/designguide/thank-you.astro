@@ -1,5 +1,5 @@
 ---
-import DesignGuideForm from "../../components/DesignGuideForm.astro";
+import Button from "../../components/Button.astro";
 import MainLayout from "../../layouts/MainLayout.astro";
 
 const title = "Thank you for subscribing to the Design Guide";
@@ -12,18 +12,23 @@ const title = "Thank you for subscribing to the Design Guide";
   >
     <div
       id="overlay"
-      class="flex flex-grow flex-col items-center justify-center bg-black/20 backdrop-brightness-50"
+      class="flex flex-grow flex-col items-center justify-center bg-fog/80 backdrop-brightness-50"
     >
-      <div
-        class="mx-4 max-w-4xl rounded-md bg-fog/80 p-8 text-center text-primary-dark shadow-md sm:px-10 sm:py-20"
-      >
-        <div class="space-y-2 sm:space-y-4">
-          <h2 class="text-3xl sm:text-4xl">Thank you!</h2>
-          <p class="mb-5 text-base sm:text-lg">
-            You'll get an email from me shortly with your download link.
-          </p>
-          <div>
-            <p class="text-sm font-light sm:text-base">By the way...</p>
+      <div class="mx-4 max-w-4xl rounded-md text-center text-primary-dark">
+        <div class="space-y-8 sm:space-y-10">
+          <div class="space-y-4">
+            <h2 class="text-3xl sm:text-4xl">Thank you!</h2>
+            <p class="mb-5 text-lg">
+              You'll get an email from me shortly with your download link.
+            </p>
+          </div>
+          <div class="space-y-4">
+            <p class="text-lg font-light">By the way...</p>
+            <Button
+              text="Are you up for a challenge?"
+              intent="primary"
+              href="https://academy.arjancodes.com/30ddc"
+            />
           </div>
         </div>
       </div>
