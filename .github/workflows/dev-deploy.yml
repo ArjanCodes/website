@@ -1,0 +1,55 @@
+name: Publish to Cloudflare Pages
+on:
+  push:
+    branches:
+      - develop
+    paths:
+      - "src/**"
+      - "public/**"
+      - "package.json"
+      - "yarn.lock"
+      - "astro.config.mjs"
+      - "tailwind.config.js"
+      - ".github/workflows/deploy-to-cloudflare.yml"
+  repository_dispatch:
+    types: [trigger_build]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    name: Publish to Cloudflare Pages
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Enable corepack
+        run: corepack enable
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: yarn install
+
+      - name: Create env file
+        run: echo "${{secrets.ENV_FILE}}" | base64 --decode > .env
+
+      - name: Run deployment script
+        run: yarn scripts
+
+      - name: Build Astro
+        run: yarn build
+
+      - name: Publish to Cloudflare Pages
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: f08cb859b5b4b75c466c85a49a925fcd
+          projectName: arjancodes
+          directory: dist
+          branch: develop
+          wranglerVersion: "3"
