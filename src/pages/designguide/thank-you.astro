@@ -1,8 +1,8 @@
 ---
-import DesignGuideForm from "../components/DesignGuideForm.astro";
-import MainLayout from "../layouts/MainLayout.astro";
+import DesignGuideForm from "../../components/DesignGuideForm.astro";
+import MainLayout from "../../layouts/MainLayout.astro";
 
-const title = "Software Design Guide";
+const title = "Thank you for subscribing to the Design Guide";
 ---
 
 <MainLayout title={title}>
@@ -18,15 +18,12 @@ const title = "Software Design Guide";
         class="mx-4 max-w-4xl rounded-md bg-fog/80 p-8 text-center text-primary-dark shadow-md sm:px-10 sm:py-20"
       >
         <div class="space-y-2 sm:space-y-4">
-          <h2 class="text-3xl sm:text-4xl">Become A Software Design Expert</h2>
+          <h2 class="text-3xl sm:text-4xl">Thank you!</h2>
           <p class="mb-5 text-base sm:text-lg">
-            Get your free guide that will help you consistently design better
-            software in 7 steps.
+            You'll get an email from me shortly with your download link.
           </p>
-          <DesignGuideForm />
-          <div class="text-sm font-light sm:text-base">
-            When you sign up, you'll get an email from me regularly with
-            additional free content. You can unsubscribe at any time.
+          <div>
+            <p class="text-sm font-light sm:text-base">By the way...</p>
           </div>
         </div>
       </div>
