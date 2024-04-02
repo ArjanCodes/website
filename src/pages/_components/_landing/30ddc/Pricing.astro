@@ -1,0 +1,63 @@
+---
+import PricingCard from "../../../../components/PricingCard.astro";
+
+type Props = {
+  prices: {
+    name: string;
+    price: string;
+    heading: string;
+    features: string[];
+    euroLink?: string;
+    installmentsLink?: string;
+    buyNowLink: string;
+    mostPopular?: boolean;
+  }[];
+};
+
+const { prices } = Astro.props;
+---
+
+<section class="bg-primary-dark text-fog" id="pricing">
+  <div
+    class="mx-auto flex max-w-[85rem] flex-col items-center space-y-8 px-8 py-10"
+  >
+    <div class="space-y-4">
+      <h2 class="text-center text-4xl text-secondary-dark md:mb-10 md:text-5xl">
+        Pick the format that works for you and your budget
+      </h2>
+      <p class="font-bold">
+        The challenge offers high-quality challenges that you can only find in
+        only high-ticket university-level courses - and then some. Following one
+        course at a good university <span class="underline underline-offset-2"
+          >usually costs over $2000</span
+        >. Company trainings on this topic, at this level, will cost the same
+        amount or more.
+      </p>
+
+      <p class="font-bold">
+        With the 30-Day Design Challenge, you get all the practice you need, in
+        a shorter time, and <span class="underline underline-offset-2"
+          >for only a 10th of what it would typically cost</span
+        > you.
+      </p>
+    </div>
+    <div class="flex w-full flex-wrap justify-center gap-4" id="offers">
+      {
+        prices.map((price) => (
+          <div class="sm:max-w-[calc(50%-.5rem)] lg:max-w-[calc(33%-.5rem)]">
+            <PricingCard
+              name={price.name}
+              price={price.price}
+              heading={price.heading}
+              features={price.features}
+              euroLink={price.euroLink}
+              installmentsLink={price.installmentsLink}
+              buyNowLink={price.buyNowLink}
+              mostPopular={price.mostPopular}
+            />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

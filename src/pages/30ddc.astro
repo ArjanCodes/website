@@ -1,0 +1,124 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Hero from "./_components/_landing/30ddc/Hero.astro";
+import Testimonials from "./_components/_landing/30ddc/Testimonials.astro";
+import SalesCopy from "./_components/_landing/30ddc/SalesCopy.astro";
+import Pricing from "./_components/_landing/30ddc/Pricing.astro";
+import Reviews from "./_components/_landing/30ddc/Reviews.astro";
+import MoneyBackGuarantee from "./_components/_landing/30ddc/MoneyBackGuarantee.astro";
+import FAQ from "./_components/_landing/30ddc/FAQ.astro";
+import SuggestedCourses from "./_components/_landing/30ddc/SuggestedCourses.astro";
+
+const metadata = {
+  title: "Next Level Python: Become a Python Expert",
+  description:
+    "Become a Python expert with this short course full of quizzes and exercises to help you practice.",
+};
+
+const pageData = {
+  title: "Learn to solve a variety of software design problems.",
+  description:
+    "Get the practice you're missing. Have fun, challenge yourself and get out of your comfort zone.",
+  imageUrl: "/images/landing/30ddc-hero.webp",
+  imageAlt: "Next Level Python: Become a Python Expert",
+  buyNowLink: "https://academy.arjancodes.com/offers/CgAs2NF5/checkout",
+};
+
+const { title, description, imageUrl, imageAlt, buyNowLink } = pageData;
+
+const testimonials = [
+  {
+    name: "Daniel",
+    title: "Senior Software Developer",
+    description:
+      "It's great to see some of the more practical sides of computer science being shown at a deeper level than most entry level python tutorials",
+  },
+  {
+    name: "Dominik",
+    title: "Junior Software Developer",
+    description:
+      "It was a pleasure to apply different ideas in practice. I really like the variety of tasks, so I can test my design skills in a plethora of scenarios. The daily format got me used to recreational programming, and I hope I'll keep this habit of tinkering around with code on my own 😊",
+  },
+  {
+    name: "Hud",
+    title: "Data scientist",
+    description:
+      "Hands down the API / SQL ORM course. Often docs are too dry and examples do not clearly show how it works. [Arjan's] style of breaking down a project into bite-size segments is perfect for me.",
+  },
+];
+
+const prices = [
+  {
+    name: "lite",
+    price: "$79",
+    heading: "Ease yourself into senior problem-solving thinking",
+    features: [
+      "Access to 20 intermediate-to-advanced level challenges",
+      "A video solution and explanation of each of the challenges",
+      "Code downloads",
+      "Lifetime access",
+    ],
+    euroLink: "https://academy.arjancodes.com/offers/GNmtZtQz",
+    buyNowLink:
+      "https://academy.arjancodes.com/resource_redirect/offers/EuThgLDc",
+  },
+  {
+    name: "standard",
+    price: "$99",
+    heading: "Immerse yourself into a wide variety of design challenges",
+    features: [
+      "Everything included in LITE, plus:",
+      "Access to an additional 10 challenges including 7 problems focused on API building and testing",
+      "A solution video and explanation of each challenge",
+      "Certificate of Completion",
+    ],
+    euroLink: "https://academy.arjancodes.com/offers/GzkM6zHe",
+    buyNowLink:
+      "https://academy.arjancodes.com/resource_redirect/offers/aLttphKV",
+    mostPopular: true,
+  },
+  {
+    name: "premium",
+    price: "$299",
+    heading:
+      "Supercharge your learning by getting custom feedback on your work",
+    features: [
+      "Everything included in STANDARD, plus:",
+      "Custom feedback on your solution to 3 challenges of your choice - by a real human!",
+    ],
+    euroLink: "https://academy.arjancodes.com/offers/XMoQsXwU",
+    buyNowLink:
+      "https://academy.arjancodes.com/resource_redirect/offers/E6x7ouX7",
+  },
+];
+
+const suggestedCourses = [
+  {
+    title: "Next-Level Python",
+    image: "/images/courses/nlp.webp",
+    href: "/nlp",
+  },
+  {
+    title: "The Software Designer Mindset",
+    image: "/images/courses/tsdm.webp",
+    href: "/designer",
+  },
+];
+---
+
+<MainLayout title={metadata.title} description={metadata.description}>
+  <Hero
+    title={title}
+    description={description}
+    imageUrl={imageUrl}
+    imageAlt={imageAlt}
+    href={buyNowLink}
+  />
+  <SalesCopy />
+  <Testimonials testimonials={testimonials} />
+  <Reviews />
+  <Pricing prices={prices} />
+  <MoneyBackGuarantee />
+  <FAQ />
+  <SuggestedCourses courses={suggestedCourses} />
+</MainLayout>
