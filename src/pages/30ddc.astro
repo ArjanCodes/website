@@ -8,6 +8,7 @@ import Reviews from "./_components/_landing/30ddc/Reviews.astro";
 import MoneyBackGuarantee from "./_components/_landing/30ddc/MoneyBackGuarantee.astro";
 import FAQ from "./_components/_landing/30ddc/FAQ.astro";
 import SuggestedCourses from "./_components/_landing/30ddc/SuggestedCourses.astro";
+import AboutArjan from "./_components/_landing/30ddc/AboutArjan.astro";
 
 const metadata = {
   title: "Next Level Python: Become a Python Expert",
@@ -115,8 +116,10 @@ const suggestedCourses = [
     href={buyNowLink}
   />
   <SalesCopy />
-  <Testimonials testimonials={testimonials} />
   <Reviews />
+
+  <AboutArjan />
+  <Testimonials testimonials={testimonials} />
   <Pricing prices={prices} />
   <MoneyBackGuarantee />
   <FAQ />
