@@ -1,0 +1,49 @@
+---
+import Button from "../../../../components/Button.astro";
+---
+
+<section class="bg-fog text-primary-dark">
+  <div
+    class="mx-auto flex max-w-[85rem] flex-col items-center space-y-8 px-8 py-10"
+  >
+    <div class="flex flex-col gap-6 lg:flex-row">
+      <div
+        class="space-y-4 rounded-md bg-white p-4 shadow-md sm:p-8 lg:max-w-md"
+      >
+        <h3 class="font-bold">
+          This course is <span class="text-secondary-dark">for you</span> if:
+        </h3>
+        <ul class="ml-5 list-outside list-disc text-primary-light">
+          <li>You are an intermediate to senior-level developer</li>
+          <li>
+            You are comfortable reading Python and Typescript code (though you
+            don't need to be an expert in either)
+          </li>
+          <li>You have time to focus on the course</li>
+          <li>
+            You struggle with turning your application idea into a scalable
+            software system that's easy to manage.
+          </li>
+        </ul>
+      </div>
+      <div class="space-y-4 rounded-md bg-white p-8 shadow-md lg:max-w-md">
+        <h3 class="font-bold">
+          This course is <span class="text-red-500">NOT for you</span> if:
+        </h3>
+        <ul class="ml-5 list-outside list-disc text-primary-light">
+          <li>You're a beginner programmer</li>
+          <li>
+            You're a seasoned engineer with many years of experience developing
+            large-scale cloud applications - you will not learn anything new
+            during this course
+          </li>
+          <li>You're not willing to put in the time and effort needed.</li>
+          <li>This course is not a magic bullet.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="flex w-full items-center justify-center">
+      <Button href="#offers" text="Get the course" intent="outlined" />
+    </div>
+  </div>
+</section>
