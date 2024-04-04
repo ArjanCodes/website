@@ -3,42 +3,65 @@ import Accordion from "../../../../components/Accordion";
 const FAQAccordion = () => {
   const items = [
     {
+      title:
+        "What's the difference between The Software Designer Mindset and the 30-Day Design Challenge? ",
+      content: (
+        <div class="space-y-2 px-4 pb-4">
+          <p>
+            The{" "}
+            <strong>
+              <a href="/designer">Software Designer Mindset</a>
+            </strong>{" "}
+            program is more <strong>in-depth</strong> and will teach you{" "}
+            <strong>everything you need to know about software design</strong>.
+          </p>
+          <p>
+            But if you're looking for a <strong>more practical approach</strong>{" "}
+            with tons of challenges that you can do in a shorter time, the
+            30-Day Design Challenge is for you.
+          </p>
+          <p>
+            Of course,{" "}
+            <strong>
+              you can start with the 30-Day Design Challenge and dive deeper
+              into software design with the Software Designer Mindset
+            </strong>
+            , or vice versa.
+          </p>
+          <p>
+            If you've followed the Software Designer Mindset and would like to
+            get more practice, the 30-Day Design Challenge is a great fit too.
+          </p>
+        </div>
+      ),
+    },
+
+    {
+      title: "Can I upgrade to the Standard or Premium package later?",
+      content: (
+        <div class="space-y-2 px-4 pb-4">
+          <p>Yes, you can! 😉</p>
+          <p>
+            You'll find links to higher packages in the course platform. You can
+            upgrade at any time. The upgrade price is the difference between the
+            packages + a processing fee.
+          </p>
+        </div>
+      ),
+    },
+    {
       title: "Do I need to know how to code before I start?",
       content: (
         <div class="space-y-2 px-4 pb-4">
           <p>
             The course assumes basic knowledge about programming in Python. If
             you have no experience whatsoever with programming, this course is
-            not for you. If you've used variables, functions, program logic like
+            not for you.
+          </p>
+          <p>
+            If you've used variables, functions, program logic like
             if-statements and loops, and know how to write a simple class in
-            Python, you'll have no problem following the material.
-          </p>
-        </div>
-      ),
-    },
-    {
-      title: "Do the videos have subtitles?",
-      content: (
-        <div class="space-y-2 px-4 pb-4">
-          <p>
-            Yes, all videos in the course have English subtitles. We are
-            currently looking into adding subtitles in other languages as well,
-            but we can't give a definitive timeline for that yet.
-          </p>
-        </div>
-      ),
-    },
-    {
-      title: "Is this the same course that's available on Skillshare?",
-      content: (
-        <div class="space-y-2 px-4 pb-4">
-          <p>
-            Yes, this course is also available on Skillshare. However,
-            the&nbsp;version of the course hosted on my website contains
-            additional exercises and quizzes that are not available on the
-            Skillshare platform. Plus, when you purchase&nbsp;the course here,
-            you get a certificate of completion that you can share with your
-            network (on LinkedIn and other social media).
+            Python, you'll have no problem following the challenges.
           </p>
         </div>
       ),
@@ -48,9 +71,12 @@ const FAQAccordion = () => {
       content: (
         <div class="space-y-2 px-4 pb-4">
           <p>
-            If you don't have access to a credit card, send an email to{" "}
+            If you don't have access to a credit card, send an email to
             <span class="text-secondary-dark">
-              <a href="mailto:support@arjancodes.com">support@arjancodes.com</a>
+              <a href="mailto:support@arjancodes.com">
+                {" "}
+                support@arjancodes.com
+              </a>
             </span>
             . You can then pay via iDEAL, SEPA, Apple Pay or Google Pay.
           </p>
@@ -84,9 +110,9 @@ const FAQAccordion = () => {
             learner and their pace.
           </p>
           <p>
-            But to give you an idea, doing this course will take you around 3
-            hours (1.5 hours of video content and 1.5 hours for the exercises
-            and quizzes).
+            But to give you an idea, for the 30-Day Design Challenge, each
+            challenge can take between 30 minutes and an hour. This is of course
+            depending on your level and your problem-solving skills.
           </p>
         </div>
       ),
