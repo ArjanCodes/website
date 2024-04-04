@@ -3,208 +3,184 @@ import Accordion from "../../../../components/Accordion";
 const CurriculumAccordion = () => {
   const items = [
     {
-      title: "1. Introduction",
+      title: "1. Mastering The Tools",
       content: (
         <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-light">
           <li>
-            <b>1.1. Course Introduction.</b> Overview of what you'll learn
-            during the course, what the overall scope of the course is, how the
-            course is structured, where to find the relevant information, how
-            you can best progress through the learning material, and other
-            practical things.
+            <b>Setting Up Your Development Environment</b>: Learn how to set up
+            your development environment for success (this is more important
+            than you think): which plugins/extensions to use and what settings
+            to change to make your life easier.
           </li>
           <li>
-            <b>
-              1.2. COSI: A framework for understanding Software Architecture.
-            </b>
-            Introduces what software architecture is, how it differs from
-            software design, and on what level you most likely will do
-            architectural work. I cover a framework to help you better
-            understand software architecture.
+            <b>Types And Type Hints</b>: Knowing what types and type hints are
+            and how they work in Python is really important. In this lesson, I
+            dive into the details of type systems, how things work in Python,
+            and show you best practices so you get the most out of using type
+            hints.
           </li>
           <li>
-            <b>1.3. Introduction to the main case study: Leadspotr.</b>{" "}
-            Explanation of what the platform is about and a demo of what it can
-            do. This will be the main platform you'll be working on during the
-            course.
+            <b>Data Structures</b>: A core piece of software design is using
+            data structures correctly. Each data structure has its own pros and
+            cons. Knowing about these is going to help you take better decisions
+            about which data structure to use and when.
           </li>
           <li>
-            <b>1.4. BONUS: COSI analysis example.</b> In this bonus lesson, I
-            show you how to fill in the COSI worksheet, by using LinkedIn as a
-            case study.
+            <b>Classes And Data Classes</b>: Though this is not a complete
+            introduction to object-oriented programming, I talk about classes
+            and data classes in detail in this lesson and how they fit into
+            software design.
+          </li>
+          <li>
+            <b>The Mighty Function</b>: This lesson is a deep dive into
+            functions: what they are, more advanced things you can do with them
+            and when to use functions as opposed to classes in your design.
+          </li>
+          <li>
+            <b>Inheritance, ABCs And Protocols</b>: In the final lesson of this
+            module, you learn about abstraction, which is a core element of
+            software design. I cover the various ways in which you can achieve
+            abstraction in Python to help you choose the best option for your
+            design.
           </li>
         </ul>
       ),
     },
     {
-      title: "2. Architectural Patterns and Design",
+      title: "2. The 7 Principles Of Modern Software Design",
+      content: (
+        <div class="space-y-2 px-4 pb-4 text-base text-primary-light">
+          <p>
+            The second part of the course presents the 7 Principles Of Modern
+            Software Design. It takes many of the existing design principles and
+            adapts them to the needs of the modern software designer. It goes
+            way beyond object-oriented design by teaching you generic principles
+            that apply to any programming language and paradigm, whether that's
+            object-oriented, purely procedural, or functional.
+          </p>
+          <p>In this module, I'll cover:</p>
+
+          <ul class="list-inside list-disc space-y-1">
+            <li>
+              <b>Favor Composition Over Inheritance</b>: Learn how to approach
+              inheritance in code and use it in a balanced way by looking at
+              several code examples.
+            </li>
+            <li>
+              <b>High Cohesion</b>: Various techniques for making sure that the
+              code you write has clear responsibilities.
+            </li>
+            <li>
+              <b>Low Coupling</b>: Learn how to reduce coupling between
+              different areas of your application so that your code is easier to
+              maintain in the future.
+            </li>
+            <li>
+              <b>Start With The Data</b>: What role does data play in the design
+              process? When should we think about data and data structures in
+              software design? And what is a practical process for modeling the
+              data structures in your software?
+            </li>
+            <li>
+              <b>Depend On Abstractions</b>: Abstractions such as ABCs and
+              Protocols help reduce dependencies. In this lesson, I show you how
+              to use these abstractions effectively.
+            </li>
+            <li>
+              <b>Separate Creation From Use</b>: You learn different ways of
+              creating objects in a software system, and how to have better
+              control as a software developer over how and when objects are
+              being created.
+            </li>
+            <li>
+              <b>Keep Things Simple</b>: As a software developer, how do you
+              keep things simple? I talk about different ways to make sure your
+              code stays simple, even if the application itself is complex.
+            </li>
+          </ul>
+        </div>
+      ),
+    },
+    {
+      title: "3. Being A Responsible Developer",
       content: (
         <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-light">
           <li>
-            <b>2.1. Architectural design considerations.</b> I cover general
-            design questions such as when to choose a monolith architecture over
-            microservices and vice versa. I also cover the tradeoffs of using
-            frameworks and libraries versus PaaS solutions that handle
-            deployment for you and provide an interface or API.
+            <b>Mixins</b>: You learn what Mixins are, why you need to be very
+            careful with them, and what the much better alternatives are.
           </li>
           <li>
-            <b>2.2. Hexagonal Architecture (port & adapters).</b>I cover the
-            hexagonal architecture and similar architectures such as the Onion
-            Architecture and Clean Architecture.
+            <b>Dealing With Errors</b>: Any application has to properly deal
+            with errors. Here you learn how error handling works in Python, what
+            the different possibilities are as well as some of the more advanced
+            error handling mechanisms such as context managers.
           </li>
           <li>
-            <b>2.3. Event-driven architecture.</b> An introduction to the
-            event-driven architecture with a code example. Later in the course,
-            I'll show how this actually works in the cloud.
-          </li>
-          <li>
-            <b>2.4. Pipeline architecture.</b> This lesson covers the pipeline
-            architecture, including a code example, and in what cases this
-            architecture works really well.
-          </li>
-          <li>
-            <b>2.5. Multi-tier architectures including GUI architectures.</b> I
-            cover different GUI architectures with code examples and also show
-            how this relates to typical frontend-backend setups.
+            <b>Setting Up A Complex Software Project</b>: Learn about files,
+            folders, modules, packages, absolute and relative imports. Learn how
+            to structure your code properly, and what should generally be in a
+            code repository.
           </li>
         </ul>
       ),
     },
     {
-      title: "3. Cloud Systems",
+      title: "4. Developing An API [COMPLETE/PROFESSIONAL package only]",
       content: (
-        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-light">
-          <li>
-            <b>3.1. Cloud Basics.</b> Introduction to what cloud systems are, a
-            high-level overview of the main concepts involved such as
-            serverless, networking, scalability etc. Intro about networking
-            basics and cloud basics.
-          </li>
-          <li>
-            <b>3.2. Architectural Patterns and the Cloud.</b> Walkthrough of
-            what kind of architectural patterns cloud providers offer
-            out-of-the-box and examples of how to use them (shown with Google
-            Cloud). Differences between AWS, Azure, Google Cloud.
-          </li>
-          <li>
-            <b>3.3. Leadspotr in the cloud.</b> An overview of how we are
-            running Leadspotr in Google Cloud.
-          </li>
-          <li>
-            <b>3.4. Leadspotr code walkthrough.</b> A deeper dive into the
-            Leadspotr code: packages and frameworks used for the frontend and
-            backend, overview of the deployment, and some ideas for projects you
-            could work on to expand the tool
-          </li>
-        </ul>
+        <div class="space-y-2 px-4 pb-4 text-base text-primary-light">
+          <p>
+            This module truly takes the course to the next level, offering an
+            in-depth, practical case study where I teach you how to build an API
+            from scratch in Python.
+          </p>
+          <p>
+            I'll go through the entire process with you covering every aspect:
+          </p>
+
+          <ul class="list-inside list-disc space-y-1">
+            <li>
+              <b>Modelling The Domain</b>: Why understanding the domain before
+              you start developing is important, and how you can quickly create
+              a model using dataclasses.
+            </li>
+            <li>
+              <b>Project Scaffolding</b>: Complete scaffolding of an API
+              product, learn to quickly set up an API server, integrate with a
+              database and design the data structures that you'll need.
+            </li>
+            <li>
+              <b>Architecture</b>: Set up the architecture of the API, and
+              structure your code accordingly, applying the principles you've
+              learned in the first three modules to make the code future-proof.
+            </li>
+            <li>
+              <b>Building Out The System</b>: Create multiple endpoints,
+              implement the basic operations of the API, using a clean
+              architecture to nicely separate the different areas of the API.
+            </li>
+            <li>
+              <b>Creating A Testable API</b>: Add unit tests to the API software
+              to make the code more robust. Learn how architecture and design
+              help make testing your code a lot easier.
+            </li>
+            <li>
+              <b>Using AI Sparring (NEWLY ADDED!)</b>: Learn how to effectively
+              use AI tools such as ChatGPT by asking 4 types of questions that
+              help you design great software.
+            </li>
+          </ul>
+        </div>
       ),
     },
     {
-      title: "4. DevOps and Continuous Delivery",
+      title: "5. Design Wins [COMPLETE/PROFESSIONAL package only]",
       content: (
         <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-light">
           <li>
-            <b>4.1. Introduction to DevOps and the Twelve-Factor App.</b> This
-            lesson gives an overview of what DevOps is and introduces the
-            twelve-factor app representing the most important elements of
-            managing a complex software application as a team.
-          </li>
-          <li>
-            <b>4.2. Containerization.</b> I cover the basics of Docker, how it
-            integrates with the cloud, and how to make sure you have minimal
-            discrepancies between locally run code and code that runs in the
-            cloud.
-          </li>
-          <li>
-            <b>4.3. Continuous Integration and Continuous Deployment (CI/CD)</b>
-            . I cover continuous integration and deployment and show you how to
-            set up a simple CI/CD workflow using GitHub Actions. I'll talk about
-            Git branching strategies as well.
-          </li>
-        </ul>
-      ),
-    },
-    {
-      title: "5. Security and Reliability",
-      content: (
-        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-light">
-          <li>
-            <b>5.1. Authenticating your users.</b> Best practices for creating
-            simple but secure authentication flows using either email/password,
-            federated login, magic links, passkeys! Pros and cons of the
-            different authentication flows. Pros and cons of the different
-            authentication flows.
-          </li>
-          <li>
-            <b>5.2. Authorization.</b> Things you need to do to manage access to
-            resources, including RBAC.
-          </li>
-          <li>
-            <b>5.3. Data Protection and Privacy. </b>Best practices for making
-            sure data is protected and you only store what is necessary. I also
-            cover some of the common things you'll need to deal with to be
-            compliant with privacy law.
-          </li>
-        </ul>
-      ),
-    },
-    {
-      title: "6. Wrap-up",
-      content: <p class="px-4 pb-4">Course wrap-up and final thoughts.</p>,
-    },
-    {
-      title:
-        "7. Scalability, Performance, and Cost [COMPLETE/PROFESSIONAL package only]",
-      content: (
-        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-light">
-          <li>
-            <b>7.1. Monitoring and Observability.</b> Any complex software
-            system needs mechanisms to monitor the health of a system and being
-            able to gain insight into the various areas of the system so that
-            you can detect and act on problems. Without monitoring, you don't
-            know where the bottlenecks in your system are.
-          </li>
-          <li>
-            <b>7.2. Performance optimization.</b> Mechanisms that are available
-            in cloud providers to create scalable systems. Things to keep in
-            mind when deciding to use which type of scaleable resource. This
-            lesson helps you understand where you'll most probably find
-            bottlenecks in your system and things you can check to find them.
-          </li>
-          <li>
-            <b>7.3. Cost optimization.</b> Depending on the stage your
-            application is in, there are things you can do to reduce the cost of
-            using cloud resources. This lesson contains some tips and things to
-            be aware of.
-          </li>
-        </ul>
-      ),
-    },
-    {
-      title: "8. Additional case studies [COMPLETE/PROFESSIONAL package only]",
-      content: (
-        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-light">
-          <li>
-            <b>8.1. Case Study: Learning Platform.</b> This case study explores
-            an architecture built with Kubernetes, allowing for maximum control
-            over which cloud resources are being used. The application is a
-            complex learning platform aimed at higher education that allows for
-            custom code ran by the customers in a sandbox server, as well as a
-            database playground, and a fully customizable automation framework.
-          </li>
-          <li>
-            <b>8.2. Case Study: ArjanCodes.</b> In this case study, I explore a
-            minimalist architecture that is used to run the ArjanCodes business.
-            The system is a combination of webhooks called by external APIs,
-            cloud functions (lambda functions) that handle invoicing and
-            refunds, in combination with cloud-based CRON jobs to update the
-            latest video URLs.
-          </li>
-          <li>
-            <b>8.3. BONUS Case Study: Learntail.</b> Overview of the setup of
-            Learntail in the cloud. Learntail is a web-based tool that uses AI
-            to automatically generate quizzes from text, websites and YouTube
-            videos.
+            This is a fun series of 15 videos. Each question highlights one
+            simple thing you can do to improve your software's design that takes
+            only a few minutes: from avoiding type abuse and writing symmetrical
+            code to avoiding redundancy and using protocol segregation.
           </li>
         </ul>
       ),
