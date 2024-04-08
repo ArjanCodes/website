@@ -2,8 +2,15 @@
 import { getCollection } from "astro:content";
 import { isAfter } from "date-fns";
 
+type Props = {
+  slug: string;
+};
+
+const { slug } = Astro.props;
+
 const latestPosts = (await getCollection("blog"))
   .filter((post) => isAfter(new Date(), post.data.pubDate))
+  .filter((post) => post.slug !== slug)
   .sort(
     (a, b) =>
       new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
