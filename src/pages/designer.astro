@@ -13,6 +13,7 @@ import MoneyBackGuarantee from "./_components/_landing/designer/MoneyBackGuarant
 import FAQ from "./_components/_landing/designer/FAQ.astro";
 import B2BOffer from "./_components/_landing/designer/B2BOffer.astro";
 import SuggestedCourses from "./_components/_landing/designer/SuggestedCourses.astro";
+import SalesCopy3 from "./_components/_landing/designer/SalesCopy3.astro";
 
 const metadata = {
   title: "The Software Designer Mindset",
@@ -111,7 +112,7 @@ const suggestedCourses = [
   {
     title: "Next-Level Python",
     image: "/images/courses/nlp.webp",
-    href: "/next-level-python",
+    href: "/nlp",
   },
 ];
 ---
@@ -134,5 +135,6 @@ const suggestedCourses = [
   <MoneyBackGuarantee />
   <B2BOffer href={b2bOfferLink} />
   <FAQ />
+  <SalesCopy3 />
   <SuggestedCourses courses={suggestedCourses} />
 </MainLayout>
