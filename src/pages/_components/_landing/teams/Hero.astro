@@ -4,10 +4,10 @@ import Button from "../../../../components/Button.astro";
 type Props = {
   title: string;
   description: string;
-  b2bLink?: string;
+  link?: string;
 };
 
-const { title, description, b2bLink } = Astro.props;
+const { title, description, link } = Astro.props;
 ---
 
 <section id="hero" class="bg-primary-dark px-8 py-8 text-fog sm:py-16">
@@ -25,7 +25,7 @@ const { title, description, b2bLink } = Astro.props;
           class="w-full sm:w-fit"
         />
         <Button
-          href={b2bLink}
+          href={link}
           text="Get a tailored package"
           intent="outlined"
           class="w-full sm:w-fit"

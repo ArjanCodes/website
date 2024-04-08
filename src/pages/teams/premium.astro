@@ -1,125 +1,43 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";
-import Hero from "../_components/_landing/teams/Hero.astro";
-import Testimonials from "../_components/_landing/teams/Testimonials.astro";
-import SalesCopy1 from "../_components/_landing/teams/SalesCopy1.astro";
+import Hero from "../_components/_landing/teams/premium/Hero.astro";
+import SalesCopy1 from "../_components/_landing/teams/premium/SalesCopy1.astro";
+import Testimonials from "../_components/_landing/teams/premium/Testimonials.astro";
 import AboutArjan from "../_components/_landing/teams/AboutArjan.astro";
-import Pricing from "../_components/_landing/teams/Pricing.astro";
-import Reviews from "../_components/_landing/teams/Reviews.astro";
-import FAQ from "../_components/_landing/teams/FAQ.astro";
-import SuggestedCourses from "../_components/_landing/teams/SuggestedCourses.astro";
 
 const metadata = {
-  title: "Team Packages",
+  title: "Premium Team Package",
   description:
     "After following ArjanCodes' courses for teams, you'll be able to solve your software design and software architecture problems with ease, refactor existing code to be future-proof and scalable, and take a major leap in your career as a software engineer.",
 };
 
 const pageData = {
-  title: "Setup your development team for success",
+  title: "Let your development team reach their full potential",
   description:
-    "Whether your team is made up of software developers, data scientists, or researchers: give them the tools to produce high-quality code and make deploying and maintaining complex software products a breeze. Improving the skills of your development team is one of the best investments you can make.",
-  tailoredLink:
-    "https://academy.arjancodes.com/resource_redirect/landing_pages/2150026207",
+    "Get targeted help to solve your specific challenges. Make a one-time investment in your team that pays off forever.",
+  link: "/teams",
 };
-
-const { title, description, tailoredLink } = pageData;
+const { title, description, link } = pageData;
 
 const testimonials = [
   {
-    name: "Matteo",
-    title: "Deep Learning Engineer",
     description:
-      "I joined my current company right before the refactoring of a critical component of our software stack. The teachings of the course helped us identify several issues in the old design, as well as avoiding pitfalls in the design of the new version of the tool.",
+      "The Hands-on refactoring-approach of the workshop. Our own code used as an example and step by step rebuild to a proper piece of code. Not just pointing out errors or issues, but immediately showing how things can be done differently, This makes an example recognizable (confrontational?) and shows how you can achieve major improvements with relatively small changes.",
   },
   {
-    name: "Joaquin",
-    title: "Software developer",
     description:
-      "I've got my motivation back. I want to jump on new projects and do them better than in the old ones. Be focused on what matter when coding, not just 'make it work' but 'make it well' (readable, changeable, maintainable, independent...)",
+      "As someone who doesn't work with Python regularly I was apprehensive about attending, but I found the workshop surprisingly accessible. It was well-structured, informative and gave great tips about keeping your code organised and reuseable.",
   },
   {
-    name: "Matt",
-    title: "Solution Architect",
     description:
-      "I actually went through most of the course material before getting unexpectedly moved into a development-heavy team, which I've never worked on before. I feel much more prepared to tackle some of the challenges, especially knowing the level of code scrutiny and review is much higher than I've ever dealt with.",
-  },
-];
-
-const prices = [
-  {
-    name: "The Software Designer Mindset",
-    price: "€279",
-    heading: "Design robust, clean software that's easy to work on.",
-    features: [
-      "Full access to The Software Designer Mindset - COMPLETE (7+ hours of material)",
-      "Code examples",
-      "Exercises and quizzes",
-      "Building an API from scratch (2+ hours of material)",
-      "Quick wins to improve your software design (15 videos)",
-      "Lifetime Access",
-      "Certificate of Completion",
-    ],
-    buyNowLink:
-      "https://webforms.pipedrive.com/f/6GQt28G8BPV4ggzhZxP3NcMK4jyB2S9H8IomE0YcrMYSdo4p85qJYO92fFpHfmrXQ7",
-  },
-  {
-    name: "The Software Architect Mindset",
-    price: "€555",
-    heading: "Run software in the cloud that's scalable and cost-effective.",
-    features: [
-      "Full access to The Software Architect Mindset - COMPLETE (12+ hours of material)",
-      "Code examples",
-      "Exercises and quizzes",
-      "Custom-built case study platform",
-      "BONUS lessons and case studies",
-      "Lifetime Access",
-      "Certificate of Completion",
-    ],
-    buyNowLink:
-      "https://webforms.pipedrive.com/f/6FvEO85RhE98LejP4mEQ4q60ygKg6tEha7YC2zDTUjVUekgpydM1fa6wHcAlRLOOb1",
-  },
-  {
-    name: "The COMPLETE Mindset Program (most popular)",
-    price: "€779",
-    heading:
-      "Train your team in both software design an architecture to build beautiful, scalable software.",
-    features: [
-      "Full access to both The Software Designer Mindset - COMPLETE and The Software Architect Mindset - COMPLETE",
-      "Code examples",
-      "Exercises and quizzes",
-      "Custom-built case study platform",
-      "BONUS lessons and case studies",
-      "Lifetime Access",
-      "Certificate of Completion",
-    ],
-    buyNowLink:
-      "https://webforms.pipedrive.com/f/6FohvjtdaTVhXCM4Yu8tQKaGg51rhEOQZ3SaCBSgoS7fWyO0nXZuLyPaDQ0qDtEu3h",
-    mostPopular: true,
-  },
-];
-
-const suggestedCourses = [
-  {
-    title: "The Architect Designer Mindset",
-    image: "/images/courses/tsam.webp",
-    href: "/architect",
-  },
-  {
-    title: "Next-Level Python",
-    image: "/images/courses/nlp.webp",
-    href: "/nlp",
+      "Thank you for so much 'food for thought'. Very valuable to our team. I am convinced that as a team we will make a huge step forward in speed, quality and maintainability of coding. Perhaps we should do a similar workshop when we have are new application live to measure our progress.",
   },
 ];
 ---
 
 <MainLayout title={metadata.title} description={metadata.description}>
-  <Hero title={title} description={description} b2bLink={tailoredLink} />
-  <Testimonials testimonials={testimonials} />
+  <Hero title={title} description={description} link={link} />
   <SalesCopy1 />
   <AboutArjan />
-  <Reviews />
-  <Pricing prices={prices} />
-  <FAQ />
-  <SuggestedCourses courses={suggestedCourses} />
+  <Testimonials testimonials={testimonials} />
 </MainLayout>
