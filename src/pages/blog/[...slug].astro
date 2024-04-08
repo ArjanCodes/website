@@ -57,6 +57,6 @@ const { Content } = await post.render();
   });
 </script>
 
-<BlogPostLayout {...post.data}>
+<BlogPostLayout slug={post.slug} {...post.data}>
   <Content />
 </BlogPostLayout>
