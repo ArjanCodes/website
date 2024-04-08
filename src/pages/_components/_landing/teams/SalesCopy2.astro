@@ -1,0 +1,217 @@
+---
+import Button from "../../../../components/Button.astro";
+---
+
+<section class="bg-fog text-primary-dark">
+  <div
+    class="mx-auto flex max-w-[85rem] flex-col items-center space-y-8 px-8 py-10"
+  >
+    <div class="space-y-8">
+      <div>
+        <h2 class="text-center font-bold text-secondary-dark">
+          Meet The Mindset Program ⚡️
+        </h2>
+      </div>
+      <div class="space-y-4">
+        <p>
+          We've developed a series of courses that teaches your team how to
+          build and deploy beautiful software that's easy to maintain. There are
+          currently two courses in this series:
+        </p>
+        <ul class="ml-4 list-inside list-disc sm:ml-6">
+          <li>
+            The Software Designer Mindset, which teaches your team to write
+            great code that's easy to maintain
+          </li>
+          <li>
+            The Software Architect Mindset, which teaches your team to deploy
+            and host software in the cloud in a cost-effective, scalable way
+          </li>
+        </ul>
+        <p>
+          Though you can do each course individually, together they form the
+          core of what your team needs to know to build great software products.
+          Both courses follow the same best practices and build off each other.
+          If you want your team to be well versed in all aspects of building
+          software products, getting them the complete Mindset Program is
+          without a doubt the best option.
+        </p>
+        <p>
+          <b>
+            After your team follows the Mindset Program, your customers and
+            colleagues are going to rave about their ability to deliver
+            high-quality work so consistently.
+          </b>
+        </p>
+        <p>
+          Our courses use <b>Python for most code examples</b> (though there is a
+          bit of Typescript in The Software Architect Mindset). We've organized our
+          courses in such a way that they're especially <b
+            >useful for multidisciplinary teams</b
+          > with people that don't necessarily have a computer science background.
+          We've created accessible code examples in Python, as well as practical
+          tips and settings that help your team take great architectural decisions
+          without having to be cloud experts. <b
+            >Your team will be able to apply what they'll learn in the Mindset
+            Program to any programming language and any future software project.</b
+          >
+        </p>
+      </div>
+
+      <div
+        id="cards"
+        class="flex w-full flex-wrap justify-center gap-4 sm:flex-nowrap"
+      >
+        <div
+          id="card-1"
+          class="flex flex-col justify-between space-y-4 rounded-md bg-white px-4 py-4 shadow-md sm:max-w-xl"
+        >
+          <div>
+            <a href="/architect">
+              <img
+                src="/images/courses/tsam.webp"
+                alt="The Software Architect Mindset"
+                class="h-auto w-full rounded-md hover:brightness-110"
+              />
+            </a>
+          </div>
+          <div id="card-content" class="space-y-4 text-base">
+            <p>
+              The Software Architect Mindset transforms your team's grasp on
+              software architecture through a comprehensive blend of quality
+              videos, practical exercises, and real-world examples, all crafted
+              to ArjanCodes' high standards. Central to the course is a
+              production-ready Software-as-a-Service platform, covering both
+              Python backend and TypeScript frontend development, alongside
+              DevOps practices, authentication mechanisms, and integrations with
+              common services.
+            </p>
+            <p>
+              This platform not only serves as a teaching example but also as a
+              springboard for your own projects, addressing complex
+              architectural challenges like technology selection, service
+              integration, and scalable cloud solutions.
+            </p>
+            <p>
+              This course saves your team significant development time and makes
+              sure that you don't spend more than necessary on cloud resources.
+            </p>
+            <p>
+              Read more about this course <a
+                class="text-secondary-dark hover:underline hover:brightness-110"
+                href="/architect">here</a
+              >.
+            </p>
+          </div>
+          <div id="card-footer" class="items-self-end">
+            <Button
+              intent="outlined"
+              text="Get the course for your team"
+              href="#pricing"
+              class="w-full"
+            />
+          </div>
+        </div>
+        <div
+          id="card-2"
+          class="flex flex-col justify-between space-y-4 rounded-md bg-white px-4 py-4 shadow-md sm:max-w-xl"
+        >
+          <div>
+            <a href="/designer">
+              <img
+                src="/images/courses/tsdm.webp"
+                alt="The Software Desinger Mindset"
+                class="h-auto w-full rounded-md hover:brightness-110"
+              />
+            </a>
+          </div>
+          <div id="card-content" class="space-y-4 text-base">
+            <p>
+              The Software Designer Mindset helps your team enhance their
+              programming skills by focusing not on syntax but on improving
+              software design decisions. It emphasizes the importance of
+              understanding not just the 'how' but the 'why' behind programming
+              concepts, encouraging a deeper comprehension of software
+              development and design principles.
+            </p>
+            <p>
+              This course offers a roadmap to becoming a more proficient
+              developer by teaching you to think more abstractly about problems,
+              enabling you to write cleaner, more maintainable code. It focuses
+              on practical techniques to improve problem-solving skills, code
+              readability, and the ability to debug and refactor code
+              effectively.
+            </p>
+            <p>
+              By the end of the course, your team will be equipped with a
+              toolkit of best practices and strategies to approach programming
+              challenges more confidently and creatively, making it an
+              invaluable resource for developers seeking to elevate their craft.
+            </p>
+            <p>
+              Read more about this course <a
+                class="text-secondary-dark hover:underline hover:brightness-110"
+                href="/designer">here</a
+              >.
+            </p>
+          </div>
+          <div id="card-footer" class="justify-self-end">
+            <Button
+              intent="outlined"
+              text="Get the course for your team"
+              href="#pricing"
+              class="w-full"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="mx-auto max-w-5xl space-y-4 py-8">
+        <h3 class="text-center text-4xl font-bold">
+          Our courses will help your team:
+        </h3>
+        <ul class="ml-4 list-inside list-disc sm:ml-6">
+          <li>
+            Dramatically <b>increase the quality of the code</b> they produce
+          </li>
+          <li>
+            Instantly <b>boost their design and architecture skills</b>,
+            allowing them to make better overall decisions
+          </li>
+          <li>
+            <b>Respond</b> to customer feedback way <b
+              >faster than the competition</b
+            > by having software that's a breeze to change
+          </li>
+          <li>
+            Offer a <b>secure and robust software solution</b> that's built with
+            <b>easy testing</b> in mind
+          </li>
+          <li>
+            Have a <b>common vocabulary</b> that allows them to operate as a close-knit
+            team
+          </li>
+          <li>
+            <b>Make fewer mistakes</b> in their data processing and analysis pipelines,
+            by leveraging <b>industry-standard best practices</b> for software design
+          </li>
+          <li>
+            <b>Get rid of bad quality code</b> that's impossible to maintain as your
+            team changes over time
+          </li>
+          <li>
+            <b>Erase technical debt</b> and be able to manage it much better
+          </li>
+          <li>
+            <b>Save development costs</b> by having a higher-skilled development
+            team and by more efficiently using cloud resources
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="flex w-full items-center justify-center">
+      <Button href="#offers" text="Enroll your team" intent="primary" />
+    </div>
+  </div>
+</section>
