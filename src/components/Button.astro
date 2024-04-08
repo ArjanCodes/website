@@ -62,6 +62,10 @@ const {
 } = Astro.props;
 ---
 
-<a {...rest} class:list={[_class, `${button({ intent, size })}`]} href={href}>
+<a
+  {...rest}
+  class:list={[_class, `${button({ intent, size })}`, "text-center"]}
+  href={href}
+>
   {text}
 </a>
