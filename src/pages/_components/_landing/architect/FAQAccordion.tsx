@@ -47,9 +47,7 @@ const FAQAccordion = () => {
           <p>
             The short answer is "yes!". You can visit the{" "}
             <span class="font-bold text-secondary-dark">
-              <a href="https://academy.arjancodes.com/sas">
-                Teams package offers here
-              </a>
+              <a href="/teams">Teams package offers here</a>
             </span>
             to know more.
           </p>
