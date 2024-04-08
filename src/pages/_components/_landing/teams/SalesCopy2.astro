@@ -1,5 +1,9 @@
 ---
 import Button from "../../../../components/Button.astro";
+import Card from "../../../../components/Card.astro";
+import CardContent from "../../../../components/CardContent.astro";
+import CardFooter from "../../../../components/CardFooter.astro";
+import CardHeader from "../../../../components/CardHeader.astro";
 ---
 
 <section class="bg-fog text-primary-dark">
@@ -58,15 +62,9 @@ import Button from "../../../../components/Button.astro";
         </p>
       </div>
 
-      <div
-        id="cards"
-        class="flex w-full flex-wrap justify-center gap-4 sm:flex-nowrap"
-      >
-        <div
-          id="card-1"
-          class="flex flex-col justify-between space-y-4 rounded-md bg-white px-4 py-4 shadow-md sm:max-w-xl"
-        >
-          <div>
+      <div id="cards" class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <Card class="w-full sm:max-w-xl">
+          <CardHeader>
             <a href="/architect">
               <img
                 src="/images/courses/tsam.webp"
@@ -74,23 +72,25 @@ import Button from "../../../../components/Button.astro";
                 class="h-auto w-full rounded-md hover:brightness-110"
               />
             </a>
-          </div>
-          <div id="card-content" class="space-y-4 text-base">
+          </CardHeader>
+          <CardContent>
             <p>
-              The Software Architect Mindset transforms your team's grasp on
-              software architecture through a comprehensive blend of quality
-              videos, practical exercises, and real-world examples, all crafted
-              to ArjanCodes' high standards. Central to the course is a
-              production-ready Software-as-a-Service platform, covering both
-              Python backend and TypeScript frontend development, alongside
+              The Software Architect Mindset <b
+                >transforms your team's grasp on software architecture through a
+                comprehensive blend of quality videos, practical exercises, and
+                real-world examples,</b
+              > all crafted to ArjanCodes' high standards. Central to the course
+              is a <b>production-ready Software-as-a-Service platform,</b> covering
+              both Python backend and TypeScript frontend development, alongside
               DevOps practices, authentication mechanisms, and integrations with
               common services.
             </p>
             <p>
               This platform not only serves as a teaching example but also as a
-              springboard for your own projects, addressing complex
-              architectural challenges like technology selection, service
-              integration, and scalable cloud solutions.
+              springboard for your own projects, <b
+                >addressing complex architectural challenges</b
+              > like technology selection, service integration, and scalable cloud
+              solutions.
             </p>
             <p>
               This course saves your team significant development time and makes
@@ -102,21 +102,18 @@ import Button from "../../../../components/Button.astro";
                 href="/architect">here</a
               >.
             </p>
-          </div>
-          <div id="card-footer" class="items-self-end">
+          </CardContent>
+          <CardFooter class="flex grow flex-col justify-end">
             <Button
               intent="outlined"
               text="Get the course for your team"
               href="#pricing"
               class="w-full"
             />
-          </div>
-        </div>
-        <div
-          id="card-2"
-          class="flex flex-col justify-between space-y-4 rounded-md bg-white px-4 py-4 shadow-md sm:max-w-xl"
-        >
-          <div>
+          </CardFooter>
+        </Card>
+        <Card class="w-full sm:max-w-xl">
+          <CardHeader>
             <a href="/designer">
               <img
                 src="/images/courses/tsdm.webp"
@@ -124,29 +121,33 @@ import Button from "../../../../components/Button.astro";
                 class="h-auto w-full rounded-md hover:brightness-110"
               />
             </a>
-          </div>
-          <div id="card-content" class="space-y-4 text-base">
+          </CardHeader>
+          <CardContent>
             <p>
-              The Software Designer Mindset helps your team enhance their
-              programming skills by focusing not on syntax but on improving
-              software design decisions. It emphasizes the importance of
-              understanding not just the 'how' but the 'why' behind programming
-              concepts, encouraging a deeper comprehension of software
-              development and design principles.
+              The Software Designer Mindset helps your team <b
+                >enhance their programming skills by focusing not on syntax but
+                on improving software design decisions</b
+              >. It emphasizes the importance of understanding not just the
+              'how' but the 'why' behind programming concepts, encouraging a
+              deeper comprehension of software development and design
+              principles.
             </p>
             <p>
               This course offers a roadmap to becoming a more proficient
-              developer by teaching you to think more abstractly about problems,
-              enabling you to write cleaner, more maintainable code. It focuses
-              on practical techniques to improve problem-solving skills, code
-              readability, and the ability to debug and refactor code
-              effectively.
+              developer <b
+                >by teaching you to think more abstractly about problems,</b
+              >
+              enabling you to write cleaner, more maintainable code. It focuses on
+              practical techniques to improve problem-solving skills, code readability,
+              and the ability to debug and refactor code effectively.
             </p>
             <p>
               By the end of the course, your team will be equipped with a
-              toolkit of best practices and strategies to approach programming
-              challenges more confidently and creatively, making it an
-              invaluable resource for developers seeking to elevate their craft.
+              <b
+                >toolkit of best practices and strategies to approach
+                programming challenges more confidently and creatively,</b
+              > making it an invaluable resource for developers seeking to elevate
+              their craft.
             </p>
             <p>
               Read more about this course <a
@@ -154,16 +155,16 @@ import Button from "../../../../components/Button.astro";
                 href="/designer">here</a
               >.
             </p>
-          </div>
-          <div id="card-footer" class="justify-self-end">
+          </CardContent>
+          <CardFooter>
             <Button
               intent="outlined"
               text="Get the course for your team"
               href="#pricing"
               class="w-full"
             />
-          </div>
-        </div>
+          </CardFooter>
+        </Card>
       </div>
 
       <div class="mx-auto max-w-5xl space-y-4 py-8">
@@ -210,7 +211,7 @@ import Button from "../../../../components/Button.astro";
       </div>
     </div>
 
-    <div class="flex w-full items-center justify-center">
+    <div class="flex w-full flex-col items-center justify-center">
       <Button href="#offers" text="Enroll your team" intent="primary" />
     </div>
   </div>
