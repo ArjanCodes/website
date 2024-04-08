@@ -6,87 +6,99 @@ import Button from "../../../../components/Button.astro";
   <div
     class="mx-auto flex max-w-[85rem] flex-col items-center space-y-8 px-8 pb-10"
   >
-    <div class="max-w-5xl space-y-8">
-      <div class="grid grid-cols-1 items-center gap-4 sm:grid-cols-5">
-        <div class="col-span-4 space-y-2">
-          <h3 class="font-bold">
-            People who bought The Software Designer Mindset gave it an NPS score
-            of 68 with 73% Promoters, 22% Passives, 5% Detractors.
-          </h3>
-          <p>
-            What's a good NPS score? Read more about it <a
-              class="text-secondary-dark underline underline-offset-2 hover:brightness-110"
-              href="https://delighted.com/blog/what-is-a-good-nps-score">here</a
-            >.
-          </p>
-        </div>
-        <img
-          src="/images/tsdm-nps.webp"
-          alt="NPS score"
-          class="order-first col-span-1 sm:order-last"
-        />
+    <div class="space-y-8">
+      <div>
+        <h2 class="text-center font-bold text-secondary-dark">
+          Does your team know how to build and maintain complex software
+          products?
+        </h2>
       </div>
-
       <div class="space-y-4">
-        <h3 class="text-left font-bold sm:text-center sm:text-3xl">
-          Did you know the difference in salary between a junior and a senior
-          developer in the US is <a
-            href="https://www.glassdoor.com/Salaries/junior-software-developer-salary-SRCH_KO0,25.htm"
-            class="hover:brightness-110"
-            ><u class="text-secondary-dark">around $65,000 per year?</u></a
-          >
-        </h3>
         <p>
-          This shows how important it is to invest in yourself: <b
-            >the potential gain is enormous!</b
+          Software changes all the time and relies on other software that's also
+          ever-changing. Your team consists of different people who write code
+          in different ways.
+        </p>
+        <p>
+          Even in the best-case scenario, where your team is made of seasoned
+          software engineers who know the best practices and have a well-rounded
+          background in computer science, <b
+            >it's incredibly challenging to keep things structured and
+            consistently produce quality work.</b
           >
         </p>
         <p>
-          Becoming a senior developer means you have to be a great programmer.
-          To become a great programmer, you have to know how to solve the
-          complex problems that no one else can solve. You need to know how to
-          structure problems logically so you can translate them into software.
+          The reality is usually very different. Most teams are
+          multidisciplinary, with a mix of software engineers, data scientists,
+          researchers and designers. Not everyone has the knowledge that's
+          needed to work on complex software and make good software design
+          decisions.<b>
+            If you let your team work on software without providing them with
+            the knowledge to do this properly, it's a recipe for disaster.</b
+          >
         </p>
       </div>
       <div class="space-y-4">
-        <h3
-          class="text-left font-bold text-secondary-dark sm:text-center sm:text-3xl"
-        >
-          How do you close the gap between the junior and senior level?
-        </h3>
         <p>
-          There's a lot of helpful material online, but there's also a lot of
-          <b>wrong, outdated information</b> and <b>bad coding practices</b> that
-          are still being promoted today.
+          Here are a few things I often hear inexperienced software developers
+          say:
+        </p>
+        <ul class="ml-4 list-inside list-disc sm:ml-6">
+          <li>
+            "I have deadlines, so I don't have time to write software tests."
+          </li>
+          <li>
+            "I'm not going to spend a lot of effort refactoring and improving my
+            code. I just need my code to work."
+          </li>
+          <li>
+            "We can improve our software later when our projects are done and we
+            have more time." (<b>Spoiler alert:</b> this will never happen!)
+          </li>
+        </ul>
+        <p>
+          When a team has this mindset, I can <b>guarantee</b> that their code will
+          become really hard to manage, really soon. I've been there.
         </p>
         <p>
-          You can try to climb that ladder alone and <b>spend a lot of time</b>
-          figuring out what you need to learn, only to have to <b
-            >unlearn things if you've followed the wrong advice</b
-          >. You might end up farther away from your goal of becoming a senior
-          developer, <b>throwing away thousands of dollars per month</b> because
-          you're not able to make that next move in your career.
+          And if your team does more than just write scripts that are used
+          internally, but you also host software applications in the cloud,
+          things just got a lot more complex. You need to make sure that
+          maintaining and deploying your software is easy, that you're not
+          <b>spending a ton of money on cloud resources you don't need.</b> And on
+          top of that: you need to be <b
+            >really serious about security because data leaks can be business
+            killers.</b
+          >
         </p>
       </div>
       <div class="space-y-4">
-        <h3
-          class="text-left font-bold text-secondary-dark sm:text-center sm:text-3xl"
-        >
-          But why make it so hard on yourself if there's another path?
-        </h3>
+        <h3 class="font-bold">What happens if you don't take action?</h3>
         <p>
-          A path where you're <b>intentional about investing in yourself</b>. A
-          path where you can be <b>part of a community</b> and be <b
-            >surrounded by peers</b
-          >. A path where I'll be there to <b>guide you</b>, and teach you the
-          <b>best practices of software design</b> that get you results. That path
-          is available to you <b>right now</b>.
+          You'll end up with <b>spaghetti code that nobody dares to touch</b> because
+          every change you make seems to break everything and results in a cascade
+          of other problems. Your code will contain more and more bugs that cost
+          your team an increasing amount of time to fix. And hiring extra people
+          only makes problems worse since you add yet another person to your team,
+          while not addressing what really causes the problem.
+        </p>
+        <p>
+          If you let things fester, <b
+            >your cloud costs will go through the roof and you'll start missing
+            deadlines</b
+          >. <b>Your software will have a ton of bugs</b> and other problems. Your
+          customers will be <b>extremely unhappy.</b> If your team works with data,
+          there will be errors in the outcome that may have <b>severe</b> consequences
+          since your business takes decisions based on <b>wrong information</b>.
+          Or even worse: your customers' data could end up on the street because
+          you didn't put the right protections in place. If you're not careful,
+          <b>you'll endanger your entire company's existence</b>.
         </p>
       </div>
     </div>
 
     <div class="flex w-full items-center justify-center">
-      <Button href="#offers" text="Enroll now" intent="primary" />
+      <Button href="#offers" text="Enroll your team" intent="primary" />
     </div>
   </div>
 </section>
