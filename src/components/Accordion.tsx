@@ -17,8 +17,8 @@ const Accordion = (props: { items: AccordionItem[] }) => {
 
   function handleAccordion(clickedIndex: number) {
     setItems((items) =>
-      items.map((question, index) => ({
-        ...question,
+      items.map((item, index) => ({
+        ...item,
         isExpanded:
           clickedIndex === index ? !items[clickedIndex].isExpanded : false,
       })),
@@ -43,16 +43,16 @@ const Accordion = (props: { items: AccordionItem[] }) => {
   return (
     <div class="flex w-full flex-col place-content-center items-center gap-4 sm:gap-7">
       <Index each={items()}>
-        {(question, index) => (
+        {(item, index) => (
           <section class="w-full rounded-md  bg-white text-primary-dark">
             <button
-              class={`m-0 flex w-full cursor-pointer items-center justify-between rounded-lg p-4 text-left font-bold text-inherit ${question().isExpanded ? "shadow-none" : "shadow-md"} transition-shadow duration-300 ease-in-out hover:underline hover:underline-offset-2 sm:text-xl`}
+              class={`m-0 flex w-full cursor-pointer items-center justify-between rounded-lg p-4 text-left font-bold text-inherit ${item().isExpanded ? "shadow-none" : "shadow-md"} transition-shadow duration-300 ease-in-out hover:underline hover:underline-offset-2 sm:text-xl`}
               onClick={() => handleAccordion(index)}
-              {...getToggleAriaAttrs(index, question().isExpanded)}
+              {...getToggleAriaAttrs(index, item().isExpanded)}
             >
-              {question().title}
+              {item().title}
               <span
-                class={`ChevronButton ${question().isExpanded ? "rotate-180" : "rotate-0"}`}
+                class={`ChevronButton ${item().isExpanded ? "rotate-180" : "rotate-0"}`}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -70,12 +70,12 @@ const Accordion = (props: { items: AccordionItem[] }) => {
               </span>
             </button>
             <Collapse
-              value={question().isExpanded}
-              class={`overflow-hidden transition-all duration-300 ease-in-out ${question().isExpanded ? "shadow-md" : "shadow-none"}`}
+              value={item().isExpanded}
+              class={`overflow-hidden transition-all duration-300 ease-in-out ${item().isExpanded ? "shadow-md" : "shadow-none"}`}
               {...getCollapseAriaAttrs(index)}
             >
               <p class="block text-base text-primary-light sm:text-lg">
-                {question().content}
+                {item().content}
               </p>
             </Collapse>
           </section>

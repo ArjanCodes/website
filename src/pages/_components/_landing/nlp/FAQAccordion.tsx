@@ -33,12 +33,12 @@ const FAQAccordion = () => {
       content: (
         <div class="space-y-2 px-4 pb-4">
           <p>
-            Yes, this course is also available on Skillshare. However,
-            the&nbsp;version of the course hosted on my website contains
-            additional exercises and quizzes that are not available on the
-            Skillshare platform. Plus, when you purchase&nbsp;the course here,
-            you get a certificate of completion that you can share with your
-            network (on LinkedIn and other social media).
+            Yes, this course is also available on Skillshare. However, the
+            version of the course hosted on my website contains additional
+            exercises and quizzes that are not available on the Skillshare
+            platform. Plus, when you purchase the course here, you get a
+            certificate of completion that you can share with your network (on
+            LinkedIn and other social media).
           </p>
         </div>
       ),

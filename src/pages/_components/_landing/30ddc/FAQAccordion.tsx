@@ -9,23 +9,23 @@ const FAQAccordion = () => {
         <div class="space-y-2 px-4 pb-4">
           <p>
             The{" "}
-            <strong>
+            <b>
               <a href="/designer">Software Designer Mindset</a>
-            </strong>{" "}
-            program is more <strong>in-depth</strong> and will teach you{" "}
-            <strong>everything you need to know about software design</strong>.
+            </b>{" "}
+            program is more <b>in-depth</b> and will teach you{" "}
+            <b>everything you need to know about software design</b>.
           </p>
           <p>
-            But if you're looking for a <strong>more practical approach</strong>{" "}
-            with tons of challenges that you can do in a shorter time, the
-            30-Day Design Challenge is for you.
+            But if you're looking for a <b>more practical approach</b> with tons
+            of challenges that you can do in a shorter time, the 30-Day Design
+            Challenge is for you.
           </p>
           <p>
             Of course,{" "}
-            <strong>
+            <b>
               you can start with the 30-Day Design Challenge and dive deeper
               into software design with the Software Designer Mindset
-            </strong>
+            </b>
             , or vice versa.
           </p>
           <p>

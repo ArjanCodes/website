@@ -51,8 +51,8 @@ const FAQAccordion = () => {
         <div class="space-y-2 px-4 pb-4">
           <p>
             I regularly update the course so it includes the latest insights.
-            When you&nbsp;purchase the course you&rsquo;ll have access to any
-            future updates to the material, at no charge.
+            When you purchase the course you'll have access to any future
+            updates to the material, at no charge.
           </p>
         </div>
       ),
