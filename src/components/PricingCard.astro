@@ -8,7 +8,7 @@ type Props = {
   features: string[];
   installmentsLink?: string;
   euroLink?: string;
-  buyNowLink: string;
+  buyLink: string;
   mostPopular?: boolean;
 };
 
@@ -18,7 +18,7 @@ const {
   heading,
   features = [],
   installmentsLink,
-  buyNowLink,
+  buyLink,
   euroLink,
   mostPopular = false,
 } = Astro.props;
@@ -86,7 +86,7 @@ if (everythingIn) {
       }
       <Button
         class="w-full"
-        href={buyNowLink}
+        href={buyLink}
         text="Buy now"
         intent={mostPopular ? "primary" : "outlined"}
       />

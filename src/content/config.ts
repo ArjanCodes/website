@@ -34,10 +34,13 @@ const legal = defineCollection({
 const landing = defineCollection({
   type: "content",
   schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    imageUrl: z.string(),
-    imageAlt: z.string(),
+    pageData: z.object({
+      title: z.string(),
+      description: z.string(),
+      imageUrl: z.string(),
+      imageAlt: z.string(),
+      buyLink: z.string(),
+    }),
     metadata: z.object({
       title: z.string(),
       description: z.string(),
@@ -51,12 +54,21 @@ const landing = defineCollection({
     ),
     prices: z.array(
       z.object({
-        type: z.string(),
+        name: z.string(),
+        heading: z.string(),
         price: z.string(),
-        description: z.string(),
         features: z.array(z.string()),
         installmentsLink: z.string().optional(),
-        buyLink: z.string().optional(),
+        euroLink: z.string().optional(),
+        buyLink: z.string(),
+        mostPopular: z.boolean().optional(),
+      }),
+    ),
+    suggestedCourses: z.array(
+      z.object({
+        title: z.string(),
+        image: z.string(),
+        href: z.string(),
       }),
     ),
   }),
