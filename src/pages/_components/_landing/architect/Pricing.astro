@@ -9,7 +9,7 @@ type Props = {
     features: string[];
     euroLink?: string;
     installmentsLink?: string;
-    buyNowLink: string;
+    buyLink: string;
     mostPopular?: boolean;
   }[];
 };
@@ -79,7 +79,7 @@ const { prices } = Astro.props;
               heading={price.heading}
               features={price.features}
               installmentsLink={price.installmentsLink}
-              buyNowLink={price.buyNowLink}
+              buyLink={price.buyLink}
               mostPopular={price.mostPopular}
             />
           </div>

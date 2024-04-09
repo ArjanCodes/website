@@ -8,7 +8,7 @@ pageData:
   description: "Get the practice you're missing. Have fun, challenge yourself and get out of your comfort zone."
   imageUrl: "/images/landing/30ddc-hero.webp"
   imageAlt: "The 30-Day Design Challenge"
-  buyLink: "#offers"
+  primaryLink: "#offers"
 
 testimonials:
   - name: "Daniel"

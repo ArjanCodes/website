@@ -6,9 +6,12 @@ type Props = {
   description: string;
   imageUrl: string;
   imageAlt: string;
+  primaryLink: string;
+  secondaryLink?: string;
 };
 
-const { title, description, imageUrl, imageAlt } = Astro.props;
+const { title, description, imageUrl, imageAlt, primaryLink, secondaryLink } =
+  Astro.props;
 ---
 
 <section id="hero" class="bg-primary-dark px-8 py-8 text-fog sm:py-16">
@@ -21,13 +24,13 @@ const { title, description, imageUrl, imageAlt } = Astro.props;
       <p class="max-w-3xl text-center">{description}</p>
       <div class="flex w-full flex-wrap justify-center gap-2 sm:flex-nowrap">
         <Button
-          href="#offers"
+          href={primaryLink}
           text="Enroll now"
           intent="primary"
           class="w-full sm:w-fit"
         />
         <Button
-          href="/teams"
+          href={secondaryLink}
           text="Enroll your team"
           intent="outlined"
           class="w-full sm:w-fit"

@@ -39,7 +39,8 @@ const landing = defineCollection({
       description: z.string(),
       imageUrl: z.string(),
       imageAlt: z.string(),
-      buyLink: z.string(),
+      primaryLink: z.string(),
+      secondaryLink: z.string().optional(),
     }),
     metadata: z.object({
       title: z.string(),

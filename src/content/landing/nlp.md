@@ -8,7 +8,7 @@ pageData:
   description: "Expand your Python knowledge and learn benefit from the many possibilities that the language offers. Take your Python coding skills to the next level."
   imageUrl: "/images/landing/next-level-python-hero.png"
   imageAlt: "Next Level Python: Become a Python Expert"
-  buyLink: "https://academy.arjancodes.com/offers/CgAs2NF5"
+  primaryLink: "https://academy.arjancodes.com/offers/CgAs2NF5"
 
 testimonials:
   - name: "Franco"

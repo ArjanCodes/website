@@ -18,7 +18,7 @@ const designChallenge = await getEntryBySlug("landing", "30ddc");
 const { metadata, pageData, testimonials, prices, suggestedCourses } =
   designChallenge.data;
 
-const { title, description, imageUrl, imageAlt, buyLink } = pageData;
+const { title, description, imageUrl, imageAlt, primaryLink } = pageData;
 ---
 
 <MainLayout title={metadata.title} description={metadata.description}>
@@ -27,7 +27,7 @@ const { title, description, imageUrl, imageAlt, buyLink } = pageData;
     description={description}
     imageUrl={imageUrl}
     imageAlt={imageAlt}
-    href={buyLink}
+    href={primaryLink}
   />
   <SalesCopy1 />
   <Reviews />

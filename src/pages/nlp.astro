@@ -11,12 +11,12 @@ import SuggestedCourses from "./_components/_landing/nlp/SuggestedCourses.astro"
 
 import { getEntryBySlug } from "astro:content";
 
-const designChallenge = await getEntryBySlug("landing", "nlp");
+const nlp = await getEntryBySlug("landing", "nlp");
 
 const { metadata, pageData, testimonials, prices, suggestedCourses } =
-  designChallenge!.data;
+  nlp!.data;
 
-const { title, description, imageUrl, imageAlt, buyLink } = pageData;
+const { title, description, imageUrl, imageAlt, primaryLink } = pageData;
 ---
 
 <MainLayout title={metadata.title} description={metadata.description}>
@@ -25,7 +25,7 @@ const { title, description, imageUrl, imageAlt, buyLink } = pageData;
     description={description}
     imageUrl={imageUrl}
     imageAlt={imageAlt}
-    href={buyLink}
+    href={primaryLink}
   />
   <SalesCopy />
   <Testimonials testimonials={testimonials} />
