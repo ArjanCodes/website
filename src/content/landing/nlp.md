@@ -40,8 +40,8 @@ prices:
 suggestedCourses:
   - title: "The Software Architect Mindset"
     image: "/images/courses/tsam.webp"
-    href: "/designer"
+    href: "/courses/tsam"
   - title: "30-Day Design Challenge"
     image: "/images/courses/30ddc.webp"
-    href: "/30ddc"
+    href: "/courses/30ddc"
 ---

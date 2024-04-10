@@ -1,0 +1,50 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Hero from "../_components/_landing/architect/Hero.astro";
+import Testimonials from "../_components/_landing/architect/Testimonials.astro";
+import SalesCopy1 from "../_components/_landing/architect/SalesCopy1.astro";
+import SalesCopy2 from "../_components/_landing/architect/SalesCopy2.astro";
+import SalesCopy3 from "../_components/_landing/architect/SalesCopy3.astro";
+import AboutArjan from "../_components/_landing/architect/AboutArjan.astro";
+import Pricing from "../_components/_landing/architect/Pricing.astro";
+import CourseInfo from "../_components/_landing/architect/CourseInfo.astro";
+import Curriculum from "../_components/_landing/architect/Curriculum.astro";
+import Reviews from "../_components/_landing/architect/Reviews.astro";
+import MoneyBackGuarantee from "../_components/_landing/architect/MoneyBackGuarantee.astro";
+import FAQ from "../_components/_landing/architect/FAQ.astro";
+import B2BOffer from "../_components/_landing/architect/B2BOffer.astro";
+import SuggestedCourses from "../_components/_landing/architect/SuggestedCourses.astro";
+import { getEntryBySlug } from "astro:content";
+
+const architect = await getEntryBySlug("landing", "architect");
+
+const { metadata, pageData, testimonials, prices, suggestedCourses } =
+  architect.data;
+
+const { title, description, imageUrl, imageAlt, primaryLink, secondaryLink } =
+  pageData;
+---
+
+<MainLayout title={metadata.title} description={metadata.description}>
+  <Hero
+    title={title}
+    description={description}
+    imageUrl={imageUrl}
+    imageAlt={imageAlt}
+    primaryLink={primaryLink}
+    secondaryLink={secondaryLink}
+  />
+  <Testimonials testimonials={testimonials} />
+  <SalesCopy1 />
+  <AboutArjan />
+  <CourseInfo />
+  <Curriculum />
+  <SalesCopy2 />
+  <SalesCopy3 />
+  <Reviews />
+  <Pricing prices={prices} />
+  <MoneyBackGuarantee />
+  <B2BOffer href={secondaryLink!} />
+  <FAQ />
+  <SuggestedCourses courses={suggestedCourses} />
+</MainLayout>

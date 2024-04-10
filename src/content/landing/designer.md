@@ -58,8 +58,8 @@ prices:
 suggestedCourses:
   - title: "The Architect Designer Mindset"
     image: "/images/courses/tsam.webp"
-    href: "/architect"
+    href: "/courses/tsam"
   - title: "Next-Level Python"
     image: "/images/courses/nlp.webp"
-    href: "/nlp"
+    href: "/courses/nlp"
 ---
