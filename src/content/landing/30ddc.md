@@ -55,8 +55,8 @@ prices:
 suggestedCourses:
   - title: "Next-Level Python"
     image: "/images/courses/nlp.webp"
-    href: "/nlp"
+    href: "/courses/nlp"
   - title: "The Software Designer Mindset"
     image: "/images/courses/tsdm.webp"
-    href: "/designer"
+    href: "/courses/tsdm"
 ---

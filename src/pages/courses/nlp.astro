@@ -1,0 +1,37 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Hero from "../_components/_landing/nlp/Hero.astro";
+import Testimonials from "../_components/_landing/nlp/Testimonials.astro";
+import SalesCopy from "../_components/_landing/nlp/SalesCopy.astro";
+import Pricing from "../_components/_landing/nlp/Pricing.astro";
+import Reviews from "../_components/_landing/nlp/Reviews.astro";
+import MoneyBackGuarantee from "../_components/_landing/nlp/MoneyBackGuarantee.astro";
+import FAQ from "../_components/_landing/nlp/FAQ.astro";
+import SuggestedCourses from "../_components/_landing/nlp/SuggestedCourses.astro";
+
+import { getEntryBySlug } from "astro:content";
+
+const nlp = await getEntryBySlug("landing", "nlp");
+
+const { metadata, pageData, testimonials, prices, suggestedCourses } =
+  nlp!.data;
+
+const { title, description, imageUrl, imageAlt, primaryLink } = pageData;
+---
+
+<MainLayout title={metadata.title} description={metadata.description}>
+  <Hero
+    title={title}
+    description={description}
+    imageUrl={imageUrl}
+    imageAlt={imageAlt}
+    href={primaryLink}
+  />
+  <SalesCopy />
+  <Testimonials testimonials={testimonials} />
+  <Reviews />
+  <Pricing prices={prices} />
+  <MoneyBackGuarantee />
+  <FAQ />
+  <SuggestedCourses courses={suggestedCourses} />
+</MainLayout>

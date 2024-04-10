@@ -1,0 +1,41 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Hero from "../_components/_landing/30ddc/Hero.astro";
+import Testimonials from "../_components/_landing/30ddc/Testimonials.astro";
+import SalesCopy1 from "../_components/_landing/30ddc/SalesCopy1.astro";
+import SalesCopy2 from "../_components/_landing/30ddc/SalesCopy2.astro";
+import Pricing from "../_components/_landing/30ddc/Pricing.astro";
+import Reviews from "../_components/_landing/30ddc/Reviews.astro";
+import MoneyBackGuarantee from "../_components/_landing/30ddc/MoneyBackGuarantee.astro";
+import FAQ from "../_components/_landing/30ddc/FAQ.astro";
+import SuggestedCourses from "../_components/_landing/30ddc/SuggestedCourses.astro";
+import AboutArjan from "../_components/_landing/30ddc/AboutArjan.astro";
+
+import { getEntryBySlug } from "astro:content";
+
+const designChallenge = await getEntryBySlug("landing", "30ddc");
+
+const { metadata, pageData, testimonials, prices, suggestedCourses } =
+  designChallenge.data;
+
+const { title, description, imageUrl, imageAlt, primaryLink } = pageData;
+---
+
+<MainLayout title={metadata.title} description={metadata.description}>
+  <Hero
+    title={title}
+    description={description}
+    imageUrl={imageUrl}
+    imageAlt={imageAlt}
+    href={primaryLink}
+  />
+  <SalesCopy1 />
+  <Reviews />
+  <SalesCopy2 />
+  <AboutArjan />
+  <Testimonials testimonials={testimonials} />
+  <Pricing prices={prices} />
+  <MoneyBackGuarantee />
+  <FAQ />
+  <SuggestedCourses courses={suggestedCourses} />
+</MainLayout>

@@ -10,7 +10,7 @@ const FAQAccordion = () => {
           <p>
             The{" "}
             <b>
-              <a href="/designer">Software Designer Mindset</a>
+              <a href="/courses/tsdm">Software Designer Mindset</a>
             </b>{" "}
             program is more <b>in-depth</b> and will teach you{" "}
             <b>everything you need to know about software design</b>.
