@@ -1,0 +1,34 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+
+const title = "Diagnosis";
+---
+
+<MainLayout title={title}>
+  <section id="culture" class="flex grow flex-col">
+    <div id="overlay" class="flex flex-grow flex-col items-center">
+      <div
+        class="mx-4 max-w-4xl rounded-md p-8 text-center text-primary-dark sm:px-10 sm:py-20"
+      >
+        <div class="space-y-4 sm:space-y-10">
+          <h1 class="font-bold">Code Diagnosis Workshop</h1>
+
+          <div class="w-full">
+            <video
+              preload="none"
+              poster="/code_diagnosis_workshop_thumbnail.jpeg"
+            >
+              <source src="/code_diagnosis_workshop.mov" type="video/mp4" />
+            </video>
+          </div>
+
+          <div class="text-center">
+            I hope this workshop helps you. Thank you for being a subscriber!
+            <br />
+            - Arjan
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

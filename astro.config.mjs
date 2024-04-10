@@ -32,7 +32,14 @@ export default defineConfig({
     tailwind({
       applyBaseStyles: false,
     }),
-    sitemap(),
+    sitemap({
+      filter: (page) => {
+        if (page.includes("/diagnosis/watch")) return false;
+        if (page.includes("/designguide/download")) return false;
+
+        return true;
+      },
+    }),
     solid(),
     // serviceWorker(),
   ],
