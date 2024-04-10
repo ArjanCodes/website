@@ -31,6 +31,7 @@ export default function BlogContainer(props: Props) {
         minMatchCharLength: 3,
         threshold: 0.3,
         shouldSort: false,
+        ignoreLocation: true,
       }),
   );
 
