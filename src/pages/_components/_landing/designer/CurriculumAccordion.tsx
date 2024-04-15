@@ -5,7 +5,7 @@ const CurriculumAccordion = () => {
     {
       title: "1. Mastering The Tools",
       content: (
-        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-light">
+        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-dark">
           <li>
             <b>Setting Up Your Development Environment</b>: Learn how to set up
             your development environment for success (this is more important
@@ -49,7 +49,7 @@ const CurriculumAccordion = () => {
     {
       title: "2. The 7 Principles Of Modern Software Design",
       content: (
-        <div class="space-y-2 px-4 pb-4 text-base text-primary-light">
+        <div class="space-y-2 px-4 pb-4 text-base text-primary-dark">
           <p>
             The second part of the course presents the 7 Principles Of Modern
             Software Design. It takes many of the existing design principles and
@@ -104,7 +104,7 @@ const CurriculumAccordion = () => {
     {
       title: "3. Being A Responsible Developer",
       content: (
-        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-light">
+        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-dark">
           <li>
             <b>Mixins</b>: You learn what Mixins are, why you need to be very
             careful with them, and what the much better alternatives are.
@@ -127,7 +127,7 @@ const CurriculumAccordion = () => {
     {
       title: "4. Developing An API [COMPLETE/PROFESSIONAL package only]",
       content: (
-        <div class="space-y-2 px-4 pb-4 text-base text-primary-light">
+        <div class="space-y-2 px-4 pb-4 text-base text-primary-dark">
           <p>
             This module truly takes the course to the next level, offering an
             in-depth, practical case study where I teach you how to build an API
@@ -175,7 +175,7 @@ const CurriculumAccordion = () => {
     {
       title: "5. Design Wins [COMPLETE/PROFESSIONAL package only]",
       content: (
-        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-light">
+        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-dark">
           <li>
             This is a fun series of 15 videos. Each question highlights one
             simple thing you can do to improve your software's design that takes

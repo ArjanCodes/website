@@ -5,7 +5,7 @@ const CurriculumAccordion = () => {
     {
       title: "1. Introduction",
       content: (
-        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-light">
+        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-dark">
           <li>
             <b>1.1. Course Introduction.</b> Overview of what you'll learn
             during the course, what the overall scope of the course is, how the
@@ -39,7 +39,7 @@ const CurriculumAccordion = () => {
     {
       title: "2. Architectural Patterns and Design",
       content: (
-        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-light">
+        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-dark">
           <li>
             <b>2.1. Architectural design considerations.</b> I cover general
             design questions such as when to choose a monolith architecture over
@@ -73,7 +73,7 @@ const CurriculumAccordion = () => {
     {
       title: "3. Cloud Systems",
       content: (
-        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-light">
+        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-dark">
           <li>
             <b>3.1. Cloud Basics.</b> Introduction to what cloud systems are, a
             high-level overview of the main concepts involved such as
@@ -102,7 +102,7 @@ const CurriculumAccordion = () => {
     {
       title: "4. DevOps and Continuous Delivery",
       content: (
-        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-light">
+        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-dark">
           <li>
             <b>4.1. Introduction to DevOps and the Twelve-Factor App.</b> This
             lesson gives an overview of what DevOps is and introduces the
@@ -127,7 +127,7 @@ const CurriculumAccordion = () => {
     {
       title: "5. Security and Reliability",
       content: (
-        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-light">
+        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-dark">
           <li>
             <b>5.1. Authenticating your users.</b> Best practices for creating
             simple but secure authentication flows using either email/password,
@@ -156,7 +156,7 @@ const CurriculumAccordion = () => {
       title:
         "7. Scalability, Performance, and Cost [COMPLETE/PROFESSIONAL package only]",
       content: (
-        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-light">
+        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-dark">
           <li>
             <b>7.1. Monitoring and Observability.</b> Any complex software
             system needs mechanisms to monitor the health of a system and being
@@ -183,7 +183,7 @@ const CurriculumAccordion = () => {
     {
       title: "8. Additional case studies [COMPLETE/PROFESSIONAL package only]",
       content: (
-        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-light">
+        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-dark">
           <li>
             <b>8.1. Case Study: Learning Platform.</b> This case study explores
             an architecture built with Kubernetes, allowing for maximum control
