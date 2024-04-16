@@ -48,7 +48,7 @@ const FAQAccordion = () => {
             The short answer is "yes!". You can visit the{" "}
             <span class="font-bold text-secondary-dark">
               <a href="/teams">Teams package offers here</a>
-            </span>
+            </span>{" "}
             to know more.
           </p>
         </div>

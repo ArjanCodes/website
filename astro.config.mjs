@@ -34,8 +34,8 @@ export default defineConfig({
     }),
     sitemap({
       filter: (page) => {
-        if (page.includes("/diagnosis/watch")) return false;
-        if (page.includes("/designguide/download")) return false;
+        if (page.includes("/diagnosis/4857205310")) return false;
+        if (page.includes("/designguide/0385962379")) return false;
 
         return true;
       },
