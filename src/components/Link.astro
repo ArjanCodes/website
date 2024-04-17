@@ -6,8 +6,8 @@ const button = cva(
   "inline-flex uppercase items-center justify-center rounded-md font-bold transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
-      intent: {
-        primary: [
+      variant: {
+        contained: [
           "bg-secondary-dark",
           "text-primary-dark",
           "hover:brightness-110",
@@ -53,9 +53,9 @@ export interface Props
 }
 
 const {
-  intent = "outlined",
+  variant = "outlined",
   size = "large",
-  text = "Button",
+  text = "Link",
   class: _class,
   href = "#",
   ...rest
@@ -64,7 +64,7 @@ const {
 
 <a
   {...rest}
-  class:list={[_class, `${button({ intent, size })}`, "text-center"]}
+  class:list={[_class, `${button({ variant, size })}`, "text-center"]}
   href={href}
 >
   {text}

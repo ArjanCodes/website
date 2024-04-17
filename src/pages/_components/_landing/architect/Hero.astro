@@ -1,5 +1,5 @@
 ---
-import Button from "../../../../components/Button.astro";
+import Link from "../../../../components/Link.astro";
 
 type Props = {
   title: string;
@@ -23,12 +23,8 @@ const { title, description, imageUrl, imageAlt, primaryLink, secondaryLink } =
       </h1>
       <p class="max-w-3xl text-center">{description}</p>
       <div class="flex w-full flex-wrap justify-center gap-2 sm:flex-nowrap">
-        <Button href={primaryLink} text="Get the course" intent="primary" />
-        <Button
-          href={secondaryLink}
-          text="Enroll your team"
-          intent="outlined"
-        />
+        <Link href={primaryLink} text="Get the course" variant="contained" />
+        <Link href={secondaryLink} text="Enroll your team" variant="outlined" />
       </div>
     </div>
   </div>

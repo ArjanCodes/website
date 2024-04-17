@@ -1,5 +1,5 @@
 ---
-import Button from "../../../../components/Button.astro";
+import Link from "../../../../components/Link.astro";
 import Card from "../../../../components/Card.astro";
 import CardContent from "../../../../components/CardContent.astro";
 import CardFooter from "../../../../components/CardFooter.astro";
@@ -104,8 +104,8 @@ import CardHeader from "../../../../components/CardHeader.astro";
             </p>
           </CardContent>
           <CardFooter class="flex grow flex-col justify-end">
-            <Button
-              intent="outlined"
+            <Link
+              variant="outlined"
               text="Get the course for your team"
               href="#pricing"
               class="w-full"
@@ -157,8 +157,8 @@ import CardHeader from "../../../../components/CardHeader.astro";
             </p>
           </CardContent>
           <CardFooter>
-            <Button
-              intent="outlined"
+            <Link
+              variant="outlined"
               text="Get the course for your team"
               href="#pricing"
               class="w-full"
@@ -213,6 +213,6 @@ import CardHeader from "../../../../components/CardHeader.astro";
       </li>
     </ul>
   </div><div class="flex w-full flex-col items-center justify-center">
-    <Button href="#offers" text="Enroll your team" intent="primary" />
+    <Link href="#offers" text="Enroll your team" variant="contained" />
   </div>
 </section>

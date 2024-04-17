@@ -1,5 +1,5 @@
 ---
-import Button from "../../components/Button.astro";
+import Link from "../../components/Link.astro";
 import MainLayout from "../../layouts/MainLayout.astro";
 
 const title = "Thank you for subscribing to the Diagnosis Workshop";
@@ -27,9 +27,9 @@ const title = "Thank you for subscribing to the Diagnosis Workshop";
             <p class="text-lg font-light">
               By the way, if you'd like to go further...
             </p>
-            <Button
+            <Link
               text="Become a Python expert"
-              intent="primary"
+              variant="contained"
               href="/courses/nlp"
             />
           </div>

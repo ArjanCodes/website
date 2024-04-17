@@ -1,5 +1,5 @@
 ---
-import Button from "../../components/Button.astro";
+import Link from "../../components/Link.astro";
 import MainLayout from "../../layouts/MainLayout.astro";
 
 const title = "Software Design Guide";
@@ -25,8 +25,8 @@ const title = "Software Design Guide";
             </p>
           </div>
 
-          <Button
-            intent="primary"
+          <Link
+            variant="contained"
             text="Download guide"
             download="software_design_guide"
             href="/assets/software_design_guide.pdf"

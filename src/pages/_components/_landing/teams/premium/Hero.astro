@@ -1,5 +1,5 @@
 ---
-import Button from "../../../../../components/Button.astro";
+import Link from "../../../../../components/Link.astro";
 
 type Props = {
   title: string;
@@ -18,16 +18,16 @@ const { title, description, link } = Astro.props;
       </h1>
       <p class="max-w-3xl text-center">{description}</p>
       <div class="flex w-full flex-wrap justify-center gap-2 sm:flex-nowrap">
-        <Button
+        <Link
           href="mailto:business@arjancodes.com"
           text="Work with us"
-          intent="primary"
+          variant="contained"
           class="w-full sm:w-fit"
         />
-        <Button
+        <Link
           href={link}
           text="Explore standard packages"
-          intent="outlined"
+          variant="outlined"
           class="w-full sm:w-fit"
         />
       </div>

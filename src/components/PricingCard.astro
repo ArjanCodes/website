@@ -1,5 +1,5 @@
 ---
-import Button from "./Button.astro";
+import Link from "./Link.astro";
 
 type Props = {
   name: string;
@@ -78,19 +78,19 @@ if (everythingIn) {
       }
       {
         installmentsLink && (
-          <Button
+          <Link
             class="w-full text-center"
             href={installmentsLink}
             text="Click here to pay in 3 monthly installments"
-            intent="text"
+            variant="text"
           />
         )
       }
-      <Button
+      <Link
         class="w-full"
         href={buyLink}
         text={buyButtonText}
-        intent={mostPopular ? "primary" : "outlined"}
+        variant={mostPopular ? "contained" : "outlined"}
       />
     </div>
   </div>
