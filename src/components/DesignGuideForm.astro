@@ -1,6 +1,10 @@
+---
+import Button from "./Button.astro";
+---
+
 <form
   id="convertkit-designguide-form"
-  class="mb-2 flex flex-wrap items-center gap-3 sm:flex-nowrap"
+  class="mb-2 flex flex-wrap items-center gap-2 sm:flex-nowrap"
 >
   <input
     class="focus:ring-offset-3 h-12 w-full rounded-md bg-fog px-4 text-base text-primary-dark focus:outline-none focus:ring-2 focus:ring-secondary-dark/55 focus:ring-offset-primary-dark"
@@ -10,14 +14,13 @@
     placeholder="Your email"
     required
   />
-  <button
+  <Button
     type="submit"
-    class="inline-block h-12 w-full whitespace-nowrap rounded-md bg-secondary-dark px-4 font-semibold uppercase tracking-wide text-primary-dark focus:outline-none focus:ring-2 focus:ring-fog focus:ring-offset-1 focus:ring-offset-primary-dark sm:w-fit"
-  >
-    Send guide
-  </button>
+    text="Send guide"
+    variant="contained"
+    class="h-12 w-full sm:w-1/2 md:w-1/3"
+  />
 </form>
-
 <script>
   import Toastify from "toastify-js";
   import "toastify-js/src/toastify.css";
