@@ -1,4 +1,5 @@
 ---
+import Link from "../../../components/Link.astro";
 import LeadMagnet from "./LeadMagnet.astro";
 ---
 
@@ -26,12 +27,11 @@ import LeadMagnet from "./LeadMagnet.astro";
         class="flex flex-wrap justify-center gap-2 pt-5 sm:flex-nowrap sm:justify-normal"
       >
         <LeadMagnet />
-        <a
-          class="inline-flex h-12 w-full items-center justify-center rounded border border-secondary-dark text-center font-semibold uppercase tracking-wide text-secondary-dark hover:bg-secondary-dark/10 sm:h-16 sm:w-1/3"
+        <Link
+          class="w-full sm:w-fit"
           href="/teams"
-        >
-          Explore team offers
-        </a>
+          text="Explore team offers"
+        />
       </div>
     </div>
   </div>
