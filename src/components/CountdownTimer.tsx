@@ -43,28 +43,28 @@ const CountdownTimer = (props: Props) => {
   return (
     <div class="flex gap-2">
       <div class="flex h-16 w-16 flex-col items-center justify-center rounded-md bg-primary-dark text-fog">
-        <div class="text-2xl font-bold">
+        <div class="text-lg font-bold md:text-2xl">
           {days().toString().padStart(2, "0")}
         </div>
-        <div class="text-sm">days</div>
+        <div class="text-xs md:text-sm">days</div>
       </div>
       <div class="flex h-16 w-16 flex-col items-center justify-center rounded-md bg-primary-dark text-fog">
-        <div class="text-2xl font-bold">
+        <div class="text-lg font-bold md:text-2xl">
           {hours().toString().padStart(2, "0")}
         </div>
-        <div class="text-sm">hours</div>
+        <div class="text-xs md:text-sm">hours</div>
       </div>
       <div class="flex h-16 w-16 flex-col items-center justify-center rounded-md bg-primary-dark text-fog">
-        <div class="text-2xl font-bold">
+        <div class="text-lg font-bold md:text-2xl">
           {minutes().toString().padStart(2, "0")}
         </div>
-        <div class="text-sm">minutes</div>
+        <div class="text-xs md:text-sm">minutes</div>
       </div>
       <div class="flex h-16 w-16 flex-col items-center justify-center rounded-md bg-primary-dark text-fog">
-        <div class="text-2xl font-bold">
+        <div class="text-lg font-bold md:text-2xl">
           {seconds().toString().padStart(2, "0")}
         </div>
-        <div class="text-sm">seconds</div>
+        <div class="text-xs md:text-sm">seconds</div>
       </div>
     </div>
   );
