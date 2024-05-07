@@ -9,7 +9,7 @@ import CodeDiagnosisCard from "../components/CodeDiagnosisCard.astro";
 import LatestBlogPosts from "../components/LatestBlogPosts.astro";
 import CodeDiagnosisForm from "../components/CodeDiagnosisForm.astro";
 import Youtube from "../components/Youtube.astro";
-import CountdownBanner from "../components/CountdownBanner.astro";
+import CountdownBanner from "../components/CountdownBanner.tsx";
 
 type Props = { slug: string } & CollectionEntry<"blog">["data"];
 
@@ -32,7 +32,7 @@ const {
 
   <body class="bg-fog text-primary-dark dark:bg-primary-dark dark:text-fog">
     <Header />
-    <CountdownBanner />
+    <CountdownBanner client:load />
 
     <div class="mx-auto my-4 max-w-[85rem] px-4 pb-10 sm:px-8">
       <a

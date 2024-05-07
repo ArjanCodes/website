@@ -935,6 +935,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/canvas-confetti@npm:^1":
+  version: 1.6.4
+  resolution: "@types/canvas-confetti@npm:1.6.4"
+  checksum: 4a821690f0b9cdd81b0d02c0946c5b4e9e80f189e868fd8a159884d5eb9da0bdf0bfc380a61c971cc5d7b9ca2521625d46bcb5e4653988375118f57523ebe5a4
+  languageName: node
+  linkType: hard
+
 "@types/debug@npm:^4.0.0":
   version: 4.1.12
   resolution: "@types/debug@npm:4.1.12"
@@ -1209,11 +1216,13 @@ __metadata:
     "@astrojs/ts-plugin": "npm:^1.5.0"
     "@notionhq/client": "npm:^2.2.14"
     "@tailwindcss/typography": "npm:^0.5.10"
+    "@types/canvas-confetti": "npm:^1"
     "@types/js-yaml": "npm:^4"
     "@types/node": "npm:^20.11.17"
     "@types/toastify-js": "npm:^1"
     astro: "npm:^4.3.5"
     axios: "npm:^1.6.7"
+    canvas-confetti: "npm:^1.9.3"
     class-variance-authority: "npm:^0.7.0"
     date-fns: "npm:^3.3.1"
     dotenv: "npm:^16.4.2"
@@ -1690,6 +1699,13 @@ __metadata:
   version: 1.0.30001576
   resolution: "caniuse-lite@npm:1.0.30001576"
   checksum: 79cf666f9139c542bdf75eab76171534dc638d2f8efacd325649c8ec6be59de400f0e9d6dc02504f12125626b306c0a848fe86904c01722218b2a479be82a9c1
+  languageName: node
+  linkType: hard
+
+"canvas-confetti@npm:^1.9.3":
+  version: 1.9.3
+  resolution: "canvas-confetti@npm:1.9.3"
+  checksum: 94c6f16591660d5ed4a48afb8da65902826ce6b38edc7644d62521aa9bf9ef5b950aa4396e980e7fe0a38e5f41a991a6d984721412a54c9fba4de3682c1eead0
   languageName: node
   linkType: hard
 
