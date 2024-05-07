@@ -1,6 +1,7 @@
 import { createSignal, onCleanup } from "solid-js";
 
 type Props = {
+  currentDate: number;
   endDate: number;
 };
 
@@ -10,9 +11,9 @@ const oneHourInMs = 60 * oneMinuteInMs;
 const oneDayInMs = 24 * oneHourInMs;
 
 const CountdownTimer = (props: Props) => {
-  const { endDate } = props;
+  const { currentDate, endDate } = props;
 
-  const remainingTime = endDate - new Date().getTime();
+  const remainingTime = endDate - currentDate;
 
   const [days, setDays] = createSignal(Math.floor(remainingTime / oneDayInMs));
 
@@ -34,6 +35,10 @@ const CountdownTimer = (props: Props) => {
     setHours(Math.floor(((endDate - currentDate) / oneHourInMs) % 24));
     setMinutes(Math.floor(((endDate - currentDate) / oneMinuteInMs) % 60));
     setSeconds(Math.floor(((endDate - currentDate) / oneSecondInMs) % 60));
+
+    if (days() === 0 && hours() === 0 && minutes() === 0 && seconds() === 0) {
+      clearInterval(interval);
+    }
   }, 1000);
 
   onCleanup(() => {

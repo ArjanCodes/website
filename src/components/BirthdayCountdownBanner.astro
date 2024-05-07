@@ -1,0 +1,8 @@
+---
+import CountdownBanner from "../components/CountdownBanner.tsx";
+
+const startDate = new Date("2024-05-03").getTime();
+const endDate = new Date("2024-05-07T10:56:00.000Z").getTime();
+---
+
+<CountdownBanner client:load startDate={startDate} endDate={endDate} />

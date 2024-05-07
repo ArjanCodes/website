@@ -1,13 +1,64 @@
-import { createEffect, createSignal } from "solid-js";
-import CountdownTimer from "./CountdownTimer";
+import { createEffect, createSignal, onCleanup } from "solid-js";
 import confetti from "canvas-confetti";
 
-const Banner = () => {
+const oneSecondInMs = 1000;
+const oneMinuteInMs = 60 * oneSecondInMs;
+const oneHourInMs = 60 * oneMinuteInMs;
+const oneDayInMs = 24 * oneHourInMs;
+
+type Props = {
+  startDate: number;
+  endDate: number;
+};
+
+const Banner = (props: Props) => {
+  const { startDate, endDate } = props;
   const [showBanner, setShowBanner] = createSignal(false);
 
-  const startDate = new Date("2024-05-03").getTime();
-  const endDate = new Date("2024-06-10").getTime();
   const currentDate = new Date().getTime();
+
+  const remainingTime = endDate - currentDate;
+
+  const [days, setDays] = createSignal(Math.floor(remainingTime / oneDayInMs));
+
+  const [hours, setHours] = createSignal(
+    Math.floor((remainingTime / oneHourInMs) % 24),
+  );
+
+  const [minutes, setMinutes] = createSignal(
+    Math.floor((remainingTime / oneMinuteInMs) % 60),
+  );
+
+  const [seconds, setSeconds] = createSignal(
+    Math.floor((remainingTime / oneSecondInMs) % 60),
+  );
+
+  const interval = setInterval(() => {
+    const currentDate = new Date().getTime();
+    setDays(Math.floor((endDate - currentDate) / oneDayInMs));
+    setHours(Math.floor(((endDate - currentDate) / oneHourInMs) % 24));
+    setMinutes(Math.floor(((endDate - currentDate) / oneMinuteInMs) % 60));
+    setSeconds(Math.floor(((endDate - currentDate) / oneSecondInMs) % 60));
+
+    if (days() === 0 && hours() === 0 && minutes() === 0 && seconds() === 0) {
+      clearInterval(interval);
+      setShowBanner(false);
+    }
+  }, 1000);
+
+  onCleanup(() => {
+    clearInterval(interval);
+  });
+
+  createEffect(() => {
+    if (
+      !document.cookie.includes("showBdayBanner=false") &&
+      currentDate > startDate &&
+      currentDate < endDate
+    ) {
+      setShowBanner(true);
+    }
+  }, [startDate, endDate, currentDate]);
 
   createEffect(() => {
     if (
@@ -21,7 +72,7 @@ const Banner = () => {
         origin: { y: 0.2 },
       });
     }
-  });
+  }, [startDate, endDate, currentDate]);
 
   createEffect(() => {
     const handleScroll = () => {
@@ -37,14 +88,6 @@ const Banner = () => {
     };
 
     window.addEventListener("scroll", handleScroll);
-
-    if (
-      !document.cookie.includes("showBdayBanner=false") &&
-      currentDate > startDate &&
-      currentDate < endDate
-    ) {
-      setShowBanner(true);
-    }
 
     return () => window.removeEventListener("scroll", handleScroll);
   });
@@ -65,7 +108,32 @@ const Banner = () => {
           Birthday week sale! 🥳 Use coupon <b>47ISNOTOLD</b> to get 15% off all
           courses
         </h4>
-        <CountdownTimer endDate={endDate} />
+        <div class="flex gap-2">
+          <div class="flex h-16 w-16 flex-col items-center justify-center rounded-md bg-primary-dark text-fog">
+            <div class="text-lg font-bold md:text-2xl">
+              {days().toString().padStart(2, "0")}
+            </div>
+            <div class="text-xs md:text-sm">days</div>
+          </div>
+          <div class="flex h-16 w-16 flex-col items-center justify-center rounded-md bg-primary-dark text-fog">
+            <div class="text-lg font-bold md:text-2xl">
+              {hours().toString().padStart(2, "0")}
+            </div>
+            <div class="text-xs md:text-sm">hours</div>
+          </div>
+          <div class="flex h-16 w-16 flex-col items-center justify-center rounded-md bg-primary-dark text-fog">
+            <div class="text-lg font-bold md:text-2xl">
+              {minutes().toString().padStart(2, "0")}
+            </div>
+            <div class="text-xs md:text-sm">minutes</div>
+          </div>
+          <div class="flex h-16 w-16 flex-col items-center justify-center rounded-md bg-primary-dark text-fog">
+            <div class="text-lg font-bold md:text-2xl">
+              {seconds().toString().padStart(2, "0")}
+            </div>
+            <div class="text-xs md:text-sm">seconds</div>
+          </div>
+        </div>
         <button
           class="h-6 text-primary-dark"
           onClick={closeBanner}
