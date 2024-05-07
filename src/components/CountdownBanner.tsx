@@ -1,4 +1,4 @@
-import { Show, createEffect, createSignal } from "solid-js";
+import { createEffect, createSignal } from "solid-js";
 import CountdownTimer from "./CountdownTimer";
 import confetti from "canvas-confetti";
 
