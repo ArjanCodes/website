@@ -1,0 +1,25 @@
+---
+import CodeDiagnosisCard from "./CodeDiagnosisCard.astro";
+// import ArchitectureChecklistCard from "./ArchitectureChecklistCard.astro";
+import DesignGuideCard from "./DesignGuideCard.astro";
+
+type Props = {
+  slug: string;
+};
+
+const { slug } = Astro.props;
+
+const numberOfLeadMagnets = 3;
+// ASCII sum of the slug
+const slugSum = slug
+  .split("")
+  .reduce((acc, char) => acc + char.charCodeAt(0), 0);
+const currentDate = new Date().getDate();
+
+// Modulo x of the ASCII sum of the slug and the current date
+const modulo = (slugSum + currentDate) % numberOfLeadMagnets;
+---
+
+{modulo === 2 && <CodeDiagnosisCard />}
+<!-- {modulo === 1 && <ArchitectureChecklistCard />} -->
+{modulo === 0 && <DesignGuideCard />}
