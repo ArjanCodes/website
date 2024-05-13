@@ -6,8 +6,10 @@ const title = "The Software Architecture Checklist";
 ---
 
 <MainLayout title={title}>
-  <!-- <section id="culture" class="flex grow flex-col bg-primary-dark text-fog"> -->
-  <section id="culture" class="flex grow flex-col bg-white">
+  <section
+    id="culture"
+    class="flex grow flex-col bg-white text-primary-dark dark:bg-primary-dark dark:text-fog"
+  >
     <div
       id="overlay"
       class="mx-auto flex max-w-[85rem] flex-grow flex-col items-center justify-center"
@@ -38,14 +40,15 @@ const title = "The Software Architecture Checklist";
               the project is often cumbersome and expensive.
             </p>
             <p>
-              The Software Architecture Checklist is a complete list of things
-              to consider for your software project. It contains tips about
-              choosing the right database, which type of cloud resources you
-              need, whether you should start with a monolithic application or
-              with microservices, how different parts of your application should
-              communicate, which architectural patterns to choose, but also tips
-              that help you make sure your architecture is cost-effective and
-              doesn't use a bunch of unnecessary and expensive resources.
+              <b>The Software Architecture Checklist</b> is a complete list of things
+              to consider for your software project. It contains tips about <b
+                >choosing the right database</b
+              >, which type of <b>cloud resources</b> you need, whether you should
+              start with a <b>monolithic application or with microservices</b>,
+              how different parts of your application should communicate, which
+              <b>architectural patterns</b> to choose, but also tips that help you
+              make sure your architecture is <b>cost-effective</b> and doesn't use
+              a bunch of unnecessary and expensive resources.
             </p>
             <p>
               It's based on my own experience building and deploying several
