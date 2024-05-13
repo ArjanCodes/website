@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import DesignGuideForm from "../../components/forms/DesignGuideForm.astro";
 import MainLayout from "../../layouts/MainLayout.astro";
 
@@ -24,11 +25,16 @@ const title = "Software Design Guide";
         <div
           class="flex w-full flex-col gap-4 rounded-md sm:gap-8 lg:flex-row lg:items-stretch lg:gap-12"
         >
-          <div class="w-full overflow-hidden rounded-md lg:w-2/5">
-            <img
+          <div class="w-full lg:w-2/5">
+            <Image
               src="/images/design-guide.png"
               alt="Software Design Guide"
-              class="aspect-auto h-auto object-cover object-left lg:aspect-square"
+              width={1000}
+              height={1000}
+              quality="max"
+              loading="eager"
+              decoding="sync"
+              class="aspect-video h-[250px] overflow-hidden rounded-md object-cover sm:h-auto lg:aspect-square"
             />
           </div>
           <div class="space-y-4 lg:w-3/5">
