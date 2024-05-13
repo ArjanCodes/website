@@ -1,5 +1,5 @@
 ---
-import Button from "./Button.astro";
+import Button from "../Button.astro";
 ---
 
 <form
@@ -55,7 +55,18 @@ import Button from "./Button.astro";
             throw new Error();
           }
 
-          window.location.href = "/designguide/thankyou";
+          Toastify({
+            text: "You are all set! Check your email for the checklist.",
+            duration: 3000,
+            close: true,
+            gravity: "bottom", // `top` or `bottom`
+            position: "right", // `left`, `center` or `right`
+            stopOnFocus: true, // Prevents dismissing of toast on hover
+            style: {
+              background: "green",
+              fontFamily: "inherit",
+            },
+          }).showToast();
         })
         .catch(() => {
           Toastify({
