@@ -1,5 +1,6 @@
 ---
-import ArchitectureChecklistForm from "../../components/ArchitectureChecklistForm.astro";
+import { Image } from "astro:assets";
+import ArchitectureChecklistForm from "../../components/forms/ArchitectureChecklistForm.astro";
 import MainLayout from "../../layouts/MainLayout.astro";
 
 const title = "The Software Architecture Checklist";
@@ -24,11 +25,16 @@ const title = "The Software Architecture Checklist";
         <div
           class="flex w-full flex-col gap-4 rounded-md sm:gap-8 lg:flex-row lg:items-stretch lg:gap-12"
         >
-          <div class="w-full overflow-hidden rounded-md lg:w-2/5">
-            <img
+          <div class="w-full lg:w-2/5">
+            <Image
               src="/images/checklist.png"
               alt="The Software Architecture Checklist"
-              class="aspect-square h-auto scale-[1.5] transform object-cover lg:scale-100"
+              width={1000}
+              height={1000}
+              quality="max"
+              loading="eager"
+              decoding="sync"
+              class="aspect-video h-[250px] overflow-hidden rounded-md object-cover sm:h-auto lg:aspect-square"
             />
           </div>
           <div class="space-y-4 lg:w-3/5">

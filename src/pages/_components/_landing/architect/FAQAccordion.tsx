@@ -55,21 +55,6 @@ const FAQAccordion = () => {
       ),
     },
     {
-      title: "What is the expected workload for this course?",
-      content: (
-        <div class="space-y-2 px-4 pb-4">
-          <p>
-            This depends on the time each student takes to go through the
-            material but it should take between half a day to one day per week
-            if you spread out the course over time.
-          </p>
-          <p>
-            The overall study load of the COMPLETE version is around ~ 40hrs.
-          </p>
-        </div>
-      ),
-    },
-    {
       title: 'What does "3 monthly payments" mean?',
       content: (
         <div class="space-y-2 px-4 pb-4">
