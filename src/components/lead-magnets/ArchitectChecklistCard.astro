@@ -1,0 +1,32 @@
+---
+import { Image } from "astro:assets";
+---
+
+<div class="space-y-4">
+  <a href="/checklist" class="overflow-hidden hover:brightness-110">
+    <span class="sr-only">The Software Architecture Checklist</span>
+    <Image
+      src="/images/checklist.png"
+      alt="The Software Architecture Checklist"
+      width={400}
+      height={400}
+      quality="max"
+      loading="eager"
+      decoding="sync"
+      class="rounded-xl object-cover"
+    />
+  </a>
+  <div class="space-y-2">
+    <h3 class="text-lg font-bold">The Software Architecture Checklist</h3>
+    <p class="font-light">
+      Get your hands on a free guide for <span class="font-semibold"
+        >building robust and scalable software systems</span
+      >.
+    </p>
+  </div>
+  <a
+    href="/checklist"
+    class="inline-block rounded-md bg-secondary-dark px-6 py-2 font-semibold uppercase tracking-wide text-primary-dark no-underline hover:brightness-110"
+    >Get access now</a
+  >
+</div>

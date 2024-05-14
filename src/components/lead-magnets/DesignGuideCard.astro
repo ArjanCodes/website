@@ -1,12 +1,19 @@
+---
+import { Image } from "astro:assets";
+---
+
 <div class="space-y-4">
-  <a href="/diagnosis" class="overflow-hidden hover:brightness-110">
+  <a href="/designguide" class="overflow-hidden hover:brightness-110">
     <span class="sr-only">Software design guide</span>
-    <img
-      src="/images/diagnosis.webp"
-      alt="Code diagnosis workshop"
+    <Image
+      src="/images/design-guide.png"
+      alt="Software design guide"
       width={400}
-      height={300}
-      class="rounded-xl"
+      height={400}
+      quality="max"
+      loading="eager"
+      decoding="sync"
+      class="rounded-xl object-cover"
     />
   </a>
   <div class="space-y-2">

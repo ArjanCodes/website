@@ -1,6 +1,6 @@
 ---
 import CodeDiagnosisCard from "./CodeDiagnosisCard.astro";
-// import ArchitectureChecklistCard from "./ArchitectureChecklistCard.astro";
+import ArchitectChecklistCard from "./ArchitectChecklistCard.astro";
 import DesignGuideCard from "./DesignGuideCard.astro";
 
 type Props = {
@@ -20,6 +20,6 @@ const currentDate = new Date().getDate();
 const modulo = (slugSum + currentDate) % numberOfLeadMagnets;
 ---
 
-{modulo === 2 && <CodeDiagnosisCard />}
-<!-- {modulo === 1 && <ArchitectureChecklistCard />} -->
-{modulo === 0 && <DesignGuideCard />}
+{modulo === 0 && <CodeDiagnosisCard />}
+{modulo === 1 && <DesignGuideCard />}
+{modulo === 2 && <ArchitectChecklistCard />}
