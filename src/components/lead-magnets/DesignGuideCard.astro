@@ -3,7 +3,10 @@ import { Image } from "astro:assets";
 ---
 
 <div class="space-y-4">
-  <a href="/designguide" class="overflow-hidden hover:brightness-110">
+  <a
+    href="/designguide"
+    class="block overflow-hidden rounded-xl hover:brightness-110"
+  >
     <span class="sr-only">Software design guide</span>
     <Image
       src="/images/design-guide.png"
@@ -13,19 +16,21 @@ import { Image } from "astro:assets";
       quality="max"
       loading="eager"
       decoding="sync"
-      class="rounded-xl object-cover"
+      class="scale-[1.5] transform object-cover"
     />
   </a>
   <div class="space-y-2">
     <h3 class="text-lg font-bold">Free Software Design Guide</h3>
     <p class="font-light">
-      Get your <span class="font-semibold">free guide</span> that will help you consistently
-      <span class="font-semibold">design better software in 7 steps</span>.
+      Download my <span class="font-semibold">free guide</span> where I share
+      <span class="font-semibold"
+        >7 steps to consistently design great software</span
+      >.
     </p>
   </div>
   <a
     href="/designguide"
     class="inline-block rounded-md bg-secondary-dark px-6 py-2 font-semibold uppercase tracking-wide text-primary-dark no-underline hover:brightness-110"
-    >Get access now</a
+    >Download now</a
   >
 </div>
