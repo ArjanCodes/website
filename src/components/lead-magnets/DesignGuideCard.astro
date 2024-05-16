@@ -1,0 +1,36 @@
+---
+import { Image } from "astro:assets";
+---
+
+<div class="space-y-4">
+  <a
+    href="/designguide"
+    class="block overflow-hidden rounded-xl hover:brightness-110"
+  >
+    <span class="sr-only">Software design guide</span>
+    <Image
+      src="/images/design-guide.png"
+      alt="Software design guide"
+      width={400}
+      height={400}
+      quality="max"
+      loading="eager"
+      decoding="sync"
+      class="scale-[1.5] transform object-cover"
+    />
+  </a>
+  <div class="space-y-2">
+    <h3 class="text-lg font-bold">Free Software Design Guide</h3>
+    <p class="font-light">
+      Download my <span class="font-semibold">free guide</span> where I share
+      <span class="font-semibold"
+        >7 steps to consistently design great software</span
+      >.
+    </p>
+  </div>
+  <a
+    href="/designguide"
+    class="inline-block rounded-md bg-secondary-dark px-6 py-2 font-semibold uppercase tracking-wide text-primary-dark no-underline hover:brightness-110"
+    >Download now</a
+  >
+</div>
