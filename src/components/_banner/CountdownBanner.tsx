@@ -1,7 +1,6 @@
 import { createEffect, createSignal, onCleanup, type JSX } from "solid-js";
 import confetti from "canvas-confetti";
 import TimeUnit from "./TimeUnit";
-import CloseButton from "./CloseButton";
 
 const oneSecondInMs = 1000;
 const oneMinuteInMs = 60 * oneSecondInMs;
@@ -81,12 +80,6 @@ const Banner = (props: Props) => {
     clearInterval(interval);
   });
 
-  const closeBanner = () => {
-    setShowBanner(false);
-    document.cookie =
-      "showBdayBanner=false; expires=Fri, 31 Dec 9999 23:59:59 GMT; path=/;";
-  };
-
   return (
     <div
       classList={{
@@ -106,7 +99,6 @@ const Banner = (props: Props) => {
           <TimeUnit unit={minutes()} label="minutes" />
           <TimeUnit unit={seconds()} label="seconds" />
         </div>
-        <CloseButton handleCloseBanner={closeBanner} />
       </div>
     </div>
   );
