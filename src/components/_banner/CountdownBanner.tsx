@@ -11,39 +11,38 @@ type Props = {
   children?: JSX.Element;
   startDate: number;
   endDate: number;
+  href?: string;
+};
+
+const calculateTimeLeft = (endDate: number) => {
+  const currentDate = new Date().getTime();
+  const remainingTime = endDate - currentDate;
+  return {
+    days: Math.floor(remainingTime / oneDayInMs),
+    hours: Math.floor((remainingTime / oneHourInMs) % 24),
+    minutes: Math.floor((remainingTime / oneMinuteInMs) % 60),
+    seconds: Math.floor((remainingTime / oneSecondInMs) % 60),
+  };
 };
 
 const Banner = (props: Props) => {
-  const { children, startDate, endDate } = props;
+  const { children, startDate, endDate, href } = props;
   const [showBanner, setShowBanner] = createSignal(false);
 
-  const currentDate = new Date().getTime();
-  const remainingTime = endDate - currentDate;
-  const [days, setDays] = createSignal(Math.floor(remainingTime / oneDayInMs));
-  const [hours, setHours] = createSignal(
-    Math.floor((remainingTime / oneHourInMs) % 24),
-  );
-  const [minutes, setMinutes] = createSignal(
-    Math.floor((remainingTime / oneMinuteInMs) % 60),
-  );
-  const [seconds, setSeconds] = createSignal(
-    Math.floor((remainingTime / oneSecondInMs) % 60),
-  );
+  const [timeLeft, setTimeLeft] = createSignal(calculateTimeLeft(endDate));
 
   const interval = setInterval(() => {
-    const currentDate = new Date().getTime();
-    setDays(Math.floor((endDate - currentDate) / oneDayInMs));
-    setHours(Math.floor(((endDate - currentDate) / oneHourInMs) % 24));
-    setMinutes(Math.floor(((endDate - currentDate) / oneMinuteInMs) % 60));
-    setSeconds(Math.floor(((endDate - currentDate) / oneSecondInMs) % 60));
+    const { days, hours, minutes, seconds } = calculateTimeLeft(endDate);
+    setTimeLeft({ days, hours, minutes, seconds });
 
-    if (days() === 0 && hours() === 0 && minutes() === 0 && seconds() === 0) {
+    if (days === 0 && hours === 0 && minutes === 0 && seconds === 0) {
       clearInterval(interval);
       setShowBanner(false);
     }
   }, 1000);
 
   createEffect(() => {
+    const currentDate = new Date().getTime();
     if (
       !document.cookie.includes("showBdayBanner=false") &&
       currentDate > startDate &&
@@ -56,18 +55,15 @@ const Banner = (props: Props) => {
         origin: { y: 0.2 },
       });
     }
-  }, [startDate, endDate, currentDate]);
+  }, [startDate, endDate]);
 
   createEffect(() => {
     const handleScroll = () => {
       const banner = document.querySelector("[data-banner]") as HTMLElement;
       if (window.scrollY > 80) {
-        banner.classList.add("sticky");
-        banner.classList.remove("top-20");
-        banner.classList.add("top-0");
+        banner.classList.add("sticky", "top-0");
       } else {
-        banner.classList.remove("sticky");
-        banner.classList.add("top-20");
+        banner.classList.remove("sticky", "top-0");
       }
     };
 
@@ -85,7 +81,7 @@ const Banner = (props: Props) => {
       classList={{
         block: showBanner(),
         hidden: !showBanner(),
-        "left-0 top-20 z-10 w-full bg-secondary-dark": true,
+        "left-0 z-10 w-full bg-secondary-dark relative": true,
       }}
       data-banner
     >
@@ -94,12 +90,13 @@ const Banner = (props: Props) => {
           {children}
         </h4>
         <div class="flex gap-2">
-          <TimeUnit unit={days()} label="days" />
-          <TimeUnit unit={hours()} label="hours" />
-          <TimeUnit unit={minutes()} label="minutes" />
-          <TimeUnit unit={seconds()} label="seconds" />
+          <TimeUnit unit={timeLeft().days} label="days" />
+          <TimeUnit unit={timeLeft().hours} label="hours" />
+          <TimeUnit unit={timeLeft().minutes} label="minutes" />
+          <TimeUnit unit={timeLeft().seconds} label="seconds" />
         </div>
       </div>
+      {href && <a href={href} class="absolute inset-0"></a>}
     </div>
   );
 };

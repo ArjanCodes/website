@@ -14,6 +14,11 @@ const endDate = new Date(
 ).getTime();
 ---
 
-<CountdownBanner client:load startDate={startDate} endDate={endDate}>
+<CountdownBanner
+  client:load
+  startDate={startDate}
+  endDate={endDate}
+  href="/courses"
+>
   Birthday week sale! 🥳 Use coupon <b>47ISNOTOLD</b> to get 15% off all courses
 </CountdownBanner>
