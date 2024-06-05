@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import CodeDiagnosisForm from "../../components/forms/CodeDiagnosisForm.astro";
 import MainLayout from "../../layouts/MainLayout.astro";
 
@@ -6,24 +7,74 @@ const title = "Diagnosis";
 ---
 
 <MainLayout title={title}>
-  <section class="flex grow flex-col bg-[url('/images/home/code.webp')]">
+  <section
+    class="flex grow flex-col bg-white text-primary-dark dark:bg-primary-dark dark:text-fog"
+  >
     <div
-      id="overlay"
-      class="flex flex-grow flex-col items-center justify-center bg-black/20 backdrop-brightness-50"
+      class="mx-auto flex max-w-[85rem] flex-grow flex-col items-center justify-center"
     >
-      <div
-        class="mx-4 max-w-4xl rounded-md bg-fog/80 p-8 text-center text-primary-dark shadow-md sm:px-10 sm:py-20"
-      >
-        <div class="space-y-2 sm:space-y-4">
-          <h2 class="text-3xl sm:text-4xl">FREE Code Diagnosis Workshop</h2>
-          <p class="mb-5 text-base sm:text-lg">
-            Quickly detect problems in your code and review code more
-            effectively with the 3-Part Code Diagnosis Framework.
-          </p>
-          <CodeDiagnosisForm />
-          <div class="text-sm font-light sm:text-base">
-            When you sign up, you'll get an email from me regularly with
-            additional free content. You can unsubscribe at any time.
+      <div class="space-y-4 px-8 py-8 sm:space-y-8 sm:py-16">
+        <div class="space-y-2 text-center">
+          <h1 class="text-3xl font-semibold sm:text-5xl">
+            Code Diagnosis Workshop
+          </h1>
+          <h3 class="text-lg font-normal sm:text-2xl">
+            Learn how to effectively detect design problems in your code.
+          </h3>
+        </div>
+        <div
+          class="flex w-full flex-col gap-4 rounded-md sm:gap-8 lg:flex-row lg:items-stretch lg:gap-12"
+        >
+          <div class="w-full lg:w-2/5">
+            <Image
+              src="/images/diagnosis.webp"
+              alt="Code Diagnosis Workshop"
+              width={1000}
+              height={1000}
+              quality="max"
+              loading="eager"
+              decoding="sync"
+              class="aspect-video h-[250px] overflow-hidden rounded-md object-cover sm:h-auto lg:aspect-square"
+            />
+          </div>
+          <div class="space-y-4 lg:w-3/5">
+            <div class="space-y-2 text-lg sm:space-y-2">
+              <p>
+                The skill of being able to quickly identify problems in your
+                code is really important. If you don't know what to look for,
+                then problematic code will start to pile up and that will only
+                get worse over time.
+              </p><p>
+                My free Code Diagnosis workshop teaches you the most important
+                things to look for when you want to quickly identify design
+                problems in your code. It's based on my own experience reviewing
+                code trying to do that efficiently while still finding the
+                problems fast.
+              </p>
+              <p>
+                I take you through several examples taken from open source
+                libraries written in Python. You may even use some of these
+                libraries in your own code!
+              </p>
+              <p>
+                The workshop contains a ton of useful advice and practical code
+                examples that you can apply right away to train your diagnosis
+                skills.
+              </p>
+            </div>
+            <div class="space-y-2">
+              <p class="text-lg">
+                Simply enter your email address below, and you'll get access to
+                the workshop right away.
+              </p>
+              <div class="space-y-2">
+                <CodeDiagnosisForm />
+                <p class="text-base font-light">
+                  When you sign up, you'll get an email from me regularly with
+                  additional free content. You can unsubscribe at any time.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
