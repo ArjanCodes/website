@@ -1,0 +1,24 @@
+---
+import CountdownBanner from "./_banner/CountdownBanner.tsx";
+
+const startDate = new Date(
+  new Date("03 June 2024 00:00 UTC").toLocaleString("en", {
+    timeZone: "Europe/Amsterdam",
+  }),
+).getTime();
+
+const endDate = new Date(
+  new Date("10 June 2024 04:00 UTC").toLocaleString("en", {
+    timeZone: "Europe/Amsterdam",
+  }),
+).getTime();
+---
+
+<CountdownBanner
+  client:load
+  startDate={startDate}
+  endDate={endDate}
+  href="/courses"
+>
+  Birthday week sale! 🥳 Use coupon <b>47ISNOTOLD</b> to get 15% off all courses
+</CountdownBanner>
