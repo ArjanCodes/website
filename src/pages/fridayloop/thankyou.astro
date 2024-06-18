@@ -24,16 +24,10 @@ const latestPosts = (await getCollection("blog"))
       class="mx-auto flex max-w-[85rem] flex-grow flex-col items-center py-8 sm:py-16"
     >
       <div class="space-y-10 px-8 py-8">
-        <div class="mx-auto max-w-3xl space-y-4">
+        <div class="mx-auto max-w-3xl space-y-6 sm:space-y-10">
           <h1 class="text-center text-3xl font-semibold sm:text-5xl">
             Thank you for subscribing to the Friday Loop!
           </h1>
-          <h4 class="text-base font-normal sm:text-lg">
-            Did you know I also have a <a
-              class="font-semibold underline underline-offset-4"
-              href="https://discord.arjan.codes/">Discord server</a
-            > with a very active and helpful community?
-          </h4>
           <div class="flex w-full justify-center">
             <Link
               href="/courses/30ddc"
@@ -63,8 +57,8 @@ const latestPosts = (await getCollection("blog"))
                 const href = `/blog/${post.slug}`;
 
                 return (
-                  <li class="group backdrop-blur-lg transition">
-                    <div class="flex flex-col overflow-hidden rounded-xl">
+                  <li class="group h-full backdrop-blur-lg transition">
+                    <div class="flex h-full flex-col overflow-hidden rounded-xl">
                       <a href={href} class="block h-64 rounded-t-xl">
                         <span class="sr-only">{heroImageAlt}</span>
                         <div class="h-64">
@@ -75,7 +69,7 @@ const latestPosts = (await getCollection("blog"))
                           />
                         </div>
                       </a>
-                      <div class="flex flex-col justify-around space-y-4 overflow-hidden bg-white p-6">
+                      <div class="flex grow flex-col justify-around space-y-4 overflow-hidden bg-white p-6">
                         <a href={href} class="block">
                           <h3 class="font-bold text-primary-dark">{title}</h3>
                           <p class="mt-2 text-ellipsis text-base text-gray-600">
@@ -88,16 +82,6 @@ const latestPosts = (await getCollection("blog"))
                         >
                           Continue Reading...
                         </a>
-                        <div class="hidden flex-wrap items-center gap-2 rounded-b-xl bg-white">
-                          {tags.map((tag) => (
-                            <a
-                              href={`/blog/tags/${tag.replace(/ /g, "-").replace(/&/g, "and")}/`}
-                              class="z-20 rounded-full bg-secondary-dark px-3 py-1 text-center text-xs font-medium capitalize hover:brightness-110"
-                            >
-                              {tag}
-                            </a>
-                          ))}
-                        </div>
                       </div>
                       <div class="flex flex-wrap items-center gap-2 overflow-hidden rounded-b-xl bg-white p-6 pt-0">
                         {tags.map((tag) => (
