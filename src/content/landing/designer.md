@@ -34,7 +34,7 @@ prices:
       - "Private student community on Discord"
       - "Lifetime Access"
       - "Certificate of Completion"
-    euroLink: "https://academy.arjancodes.com/offers/goxLcnKF"
+    installmentsLink: https://academy.arjancodes.com/offers/D2gVHHzr
     buyLink: "https://academy.arjancodes.com/offers/HDnqgpLY"
   - name: "complete"
     price: "$299"
@@ -43,7 +43,7 @@ prices:
       - "Everything in BASIC, plus:"
       - "Building an API from scratch (2+ hours of extra material)"
       - "Quick wins to improve your software design (15 videos)"
-    euroLink: "https://academy.arjancodes.com/offers/M23Xyoub"
+    installmentsLink: "https://academy.arjancodes.com/offers/qkHoAg8L"
     buyLink: "https://academy.arjancodes.com/offers/M3MAXGLY"
     mostPopular: true
   - name: "professional"
@@ -52,7 +52,7 @@ prices:
     features:
       - "Everything in COMPLETE, plus:"
       - "A custom video delivered by Arjan with an in-depth review of your code and architectural setup as well as tips and general feedback."
-    euroLink: "https://academy.arjancodes.com/offers/8o6eWsZi"
+    installmentsLink: "https://academy.arjancodes.com/offers/2T9L2TK2"
     buyLink: "https://academy.arjancodes.com/offers/eNxSGwL4"
 
 suggestedCourses:
