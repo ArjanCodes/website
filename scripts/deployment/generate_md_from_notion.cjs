@@ -105,7 +105,6 @@ const generateMarkdownFrontmatter = async (blog) => {
   };
 
   const authorName = writer?.name || "";
-  const authorEmail = writer?.person?.email || "";
 
   const frontMatter = `---\n${yaml.dump({
     title,
@@ -116,7 +115,6 @@ const generateMarkdownFrontmatter = async (blog) => {
     tags,
     videoUrl,
     authorName,
-    authorEmail,
   })}---`;
 
   return {

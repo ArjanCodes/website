@@ -22,6 +22,7 @@ const {
   tags = [],
   videoUrl,
   slug,
+  authorName,
 } = Astro.props;
 ---
 
@@ -32,7 +33,6 @@ const {
 
   <body class="bg-fog text-primary-dark dark:bg-primary-dark dark:text-fog">
     <Header />
-    <BirthdayCountdownBanner />
 
     <div class="mx-auto my-4 max-w-[85rem] px-4 pb-10 sm:px-8">
       <a
@@ -75,6 +75,16 @@ const {
                   <FormattedDate date={pubDate} />
                 </div>
                 <h1>{title}</h1>
+                {
+                  authorName ? (
+                    <p>
+                      By{" "}
+                      <span class="font-semibold text-primary-dark">
+                        {authorName}
+                      </span>
+                    </p>
+                  ) : null
+                }
                 <div class="flex items-center gap-x-3">
                   {
                     tags.map((tag) => (
