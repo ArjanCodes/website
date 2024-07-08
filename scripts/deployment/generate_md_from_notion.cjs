@@ -97,6 +97,16 @@ const generateMarkdownFrontmatter = async (blog) => {
 
   const videoUrl = properties["Video URL"].url || "";
 
+  const writer = properties["Writer"]?.people[0] || {
+    name: "",
+    person: {
+      email: "",
+    },
+  };
+
+  const authorName = writer?.name || "";
+  const authorEmail = writer?.person?.email || "";
+
   const frontMatter = `---\n${yaml.dump({
     title,
     description,
@@ -105,6 +115,8 @@ const generateMarkdownFrontmatter = async (blog) => {
     heroImageAlt: leadingImageAlt,
     tags,
     videoUrl,
+    authorName,
+    authorEmail,
   })}---`;
 
   return {
