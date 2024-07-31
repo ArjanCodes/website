@@ -9,7 +9,8 @@
     "build": "yarn format && astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "scripts": "tsc scripts/deployment/index.ts && node scripts/deployment/index.js"
+    "scripts": "tsc scripts/deployment/index.ts && node scripts/deployment/index.js",
+    "generate-md": "node scripts/deployment/generate_md_from_notion.cjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.7.0",

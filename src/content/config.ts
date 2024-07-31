@@ -13,6 +13,7 @@ const blog = defineCollection({
     heroImageAlt: z.string().optional(),
     tags: z.array(z.string()).optional(),
     videoUrl: z.string().optional(),
+    authorName: z.string().optional(),
   }),
 });
 

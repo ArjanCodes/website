@@ -44,7 +44,7 @@ const Accordion = (props: { items: AccordionItem[] }) => {
     <div class="flex w-full flex-col place-content-center items-center gap-4 sm:gap-7">
       <Index each={items()}>
         {(item, index) => (
-          <section class="w-full rounded-md  bg-white text-primary-dark">
+          <section class="w-full rounded-md bg-white text-primary-dark">
             <button
               class={`m-0 flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg p-4 text-left font-bold text-inherit ${item().isExpanded ? "shadow-none" : "shadow-md"} transition-shadow duration-300 ease-in-out hover:underline hover:underline-offset-2 sm:text-xl`}
               onClick={() => handleAccordion(index)}
