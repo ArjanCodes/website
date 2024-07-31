@@ -10,7 +10,7 @@ on:
       - "yarn.lock"
       - "astro.config.mjs"
       - "tailwind.config.js"
-      - ".github/workflows/deploy-to-cloudflare.yml"
+      - ".github/workflows/dev-deploy.yml"
   repository_dispatch:
     types: [trigger_build]
 
@@ -45,11 +45,8 @@ jobs:
         run: yarn build
 
       - name: Publish to Cloudflare Pages
-        uses: cloudflare/pages-action@v1
+        uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: f08cb859b5b4b75c466c85a49a925fcd
-          projectName: arjancodes
-          directory: dist
-          branch: develop
-          wranglerVersion: "3"
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=arjancodes --branch=develop
