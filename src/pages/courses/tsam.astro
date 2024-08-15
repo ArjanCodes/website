@@ -14,9 +14,9 @@ import MoneyBackGuarantee from "../_components/_landing/architect/MoneyBackGuara
 import FAQ from "../_components/_landing/architect/FAQ.astro";
 import B2BOffer from "../_components/_landing/architect/B2BOffer.astro";
 import SuggestedCourses from "../_components/_landing/architect/SuggestedCourses.astro";
-import { getEntryBySlug } from "astro:content";
+import { getEntry } from "astro:content";
 
-const architect = await getEntryBySlug("landing", "architect");
+const architect = await getEntry("landing", "architect");
 
 const { metadata, pageData, testimonials, prices, suggestedCourses } =
   architect.data;

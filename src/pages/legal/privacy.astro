@@ -2,9 +2,9 @@
 import LegalLayout from "../../layouts/LegalLayout.astro";
 import MainLayout from "../../layouts/MainLayout.astro";
 
-import { getEntryBySlug } from "astro:content";
+import { getEntry } from "astro:content";
 
-const privacyPolicy = await getEntryBySlug("legal", "privacy");
+const privacyPolicy = await getEntry("legal", "privacy");
 
 const { Content } = await privacyPolicy.render();
 ---

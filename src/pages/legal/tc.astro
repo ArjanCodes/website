@@ -2,9 +2,9 @@
 import LegalLayout from "../../layouts/LegalLayout.astro";
 import MainLayout from "../../layouts/MainLayout.astro";
 
-import { getEntryBySlug } from "astro:content";
+import { getEntry } from "astro:content";
 
-const termsAndConditions = await getEntryBySlug("legal", "tc");
+const termsAndConditions = await getEntry("legal", "tc");
 
 const { Content } = await termsAndConditions.render();
 ---
