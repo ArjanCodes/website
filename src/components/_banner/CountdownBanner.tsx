@@ -25,7 +25,7 @@ const calculateTimeLeft = (endDate: number) => {
   };
 };
 
-const Banner = (props: Props) => {
+const CountdownBanner = (props: Props) => {
   const { children, startDate, endDate, href } = props;
   const [showBanner, setShowBanner] = createSignal(false);
 
@@ -101,4 +101,4 @@ const Banner = (props: Props) => {
   );
 };
 
-export default Banner;
+export default CountdownBanner;
