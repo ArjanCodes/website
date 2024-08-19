@@ -131,6 +131,7 @@ prices:
     heading: "Take your software design skills to the next level"
     features:
       - "Everything in BASIC, plus:"
+      - "Mastering the Domain"
       - "Building an API from scratch (2+ hours of extra material)"
       - "Quick wins to improve your software design (15 videos)"
     installmentsLink: "https://academy.arjancodes.com/offers/qkHoAg8L"

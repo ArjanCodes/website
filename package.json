@@ -3,8 +3,8 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
+    "dev": "astro sync && astro dev",
+    "start": "astro sync && astro dev",
     "format": "prettier --write .",
     "build": "yarn format && astro check && astro build",
     "preview": "astro preview",
