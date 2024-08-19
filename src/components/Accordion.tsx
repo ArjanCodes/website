@@ -2,7 +2,7 @@ import { Index, createSignal, type JSX } from "solid-js";
 import { Collapse } from "./Collapse";
 
 type AccordionItem = {
-  title: string;
+  title: string | JSX.Element;
   content?: string | JSX.Element;
 };
 
@@ -46,7 +46,7 @@ const Accordion = (props: { items: AccordionItem[] }) => {
         {(item, index) => (
           <section class="w-full rounded-md bg-white text-primary-dark">
             <button
-              class={`m-0 flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg p-4 text-left font-bold text-inherit ${item().isExpanded ? "shadow-none" : "shadow-md"} transition-shadow duration-300 ease-in-out hover:underline hover:underline-offset-2 sm:text-xl`}
+              class={`m-0 flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg p-4 text-left font-bold text-inherit ${item().isExpanded ? "shadow-none hover:rounded-none" : "shadow-md"} transition-all duration-300 ease-in-out hover:bg-gray-100 sm:text-xl`}
               onClick={() => handleAccordion(index)}
               {...getToggleAriaAttrs(index, item().isExpanded)}
             >
