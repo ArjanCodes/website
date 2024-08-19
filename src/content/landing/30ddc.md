@@ -10,6 +10,8 @@ pageData:
   imageAlt: "The 30-Day Design Challenge"
   primaryLink: "#offers"
 
+curriculum: []
+
 testimonials:
   - name: "Daniel"
     title: "Senior Software Developer"

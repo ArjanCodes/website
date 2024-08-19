@@ -10,6 +10,8 @@ pageData:
   imageAlt: "Next Level Python: Become a Python Expert"
   primaryLink: "https://academy.arjancodes.com/offers/CgAs2NF5"
 
+curriculum: []
+
 testimonials:
   - name: "Franco"
     title: "Senior Software Developer"

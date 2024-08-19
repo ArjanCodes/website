@@ -48,22 +48,20 @@ const landing = defineCollection({
       description: z.string(),
     }),
     curriculum: z.array(
-      z
-        .object({
-          title: z.string(),
-          package: z.array(z.string()).optional(),
-          description: z.string().optional(),
-          isNew: z.boolean().optional(),
-          sections: z
-            .array(
-              z.object({
-                title: z.string(),
-                content: z.string(),
-              }),
-            )
-            .optional(),
-        })
-        .optional(),
+      z.object({
+        title: z.string(),
+        package: z.array(z.string()).optional(),
+        description: z.string().optional(),
+        isNew: z.boolean().optional(),
+        sections: z
+          .array(
+            z.object({
+              title: z.string(),
+              content: z.string(),
+            }),
+          )
+          .optional(),
+      }),
     ),
     testimonials: z.array(
       z.object({

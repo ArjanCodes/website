@@ -11,6 +11,8 @@ pageData:
   primaryLink: "#offers"
   secondaryLink: "/teams"
 
+curriculum: []
+
 testimonials:
   - name: "Anonymous student"
     description: "I liked the examples supplied to the concepts. I also liked how you approach the concepts from a practical but also theoretical perspective and always viewing pros and cons."

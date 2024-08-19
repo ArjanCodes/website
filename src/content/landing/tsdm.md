@@ -26,8 +26,8 @@ testimonials:
 
 curriculum:
   - title: "Mastering The Tools"
-    package: 
-        - basic
+    package:
+      - basic
     sections:
       - title: "Type Hints"
         content: "You'll learn how important data types are for handling data efficiently and understanding your code better. By exploring numerical types, text types, and limited state types, you'll see how they help you avoid performance issues, prevent precision errors, and make your code more readable and less prone to mistakes."
@@ -44,7 +44,7 @@ curriculum:
 
   - title: "The 7 Principles Of Modern Software Design"
     package:
-        - basic
+      - basic
     description: "The second part of the course presents the 7 Principles Of Modern Software Design. It takes many of the existing design principles and adapts them to the needs of the modern software designer. It goes way beyond object-oriented design by teaching you generic principles that apply to any programming language and paradigm, whether that's object-oriented, purely procedural, or functional. In this module, I'll cover:"
     sections:
       - title: "Favorite Composition Over Inheritance"
@@ -64,7 +64,7 @@ curriculum:
 
   - title: "Writing Complex Software"
     package:
-        - basic
+      - basic
     sections:
       - title: "Project Scaffolding"
         content: "Organize your projects effectively by establishing a solid structure that supports growth and collaboration. Think of proper organization as creating a foundation that keeps your code manageable, maintainable, and scalable as your project expands. You'll learn how to set up a well-structured project, choose the right tools, and avoid common pitfalls, ensuring your Python development process stays smooth and controlled."
