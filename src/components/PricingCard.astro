@@ -5,7 +5,10 @@ type Props = {
   name: string;
   price: string;
   heading: string;
-  features: string[];
+  features: {
+    text: string;
+    isNew?: boolean;
+  }[];
   installmentsLink?: string;
   euroLink?: string;
   buyLink: string;
@@ -27,7 +30,7 @@ const {
 
 // Take the first feature if it includes the words "Everything in" and save it to a variable
 const [firstFeature] = features;
-const everythingIn = firstFeature.includes("Everything in");
+const everythingIn = firstFeature.text.includes("Everything in");
 
 if (everythingIn) {
   features.shift();

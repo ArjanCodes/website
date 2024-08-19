@@ -6,7 +6,10 @@ type Props = {
     name: string;
     price: string;
     heading: string;
-    features: string[];
+    features: {
+      text: string;
+      isNew?: boolean;
+    }[];
     euroLink?: string;
     installmentsLink?: string;
     buyLink: string;
