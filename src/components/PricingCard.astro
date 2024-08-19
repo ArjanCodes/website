@@ -37,7 +37,7 @@ if (everythingIn) {
 }
 ---
 
-<div class="h-full w-full rounded-md bg-white p-8 text-primary-light">
+<div class="h-full w-full rounded-md bg-white p-4 text-primary-light sm:p-8">
   <div class="mx-auto flex h-full w-full flex-col">
     <!-- Header -->
     <div class="space-y-2 lg:min-h-36">
@@ -61,7 +61,18 @@ if (everythingIn) {
         {everythingIn ? firstFeature : null}
       </p>
       <ul class="list-checkmark list-inside space-y-2 text-lg">
-        {features.map((feature) => <li class="">{feature}</li>)}
+        {
+          features.map((feature) => (
+            <li class="flex items-center gap-2">
+              {feature.text}{" "}
+              {feature?.isNew ? (
+                <span class="whitespace-nowrap rounded-lg border border-secondary-dark px-1 py-0.5 text-center text-xs font-bold uppercase text-secondary-dark">
+                  New module
+                </span>
+              ) : null}
+            </li>
+          ))
+        }
       </ul>
     </div>
     <!-- Links -->

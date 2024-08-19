@@ -21,14 +21,16 @@ const CurriculumAccordion = (props: Props) => {
   const items = curriculum.map((item, index) => {
     return {
       title: (
-        <div class="flex items-center gap-5">
-          {index + 1}. {item.title}{" "}
-          {item.package?.includes("professional") ||
-          item.package?.includes("complete")
-            ? "[COMPLETE/PROFESSIONAL package only]"
-            : null}
+        <div class="flex flex-wrap items-center gap-5">
+          <span>
+            {index + 1}. {item.title}{" "}
+            {item.package?.includes("professional") ||
+            item.package?.includes("complete")
+              ? "[COMPLETE/PROFESSIONAL package only]"
+              : null}
+          </span>
           {item.isNew && (
-            <span class="rounded-lg bg-secondary-dark px-2 py-1 text-sm font-bold uppercase">
+            <span class="whitespace-nowrap rounded-lg bg-secondary-dark px-2 py-1 text-center text-sm font-bold uppercase">
               Brand new!
             </span>
           )}

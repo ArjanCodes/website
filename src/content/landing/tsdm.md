@@ -276,6 +276,7 @@ prices:
     features:
       - text: "Everything in BASIC, plus:"
       - text: "Mastering the Domain"
+        isNew: true
       - text: "Case study: Hotel booking"
       - text: "Building an API from scratch (2+ hours of extra material)"
       - text: "Quick wins to improve your software design (15 videos)"
