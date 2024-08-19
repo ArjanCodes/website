@@ -4,22 +4,28 @@ import Hero from "../_components/_landing/designer/Hero.astro";
 import Testimonials from "../_components/_landing/designer/Testimonials.astro";
 import SalesCopy1 from "../_components/_landing/designer/SalesCopy1.astro";
 import SalesCopy2 from "../_components/_landing/designer/SalesCopy2.astro";
-import AboutArjan from "../../components/AboutArjan.astro";
+import AboutArjan from "@/components/AboutArjan.astro";
 import Pricing from "../_components/_landing/designer/Pricing.astro";
 import CourseInfo from "../_components/_landing/designer/CourseInfo.astro";
 import Curriculum from "../_components/_landing/designer/Curriculum.astro";
-import Reviews from "../../components/Reviews.astro";
+import Reviews from "@/components/Reviews.astro";
 import MoneyBackGuarantee from "../_components/_landing/designer/MoneyBackGuarantee.astro";
 import FAQ from "../_components/_landing/designer/FAQ.astro";
 import B2BOffer from "../_components/_landing/designer/B2BOffer.astro";
 import SuggestedCourses from "../_components/_landing/designer/SuggestedCourses.astro";
 import SalesCopy3 from "../_components/_landing/designer/SalesCopy3.astro";
-import { getEntry } from "astro:content";
+import { getEntry, type CollectionEntry } from "astro:content";
 
-const designer = await getEntry("landing", "designer");
+const tsdm = (await getEntry("landing", "tsdm")) as CollectionEntry<"landing">;
 
-const { metadata, pageData, testimonials, prices, suggestedCourses } =
-  designer.data;
+const {
+  metadata,
+  pageData,
+  testimonials,
+  prices,
+  suggestedCourses,
+  curriculum,
+} = tsdm.data;
 
 const { title, description, imageUrl, imageAlt, primaryLink, secondaryLink } =
   pageData;
@@ -38,7 +44,7 @@ const { title, description, imageUrl, imageAlt, primaryLink, secondaryLink } =
   <SalesCopy1 />
   <AboutArjan />
   <CourseInfo />
-  <Curriculum />
+  <Curriculum curriculum={curriculum} />
   <SalesCopy2 />
   <Reviews />
   <Pricing prices={prices} />

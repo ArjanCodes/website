@@ -5,7 +5,7 @@ import { getCollection } from "astro:content";
 
 import BlogContainer from "../_components/_blog/BlogContainer.tsx";
 import BlogCategories from "../_components/_blog/BlogCategories.astro";
-import CodeDiagnosisForm from "../../components/forms/CodeDiagnosisForm.astro";
+import CodeDiagnosisForm from "@/components/forms/CodeDiagnosisForm.astro";
 import { isAfter } from "date-fns";
 
 const posts = (await getCollection("blog"))
