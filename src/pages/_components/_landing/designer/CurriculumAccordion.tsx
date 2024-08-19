@@ -5,43 +5,55 @@ const CurriculumAccordion = () => {
     {
       title: "1. Mastering The Tools",
       content: (
-        <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-dark">
+        <ul class="list-inside list-disc space-y-2 px-4 pb-4 text-base text-primary-dark">
           <li>
-            <b>Setting Up Your Development Environment</b>: Learn how to set up
-            your development environment for success (this is more important
-            than you think): which plugins/extensions to use and what settings
-            to change to make your life easier.
+            <b>Type Hints</b>: You'll learn how important data types are for
+            handling data efficiently and understanding your code better. By
+            exploring numerical types, text types, and limited state types,
+            you'll see how they help you avoid performance issues, prevent
+            precision errors, and make your code more readable and less prone to
+            mistakes.
           </li>
           <li>
-            <b>Types And Type Hints</b>: Knowing what types and type hints are
-            and how they work in Python is really important. In this lesson, I
-            dive into the details of type systems, how things work in Python,
-            and show you best practices so you get the most out of using type
-            hints.
+            <b>Data Structures</b>: Explore core data structures like lists,
+            dictionaries, tuples, and sets, discussing their strengths,
+            weaknesses, and best use cases for efficient software design.
+            Additionally, you'll learn about key concepts such as mutability,
+            order, and uniqueness.
           </li>
           <li>
-            <b>Data Structures</b>: A core piece of software design is using
-            data structures correctly. Each data structure has its own pros and
-            cons. Knowing about these is going to help you take better decisions
-            about which data structure to use and when.
+            <b>Classes And Data Classes</b>: Explore Python classes, focusing on
+            both data-focused and behavior-focused types, and their role as
+            blueprints for creating objects. You'll also cover advanced features
+            of data classes, alternative packages like Pydantic and attrs,
+            memory optimization techniques, and the importance of encapsulation
+            using underscores.
           </li>
           <li>
-            <b>Classes And Data Classes</b>: Though this is not a complete
-            introduction to object-oriented programming, I talk about classes
-            and data classes in detail in this lesson and how they fit into
-            software design.
+            <b>The Mighty Function</b>: You'll learn to appreciate the
+            simplicity of functions over classes and explore key functional
+            programming concepts like pure functions, higher-order functions,
+            and partial function application to write more readable and
+            maintainable code.
           </li>
           <li>
-            <b>The Mighty Function</b>: This lesson is a deep dive into
-            functions: what they are, more advanced things you can do with them
-            and when to use functions as opposed to classes in your design.
+            <b>Inheritance And Abstractions</b>: Understand inheritance, a core
+            concept in object-oriented programming where a class inherits
+            properties and methods from another, offering benefits like code
+            reusability and flexibility, but also potential complexity. You'll
+            also learn how abstract base classes (ABCs) enforce method
+            implementation and how protocols allow objects to conform to an
+            interface without explicit inheritance, helping you write more
+            modular and maintainable code.
           </li>
           <li>
-            <b>Inheritance, ABCs And Protocols</b>: In the final lesson of this
-            module, you learn about abstraction, which is a core element of
-            software design. I cover the various ways in which you can achieve
-            abstraction in Python to help you choose the best option for your
-            design.
+            <b>Mixins</b>: Explore mixins, a pattern that uses multiple
+            inheritance to inject behaviors into a class, offering horizontal
+            class extension unlike traditional inheritance. Through practical
+            examples like an employee management system, you'll see how mixins
+            combine functionalities, while also addressing complexities such as
+            order-dependent behavior, conflicts with instance variables, and
+            challenges with typing systems.
           </li>
         </ul>
       ),
@@ -60,72 +72,149 @@ const CurriculumAccordion = () => {
           </p>
           <p>In this module, I'll cover:</p>
 
-          <ul class="list-inside list-disc space-y-1">
+          <ul class="list-inside list-disc space-y-2">
             <li>
-              <b>Favor Composition Over Inheritance</b>: Learn how to approach
-              inheritance in code and use it in a balanced way by looking at
-              several code examples.
+              <b>Favor Composition Over Inheritance</b>: Effectively use
+              inheritance and composition to create subclasses that extend
+              existing classes by adding or overriding methods and properties.
+              You'll also learn to avoid common misuse of inheritance, which can
+              lead to tightly coupled, complex code.
             </li>
             <li>
-              <b>High Cohesion</b>: Various techniques for making sure that the
-              code you write has clear responsibilities.
+              <b>High Cohesion</b>: Improve your code by focusing on cohesion,
+              ensuring each part has a single responsibility for easier
+              management and clarity. You'll learn about cohesion issues in
+              functions and modules, and learn the importance of regular
+              refactoring to maintain high cohesion, resulting in cleaner, more
+              modular, and easier-to-update code.
             </li>
             <li>
-              <b>Low Coupling</b>: Learn how to reduce coupling between
-              different areas of your application so that your code is easier to
-              maintain in the future.
+              <b>Low Coupling</b>: Understand coupling—the dependency between
+              different parts of code—and how low coupling leads to more
+              independent, reusable, and modifiable modules. You'll explore
+              various types of coupling and learn the principle of least
+              knowledge (the law of Demeter) to strategically manage
+              dependencies and design better software.
             </li>
             <li>
-              <b>Start With The Data</b>: What role does data play in the design
-              process? When should we think about data and data structures in
-              software design? And what is a practical process for modeling the
-              data structures in your software?
+              <b>Start With The Data</b>: Improve your code by using inheritance
+              and composition effectively, allowing subclasses to extend
+              existing classes. You'll learn to avoid the misuse of inheritance,
+              which can lead to tightly coupled, complex code, and understand
+              how improper use often increases complexity.
             </li>
             <li>
-              <b>Depend On Abstractions</b>: Abstractions such as ABCs and
-              Protocols help reduce dependencies. In this lesson, I show you how
-              to use these abstractions effectively.
+              <b>Depend On Abstractions</b>: Learn key design principles for
+              complex software across programming paradigms, focusing on
+              abstraction to reduce coupling. Furthermore, you'll explore how to
+              decouple code with protocols and abstract base classes, creating
+              flexible and maintainable software by prioritizing core principles
+              over specific design patterns.
             </li>
             <li>
-              <b>Separate Creation From Use</b>: You learn different ways of
-              creating objects in a software system, and how to have better
-              control as a software developer over how and when objects are
-              being created.
+              <b>Separate Creation From Use</b>: Improve your code's cohesion by
+              separating object creation from usage, as combining them can lead
+              to tightly coupled and harder-to-manage code. You'll explore
+              techniques like the factory design pattern, creator functions, and
+              dependency injection to help decouple object creation from usage,
+              making your code easier to extend and maintain. Additionally,
+              you'll learn about the open-closed principle, understanding that
+              while this approach simplifies extending functionality, it can
+              sometimes make core modifications more challenging.
             </li>
             <li>
-              <b>Keep Things Simple</b>: As a software developer, how do you
-              keep things simple? I talk about different ways to make sure your
-              code stays simple, even if the application itself is complex.
+              <b>Keep Things Simple</b>: Focus on writing simpler, more
+              effective code by embracing simplicity without losing
+              functionality. Think of simplicity as crafting code that's easy
+              for you and others to understand, change, and test. You'll learn
+              key principles like DRY (Don't Repeat Yourself), KISS (Keep It
+              Simple, Stupid), and YAGNI (You Ain't Gonna Need It) to help you
+              achieve simplicity.
             </li>
           </ul>
         </div>
       ),
     },
     {
-      title: "3. Being A Responsible Developer",
+      title: "3. Writing Complex Software",
       content: (
         <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-dark">
           <li>
-            <b>Mixins</b>: You learn what Mixins are, why you need to be very
-            careful with them, and what the much better alternatives are.
+            <b>Project Scaffolding</b>: Organize your projects effectively by
+            establishing a solid structure that supports growth and
+            collaboration. Think of proper organization as creating a foundation
+            that keeps your code manageable, maintainable, and scalable as your
+            project expands. You'll learn how to set up a well-structured
+            project, choose the right tools, and avoid common pitfalls, ensuring
+            your Python development process stays smooth and controlled.
           </li>
           <li>
-            <b>Dealing With Errors</b>: Any application has to properly deal
-            with errors. Here you learn how error handling works in Python, what
-            the different possibilities are as well as some of the more advanced
-            error handling mechanisms such as context managers.
+            <b>Organizing your code</b>: Proper organization here is key to
+            keeping your codebase clear, maintainable, and scalable as your
+            project evolves. In this lesson, you'll learn essential definitions,
+            best practices, and how to avoid common mistakes, ensuring your code
+            remains well-structured from the beginning.
           </li>
           <li>
-            <b>Setting Up A Complex Software Project</b>: Learn about files,
-            folders, modules, packages, absolute and relative imports. Learn how
-            to structure your code properly, and what should generally be in a
-            code repository.
+            <b>Error handling</b>: Managing errors and exceptions is vital in
+            building robust software applications, with a key distinction
+            between errors, which are critical issues, and exceptions, which can
+            often be handled. You'll learn how to effectively use try-except
+            blocks, custom error classes, and context managers in Python to
+            enhance your code's reliability. You'll also see best practices for
+            when, what, and how to raise and manage errors, helping you design
+            more resilient software.
           </li>
         </ul>
       ),
     },
     {
-      title: "4. Developing An API [COMPLETE/PROFESSIONAL package only]",
+      title: "4. Mastering The Domain [COMPLETE/PROFESSIONAL package only]",
+      content: (
+        <div class="space-y-2 px-4 pb-4 text-base text-primary-dark">
+          <p>
+            This module elevates your understanding and the importance of domain
+            focused design in software development. You'll learn how to approach
+            your projects with a deep understanding of the domain, ensuring that
+            the solutions you create are not only functional but also aligned
+            with the needs of your users or clients.
+          </p>
+          <p>
+            I'll walk you through the entire process, covering every critical
+            aspect:
+          </p>
+
+          <ul class="list-inside list-disc space-y-2">
+            <li>
+              <b>What is a Domain?</b>: Understand what a domain is, why it's
+              crucial in software development, and how it encompasses business
+              logic, data, operations, rules, and terminology specific to a
+              field of interest.
+            </li>
+            <li>
+              <b>The Pros of Focusing on the Domain</b>: Learn how focusing on
+              the domain ensures that your software aligns with client or user
+              needs, leading to more relevant and effective solutions.
+            </li>
+            <li>
+              <b>The Cons of Not Focusing on the Domain</b>: Discover the
+              pitfalls of neglecting the domain, such as increased system
+              complexity, reduced adaptability, and lower overall software
+              quality.
+            </li>
+            <li>
+              <b>Domain Modeling is a Continuous Process</b>: Understand that
+              domain modeling isn't a one-time task but an ongoing process that
+              evolves with your project, continuously improving the software's
+              alignment with business goals and enhancing communication between
+              stakeholders and developers.
+            </li>
+          </ul>
+        </div>
+      ),
+    },
+    {
+      title: "5. Developing An API [COMPLETE/PROFESSIONAL package only]",
       content: (
         <div class="space-y-2 px-4 pb-4 text-base text-primary-dark">
           <p>
@@ -137,7 +226,7 @@ const CurriculumAccordion = () => {
             I'll go through the entire process with you covering every aspect:
           </p>
 
-          <ul class="list-inside list-disc space-y-1">
+          <ul class="list-inside list-disc space-y-2">
             <li>
               <b>Modelling The Domain</b>: Why understanding the domain before
               you start developing is important, and how you can quickly create
@@ -164,23 +253,24 @@ const CurriculumAccordion = () => {
               help make testing your code a lot easier.
             </li>
             <li>
-              <b>Using AI Sparring (NEWLY ADDED!)</b>: Learn how to effectively
-              use AI tools such as ChatGPT by asking 4 types of questions that
-              help you design great software.
+              <b>Using AI Sparring</b>: Learn how to effectively use AI tools
+              such as ChatGPT by asking 4 types of questions that help you
+              design great software.
             </li>
           </ul>
         </div>
       ),
     },
     {
-      title: "5. Design Wins [COMPLETE/PROFESSIONAL package only]",
+      title: "6. Design Wins [COMPLETE/PROFESSIONAL package only]",
       content: (
         <ul class="list-inside list-none space-y-2 px-4 pb-4 text-base text-primary-dark">
           <li>
-            This is a fun series of 15 videos. Each question highlights one
-            simple thing you can do to improve your software's design that takes
-            only a few minutes: from avoiding type abuse and writing symmetrical
-            code to avoiding redundancy and using protocol segregation.
+            Adopt coding practices that prioritize clarity, simplicity, and
+            maintainability. Focus on creating well-structured, efficient code
+            by following design wins to improve your design without focusing on
+            certain patterns and principles. These wins only takes a few minutes
+            and will improve your software design.
           </li>
         </ul>
       ),
