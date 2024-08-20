@@ -1,25 +1,25 @@
 ---
-import MainLayout from "../../layouts/MainLayout.astro";
-import Hero from "../_components/_landing/architect/Hero.astro";
-import Testimonials from "../_components/_landing/architect/Testimonials.astro";
-import SalesCopy1 from "../_components/_landing/architect/SalesCopy1.astro";
-import SalesCopy2 from "../_components/_landing/architect/SalesCopy2.astro";
-import SalesCopy3 from "../_components/_landing/architect/SalesCopy3.astro";
-import AboutArjan from "../../components/AboutArjan.astro";
-import Pricing from "../_components/_landing/architect/Pricing.astro";
-import CourseInfo from "../_components/_landing/architect/CourseInfo.astro";
-import Curriculum from "../_components/_landing/architect/Curriculum.astro";
-import Reviews from "../../components/Reviews.astro";
-import MoneyBackGuarantee from "../_components/_landing/architect/MoneyBackGuarantee.astro";
-import FAQ from "../_components/_landing/architect/FAQ.astro";
-import B2BOffer from "../_components/_landing/architect/B2BOffer.astro";
-import SuggestedCourses from "../_components/_landing/architect/SuggestedCourses.astro";
-import { getEntryBySlug } from "astro:content";
+import MainLayout from "@/layouts/MainLayout.astro";
+import Hero from "../_components/_landing/tsam/Hero.astro";
+import Testimonials from "../_components/_landing/tsam/Testimonials.astro";
+import SalesCopy1 from "../_components/_landing/tsam/SalesCopy1.astro";
+import SalesCopy2 from "../_components/_landing/tsam/SalesCopy2.astro";
+import SalesCopy3 from "../_components/_landing/tsam/SalesCopy3.astro";
+import AboutArjan from "@/components/AboutArjan.astro";
+import Pricing from "../_components/_landing/tsam/Pricing.astro";
+import CourseInfo from "../_components/_landing/tsam/CourseInfo.astro";
+import Curriculum from "../_components/_landing/tsam/Curriculum.astro";
+import Reviews from "@/components/Reviews.astro";
+import MoneyBackGuarantee from "../_components/_landing/tsam/MoneyBackGuarantee.astro";
+import FAQ from "../_components/_landing/tsam/FAQ.astro";
+import B2BOffer from "../_components/_landing/tsam/B2BOffer.astro";
+import SuggestedCourses from "../_components/_landing/tsam/SuggestedCourses.astro";
+import { getEntry } from "astro:content";
 
-const architect = await getEntryBySlug("landing", "architect");
+const tsam = await getEntry("landing", "tsam");
 
 const { metadata, pageData, testimonials, prices, suggestedCourses } =
-  architect.data;
+  tsam.data;
 
 const { title, description, imageUrl, imageAlt, primaryLink, secondaryLink } =
   pageData;

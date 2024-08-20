@@ -1,4 +1,4 @@
-import Accordion from "../../../../components/Accordion";
+import Accordion from "@/components/Accordion";
 
 const FAQAccordion = () => {
   const items = [

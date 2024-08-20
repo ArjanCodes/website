@@ -5,7 +5,10 @@ type Props = {
   name: string;
   price: string;
   heading: string;
-  features: string[];
+  features: {
+    text: string;
+    isNew?: boolean;
+  }[];
   installmentsLink?: string;
   euroLink?: string;
   buyLink: string;
@@ -27,14 +30,14 @@ const {
 
 // Take the first feature if it includes the words "Everything in" and save it to a variable
 const [firstFeature] = features;
-const everythingIn = firstFeature.includes("Everything in");
+const everythingIn = firstFeature.text.includes("Everything in");
 
 if (everythingIn) {
   features.shift();
 }
 ---
 
-<div class="h-full w-full rounded-md bg-white p-8 text-primary-light">
+<div class="h-full w-full rounded-md bg-white p-4 text-primary-light sm:p-8">
   <div class="mx-auto flex h-full w-full flex-col">
     <!-- Header -->
     <div class="space-y-2 lg:min-h-36">
@@ -55,10 +58,21 @@ if (everythingIn) {
       class="mb-8 mt-4 flex w-full flex-col space-y-2 self-center font-semibold"
     >
       <p class="text-left text-lg italic">
-        {everythingIn ? firstFeature : null}
+        {everythingIn ? firstFeature.text : null}
       </p>
       <ul class="list-checkmark list-inside space-y-2 text-lg">
-        {features.map((feature) => <li class="">{feature}</li>)}
+        {
+          features.map((feature) => (
+            <li class="flex items-center gap-2">
+              {feature.text}{" "}
+              {feature?.isNew ? (
+                <span class="whitespace-nowrap rounded-lg border border-secondary-dark px-1 py-0.5 text-center text-xs font-bold uppercase text-secondary-dark">
+                  New module
+                </span>
+              ) : null}
+            </li>
+          ))
+        }
       </ul>
     </div>
     <!-- Links -->

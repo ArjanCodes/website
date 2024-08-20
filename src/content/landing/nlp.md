@@ -10,6 +10,8 @@ pageData:
   imageAlt: "Next Level Python: Become a Python Expert"
   primaryLink: "https://academy.arjancodes.com/offers/CgAs2NF5"
 
+curriculum: []
+
 testimonials:
   - name: "Franco"
     title: "Senior Software Developer"
@@ -26,13 +28,13 @@ prices:
     price: "$49"
     heading: "Gain a deeper understanding of Python"
     features:
-      - "Everything included in this course:"
-      - "1.5 hours of video training material"
-      - "Quizzes and exercises"
-      - "Practical code examples"
-      - "Exercises"
-      - "Certificate of Completion"
-      - "Lifetime access (including any future updates) "
+      - text: "Everything included in this course:"
+      - text: "1.5 hours of video training material"
+      - text: "Quizzes and exercises"
+      - text: "Practical code examples"
+      - text: "Exercises"
+      - text: "Certificate of Completion"
+      - text: "Lifetime access (including any future updates)"
     euroLink: "https://academy.arjancodes.com/offers/2mF3UaP7"
     buyLink: "https://academy.arjancodes.com/offers/CgAs2NF5"
     mostPopular: true

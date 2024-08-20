@@ -1,12 +1,15 @@
 ---
-import PricingCard from "../../../../components/PricingCard.astro";
+import PricingCard from "@/components/PricingCard.astro";
 
 type Props = {
   prices: {
     name: string;
     price: string;
     heading: string;
-    features: string[];
+    features: {
+      text: string;
+      isNew?: boolean;
+    }[];
     euroLink?: string;
     installmentsLink?: string;
     buyLink: string;
