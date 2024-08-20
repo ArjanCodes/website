@@ -12,6 +12,7 @@ type Props = {
   startDate: number;
   endDate: number;
   href?: string;
+  showConfetti?: boolean;
 };
 
 const calculateTimeLeft = (endDate: number) => {
@@ -26,7 +27,7 @@ const calculateTimeLeft = (endDate: number) => {
 };
 
 const CountdownBanner = (props: Props) => {
-  const { children, startDate, endDate, href } = props;
+  const { children, startDate, endDate, href, showConfetti } = props;
   const [showBanner, setShowBanner] = createSignal(false);
 
   const [timeLeft, setTimeLeft] = createSignal(calculateTimeLeft(endDate));
@@ -49,11 +50,13 @@ const CountdownBanner = (props: Props) => {
       currentDate < endDate
     ) {
       setShowBanner(true);
-      confetti({
-        particleCount: 200,
-        spread: 100,
-        origin: { y: 0.2 },
-      });
+      if (showConfetti) {
+        confetti({
+          particleCount: 200,
+          spread: 100,
+          origin: { y: 0.2 },
+        });
+      }
     }
   }, [startDate, endDate]);
 

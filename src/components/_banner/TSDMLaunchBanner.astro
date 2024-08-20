@@ -2,19 +2,24 @@
 import CountdownBanner from "./CountdownBanner";
 
 // Launch on 3PM(NL time) Wed, Sept, 4th until Sept, 11th included, until midnight in US.
+const start = new Date("2024-09-04T15:00:00").toLocaleString("en", {
+  timeZone: "Europe/Amsterdam",
+});
 
-const startDate = new Date(
-  new Date("2024-09-04T15:00:00").toLocaleString("en", {
-    timeZone: "Europe/Amsterdam",
-  }),
-).getTime();
-const endDate = new Date(
-  new Date("2024-09-11T23:59:59").toLocaleString("en", {
-    timeZone: "America/New_York",
-  }),
-).getTime();
+const end = new Date("2024-09-11T23:59:59").toLocaleString("en", {
+  timeZone: "America/New_York",
+});
 ---
 
-<CountdownBanner client:load startDate={startDate} endDate={endDate}>
-  The Software Designer Mindset Relaunch is live! 🚀
+<CountdownBanner
+  client:load
+  startDate={new Date(start).getTime()}
+  endDate={new Date(end).getTime()}
+>
+  Course price will increase soon. Get access at the current price until {
+    new Date(end).toLocaleString("en", {
+      month: "long",
+      day: "numeric",
+    })
+  }!
 </CountdownBanner>
