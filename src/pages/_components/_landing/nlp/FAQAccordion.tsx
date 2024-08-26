@@ -5,7 +5,7 @@ const FAQAccordion = () => {
     {
       title: "Do I need to know how to code before I start?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             The course assumes basic knowledge about programming in Python. If
             you have no experience whatsoever with programming, this course is
@@ -19,7 +19,7 @@ const FAQAccordion = () => {
     {
       title: "Do the videos have subtitles?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             Yes, all videos in the course have English subtitles. We are
             currently looking into adding subtitles in other languages as well,
@@ -31,7 +31,7 @@ const FAQAccordion = () => {
     {
       title: "Is this the same course that's available on Skillshare?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             Yes, this course is also available on Skillshare. However, the
             version of the course hosted on my website contains additional
@@ -46,7 +46,7 @@ const FAQAccordion = () => {
     {
       title: "I don't have a credit card. Is there another way for me to pay?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             If you don't have access to a credit card, send an email to{" "}
             <span class="text-secondary-dark">
@@ -60,7 +60,7 @@ const FAQAccordion = () => {
     {
       title: "What if I still have questions?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             I'm excited for you to take the next step in your career and I'd be
             honoured to be part of your journey. If you need help along the way,
@@ -77,7 +77,7 @@ const FAQAccordion = () => {
     {
       title: "How long does it take to complete this course?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             It is difficult to give an accurate estimate of the time needed for
             a learner to complete this course. This really depends on the
