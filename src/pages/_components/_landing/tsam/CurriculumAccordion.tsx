@@ -36,7 +36,7 @@ const CurriculumAccordion = (props: Props) => {
         </div>
       ),
       content: (
-        <div class="space-y-4 px-4 pb-4 text-base text-primary-dark">
+        <div class="space-y-4 px-4 py-4 text-base text-primary-dark">
           {item.description && <p>{item.description}</p>}
           {item.sections && (
             <ul class="list-inside space-y-2">
