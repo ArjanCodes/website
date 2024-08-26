@@ -261,7 +261,8 @@ curriculum:
 prices:
   - name: basic
     price: $229
-    heading: Everything you need to become a software design expert
+    # heading: Everything you need to become a software design expert
+    heading: $279 starting Sep 12th.
     features:
       - text: "Full access to the main course content (7+ hours of material)"
       - text: "Exercises and quizzes"
@@ -272,7 +273,8 @@ prices:
     buyLink: "https://academy.arjancodes.com/offers/HDnqgpLY"
   - name: complete
     price: $299
-    heading: Take your software design skills to the next level
+    # heading: Take your software design skills to the next level
+    heading: $349 starting Sep 12th.
     features:
       - text: "Everything in BASIC, plus:"
       - text: "Mastering the Domain"
@@ -284,7 +286,8 @@ prices:
     mostPopular: true
   - name: professional
     price: $699
-    heading: "A premium, personalized course experience"
+    # heading: "A premium, personalized course experience"
+    heading: $899 starting Sep 12th.
     features:
       - text: "Everything in COMPLETE, plus:"
       - text: "A custom video delivered by Arjan with an in-depth review of your code
