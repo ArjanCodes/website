@@ -3,13 +3,9 @@ import CountdownBanner from "./CountdownBanner";
 import LinkOrText from "../LinkOrText.astro";
 
 // Launch on 3PM(NL time) Wed, Sept, 4th until Sept, 11th included, until midnight in US.
-const start = new Date("2024-08-04T15:00:00+02:00").toLocaleString("en", {
-  timeZone: "Europe/Amsterdam",
-});
+const start = new Date("2024-08-04T15:00:00+02:00");
 
-const end = new Date("2024-09-11T23:59:59-04:00").toLocaleString("en", {
-  timeZone: "America/New_York",
-});
+const end = new Date("2024-09-11T23:59:59-04:00");
 
 const condition = Astro.url.pathname === "/courses/tsdm";
 ---
@@ -34,6 +30,7 @@ const condition = Astro.url.pathname === "/courses/tsdm";
       new Date(end).toLocaleString("en", {
         month: "long",
         day: "numeric",
+        timeZone: "America/New_York",
       })
     }{" "}
     midnight!
