@@ -43,49 +43,26 @@ curriculum:
     package:
       - basic
     sections:
+      - title: Data types
+        content: You'll learn how important data types are for handling data efficiently and understanding your code better. By exploring numerical types, text types, and limited state types, you'll see how they help you avoid performance issues, prevent precision errors, and make your code more readable and less prone to mistakes.
       - title: Type Hints
         content: >-
-          You'll learn how important data types are for handling data
-          efficiently and understanding your code better. By exploring numerical
-          types, text types, and limited state types, you'll see how they help
-          you avoid performance issues, prevent precision errors, and make your
-          code more readable and less prone to mistakes.
+          You'll explore types and type systems in programming, with a focus on dynamic typing versus static typing in languages like Java and C#. You'll see how types can improve code readability and prevent errors, while also diving into different typing paradigms. Plus, you'll learn how type annotations can enhance code quality and boost your productivity as a developer.
       - title: Data Structures
         content: >-
-          Explore core data structures like lists, dictionaries, tuples, and
-          sets, discussing their strengths, weaknesses, and best use cases for
-          efficient software design. Additionally, you'll learn about key
-          concepts such as mutability, order, and uniqueness.
+          Explore core data structures like lists, dictionaries, tuples, and sets, discussing their strengths, weaknesses, and best use cases for efficient software design. Additionally, you'll learn about key concepts such as mutability, order, and uniqueness.
       - title: Classes And Data Classes
         content: >-
-          Explore Python classes, focusing on both data-focused and
-          behavior-focused types, and their role as blueprints for creating
-          objects. You'll also cover advanced features of data classes,
-          alternative packages like Pydantic and attrs, memory optimization
-          techniques, and the importance of encapsulation using underscores.
+          Explore Python classes, focusing on both data-focused and behavior-focused types, and their role as blueprints for creating objects. You'll also cover advanced features of data classes, alternative packages like Pydantic and attrs, memory optimization techniques, and the importance of encapsulation using underscores.
       - title: The Mighty Function
         content: >-
-          You'll learn to appreciate the simplicity of functions over classes
-          and explore key functional programming concepts like pure functions,
-          higher-order functions, and partial function application to write more
-          readable and maintainable code.
+          You'll learn to appreciate the simplicity of functions over classes and explore key functional programming concepts like pure functions, higher-order functions, and partial function application to write more readable and maintainable code.
       - title: Inheritance And Abstractions
         content: >-
-          Understand inheritance, a core concept in object-oriented programming
-          where a class inherits properties and methods from another, offering
-          benefits like code reusability and flexibility, but also potential
-          complexity. You'll also learn how abstract base classes (ABCs) enforce
-          method implementation and how protocols allow objects to conform to an
-          interface without explicit inheritance, helping you write more modular
-          and maintainable code.
+          Understand inheritance, a core concept in object-oriented programming where a class inherits properties and methods from another, offering benefits like code reusability and flexibility, but also potential complexity. You'll also learn how abstract base classes (ABCs) enforce method implementation and how protocols allow objects to conform to an interface without explicit inheritance, helping you write more modular and maintainable code.
       - title: Mixins
         content: >-
-          Explore mixins, a pattern that uses multiple inheritance to inject
-          behaviors into a class, offering horizontal class extension unlike
-          traditional inheritance. Through practical examples like an employee
-          management system, you'll see how mixins combine functionalities,
-          while also addressing complexities such as order-dependent behavior,
-          conflicts with instance variables, and challenges with typing systems.
+          Explore mixins, a pattern that uses multiple inheritance to inject behaviors into a class, offering horizontal class extension unlike traditional inheritance. Through practical examples like an employee management system, you'll see how mixins combine functionalities, while also addressing complexities such as order-dependent behavior, conflicts with instance variables, and challenges with typing systems.
   - title: The 7 Principles Of Modern Software Design
     package:
       - basic
@@ -99,56 +76,26 @@ curriculum:
     sections:
       - title: Favorite Composition Over Inheritance
         content: >-
-          Effectively use inheritance and composition to create subclasses that
-          extend existing classes by adding or overriding methods and
-          properties. You'll also learn to avoid common misuse of inheritance,
-          which can lead to tightly coupled, complex code.
+          Effectively use inheritance and composition to create subclasses that extend existing classes by adding or overriding methods and properties. You'll also learn to avoid common misuse of inheritance, which can lead to tightly coupled, complex code.
       - title: High Cohesion
         content: >-
-          Improve your code by focusing on cohesion, ensuring each part has a
-          single responsibility for easier management and clarity. You'll learn
-          about cohesion issues in functions and modules, and learn the
-          importance of regular refactoring to maintain high cohesion, resulting
-          in cleaner, more modular, and easier-to-update code.
+          Improve your code by focusing on cohesion, ensuring each part has a single responsibility for easier management and clarity. You'll learn about cohesion issues in functions and modules, and learn the importance of regular refactoring to maintain high cohesion, resulting in cleaner, more modular, and easier-to-update code.
       - title: Low Coupling
         content: >-
-          Understand coupling—the dependency between different parts of code—and
-          how low coupling leads to more independent, reusable, and modifiable
-          modules. You'll explore various types of coupling and learn the
-          principle of least knowledge (the law of Demeter) to strategically
-          manage dependencies and design better software.
+          Understand coupling—the dependency between different parts of code—and how low coupling leads to more independent, reusable, and modifiable modules. You'll explore various types of coupling and learn the principle of least knowledge (the law of Demeter) to strategically manage dependencies and design better software.
+
       - title: Start With The Data
         content: >-
-          Improve your code by using inheritance and composition effectively,
-          allowing subclasses to extend existing classes. You'll learn to avoid
-          the misuse of inheritance, which can lead to tightly coupled, complex
-          code, and understand how improper use often increases complexity.
+          Improve your code by using inheritance and composition effectively, allowing subclasses to extend existing classes. You'll learn to avoid the misuse of inheritance, which can lead to tightly coupled, complex code, and understand how improper use often increases complexity.
       - title: Depend On Abstractions
         content: >-
-          Learn key design principles for complex software across programming
-          paradigms, focusing on abstraction to reduce coupling. Furthermore,
-          you'll explore how to decouple code with protocols and abstract base
-          classes, creating flexible and maintainable software by prioritizing
-          core principles over specific design patterns.
+          Learn key design principles for complex software across programming paradigms, focusing on abstraction to reduce coupling. Furthermore, you'll explore how to decouple code with protocols and abstract base classes, creating flexible and maintainable software by prioritizing core principles over specific design patterns.
       - title: Separate Creation From Use
         content: >-
-          Improve your code's cohesion by separating object creation from usage,
-          as combining them can lead to tightly coupled and harder-to-manage
-          code. You'll explore techniques like the factory design pattern,
-          creator functions, and dependency injection to help decouple object
-          creation from usage, making your code easier to extend and maintain.
-          Additionally, you'll learn about the open-closed principle,
-          understanding that while this approach simplifies extending
-          functionality, it can sometimes make core modifications more
-          challenging.
+          Improve your code's cohesion by separating object creation from usage, as combining them can lead to tightly coupled and harder-to-manage code. You'll explore techniques like the factory design pattern, creator functions, and dependency injection to help decouple object creation from usage, making your code easier to extend and maintain. Additionally, you'll learn about the open-closed principle, understanding that while this approach simplifies extending functionality, it can sometimes make core modifications more challenging.
       - title: Keep Things Simple
         content: >-
-          Focus on writing simpler, more effective code by embracing simplicity
-          without losing functionality. Think of simplicity as crafting code
-          that's easy for you and others to understand, change, and test. You'll
-          learn key principles like DRY (Don't Repeat Yourself), KISS (Keep It
-          Simple, Stupid), and YAGNI (You Ain't Gonna Need It) to help you
-          achieve simplicity.
+          Focus on writing simpler, more effective code by embracing simplicity without losing functionality. Think of simplicity as crafting code that's easy for you and others to understand, change, and test. You'll learn key principles like DRY (Don't Repeat Yourself), KISS (Keep It Simple, Stupid), and YAGNI (You Ain't Gonna Need It) to help you achieve simplicity.
   - title: Writing Complex Software
     package:
       - basic
@@ -190,27 +137,21 @@ curriculum:
       that the solutions you create are not only functional but also aligned
       with the needs of your users or clients.
     sections:
-      - title: What is a Domain?
+      - title: Introduction To Domain Modeling
         content: >-
-          Understand what a domain is, why it's crucial in software development,
-          and how it encompasses business logic, data, operations, rules, and
-          terminology specific to a field of interest.
-      - title: The Pros of Focusing on the Domain
+          An overview of what parts to expect from this module.
+      - title: Domain Building Blocks
         content: >-
-          Learn how focusing on the domain ensures that your software aligns
-          with client or user needs, leading to more relevant and effective
-          solutions.
-      - title: The Cons of Not Focusing on the Domain
+          In this lesson, you'll gain a solid understanding of the foundational building blocks of domain-centric design, an essential skill for any software developer. You’ll learn how to identify and work with entities, value objects, and aggregates—core concepts that help you structure and organize complex domain models.
+      - title: Domain Modeling
         content: >-
-          Discover the pitfalls of neglecting the domain, such as increased
-          system complexity, reduced adaptability, and lower overall software
-          quality.
-      - title: Domain Modeling is a Continuous Process
+          You'll learn how to effectively translate a domain into code by identifying core and supporting domains, determining key objects, entities, and aggregates, and understanding their relationships. You'll discover that domain modeling isn't about perfectly mirroring reality but simplifying and approximating it to create a manageable system.
+      - title: Implementing Effective Domain Models
         content: >-
-          Understand that domain modeling isn't a one-time task but an ongoing
-          process that evolves with your project, continuously improving the
-          software's alignment with business goals and enhancing communication
-          between stakeholders and developers.
+          In this lesson, you'll learn how to implement a domain model in code, recognizing that a direct one-to-one mapping between models and code structures isn't always possible. You'll explore how architectural patterns and design principles support domain-driven design in both object-oriented and functional programming. You'll understand the importance of iterating on your models and code as you gain new insights, allowing for flexibility and continuous refinement to better meet user needs.
+      - title: "(BONUS) Collaboration And Communication Strategies"
+        content: >-
+          In this bonus lesson, you'll learn the importance of proactive communication in software development and how to effectively engage with users, customers, and stakeholders. Additionally, you'll understand the benefits of fostering a learning culture.
   - title: Developing An API
     package:
       - complete
@@ -260,6 +201,7 @@ curriculum:
       improve your software design.
 prices:
   - name: basic
+    # Update pricing here
     price: $229
     # heading: Everything you need to become a software design expert
     heading: $279 from Sep 12
@@ -272,6 +214,7 @@ prices:
     installmentsLink: "https://academy.arjancodes.com/offers/D2gVHHzr"
     buyLink: "https://academy.arjancodes.com/offers/HDnqgpLY"
   - name: complete
+    # Update pricing here
     price: $299
     # heading: Take your software design skills to the next level
     heading: $349 from Sep 12
@@ -285,6 +228,7 @@ prices:
     buyLink: "https://academy.arjancodes.com/offers/M3MAXGLY"
     mostPopular: true
   - name: professional
+    # Update pricing here
     price: $699
     # heading: "A premium, personalized course experience"
     heading: $899 from Sep 12
