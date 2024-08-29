@@ -2,7 +2,7 @@
 import { getEntry } from "astro:content";
 import CurriculumAccordion from "./CurriculumAccordion";
 
-const collection = await getEntry("landing", "tsdm");
+const collection = await getEntry("course-landing", "tsdm");
 
 const curriculum = collection.data.curriculum || [];
 ---

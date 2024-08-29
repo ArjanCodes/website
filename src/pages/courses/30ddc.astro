@@ -13,7 +13,7 @@ import AboutArjan from "@/components/AboutArjan.astro";
 
 import { getEntry } from "astro:content";
 
-const designChallenge = await getEntry("landing", "30ddc");
+const designChallenge = await getEntry("course-landing", "30ddc");
 
 const { metadata, pageData, testimonials, prices, suggestedCourses } =
   designChallenge.data;

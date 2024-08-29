@@ -16,7 +16,7 @@ import B2BOffer from "../_components/_landing/tsam/B2BOffer.astro";
 import SuggestedCourses from "../_components/_landing/tsam/SuggestedCourses.astro";
 import { getEntry } from "astro:content";
 
-const tsam = await getEntry("landing", "tsam");
+const tsam = await getEntry("course-landing", "tsam");
 
 const { metadata, pageData, testimonials, prices, suggestedCourses } =
   tsam.data;

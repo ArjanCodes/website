@@ -2,7 +2,7 @@
 import CourseCard from "./CourseCard.astro";
 import { getCollection } from "astro:content";
 
-const courses = await getCollection("courses");
+const courses = await getCollection("course-cards");
 
 const otherCourses = courses.filter((course) => course.data.series === "other");
 ---

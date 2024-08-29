@@ -16,7 +16,10 @@ import SuggestedCourses from "../_components/_landing/tsdm/SuggestedCourses.astr
 import SalesCopy3 from "../_components/_landing/tsdm/SalesCopy3.astro";
 import { getEntry, type CollectionEntry } from "astro:content";
 
-const tsdm = (await getEntry("landing", "tsdm")) as CollectionEntry<"landing">;
+const tsdm = (await getEntry(
+  "course-landing",
+  "tsdm",
+)) as CollectionEntry<"course-landing">;
 
 const {
   metadata,
