@@ -1,8 +1,13 @@
 ---
+import { getEntry } from "astro:content";
 import CurriculumAccordion from "./CurriculumAccordion";
+
+const collection = await getEntry("course-landing", "tsam");
+
+const curriculum = collection.data.curriculum || [];
 ---
 
-<section id="hero-1" class="bg-primary-dark text-fog">
+<section id="curriculum" class="bg-primary-dark text-fog">
   <div
     class="mx-auto flex max-w-[85rem] flex-col items-center space-y-6 p-8 py-16"
   >
@@ -12,7 +17,7 @@ import CurriculumAccordion from "./CurriculumAccordion";
       Full course curriculum
     </h2>
     <div class="w-full py-4">
-      <CurriculumAccordion client:load />
+      <CurriculumAccordion client:load curriculum={curriculum} />
     </div>
 
     <p class="rounded-md border border-secondary-dark p-4 text-base">

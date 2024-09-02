@@ -12,6 +12,7 @@ type Props = {
   startDate: number;
   endDate: number;
   href?: string;
+  showConfetti?: boolean;
 };
 
 const calculateTimeLeft = (endDate: number) => {
@@ -25,8 +26,8 @@ const calculateTimeLeft = (endDate: number) => {
   };
 };
 
-const Banner = (props: Props) => {
-  const { children, startDate, endDate, href } = props;
+const CountdownBanner = (props: Props) => {
+  const { children, startDate, endDate, href, showConfetti } = props;
   const [showBanner, setShowBanner] = createSignal(false);
 
   const [timeLeft, setTimeLeft] = createSignal(calculateTimeLeft(endDate));
@@ -49,11 +50,13 @@ const Banner = (props: Props) => {
       currentDate < endDate
     ) {
       setShowBanner(true);
-      confetti({
-        particleCount: 200,
-        spread: 100,
-        origin: { y: 0.2 },
-      });
+      if (showConfetti) {
+        confetti({
+          particleCount: 200,
+          spread: 100,
+          origin: { y: 0.2 },
+        });
+      }
     }
   }, [startDate, endDate]);
 
@@ -86,7 +89,7 @@ const Banner = (props: Props) => {
       data-banner
     >
       <div class="mx-auto flex max-w-[85rem] flex-col items-center gap-4 px-4 py-4 lg:flex-row lg:justify-between lg:px-8">
-        <h4 class="text-center font-semibold md:text-left md:text-[1.25rem]">
+        <h4 class="text-center font-semibold text-primary-dark md:text-left md:text-[1.25rem]">
           {children}
         </h4>
         <div class="flex gap-2">
@@ -101,4 +104,4 @@ const Banner = (props: Props) => {
   );
 };
 
-export default Banner;
+export default CountdownBanner;

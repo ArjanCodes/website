@@ -10,6 +10,8 @@ pageData:
   imageAlt: "The 30-Day Design Challenge"
   primaryLink: "#offers"
 
+curriculum: []
+
 testimonials:
   - name: "Daniel"
     title: "Senior Software Developer"
@@ -26,20 +28,20 @@ prices:
     price: "$79"
     heading: "Ease yourself into senior problem-solving thinking"
     features:
-      - "Access to 20 intermediate-to-advanced level challenges"
-      - "A video solution and explanation of each of the challenges"
-      - "Code downloads"
-      - "Lifetime access"
+      - text: "Access to 20 intermediate-to-advanced level challenges"
+      - text: "A video solution and explanation of each of the challenges"
+      - text: "Code downloads"
+      - text: "Lifetime access"
     euroLink: "https://academy.arjancodes.com/offers/GNmtZtQz"
     buyLink: "https://academy.arjancodes.com/offers/EuThgLDc"
   - name: "standard"
     price: "$99"
     heading: "Immerse yourself into a wide variety of design challenges"
     features:
-      - "Everything included in LITE, plus:"
-      - "Access to an additional 10 challenges including 7 problems focused on API building and testing"
-      - "A solution video and explanation of each challenge"
-      - "Certificate of Completion"
+      - text: "Everything included in LITE, plus:"
+      - text: "Access to an additional 10 challenges including 7 problems focused on API building and testing"
+      - text: "A solution video and explanation of each challenge"
+      - text: "Certificate of Completion"
     euroLink: "https://academy.arjancodes.com/offers/GzkM6zHe"
     buyLink: "https://academy.arjancodes.com/offers/aLttphKV"
     mostPopular: true
@@ -47,8 +49,8 @@ prices:
     price: "$299"
     heading: "Supercharge your learning by getting custom feedback on your work"
     features:
-      - "Everything included in STANDARD, plus:"
-      - "Custom feedback on your solution to 3 challenges of your choice - by a real human!"
+      - text: "Everything included in STANDARD, plus:"
+      - text: "Custom feedback on your solution to 3 challenges of your choice - by a real human!"
     euroLink: "https://academy.arjancodes.com/offers/XMoQsXwU"
     buyLink: "https://academy.arjancodes.com/offers/E6x7ouX7"
 

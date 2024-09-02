@@ -47,6 +47,22 @@ const landing = defineCollection({
       title: z.string(),
       description: z.string(),
     }),
+    curriculum: z.array(
+      z.object({
+        title: z.string(),
+        package: z.array(z.string()).optional(),
+        description: z.string().optional(),
+        isNew: z.boolean().optional(),
+        sections: z
+          .array(
+            z.object({
+              title: z.string(),
+              content: z.string(),
+            }),
+          )
+          .optional(),
+      }),
+    ),
     testimonials: z.array(
       z.object({
         name: z.string(),
@@ -59,7 +75,12 @@ const landing = defineCollection({
         name: z.string(),
         heading: z.string(),
         price: z.string(),
-        features: z.array(z.string()),
+        features: z.array(
+          z.object({
+            text: z.string(),
+            isNew: z.boolean().optional(),
+          }),
+        ),
         installmentsLink: z.string().optional(),
         euroLink: z.string().optional(),
         buyLink: z.string(),

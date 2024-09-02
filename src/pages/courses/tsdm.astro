@@ -1,25 +1,34 @@
 ---
-import MainLayout from "../../layouts/MainLayout.astro";
-import Hero from "../_components/_landing/designer/Hero.astro";
-import Testimonials from "../_components/_landing/designer/Testimonials.astro";
-import SalesCopy1 from "../_components/_landing/designer/SalesCopy1.astro";
-import SalesCopy2 from "../_components/_landing/designer/SalesCopy2.astro";
-import AboutArjan from "../../components/AboutArjan.astro";
-import Pricing from "../_components/_landing/designer/Pricing.astro";
-import CourseInfo from "../_components/_landing/designer/CourseInfo.astro";
-import Curriculum from "../_components/_landing/designer/Curriculum.astro";
-import Reviews from "../../components/Reviews.astro";
-import MoneyBackGuarantee from "../_components/_landing/designer/MoneyBackGuarantee.astro";
-import FAQ from "../_components/_landing/designer/FAQ.astro";
-import B2BOffer from "../_components/_landing/designer/B2BOffer.astro";
-import SuggestedCourses from "../_components/_landing/designer/SuggestedCourses.astro";
-import SalesCopy3 from "../_components/_landing/designer/SalesCopy3.astro";
-import { getEntryBySlug } from "astro:content";
+import MainLayout from "@/layouts/MainLayout.astro";
+import Hero from "../_components/_landing/tsdm/Hero.astro";
+import Testimonials from "../_components/_landing/tsdm/Testimonials.astro";
+import SalesCopy1 from "../_components/_landing/tsdm/SalesCopy1.astro";
+import SalesCopy2 from "../_components/_landing/tsdm/SalesCopy2.astro";
+import AboutArjan from "@/components/AboutArjan.astro";
+import Pricing from "../_components/_landing/tsdm/Pricing.astro";
+import CourseInfo from "../_components/_landing/tsdm/CourseInfo.astro";
+import Curriculum from "../_components/_landing/tsdm/Curriculum.astro";
+import Reviews from "@/components/Reviews.astro";
+import MoneyBackGuarantee from "../_components/_landing/tsdm/MoneyBackGuarantee.astro";
+import FAQ from "../_components/_landing/tsdm/FAQ.astro";
+import B2BOffer from "../_components/_landing/tsdm/B2BOffer.astro";
+import SuggestedCourses from "../_components/_landing/tsdm/SuggestedCourses.astro";
+import SalesCopy3 from "../_components/_landing/tsdm/SalesCopy3.astro";
+import { getEntry, type CollectionEntry } from "astro:content";
 
-const designer = await getEntryBySlug("landing", "designer");
+const tsdm = (await getEntry(
+  "course-landing",
+  "tsdm",
+)) as CollectionEntry<"course-landing">;
 
-const { metadata, pageData, testimonials, prices, suggestedCourses } =
-  designer.data;
+const {
+  metadata,
+  pageData,
+  testimonials,
+  prices,
+  suggestedCourses,
+  curriculum,
+} = tsdm.data;
 
 const { title, description, imageUrl, imageAlt, primaryLink, secondaryLink } =
   pageData;
@@ -38,7 +47,7 @@ const { title, description, imageUrl, imageAlt, primaryLink, secondaryLink } =
   <SalesCopy1 />
   <AboutArjan />
   <CourseInfo />
-  <Curriculum />
+  <Curriculum curriculum={curriculum} />
   <SalesCopy2 />
   <Reviews />
   <Pricing prices={prices} />

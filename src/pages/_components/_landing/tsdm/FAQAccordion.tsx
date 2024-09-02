@@ -1,11 +1,11 @@
-import Accordion from "../../../../components/Accordion";
+import Accordion from "@/components/Accordion";
 
 const FAQAccordion = () => {
   const items = [
     {
       title: "Do I need to know how to code before I start?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             The course assumes basic knowledge about programming in Python. If
             you have no experience whatsoever with programming, this course is
@@ -21,7 +21,7 @@ const FAQAccordion = () => {
     {
       title: "Can I get the course for my whole team/company?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             The short answer is "yes!". You can visit the{" "}
             <span class="font-bold text-secondary-dark">
@@ -35,7 +35,7 @@ const FAQAccordion = () => {
     {
       title: "Can I upgrade to COMPLETE or PROFESSIONAL later?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             Yes, you can! 😊 You'll find links to higher packages in the course
             platform. You can upgrade at any time. The upgrade price is the
@@ -48,7 +48,7 @@ const FAQAccordion = () => {
       title:
         "Is the course regularly updated and do I get access to the updates?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             I regularly update the course so it includes the latest insights.
             When you purchase the course you'll have access to any future
@@ -60,7 +60,7 @@ const FAQAccordion = () => {
     {
       title: "How does the code review in the PROFESSIONAL version work?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             The PROFESSIONAL version of the course is a great option as the code
             review nicely rounds out the course. Whereas the standard course
@@ -90,7 +90,7 @@ const FAQAccordion = () => {
     {
       title: "I don't have a credit card. Is there another way for me to pay?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             If you don't have access to a credit card, send an email to
             <span class="text-secondary-dark">
@@ -108,11 +108,11 @@ const FAQAccordion = () => {
     {
       title: "Do the videos have subtitles?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
-            Yes, all videos in the course have English subtitles. We are
-            currently looking into adding subtitles in other languages as well,
-            but we can't give a definitive timeline for that yet.
+            Yes, all videos in the course have English, German, Spanish, French,
+            Italian and Portuguese subtitles. You can enable them in the video
+            player.
           </p>
         </div>
       ),
@@ -120,7 +120,7 @@ const FAQAccordion = () => {
     {
       title: "How long does it take to complete this course?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             It is difficult to give an accurate estimate of the time needed for
             a learner to complete this course. This really depends on the
@@ -137,7 +137,7 @@ const FAQAccordion = () => {
     {
       title: "What if I still have questions?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             I'm excited for you to take the next step in your career and I'd be
             honoured to be part of your journey. If you need help along the way,

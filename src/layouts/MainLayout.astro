@@ -1,10 +1,10 @@
 ---
 // Imports
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import BaseHead from "../components/BaseHead.astro";
-import "../styles/global.css";
-import BirthdayCountdownBanner from "../components/BirthdayCountdownBanner.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import BaseHead from "@/components/BaseHead.astro";
+import "@/styles/global.css";
+import TSDMLaunchBanner from "@/components/_banner/TSDMLaunchBanner.astro";
 
 // Props
 type Props = {
@@ -26,6 +26,7 @@ const {
 
   <body class="flex min-h-screen flex-col">
     <Header />
+    <TSDMLaunchBanner />
 
     <main class="flex flex-auto flex-col">
       <slot />

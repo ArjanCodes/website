@@ -1,19 +1,19 @@
 ---
-import MainLayout from "../../layouts/MainLayout.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
 import Hero from "../_components/_landing/30ddc/Hero.astro";
 import Testimonials from "../_components/_landing/30ddc/Testimonials.astro";
 import SalesCopy1 from "../_components/_landing/30ddc/SalesCopy1.astro";
 import SalesCopy2 from "../_components/_landing/30ddc/SalesCopy2.astro";
 import Pricing from "../_components/_landing/30ddc/Pricing.astro";
-import Reviews from "../../components/Reviews.astro";
+import Reviews from "@/components/Reviews.astro";
 import MoneyBackGuarantee from "../_components/_landing/30ddc/MoneyBackGuarantee.astro";
 import FAQ from "../_components/_landing/30ddc/FAQ.astro";
 import SuggestedCourses from "../_components/_landing/30ddc/SuggestedCourses.astro";
-import AboutArjan from "../../components/AboutArjan.astro";
+import AboutArjan from "@/components/AboutArjan.astro";
 
-import { getEntryBySlug } from "astro:content";
+import { getEntry } from "astro:content";
 
-const designChallenge = await getEntryBySlug("landing", "30ddc");
+const designChallenge = await getEntry("course-landing", "30ddc");
 
 const { metadata, pageData, testimonials, prices, suggestedCourses } =
   designChallenge.data;

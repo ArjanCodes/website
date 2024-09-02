@@ -3,5 +3,6 @@
   "[astro]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
+  "typescript.inlayHints.parameterNames.enabled": "all",
   "editor.formatOnSave": true
 }

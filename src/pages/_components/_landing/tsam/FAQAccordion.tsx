@@ -1,4 +1,4 @@
-import Accordion from "../../../../components/Accordion";
+import Accordion from "@/components/Accordion";
 
 const FAQAccordion = () => {
   const items = [
@@ -6,7 +6,7 @@ const FAQAccordion = () => {
       title:
         "What's the difference between this course and The Software Designer Mindset?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             The Software Designer Mindset focuses on writing clean code, so it
             dives into design principles and best practices to write code that's
@@ -25,7 +25,7 @@ const FAQAccordion = () => {
     {
       title: "I'm a senior developer, is this course for me?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             This course is definitely for you if you're a newly appointed senior
             developer. You will get tons of practice through the use cases, the
@@ -43,7 +43,7 @@ const FAQAccordion = () => {
     {
       title: "Can I get the course for my whole team/company?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             The short answer is "yes!". You can visit the{" "}
             <span class="font-bold text-secondary-dark">
@@ -57,7 +57,7 @@ const FAQAccordion = () => {
     {
       title: 'What does "3 monthly payments" mean?',
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             This means that instead of paying for the course all at once, you
             can spread the costs over 3 months. You'll get access to the course
@@ -73,7 +73,7 @@ const FAQAccordion = () => {
     {
       title: "Do the videos have subtitles?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             Yes, all videos in the course have English subtitles. We are
             currently looking into adding subtitles in other languages as well,
@@ -85,7 +85,7 @@ const FAQAccordion = () => {
     {
       title: "How long does it take to complete this course?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             It is difficult to give an accurate estimate of the time needed for
             a learner to complete this course. This really depends on the

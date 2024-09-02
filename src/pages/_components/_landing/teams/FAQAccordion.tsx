@@ -1,11 +1,11 @@
-import Accordion from "../../../../components/Accordion";
+import Accordion from "@/components/Accordion";
 
 const FAQAccordion = () => {
   const items = [
     {
       title: "What are the payment terms and options?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             After you have received the invoice, you have a 30-day payment term.
             There are several payment options, including credit card and bank
@@ -17,7 +17,7 @@ const FAQAccordion = () => {
     {
       title: "What is the invoicing process?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             After you click on "Request a quote" for the package you're
             interested in, you'll need to supply a few details such as your
@@ -36,7 +36,7 @@ const FAQAccordion = () => {
     {
       title: "Can you add a reference number to the invoice?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             Absolutely. When we reach out to you with a quote, you'll be able to
             add your internal reference number to the final invoice before we
@@ -48,7 +48,7 @@ const FAQAccordion = () => {
     {
       title: "What if I still have questions?",
       content: (
-        <div class="space-y-2 px-4 pb-4">
+        <div class="space-y-2 px-4 py-4">
           <p>
             I'm excited for your team to take the next step. If you need any
             help along the way, feel free to send us an email at{" "}
