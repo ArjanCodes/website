@@ -7,7 +7,7 @@ const start = new Date("2024-09-04T09:00:00+02:00");
 
 const end = new Date("2024-09-11T23:59:59-04:00");
 
-const condition = Astro.url.pathname === "/courses/tsdm/";
+const condition = Astro.url.pathname.includes("/courses/tsdm");
 ---
 
 <CountdownBanner
@@ -22,7 +22,7 @@ const condition = Astro.url.pathname === "/courses/tsdm/";
       "text-center no-underline",
       !condition && "block hover:underline hover:underline-offset-2",
     ]}
-    {...condition ? {} : { href: "/courses/tsdm/" }}
+    {...condition ? {} : { href: "/courses/tsdm" }}
   >
     The Software Designer Mindset course price will increase soon. Get access at
     the current price until{" "}
