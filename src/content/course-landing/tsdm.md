@@ -74,7 +74,7 @@ curriculum:
       any programming language and paradigm, whether that's object-oriented,
       purely procedural, or functional. In this module, I'll cover:
     sections:
-      - title: Favorite Composition over Inheritance
+      - title: Favor Composition over Inheritance
         content: >-
           Effectively use inheritance and composition to create subclasses that extend existing classes by adding or overriding methods and properties. You'll also learn to avoid common misuse of inheritance, which can lead to tightly coupled, complex code.
       - title: High Cohesion
@@ -162,7 +162,7 @@ curriculum:
       scratch in Python. I'll go through the entire process with you covering
       every aspect.
     sections:
-      - title: Modelling the domain
+      - title: Introduction and Domain Model
         content: >-
           Why understanding the domain before you start developing is important,
           and how you can quickly create a model using dataclasses.
