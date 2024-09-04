@@ -128,8 +128,8 @@ const FAQAccordion = () => {
           </p>
           <p>
             But to give you an idea, to go through The Software Designer
-            Mindset, you would need at least 15 hours (12 hours of video content
-            and at least 3 hours for the quizzes, examples, and exercises).
+            Mindset, you would need at least 20 hours (13 hours of video content
+            and at least 7 hours for the quizzes, examples, and exercises).
           </p>
         </div>
       ),

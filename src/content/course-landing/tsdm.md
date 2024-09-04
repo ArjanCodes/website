@@ -74,7 +74,7 @@ curriculum:
       any programming language and paradigm, whether that's object-oriented,
       purely procedural, or functional. In this module, I'll cover:
     sections:
-      - title: Favorite Composition over Inheritance
+      - title: Favor Composition over Inheritance
         content: >-
           Effectively use inheritance and composition to create subclasses that extend existing classes by adding or overriding methods and properties. You'll also learn to avoid common misuse of inheritance, which can lead to tightly coupled, complex code.
       - title: High Cohesion
@@ -162,7 +162,7 @@ curriculum:
       scratch in Python. I'll go through the entire process with you covering
       every aspect.
     sections:
-      - title: Modelling the domain
+      - title: Introduction and Domain Model
         content: >-
           Why understanding the domain before you start developing is important,
           and how you can quickly create a model using dataclasses.
@@ -206,7 +206,7 @@ prices:
     # heading: Everything you need to become a software design expert
     heading: $279 from Sep 12
     features:
-      - text: "Full access to the main course content (7+ hours of material)"
+      - text: "Full access to the main course content (10+ hours of material)"
       - text: "Exercises and quizzes"
       - text: "Private student community on Discord"
       - text: "Lifetime Access"
@@ -220,9 +220,10 @@ prices:
     heading: $349 from Sep 12
     features:
       - text: "Everything in BASIC, plus:"
-      - text: "Mastering the Domain"
+      - text: >-
+          Mastering the Domain (~1 hour)
         isNew: true
-      - text: "Building an API from scratch (2+ hours of extra material)"
+      - text: Building an API from scratch (~2 hours)
       - text: "Quick wins to improve your software design (15 videos)"
     installmentsLink: "https://academy.arjancodes.com/offers/qkHoAg8L"
     buyLink: "https://academy.arjancodes.com/offers/M3MAXGLY"

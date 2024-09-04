@@ -63,10 +63,10 @@ if (everythingIn) {
       <ul class="list-checkmark list-inside space-y-2 text-lg">
         {
           features.map((feature) => (
-            <li class="flex items-center gap-2">
-              {feature.text}{" "}
+            <li class="flex items-start gap-1">
+              <p set:html={feature.text} class="text-pretty" />
               {feature?.isNew ? (
-                <span class="whitespace-nowrap rounded-lg border-[1.75px] border-[#00B87D] px-1 py-0.5 text-center text-xs font-bold uppercase text-[#00B87D]">
+                <span class="mt-1 whitespace-nowrap rounded-lg border-[1.75px] border-[#00B87D] px-1 py-0.5 text-center text-xs font-bold uppercase text-[#00B87D]">
                   New module
                 </span>
               ) : null}
