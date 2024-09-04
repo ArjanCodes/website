@@ -7,7 +7,7 @@ const start = new Date("2024-09-04T09:00:00+02:00");
 
 const end = new Date("2024-09-11T23:59:59-04:00");
 
-const condition = Astro.url.pathname === "/courses/tsdm";
+const condition = Astro.url.pathname.includes("/courses/tsdm");
 ---
 
 <CountdownBanner
