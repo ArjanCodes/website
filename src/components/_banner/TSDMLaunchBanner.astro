@@ -22,7 +22,7 @@ const condition = Astro.url.pathname === "/courses/tsdm";
       "text-center no-underline",
       !condition && "block hover:underline hover:underline-offset-2",
     ]}
-    {...condition ? {} : { href: "/courses/tsdm" }}
+    {...condition ? {} : { href: "/courses/tsdm/" }}
   >
     The Software Designer Mindset course price will increase soon. Get access at
     the current price until{" "}
