@@ -43,11 +43,11 @@ curriculum:
     package:
       - basic
     sections:
-      - title: Data Types
-        content: You'll learn how important data types are for handling data efficiently and understanding your code better. By exploring numerical types, text types, and limited state types, you'll see how they help you avoid performance issues, prevent precision errors, and make your code more readable and less prone to mistakes.
       - title: Type Hints
         content: >-
           You'll explore types and type systems in programming, with a focus on dynamic typing versus static typing in languages like Java and C#. You'll see how types can improve code readability and prevent errors, while also diving into different typing paradigms. Plus, you'll learn how type annotations can enhance code quality and boost your productivity as a developer.
+      - title: Data Types
+        content: You'll learn how important data types are for handling data efficiently and understanding your code better. By exploring numerical types, text types, and limited state types, you'll see how they help you avoid performance issues, prevent precision errors, and make your code more readable and less prone to mistakes.
       - title: Data Structures
         content: >-
           Explore core data structures like lists, dictionaries, tuples, and sets, discussing their strengths, weaknesses, and best use cases for efficient software design. Additionally, you'll learn about key concepts such as mutability, order, and uniqueness.
