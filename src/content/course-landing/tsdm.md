@@ -206,7 +206,7 @@ prices:
     # heading: Everything you need to become a software design expert
     heading: $279 from Sep 12
     features:
-      - text: "Full access to the main course content (7+ hours of material)"
+      - text: "Full access to the main course content (10+ hours of material)"
       - text: "Exercises and quizzes"
       - text: "Private student community on Discord"
       - text: "Lifetime Access"
@@ -220,9 +220,10 @@ prices:
     heading: $349 from Sep 12
     features:
       - text: "Everything in BASIC, plus:"
-      - text: "Mastering the Domain"
+      - text: >-
+          Mastering the Domain (~1 hour)
         isNew: true
-      - text: "Building an API from scratch (2+ hours of extra material)"
+      - text: Building an API from scratch (~2 hours)
       - text: "Quick wins to improve your software design (15 videos)"
     installmentsLink: "https://academy.arjancodes.com/offers/qkHoAg8L"
     buyLink: "https://academy.arjancodes.com/offers/M3MAXGLY"
