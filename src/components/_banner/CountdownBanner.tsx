@@ -15,33 +15,22 @@ type Props = {
   showConfetti?: boolean;
 };
 
-// Calculates time left between current time and the end date
-const calculateTimeLeft = (currentDate: number, endDate: number) => {
-  const remainingTime = Math.max(0, endDate - currentDate);
-  return {
-    days: Math.floor(remainingTime / oneDayInMs),
-    hours: Math.floor((remainingTime / oneHourInMs) % 24),
-    minutes: Math.floor((remainingTime / oneMinuteInMs) % 60),
-    seconds: Math.floor((remainingTime / oneSecondInMs) % 60),
-  };
-};
 
 const CountdownBanner = (props: Props) => {
   const { children, startDate, endDate, href, showConfetti } = props;
 
   const [showBanner, setShowBanner] = createSignal(false);
-  const [timeLeft, setTimeLeft] = createSignal(calculateTimeLeft(new Date().getTime(), endDate));
+  const [timeLeft, setTimeLeft] = createSignal(endDate - new Date().getTime());
 
   // Set up an interval that will update the remaining time every second
   let interval: number | undefined;
 
   createEffect(() => {
     const updateRemainingTime = () => {
-      const currentDate = new Date().getTime();
-      const { days, hours, minutes, seconds } = calculateTimeLeft(currentDate, endDate);
-      setTimeLeft({ days, hours, minutes, seconds });
+      const tl = endDate - new Date().getTime();
+      setTimeLeft(tl);
 
-      if (days === 0 && hours === 0 && minutes === 0 && seconds === 0) {
+      if (tl <= 0) {
         clearInterval(interval);
         setShowBanner(false);
       }
@@ -108,10 +97,10 @@ const CountdownBanner = (props: Props) => {
           {children}
         </h4>
         <div class="flex gap-2">
-          <TimeUnit unit={timeLeft().days} label="days" />
-          <TimeUnit unit={timeLeft().hours} label="hours" />
-          <TimeUnit unit={timeLeft().minutes} label="minutes" />
-          <TimeUnit unit={timeLeft().seconds} label="seconds" />
+          <TimeUnit unit={Math.floor(timeLeft() / oneDayInMs)} label="days" />
+          <TimeUnit unit={Math.floor((timeLeft() / oneHourInMs) % 24)} label="hours" />
+          <TimeUnit unit={Math.floor((timeLeft() / oneMinuteInMs) % 60)} label="minutes" />
+          <TimeUnit unit={Math.floor((timeLeft() / oneSecondInMs) % 60)} label="seconds" />
         </div>
       </div>
       {href && <a href={href} class="absolute inset-0"></a>}
