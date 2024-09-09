@@ -16,8 +16,7 @@ type Props = {
 };
 
 // Calculates time left between current time and the end date
-const calculateTimeLeft = (endDate: number) => {
-  const currentDate = new Date().getTime();
+const calculateTimeLeft = (currentDate: number, endDate: number) => {
   const remainingTime = Math.max(0, endDate - currentDate);
   return {
     days: Math.floor(remainingTime / oneDayInMs),
@@ -31,14 +30,15 @@ const CountdownBanner = (props: Props) => {
   const { children, startDate, endDate, href, showConfetti } = props;
 
   const [showBanner, setShowBanner] = createSignal(false);
-  const [timeLeft, setTimeLeft] = createSignal(calculateTimeLeft(endDate));
+  const [timeLeft, setTimeLeft] = createSignal(calculateTimeLeft(new Date().getTime(), endDate));
 
   // Set up an interval that will update the remaining time every second
   let interval: number | undefined;
 
   createEffect(() => {
     const updateRemainingTime = () => {
-      const { days, hours, minutes, seconds } = calculateTimeLeft(endDate);
+      const currentDate = new Date().getTime();
+      const { days, hours, minutes, seconds } = calculateTimeLeft(currentDate, endDate);
       setTimeLeft({ days, hours, minutes, seconds });
 
       if (days === 0 && hours === 0 && minutes === 0 && seconds === 0) {
