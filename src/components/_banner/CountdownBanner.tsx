@@ -22,6 +22,7 @@ const CountdownBanner = (props: Props) => {
   const [showBanner, setShowBanner] = createSignal(false);
   const [timeLeft, setTimeLeft] = createSignal(endDate - new Date().getTime());
 
+
   // Set up an interval that will update the remaining time every second
   let interval: number | undefined;
 
@@ -105,9 +106,9 @@ const CountdownBanner = (props: Props) => {
         </h4>
         <div class="flex gap-2">
           <TimeUnit unit={Math.floor(timeLeft() / oneDayInMs)} label="days" />
-          <TimeUnit unit={Math.floor((timeLeft() / oneHourInMs) % 24)} label="hours" />
-          <TimeUnit unit={Math.floor((timeLeft() / oneMinuteInMs) % 60)} label="minutes" />
-          <TimeUnit unit={Math.floor((timeLeft() / oneSecondInMs) % 60)} label="seconds" />
+          <TimeUnit unit={Math.floor((timeLeft() % oneDayInMs) / oneHourInMs)} label="hours" />
+          <TimeUnit unit={Math.floor((timeLeft() % oneHourInMs) / oneMinuteInMs)} label="minutes" />
+          <TimeUnit unit={Math.floor((timeLeft() % oneMinuteInMs) / oneSecondInMs)} label="seconds" />
         </div>
       </div>
       {href && <a href={href} class="absolute inset-0"></a>}
