@@ -29,6 +29,7 @@ const CountdownBanner = (props: Props) => {
     const updateRemainingTime = () => {
       const tl = endDate - new Date().getTime();
       setTimeLeft(tl);
+      console.log(tl);
 
       if (tl <= 0) {
         clearInterval(interval);
