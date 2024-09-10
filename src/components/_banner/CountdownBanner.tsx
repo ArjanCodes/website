@@ -15,12 +15,22 @@ type Props = {
   showConfetti?: boolean;
 };
 
+const calculateTimeLeft = (endDate: number) => {
+  const timeLeft = Math.max(0, endDate - new Date().getTime());
+  return {
+    days: Math.floor(timeLeft / oneDayInMs),
+    hours: Math.floor((timeLeft % oneDayInMs) / oneHourInMs),
+    minutes: Math.floor((timeLeft % oneHourInMs) / oneMinuteInMs),
+    seconds: Math.floor((timeLeft % oneMinuteInMs) / oneSecondInMs),
+  };
+}
+
 
 const CountdownBanner = (props: Props) => {
   const { children, startDate, endDate, href, showConfetti } = props;
 
   const [showBanner, setShowBanner] = createSignal(false);
-  const [timeLeft, setTimeLeft] = createSignal(endDate - new Date().getTime());
+  const [timeLeft, setTimeLeft] = createSignal(calculateTimeLeft(endDate));
 
 
   // Set up an interval that will update the remaining time every second
@@ -29,14 +39,15 @@ const CountdownBanner = (props: Props) => {
   createEffect(() => {
     const updateRemainingTime = () => {
       const tl = endDate - new Date().getTime();
-      // log the end date in ISO format
-      console.log(new Date(endDate).toISOString());
-      // log the current date in ms
-      console.log(new Date().getTime());
-      // log the current date in ISO format
-      console.log(new Date().toISOString());
-      setTimeLeft(tl);
-      console.log(tl);
+      //console.log(`New time left: ${tl}`);
+      setTimeLeft(calculateTimeLeft(endDate));
+
+      // const days = Math.floor(tl / oneDayInMs);
+      // const hours = Math.floor((tl % oneDayInMs) / oneHourInMs);
+      // const minutes = Math.floor((tl % oneHourInMs) / oneMinuteInMs);
+      // const seconds = Math.floor((tl % oneMinuteInMs) / oneSecondInMs);
+
+      // console.log(`Days: ${days}, Hours: ${hours}, Minutes: ${minutes}, Seconds: ${seconds}`);
 
       if (tl <= 0) {
         clearInterval(interval);
@@ -46,7 +57,6 @@ const CountdownBanner = (props: Props) => {
 
     // Calculate remaining time and set the interval to update every second
     interval = window.setInterval(updateRemainingTime, 1000);
-    updateRemainingTime();
 
     return () => clearInterval(interval);
   });
@@ -106,10 +116,10 @@ const CountdownBanner = (props: Props) => {
           {children}
         </h4>
         <div class="flex gap-2">
-          <TimeUnit unit={Math.floor(timeLeft() / oneDayInMs)} label="days" />
-          <TimeUnit unit={Math.floor((timeLeft() % oneDayInMs) / oneHourInMs)} label="hours" />
-          <TimeUnit unit={Math.floor((timeLeft() % oneHourInMs) / oneMinuteInMs)} label="minutes" />
-          <TimeUnit unit={Math.floor((timeLeft() % oneMinuteInMs) / oneSecondInMs)} label="seconds" />
+          <TimeUnit unit={timeLeft().days} label="days" />
+          <TimeUnit unit={timeLeft().hours} label="hours" />
+          <TimeUnit unit={timeLeft().minutes} label="minutes" />
+          <TimeUnit unit={timeLeft().seconds} label="seconds" />
         </div>
       </div>
       {href && <a href={href} class="absolute inset-0"></a>}
