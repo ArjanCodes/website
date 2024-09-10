@@ -30,6 +30,8 @@ const CountdownBanner = (props: Props) => {
       const tl = endDate - new Date().getTime();
       // log the end date in ISO format
       console.log(new Date(endDate).toISOString());
+      // log the current date in ms
+      console.log(new Date().getTime());
       // log the current date in ISO format
       console.log(new Date().toISOString());
       setTimeLeft(tl);
