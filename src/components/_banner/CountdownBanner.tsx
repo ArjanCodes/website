@@ -39,15 +39,15 @@ const CountdownBanner = (props: Props) => {
   createEffect(() => {
     const updateRemainingTime = () => {
       const tl = endDate - new Date().getTime();
-      //console.log(`New time left: ${tl}`);
+      console.log(`New time left: ${tl}`);
       setTimeLeft(calculateTimeLeft(endDate));
 
-      // const days = Math.floor(tl / oneDayInMs);
-      // const hours = Math.floor((tl % oneDayInMs) / oneHourInMs);
-      // const minutes = Math.floor((tl % oneHourInMs) / oneMinuteInMs);
-      // const seconds = Math.floor((tl % oneMinuteInMs) / oneSecondInMs);
+      const days = Math.floor(tl / oneDayInMs);
+      const hours = Math.floor((tl % oneDayInMs) / oneHourInMs);
+      const minutes = Math.floor((tl % oneHourInMs) / oneMinuteInMs);
+      const seconds = Math.floor((tl % oneMinuteInMs) / oneSecondInMs);
 
-      // console.log(`Days: ${days}, Hours: ${hours}, Minutes: ${minutes}, Seconds: ${seconds}`);
+      console.log(`Days: ${days}, Hours: ${hours}, Minutes: ${minutes}, Seconds: ${seconds}`);
 
       if (tl <= 0) {
         clearInterval(interval);
