@@ -46,6 +46,7 @@ const CountdownBanner = (props: Props) => {
 
     // Calculate remaining time and set the interval to update every second
     interval = window.setInterval(updateRemainingTime, 1000);
+    updateRemainingTime();
 
     return () => clearInterval(interval);
   });
