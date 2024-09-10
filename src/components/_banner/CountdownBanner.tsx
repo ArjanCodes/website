@@ -15,20 +15,15 @@ type Props = {
   showConfetti?: boolean;
 };
 
-const calcDaysLeft = (endDate: number) => Math.floor((endDate - Date.now()) / oneDayInMs);
-const calcHoursLeft = (endDate: number) => Math.floor(((endDate - Date.now()) % oneDayInMs) / oneHourInMs);
-const calcMinutesLeft = (endDate: number) => Math.floor(((endDate - Date.now()) % oneHourInMs) / oneMinuteInMs);
-const calcSecondsLeft = (endDate: number) => Math.floor(((endDate - Date.now()) % oneMinuteInMs) / oneSecondInMs);
-
 
 const CountdownBanner = (props: Props) => {
   const { children, startDate, endDate, href, showConfetti } = props;
 
   const [showBanner, setShowBanner] = createSignal(false);
-  const [daysLeft, setDaysLeft] = createSignal(calcDaysLeft(endDate));
-  const [hoursLeft, setHoursLeft] = createSignal(calcHoursLeft(endDate));
-  const [minutesLeft, setMinutesLeft] = createSignal(calcMinutesLeft(endDate));
-  const [secondsLeft, setSecondsLeft] = createSignal(calcSecondsLeft(endDate));
+  const [daysLeft, setDaysLeft] = createSignal(0);
+  const [hoursLeft, setHoursLeft] = createSignal(0);
+  const [minutesLeft, setMinutesLeft] = createSignal(0);
+  const [secondsLeft, setSecondsLeft] = createSignal(0);
 
   // Set up an interval that will update the remaining time every second
   let interval: number | undefined;
@@ -36,10 +31,10 @@ const CountdownBanner = (props: Props) => {
   createEffect(() => {
     const updateRemainingTime = () => {
       const timeLeft = endDate - Date.now();
-      setDaysLeft(calcDaysLeft(endDate));
-      setHoursLeft(calcHoursLeft(endDate));
-      setMinutesLeft(calcMinutesLeft(endDate));
-      setSecondsLeft(calcSecondsLeft(endDate));
+      setDaysLeft(Math.floor(timeLeft / oneDayInMs))
+      setHoursLeft(Math.floor((timeLeft % oneDayInMs) / oneHourInMs))
+      setMinutesLeft(Math.floor((timeLeft % oneHourInMs) / oneMinuteInMs))
+      setSecondsLeft(Math.floor((timeLeft % oneMinuteInMs) / oneSecondInMs))
 
       if (timeLeft <= 0) {
         clearInterval(interval);
@@ -49,6 +44,7 @@ const CountdownBanner = (props: Props) => {
 
     // Calculate remaining time and set the interval to update every second
     interval = window.setInterval(updateRemainingTime, 1000);
+    updateRemainingTime();
 
     return () => clearInterval(interval);
   });
