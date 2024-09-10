@@ -28,6 +28,10 @@ const CountdownBanner = (props: Props) => {
   createEffect(() => {
     const updateRemainingTime = () => {
       const tl = endDate - new Date().getTime();
+      // log the end date in ISO format
+      console.log(new Date(endDate).toISOString());
+      // log the current date in ISO format
+      console.log(new Date().toISOString());
       setTimeLeft(tl);
       console.log(tl);
 
