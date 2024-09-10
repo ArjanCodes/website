@@ -15,47 +15,33 @@ type Props = {
   showConfetti?: boolean;
 };
 
-const calculateTimeLeft = (endDate: number) => {
-  const timeLeft = Math.max(0, endDate - new Date().getTime());
-  return {
-    days: Math.floor(timeLeft / oneDayInMs),
-    hours: Math.floor((timeLeft % oneDayInMs) / oneHourInMs),
-    minutes: Math.floor((timeLeft % oneHourInMs) / oneMinuteInMs),
-    seconds: Math.floor((timeLeft % oneMinuteInMs) / oneSecondInMs),
-  };
-}
+const calcDaysLeft = (endDate: number) => Math.floor((endDate - Date.now()) / oneDayInMs);
+const calcHoursLeft = (endDate: number) => Math.floor(((endDate - Date.now()) % oneDayInMs) / oneHourInMs);
+const calcMinutesLeft = (endDate: number) => Math.floor(((endDate - Date.now()) % oneHourInMs) / oneMinuteInMs);
+const calcSecondsLeft = (endDate: number) => Math.floor(((endDate - Date.now()) % oneMinuteInMs) / oneSecondInMs);
 
 
 const CountdownBanner = (props: Props) => {
   const { children, startDate, endDate, href, showConfetti } = props;
 
   const [showBanner, setShowBanner] = createSignal(false);
-  const [daysLeft, setDaysLeft] = createSignal(0);
-  const [hoursLeft, setHoursLeft] = createSignal(0);
-  const [minutesLeft, setMinutesLeft] = createSignal(0);
-  const [secondsLeft, setSecondsLeft] = createSignal(0);
+  const [daysLeft, setDaysLeft] = createSignal(calcDaysLeft(endDate));
+  const [hoursLeft, setHoursLeft] = createSignal(calcHoursLeft(endDate));
+  const [minutesLeft, setMinutesLeft] = createSignal(calcMinutesLeft(endDate));
+  const [secondsLeft, setSecondsLeft] = createSignal(calcSecondsLeft(endDate));
 
   // Set up an interval that will update the remaining time every second
   let interval: number | undefined;
 
   createEffect(() => {
     const updateRemainingTime = () => {
-      const tl = endDate - new Date().getTime();
-      console.log(`New time left: ${tl}`);
+      const timeLeft = endDate - Date.now();
+      setDaysLeft(calcDaysLeft(endDate));
+      setHoursLeft(calcHoursLeft(endDate));
+      setMinutesLeft(calcMinutesLeft(endDate));
+      setSecondsLeft(calcSecondsLeft(endDate));
 
-      const days = Math.floor(tl / oneDayInMs);
-      const hours = Math.floor((tl % oneDayInMs) / oneHourInMs);
-      const minutes = Math.floor((tl % oneHourInMs) / oneMinuteInMs);
-      const seconds = Math.floor((tl % oneMinuteInMs) / oneSecondInMs);
-
-      console.log(`Days: ${days}, Hours: ${hours}, Minutes: ${minutes}, Seconds: ${seconds}`);
-
-      setDaysLeft(days);
-      setHoursLeft(hours);
-      setMinutesLeft(minutes);
-      setSecondsLeft(seconds);
-
-      if (tl <= 0) {
+      if (timeLeft <= 0) {
         clearInterval(interval);
         setShowBanner(false);
       }
@@ -63,7 +49,6 @@ const CountdownBanner = (props: Props) => {
 
     // Calculate remaining time and set the interval to update every second
     interval = window.setInterval(updateRemainingTime, 1000);
-    updateRemainingTime();
 
     return () => clearInterval(interval);
   });
