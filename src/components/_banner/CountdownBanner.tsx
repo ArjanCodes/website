@@ -30,7 +30,7 @@ const CountdownBanner = (props: Props) => {
   const { children, startDate, endDate, href, showConfetti } = props;
 
   const [showBanner, setShowBanner] = createSignal(false);
-  const [timeLeft, setTimeLeft] = createSignal(calculateTimeLeft(endDate));
+  const [timeLeft, setTimeLeft] = createSignal(calculateTimeLeft(endDate), { equals: false });
 
 
   // Set up an interval that will update the remaining time every second
