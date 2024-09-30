@@ -32,8 +32,7 @@ prices:
       - text: "A video solution and explanation of each of the challenges"
       - text: "Code downloads"
       - text: "Lifetime access"
-    euroLink: "https://academy.arjancodes.com/offers/GNmtZtQz"
-    buyLink: "https://academy.arjancodes.com/offers/EuThgLDc"
+    buyLink: "https://buy.stripe.com/cN27stabR4Q1bbW28a"
   - name: "standard"
     price: "$99"
     heading: "Immerse yourself into a wide variety of design challenges"
@@ -42,8 +41,7 @@ prices:
       - text: "Access to an additional 10 challenges including 7 problems focused on API building and testing"
       - text: "A solution video and explanation of each challenge"
       - text: "Certificate of Completion"
-    euroLink: "https://academy.arjancodes.com/offers/GzkM6zHe"
-    buyLink: "https://academy.arjancodes.com/offers/aLttphKV"
+    buyLink: "https://buy.stripe.com/cN2aEF6ZFaalcg0bIJ"
     mostPopular: true
   - name: "premium"
     price: "$299"
@@ -51,8 +49,7 @@ prices:
     features:
       - text: "Everything included in STANDARD, plus:"
       - text: "Custom feedback on your solution to 3 challenges of your choice - by a real human!"
-    euroLink: "https://academy.arjancodes.com/offers/XMoQsXwU"
-    buyLink: "https://academy.arjancodes.com/offers/E6x7ouX7"
+    buyLink: "https://buy.stripe.com/fZe4ghbfVcit7ZKcMP"
 
 suggestedCourses:
   - title: "Next-Level Python"
