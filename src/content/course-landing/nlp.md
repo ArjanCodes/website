@@ -8,7 +8,7 @@ pageData:
   description: "Expand your Python knowledge and learn benefit from the many possibilities that the language offers. Take your Python coding skills to the next level."
   imageUrl: "/images/landing/next-level-python-hero.png"
   imageAlt: "Next Level Python: Become a Python Expert"
-  primaryLink: "https://academy.arjancodes.com/offers/CgAs2NF5"
+  primaryLink: "https://buy.stripe.com/cN2bIJfwb3LXeo83cg"
 
 curriculum: []
 
@@ -35,8 +35,7 @@ prices:
       - text: "Exercises"
       - text: "Certificate of Completion"
       - text: "Lifetime access (including any future updates)"
-    euroLink: "https://academy.arjancodes.com/offers/2mF3UaP7"
-    buyLink: "https://academy.arjancodes.com/offers/CgAs2NF5"
+    buyLink: "https://buy.stripe.com/cN2bIJfwb3LXeo83cg"
     mostPopular: true
 
 suggestedCourses:

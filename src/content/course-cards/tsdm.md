@@ -1,7 +1,7 @@
 ---
 title: "The Software Designer Mindset"
 image: "/images/courses/tsdm.webp"
-priceText: "From $229"
+priceText: "From $279"
 series: "mindset"
 href: "/courses/tsdm"
 ---

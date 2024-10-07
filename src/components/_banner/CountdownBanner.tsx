@@ -9,39 +9,47 @@ const oneDayInMs = 24 * oneHourInMs;
 
 type Props = {
   children?: JSX.Element;
-  startDate: number;
-  endDate: number;
+  startDate: number; // Expected as a timestamp in milliseconds (e.g., Date.now())
+  endDate: number;   // Expected as a timestamp in milliseconds (e.g., Date.now())
   href?: string;
   showConfetti?: boolean;
 };
 
-const calculateTimeLeft = (endDate: number) => {
-  const currentDate = new Date().getTime();
-  const remainingTime = endDate - currentDate;
-  return {
-    days: Math.floor(remainingTime / oneDayInMs),
-    hours: Math.floor((remainingTime / oneHourInMs) % 24),
-    minutes: Math.floor((remainingTime / oneMinuteInMs) % 60),
-    seconds: Math.floor((remainingTime / oneSecondInMs) % 60),
-  };
-};
 
 const CountdownBanner = (props: Props) => {
   const { children, startDate, endDate, href, showConfetti } = props;
+
   const [showBanner, setShowBanner] = createSignal(false);
+  const [daysLeft, setDaysLeft] = createSignal(0);
+  const [hoursLeft, setHoursLeft] = createSignal(0);
+  const [minutesLeft, setMinutesLeft] = createSignal(0);
+  const [secondsLeft, setSecondsLeft] = createSignal(0);
 
-  const [timeLeft, setTimeLeft] = createSignal(calculateTimeLeft(endDate));
+  // Set up an interval that will update the remaining time every second
+  let interval: number | undefined;
 
-  const interval = setInterval(() => {
-    const { days, hours, minutes, seconds } = calculateTimeLeft(endDate);
-    setTimeLeft({ days, hours, minutes, seconds });
+  createEffect(() => {
+    const updateRemainingTime = () => {
+      const timeLeft = endDate - Date.now();
+      setDaysLeft(Math.floor(timeLeft / oneDayInMs))
+      setHoursLeft(Math.floor((timeLeft % oneDayInMs) / oneHourInMs))
+      setMinutesLeft(Math.floor((timeLeft % oneHourInMs) / oneMinuteInMs))
+      setSecondsLeft(Math.floor((timeLeft % oneMinuteInMs) / oneSecondInMs))
 
-    if (days === 0 && hours === 0 && minutes === 0 && seconds === 0) {
-      clearInterval(interval);
-      setShowBanner(false);
-    }
-  }, 1000);
+      if (timeLeft <= 0) {
+        clearInterval(interval);
+        setShowBanner(false);
+      }
+    };
 
+    // Calculate remaining time and set the interval to update every second
+    interval = window.setInterval(updateRemainingTime, 1000);
+    updateRemainingTime();
+
+    return () => clearInterval(interval);
+  });
+
+  // Only show the banner if the current date is between the startDate and endDate
   createEffect(() => {
     const currentDate = new Date().getTime();
     if (
@@ -50,6 +58,8 @@ const CountdownBanner = (props: Props) => {
       currentDate < endDate
     ) {
       setShowBanner(true);
+
+      // Show confetti if the prop is enabled
       if (showConfetti) {
         confetti({
           particleCount: 200,
@@ -58,7 +68,7 @@ const CountdownBanner = (props: Props) => {
         });
       }
     }
-  }, [startDate, endDate]);
+  });
 
   createEffect(() => {
     const handleScroll = () => {
@@ -75,6 +85,7 @@ const CountdownBanner = (props: Props) => {
     return () => window.removeEventListener("scroll", handleScroll);
   });
 
+  // Cleanup the interval when the component is unmounted
   onCleanup(() => {
     clearInterval(interval);
   });
@@ -93,10 +104,10 @@ const CountdownBanner = (props: Props) => {
           {children}
         </h4>
         <div class="flex gap-2">
-          <TimeUnit unit={timeLeft().days} label="days" />
-          <TimeUnit unit={timeLeft().hours} label="hours" />
-          <TimeUnit unit={timeLeft().minutes} label="minutes" />
-          <TimeUnit unit={timeLeft().seconds} label="seconds" />
+          <TimeUnit unit={daysLeft()} label="days" />
+          <TimeUnit unit={hoursLeft()} label="hours" />
+          <TimeUnit unit={minutesLeft()} label="minutes" />
+          <TimeUnit unit={secondsLeft()} label="seconds" />
         </div>
       </div>
       {href && <a href={href} class="absolute inset-0"></a>}
