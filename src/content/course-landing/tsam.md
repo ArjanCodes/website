@@ -204,8 +204,7 @@ prices:
       - text: "Custom-built case study platform \U0001F92F"
       - text: "Lifetime Access"
       - text: "Certificate of Completion"
-    installmentsLink: "https://academy.arjancodes.com/offers/aYpZsrEA"
-    buyLink: "https://academy.arjancodes.com/offers/ocfJmSiu"
+    buyLink: "https://buy.stripe.com/dR63cddo35U50xi006"
   - name: complete
     price: $599
     heading: Take your software architecture skills to the next level
@@ -216,8 +215,7 @@ prices:
       - text: "Q&A session recordings"
       - text: "More quizzes"
       - text: "BONUS lesson: my past architectural mistakes and how to avoid them"
-    installmentsLink: "https://academy.arjancodes.com/offers/E6xsA2fB"
-    buyLink: "https://academy.arjancodes.com/offers/5t25xa7y"
+    buyLink: "https://buy.stripe.com/dR69AB97N4Q14Ny149"
     mostPopular: true
   - name: professional
     price: $1199
@@ -226,8 +224,7 @@ prices:
       - text: "Everything in COMPLETE, plus:"
       - text: "A custom video delivered by Arjan with an in-depth review of your code
         and architectural setup as well as tips and general feedback."
-    installmentsLink: "https://academy.arjancodes.com/offers/JN4TFuHq"
-    buyLink: "https://academy.arjancodes.com/offers/Xn22Z2Sz"
+    buyLink: "https://buy.stripe.com/6oE6op5VB82dbbW6ov"
 suggestedCourses:
   - title: The Software Designer Mindset
     image: /images/courses/tsdm.webp
