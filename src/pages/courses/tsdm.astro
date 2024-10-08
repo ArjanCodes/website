@@ -15,7 +15,6 @@ import B2BOffer from "../_components/_landing/tsdm/B2BOffer.astro";
 import SuggestedCourses from "../_components/_landing/tsdm/SuggestedCourses.astro";
 import SalesCopy3 from "../_components/_landing/tsdm/SalesCopy3.astro";
 import { getEntry, type CollectionEntry } from "astro:content";
-import PythonicPatterns from "../_components/_landing/tsdm/PythonicPatterns.astro";
 
 const tsdm = (await getEntry(
   "course-landing",
@@ -49,7 +48,6 @@ const { title, description, imageUrl, imageAlt, primaryLink, secondaryLink } =
   <AboutArjan />
   <CourseInfo />
   <Curriculum curriculum={curriculum} />
-  <PythonicPatterns />
   <SalesCopy2 />
   <Reviews />
   <Pricing prices={prices} />
