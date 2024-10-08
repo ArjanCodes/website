@@ -88,24 +88,6 @@ const FAQAccordion = () => {
       ),
     },
     {
-      title: "I don't have a credit card. Is there another way for me to pay?",
-      content: (
-        <div class="space-y-2 px-4 py-4">
-          <p>
-            If you don't have access to a credit card, send an email to
-            <span class="text-secondary-dark">
-              <a href="mailto:support@arjancodes.com">
-                {" "}
-                support@arjancodes.com
-              </a>
-            </span>
-            . You can then pay via iDEAL, SEPA, Apple Pay or Google Pay.
-          </p>
-        </div>
-      ),
-    },
-
-    {
       title: "Do the videos have subtitles?",
       content: (
         <div class="space-y-2 px-4 py-4">
