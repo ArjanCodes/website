@@ -35,7 +35,7 @@ const currentPath = Astro.url.pathname;
           Home
         </a>
         {
-          headerLinks.map(({ href, text }) => (
+          headerLinks.map(({ href, text, external }) => (
             <li class="text-xl">
               <a
                 href={href}
@@ -44,6 +44,7 @@ const currentPath = Astro.url.pathname;
                   href === currentPath &&
                     "border-secondary-dark text-secondary-dark underline",
                 ]}
+                {...(external ? { target: "_blank", rel: "noopener" } : {})}
                 data-mobile-link
               >
                 {text}

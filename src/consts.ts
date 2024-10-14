@@ -6,6 +6,11 @@ export const url = "https://arjancodes.pages.dev";
 export const headerLinks = [
   { href: "/about/", text: "About" },
   { href: "/blog/", text: "Blog" },
+  { href: "https://thefridayloop.com/", text: "Newsletter", external: true },
   { href: "/courses/", text: "Courses" },
-  { href: "https://academy.arjancodes.com/login", text: "Login" },
+  {
+    href: "https://academy.arjancodes.com/login",
+    text: "Login",
+    external: true,
+  },
 ];
