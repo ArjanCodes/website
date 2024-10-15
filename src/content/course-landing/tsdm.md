@@ -129,7 +129,6 @@ curriculum:
     package:
       - complete
       - professional
-    isNew: true
     description: >-
       This module elevates your understanding and the importance of
       domain-focused design in software development. You'll learn how to
@@ -219,7 +218,6 @@ prices:
       - text: "Everything in BASIC, plus:"
       - text: >-
           Mastering the Domain (~1 hour)
-        isNew: true
       - text: Building an API from scratch (~2 hours)
       - text: "Quick wins to improve your software design (15 videos)"
     buyLink: "https://buy.stripe.com/7sI5kldo30zL93O28h"
