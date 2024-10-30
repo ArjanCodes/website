@@ -25,6 +25,7 @@ testimonials:
 
 prices:
   - name: "lite"
+    stripeProductId: prod_QwiZik1ne8hiO5
     price: "$79"
     heading: "Ease yourself into senior problem-solving thinking"
     features:
@@ -34,6 +35,7 @@ prices:
       - text: "Lifetime access"
     buyLink: "https://buy.stripe.com/cN27stabR4Q1bbW28a"
   - name: "standard"
+    stripeProductId: prod_QwicJY1KUIuGUB
     price: "$99"
     heading: "Immerse yourself into a wide variety of design challenges"
     features:
@@ -44,6 +46,7 @@ prices:
     buyLink: "https://buy.stripe.com/cN2aEF6ZFaalcg0bIJ"
     mostPopular: true
   - name: "premium"
+    stripeProductId: prod_QwiReouXQL6ufF
     price: "$299"
     heading: "Supercharge your learning by getting custom feedback on your work"
     features:

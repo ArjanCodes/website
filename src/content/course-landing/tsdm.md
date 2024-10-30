@@ -200,7 +200,7 @@ curriculum:
       improve your software design.
 prices:
   - name: basic
-    # Update pricing here
+    stripeProductId: prod_QxeCzYGd4uCF8N
     price: $279
     heading: Everything you need to become a software design expert
     features:
@@ -211,7 +211,7 @@ prices:
       - text: "Certificate of Completion"
     buyLink: "https://buy.stripe.com/28ocMN4Rx6Y93JufZ6"
   - name: complete
-    # Update pricing here
+    stripeProductId: prod_QxeDs8Jl4pY0Cx
     price: $349
     heading: Take your software design skills to the next level
     features:
@@ -223,7 +223,7 @@ prices:
     buyLink: "https://buy.stripe.com/7sI5kldo30zL93O28h"
     mostPopular: true
   - name: professional
-    # Update pricing here
+    stripeProductId: prod_QxeElGKBgyqqSw
     price: $899
     heading: A premium, personalized course experience
     features:

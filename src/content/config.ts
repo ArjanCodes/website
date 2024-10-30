@@ -74,6 +74,7 @@ const landing = defineCollection({
       z.object({
         name: z.string(),
         heading: z.string(),
+        stripeProductId: z.string(),
         price: z.string(),
         features: z.array(
           z.object({
