@@ -6,6 +6,7 @@ type Props = {
     name: string;
     price: string;
     heading: string;
+    stripeProductId: string;
     features: {
       text: string;
       isNew?: boolean;
@@ -37,6 +38,7 @@ const { prices } = Astro.props;
             <PricingCard
               name={price.name}
               price={price.price}
+              stripeProductId={price.stripeProductId}
               heading={price.heading}
               features={price.features}
               installmentsLink={price.installmentsLink}

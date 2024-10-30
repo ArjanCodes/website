@@ -4,6 +4,7 @@ import Link from "./Link.astro";
 type Props = {
   name: string;
   price: string;
+  stripeProductId: string;
   heading: string;
   features: {
     text: string;
@@ -20,6 +21,7 @@ const {
   name,
   price,
   heading,
+  stripeProductId,
   features = [],
   buyLink,
   buyButtonText = "Buy now",
