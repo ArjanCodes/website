@@ -37,32 +37,43 @@ async function productFetcher(stripeProductId: string): Promise<Product> {
   return response.json();
 }
 
-const formatter = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "EUR",
-});
+function formatPrice(price: Price | undefined): string | undefined {
+  if (!price) return undefined;
+
+  const formatter = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: price.currency,
+  });
+
+  return formatter.format(price.amount);
+}
 
 export default function PricingCard(props: Props) {
   const [product] = createResource(() => props.stripeProductId, productFetcher);
-  const [price, setPrice] = createSignal<Price | undefined>();
-  const [estimatedPrice, setEstimatedPrice] = createSignal<Price | undefined>();
+  const [price, setPrice] = createSignal<string | undefined>();
+  const [estimatedPrice, setEstimatedPrice] = createSignal<
+    string | undefined
+  >();
   const [firstFeature, setFirstFeature] = createSignal<string | undefined>();
 
   createEffect(() => {
     if (!product()) return;
 
+    // Set the first feature to be the "Everything in" feature if it exists
     const features = product()?.features || [];
     const everythingIn = features[0]?.includes("Everything in");
     setFirstFeature(everythingIn ? features[0] : undefined);
 
+    // Set the price and estimated price
     const prices = product()?.prices || [];
-    const eurPrice = prices.find((p) => p.currency === "eur");
-    const otherPrice = prices.find(
-      (p) => p.currency !== "eur" && p.currency !== "usd",
+    const defaultPrice = formatPrice(
+      prices.find((p) => p.currency === "eur" || p.currency === "usd"),
     );
-
-    setPrice(eurPrice || prices[0]);
-    setEstimatedPrice(otherPrice);
+    const localPrice = formatPrice(
+      prices.find((p) => p.currency !== "eur" && p.currency !== "usd"),
+    );
+    setPrice(defaultPrice);
+    setEstimatedPrice(localPrice);
   });
 
   return (
@@ -100,8 +111,8 @@ export default function PricingCard(props: Props) {
 function CardHeader(props: {
   name: string;
   heading: string;
-  price?: Price;
-  estimatedPrice?: Price;
+  price?: string;
+  estimatedPrice?: string;
 }) {
   return (
     <div class="space-y-2 lg:min-h-36">
@@ -109,13 +120,10 @@ function CardHeader(props: {
         {props.name}
       </h4>
       <div>
-        <h5 class="text-center text-4xl font-bold">
-          {formatter.format(Number(props.price?.amount))}
-        </h5>
+        <h5 class="text-center text-4xl font-bold">{props.price}</h5>
         <Show when={props.estimatedPrice}>
           <h6 class="mt-1 text-center text-lg font-normal">
-            ~ {props.estimatedPrice?.currency.toLocaleUpperCase()}{" "}
-            {props.estimatedPrice?.amount}
+            ~ {props.estimatedPrice}
           </h6>
         </Show>
       </div>
