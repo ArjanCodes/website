@@ -36,8 +36,6 @@ const everythingIn = firstFeature.text.includes("Everything in");
 if (everythingIn) {
   features.shift();
 }
-
-const secret = import.meta.env.RETRIEVE_B2C_PRODUCT_SECRET;
 ---
 
 <div class="h-full w-full rounded-md bg-white p-4 text-primary-light sm:p-8">
@@ -111,24 +109,3 @@ const secret = import.meta.env.RETRIEVE_B2C_PRODUCT_SECRET;
     font-weight: bold;
   }
 </style>
-
-<script
-  is:inline
-  define:vars={{
-    stripeProductId,
-    secret,
-  }}
->
-  document.addEventListener("DOMContentLoaded", function () {
-    fetch(
-      `http://localhost:8080/?secret=${secret}&stripe_product_id=${stripeProductId}`,
-    )
-      .then((response) => response.json())
-      .then((data) => {
-        console.log(data);
-      })
-      .catch((error) => {
-        console.error("Error:", error);
-      });
-  });
-</script>
