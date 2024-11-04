@@ -1,5 +1,5 @@
 ---
-import PricingCard from "@/components/PricingCard.astro";
+import { PricingCard } from "@/components/PricingCard.tsx";
 
 type Props = {
   prices: {
@@ -35,18 +35,7 @@ const { prices } = Astro.props;
       {
         prices.map((price) => (
           <div class="sm:max-w-[calc(50%-.5rem)] lg:max-w-[calc(33%-.5rem)]">
-            <PricingCard
-              name={price.name}
-              price={price.price}
-              stripeProductId={price.stripeProductId}
-              heading={price.heading}
-              features={price.features}
-              installmentsLink={price.installmentsLink}
-              euroLink={price.euroLink}
-              buyLink={price.buyLink}
-              buyButtonText="Request a quote"
-              mostPopular={price.mostPopular}
-            />
+            <PricingCard stripeProductId={price.stripeProductId} client:load />{" "}
           </div>
         ))
       }
