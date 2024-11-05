@@ -27,14 +27,16 @@ type Product = {
 
 async function productFetcher(stripeProductId: string): Promise<Product> {
   const response = await fetch(
-    `http://localhost:8080/?secret=${import.meta.env.PUBLIC_RETRIEVE_B2C_PRODUCT_SECRET}&stripe_product_id=${stripeProductId}`,
+    `https://europe-west1-arjancodes-gcp.cloudfunctions.net/retrieve_b2c_product?secret=${import.meta.env.PUBLIC_RETRIEVE_B2C_PRODUCT_SECRET}&stripe_product_id=${stripeProductId}`,
+    // `http://localhost:8080/?secret=${import.meta.env.PUBLIC_RETRIEVE_B2C_PRODUCT_SECRET}&stripe_product_id=${stripeProductId}`,
   );
 
   if (!response.ok) {
     throw new Error("Failed to fetch product");
   }
 
-  return response.json();
+  const body = await response.json();
+  return body;
 }
 
 function formatPrice(price: Price | undefined): string | undefined {
@@ -57,8 +59,6 @@ export default function PricingCard(props: Props) {
   const [firstFeature, setFirstFeature] = createSignal<string | undefined>();
 
   createEffect(() => {
-    if (!product()) return;
-
     // Set the first feature to be the "Everything in" feature if it exists
     const features = product()?.features || [];
     const everythingIn = features[0]?.includes("Everything in");
@@ -66,6 +66,7 @@ export default function PricingCard(props: Props) {
 
     // Set the price and estimated price
     const prices = product()?.prices || [];
+
     const defaultPrice = formatPrice(
       prices.find((p) => p.currency === "eur" || p.currency === "usd"),
     );
@@ -79,10 +80,7 @@ export default function PricingCard(props: Props) {
   return (
     <div class="h-full w-full rounded-md bg-white p-4 text-primary-light sm:p-8">
       <div class="mx-auto flex h-full w-full flex-col">
-        <Show
-          when={product()}
-          fallback={<div class="text-secondary-light">Loading...</div>}
-        >
+        <Show when={product()} fallback={<LoadingState />}>
           {(prod) => (
             <>
               <CardHeader
@@ -93,7 +91,9 @@ export default function PricingCard(props: Props) {
               />
               <CardContent
                 firstFeature={firstFeature()}
-                features={prod().features.slice(1)}
+                features={
+                  firstFeature() ? prod().features.slice(1) : prod().features
+                }
               />
               <CardFooter
                 paymentLink={prod().payment_link}
@@ -160,6 +160,48 @@ function CardFooter(props: { paymentLink: string; highlight?: boolean }) {
         text="Buy now"
         variant={props.highlight ? "contained" : "outlined"}
       />
+    </div>
+  );
+}
+
+function LoadingState() {
+  return (
+    //   Add skeleton card
+    <div class="h-full w-full rounded-md bg-white p-4 text-primary-light sm:p-8">
+      <div class="mx-auto flex h-full w-full flex-col">
+        <div class="space-y-2 lg:min-h-36">
+          <h4 class="text-center text-2xl font-bold uppercase text-secondary-dark">
+            Loading...
+          </h4>
+          <div>
+            <h5 class="text-center text-4xl font-bold">Loading...</h5>
+            <h6 class="mt-1 text-center text-lg font-normal">~ Loading...</h6>
+          </div>
+          <h6 class="text-center text-base font-normal">Loading...</h6>
+        </div>
+        <div class="mb-8 mt-4 flex w-full flex-col space-y-2 self-center font-semibold">
+          <p class="text-left text-lg italic">Loading...</p>
+          <ul class="list-check list-inside space-y-2 text-lg">
+            <li class="flex items-start gap-1">
+              <p class="text-pretty">Loading...</p>
+            </li>
+            <li class="flex items-start gap-1">
+              <p class="text-pretty">Loading...</p>
+            </li>
+            <li class="flex items-start gap-1">
+              <p class="text-pretty">Loading...</p>
+            </li>
+            <li class="flex items-start gap-1">
+              <p class="text-pretty">Loading...</p>
+            </li>
+          </ul>
+        </div>
+        <div class="mt-auto space-y-4">
+          <button class="w-full rounded-md bg-primary-light px-4 py-2 text-white">
+            Loading...
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
