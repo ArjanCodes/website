@@ -85,27 +85,25 @@ export default function PricingCard(props: Props) {
   return (
     <div class="h-full w-full rounded-md bg-white p-4 text-primary-light sm:p-8">
       <div class="mx-auto flex h-full w-full flex-col">
-        <Show when={product()} fallback={<LoadingState />}>
-          {(prod) => (
-            <>
-              <CardHeader
-                name={prod().name}
-                description={prod().description}
-                price={price()}
-                estimatedPrice={estimatedPrice()}
-              />
-              <CardContent
-                firstFeature={firstFeature()}
-                features={
-                  firstFeature() ? prod().features.slice(1) : prod().features
-                }
-              />
-              <CardFooter
-                paymentLink={prod().payment_link}
-                highlight={prod().highlight}
-              />
-            </>
-          )}
+        <Show when={!product.loading || product()} fallback={<LoadingState />}>
+          <CardHeader
+            name={product()?.name!}
+            description={product()?.description!}
+            price={price()}
+            estimatedPrice={estimatedPrice()}
+          />
+          <CardContent
+            firstFeature={firstFeature()}
+            features={
+              firstFeature()
+                ? product()?.features.slice(1)!
+                : product()?.features!
+            }
+          />
+          <CardFooter
+            paymentLink={product()?.payment_link!}
+            highlight={product()?.highlight}
+          />
         </Show>
       </div>
     </div>
@@ -170,40 +168,26 @@ function CardFooter(props: { paymentLink: string; highlight?: boolean }) {
 
 function LoadingState() {
   return (
-    //   Add skeleton card
-    <div class="h-full w-full rounded-md bg-white p-4 text-primary-light sm:p-8">
+    <div class="h-full w-[300px] animate-pulse rounded-md bg-white p-4 text-primary-light sm:w-[340px] sm:p-8 xl:w-[372px]">
       <div class="mx-auto flex h-full w-full flex-col">
         <div class="space-y-2 lg:min-h-36">
-          <h4 class="text-center text-2xl font-bold uppercase text-secondary-dark">
-            Loading...
-          </h4>
-          <div>
-            <h5 class="text-center text-4xl font-bold">Loading...</h5>
-            <h6 class="mt-1 text-center text-lg font-normal">~ Loading...</h6>
-          </div>
-          <h6 class="text-center text-base font-normal">Loading...</h6>
+          <div class="mx-auto h-8 w-3/4 rounded bg-gray-300"></div>
+          <div class="mx-auto h-12 w-1/2 rounded bg-gray-300"></div>
+          <div class="mx-auto mt-1 h-6 w-1/3 rounded bg-gray-300"></div>
+          <div class="mx-auto mt-2 h-4 w-full rounded bg-gray-300"></div>
+          <div class="mx-auto mt-2 h-4 w-1/3 rounded bg-gray-300"></div>
         </div>
         <div class="mb-8 mt-4 flex w-full flex-col space-y-2 self-center font-semibold">
-          <p class="text-left text-lg italic">Loading...</p>
-          <ul class="list-check list-inside space-y-2 text-lg">
-            <li class="flex items-start gap-1">
-              <p class="text-pretty">Loading...</p>
-            </li>
-            <li class="flex items-start gap-1">
-              <p class="text-pretty">Loading...</p>
-            </li>
-            <li class="flex items-start gap-1">
-              <p class="text-pretty">Loading...</p>
-            </li>
-            <li class="flex items-start gap-1">
-              <p class="text-pretty">Loading...</p>
-            </li>
+          <div class="h-6 w-1/2 rounded bg-gray-300"></div>
+          <ul class="list-none space-y-2 text-lg">
+            <li class="h-4 w-full rounded bg-gray-300"></li>
+            <li class="h-4 w-full rounded bg-gray-300"></li>
+            <li class="h-4 w-full rounded bg-gray-300"></li>
+            <li class="h-4 w-full rounded bg-gray-300"></li>
           </ul>
         </div>
         <div class="mt-auto space-y-4">
-          <button class="w-full rounded-md bg-primary-light px-4 py-2 text-white">
-            Loading...
-          </button>
+          <div class="h-10 w-full rounded bg-gray-300"></div>
         </div>
       </div>
     </div>

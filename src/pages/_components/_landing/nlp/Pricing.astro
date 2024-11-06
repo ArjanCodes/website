@@ -17,7 +17,10 @@ const { prices } = Astro.props;
       {
         prices.map((price) => (
           <div class="max-w-lg">
-            <PricingCard stripeProductId={price.stripeProductId} client:idle />
+            <PricingCard
+              stripeProductId={price.stripeProductId}
+              client:only="solid-js"
+            />
           </div>
         ))
       }

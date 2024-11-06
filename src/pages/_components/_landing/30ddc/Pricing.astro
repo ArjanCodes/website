@@ -49,7 +49,10 @@ const { prices } = Astro.props;
       {
         prices.map((price) => (
           <div class="sm:max-w-[calc(50%-.5rem)] lg:max-w-[calc(33%-.5rem)]">
-            <PricingCard stripeProductId={price.stripeProductId} client:idle />
+            <PricingCard
+              stripeProductId={price.stripeProductId}
+              client:only="solid-js"
+            />
           </div>
         ))
       }
