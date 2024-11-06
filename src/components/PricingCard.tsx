@@ -18,17 +18,17 @@ type Price = {
 
 type Product = {
   name: string;
-  heading: string;
+  description: string;
   prices: Price[];
   features: string[];
   payment_link: string;
   highlight: boolean;
+  locale: string;
 };
 
 async function productFetcher(stripeProductId: string): Promise<Product> {
   const response = await fetch(
     `https://europe-west1-arjancodes-gcp.cloudfunctions.net/retrieve_b2c_product?secret=${import.meta.env.PUBLIC_RETRIEVE_B2C_PRODUCT_SECRET}&stripe_product_id=${stripeProductId}`,
-    // `http://localhost:8080/?secret=${import.meta.env.PUBLIC_RETRIEVE_B2C_PRODUCT_SECRET}&stripe_product_id=${stripeProductId}`,
   );
 
   if (!response.ok) {
@@ -39,15 +39,18 @@ async function productFetcher(stripeProductId: string): Promise<Product> {
   return body;
 }
 
-function formatPrice(price: Price | undefined): string | undefined {
+function formatPrice(
+  price: Price | undefined,
+  locale?: string,
+): string | undefined {
   if (!price) return undefined;
 
-  const formatter = new Intl.NumberFormat("en-US", {
+  const formatter = new Intl.NumberFormat(locale || "en-US", {
     style: "currency",
     currency: price.currency,
   });
 
-  return formatter.format(price.amount);
+  return formatter.format(price.amount).replace(".00", "").replace(",00", "");
 }
 
 export default function PricingCard(props: Props) {
@@ -69,9 +72,11 @@ export default function PricingCard(props: Props) {
 
     const defaultPrice = formatPrice(
       prices.find((p) => p.currency === "eur" || p.currency === "usd"),
+      product()?.locale,
     );
     const localPrice = formatPrice(
       prices.find((p) => p.currency !== "eur" && p.currency !== "usd"),
+      product()?.locale,
     );
     setPrice(defaultPrice);
     setEstimatedPrice(localPrice);
@@ -85,7 +90,7 @@ export default function PricingCard(props: Props) {
             <>
               <CardHeader
                 name={prod().name}
-                heading={prod().heading}
+                description={prod().description}
                 price={price()}
                 estimatedPrice={estimatedPrice()}
               />
@@ -97,8 +102,7 @@ export default function PricingCard(props: Props) {
               />
               <CardFooter
                 paymentLink={prod().payment_link}
-                // highlight={prod().highlight}
-                highlight
+                highlight={prod().highlight}
               />
             </>
           )}
@@ -110,12 +114,12 @@ export default function PricingCard(props: Props) {
 
 function CardHeader(props: {
   name: string;
-  heading: string;
+  description: string;
   price?: string;
   estimatedPrice?: string;
 }) {
   return (
-    <div class="space-y-2 lg:min-h-36">
+    <div class="space-y-2 md:min-h-[172px]">
       <h4 class="text-center text-2xl font-bold uppercase text-secondary-dark">
         {props.name}
       </h4>
@@ -127,7 +131,7 @@ function CardHeader(props: {
           </h6>
         </Show>
       </div>
-      <h6 class="text-center text-base font-normal">{props.heading}</h6>
+      <h6 class="text-center text-base font-normal">{props.description}</h6>
     </div>
   );
 }
