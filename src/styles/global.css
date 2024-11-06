@@ -38,3 +38,10 @@ a,
 button {
   @apply hover:cursor-pointer disabled:cursor-not-allowed;
 }
+
+ul.list-checkmark li::before {
+  content: "✓";
+  margin-right: 0.5rem;
+  color: #00d396;
+  font-weight: bold;
+}

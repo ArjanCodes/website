@@ -10,11 +10,10 @@ const oneDayInMs = 24 * oneHourInMs;
 type Props = {
   children?: JSX.Element;
   startDate: number; // Expected as a timestamp in milliseconds (e.g., Date.now())
-  endDate: number;   // Expected as a timestamp in milliseconds (e.g., Date.now())
+  endDate: number; // Expected as a timestamp in milliseconds (e.g., Date.now())
   href?: string;
   showConfetti?: boolean;
 };
-
 
 const CountdownBanner = (props: Props) => {
   const { children, startDate, endDate, href, showConfetti } = props;
@@ -31,10 +30,10 @@ const CountdownBanner = (props: Props) => {
   createEffect(() => {
     const updateRemainingTime = () => {
       const timeLeft = endDate - Date.now();
-      setDaysLeft(Math.floor(timeLeft / oneDayInMs))
-      setHoursLeft(Math.floor((timeLeft % oneDayInMs) / oneHourInMs))
-      setMinutesLeft(Math.floor((timeLeft % oneHourInMs) / oneMinuteInMs))
-      setSecondsLeft(Math.floor((timeLeft % oneMinuteInMs) / oneSecondInMs))
+      setDaysLeft(Math.floor(timeLeft / oneDayInMs));
+      setHoursLeft(Math.floor((timeLeft % oneDayInMs) / oneHourInMs));
+      setMinutesLeft(Math.floor((timeLeft % oneHourInMs) / oneMinuteInMs));
+      setSecondsLeft(Math.floor((timeLeft % oneMinuteInMs) / oneSecondInMs));
 
       if (timeLeft <= 0) {
         clearInterval(interval);

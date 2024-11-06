@@ -55,22 +55,6 @@ const FAQAccordion = () => {
       ),
     },
     {
-      title: 'What does "3 monthly payments" mean?',
-      content: (
-        <div class="space-y-2 px-4 py-4">
-          <p>
-            This means that instead of paying for the course all at once, you
-            can spread the costs over 3 months. You'll get access to the course
-            immediately, just like with the single payment, except that we'll
-            charge your credit card for 3 separate payments, spread over 3
-            months. If one of the charges fails, the payment system will
-            automatically retry the payment a day later. If payment still fails
-            after 3 retries, you'll lose access to the course material.
-          </p>
-        </div>
-      ),
-    },
-    {
       title: "Do the videos have subtitles?",
       content: (
         <div class="space-y-2 px-4 py-4">

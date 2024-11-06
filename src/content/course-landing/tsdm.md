@@ -129,7 +129,6 @@ curriculum:
     package:
       - complete
       - professional
-    isNew: true
     description: >-
       This module elevates your understanding and the importance of
       domain-focused design in software development. You'll learn how to
@@ -201,7 +200,7 @@ curriculum:
       improve your software design.
 prices:
   - name: basic
-    # Update pricing here
+    stripeProductId: prod_QxeCzYGd4uCF8N
     price: $279
     heading: Everything you need to become a software design expert
     features:
@@ -210,31 +209,27 @@ prices:
       - text: "Private student community on Discord"
       - text: "Lifetime Access"
       - text: "Certificate of Completion"
-    installmentsLink: "https://academy.arjancodes.com/offers/D2gVHHzr"
-    buyLink: "https://academy.arjancodes.com/offers/HDnqgpLY"
+    buyLink: "https://buy.stripe.com/28ocMN4Rx6Y93JufZ6"
   - name: complete
-    # Update pricing here
+    stripeProductId: prod_QxeDs8Jl4pY0Cx
     price: $349
     heading: Take your software design skills to the next level
     features:
       - text: "Everything in BASIC, plus:"
       - text: >-
           Mastering the Domain (~1 hour)
-        isNew: true
       - text: Building an API from scratch (~2 hours)
       - text: "Quick wins to improve your software design (15 videos)"
-    installmentsLink: "https://academy.arjancodes.com/offers/qkHoAg8L"
-    buyLink: "https://academy.arjancodes.com/offers/M3MAXGLY"
+    buyLink: "https://buy.stripe.com/7sI5kldo30zL93O28h"
     mostPopular: true
   - name: professional
-    # Update pricing here
+    stripeProductId: prod_QxeElGKBgyqqSw
     price: $899
     heading: A premium, personalized course experience
     features:
       - text: "Everything in COMPLETE, plus:"
       - text: "A custom video delivered by Arjan with an in-depth review of your code as well as tips and general feedback."
-    installmentsLink: "https://academy.arjancodes.com/offers/2T9L2TK2"
-    buyLink: "https://academy.arjancodes.com/offers/eNxSGwL4"
+    buyLink: "https://buy.stripe.com/eVa9ABgAfdmx2Fq00a"
 suggestedCourses:
   - title: The Architect Designer Mindset
     image: /images/courses/tsam.webp

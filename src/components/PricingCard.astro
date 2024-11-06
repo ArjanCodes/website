@@ -21,7 +21,6 @@ const {
   price,
   heading,
   features = [],
-  installmentsLink,
   buyLink,
   buyButtonText = "Buy now",
   euroLink,
@@ -88,16 +87,6 @@ if (everythingIn) {
               <span class="underline underline-offset-2">Click here</span>.
             </a>
           </div>
-        )
-      }
-      {
-        installmentsLink && (
-          <Link
-            class="w-full text-center"
-            href={installmentsLink}
-            text="Click here to pay in 3 monthly installments"
-            variant="text"
-          />
         )
       }
       <Link

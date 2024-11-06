@@ -194,6 +194,7 @@ testimonials:
       of what you offer.
 prices:
   - name: basic
+    stripeProductId: prod_QxeGDmSg5yhlX3
     price: $449
     heading: Everything you need to become a Software Architecture expert
     features:
@@ -206,6 +207,7 @@ prices:
       - text: "Certificate of Completion"
     buyLink: "https://buy.stripe.com/dR63cddo35U50xi006"
   - name: complete
+    stripeProductId: prod_QxeHMzn4LJEaIl
     price: $599
     heading: Take your software architecture skills to the next level
     features:
@@ -218,6 +220,7 @@ prices:
     buyLink: "https://buy.stripe.com/dR69AB97N4Q14Ny149"
     mostPopular: true
   - name: professional
+    stripeProductId: prod_QxeIUR4ma4JBHR
     price: $1199
     heading: "A premium, personalized course experience"
     features:

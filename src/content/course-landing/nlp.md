@@ -25,6 +25,7 @@ testimonials:
 
 prices:
   - name: "next-level python"
+    stripeProductId: prod_QwiCrGFT2ZrFGI
     price: "$49"
     heading: "Gain a deeper understanding of Python"
     features:
