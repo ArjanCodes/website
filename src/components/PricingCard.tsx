@@ -28,7 +28,13 @@ type Product = {
 
 async function productFetcher(stripeProductId: string): Promise<Product> {
   const response = await fetch(
-    `https://europe-west1-arjancodes-gcp.cloudfunctions.net/retrieve_b2c_product?secret=${import.meta.env.PUBLIC_RETRIEVE_B2C_PRODUCT_SECRET}&stripe_product_id=${stripeProductId}`,
+    `https://europe-west1-arjancodes-gcp.cloudfunctions.net/retrieve_b2c_product?id=${stripeProductId.replace("prod_", "")}`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${import.meta.env.PUBLIC_RETRIEVE_B2C_PRODUCT_SECRET}`,
+      },
+    },
   );
 
   if (!response.ok) {
