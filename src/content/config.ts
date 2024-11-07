@@ -22,7 +22,6 @@ const courses = defineCollection({
   schema: z.object({
     title: z.string(),
     image: z.string(),
-    priceText: z.string(),
     series: z.string(),
     href: z.string(),
   }),

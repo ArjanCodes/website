@@ -1,7 +1,6 @@
 ---
 title: "30-Day Design Challenge"
 image: "/images/courses/30ddc.webp"
-priceText: "From $79"
 series: "other"
 href: "/courses/30ddc"
 ---
