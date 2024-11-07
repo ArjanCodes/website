@@ -55,8 +55,10 @@ function formatPrice(
     style: "currency",
     currency: price.currency,
   });
-
-  return formatter.format(price.amount).replace(".00", "").replace(",00", "");
+  return formatter
+    .format(price.amount)
+    .replace(/(\.00|,00)$/, "")
+    .replace(/^\$/, price.currency === "usd" ? "US$" : "$");
 }
 
 export default function PricingCard(props: Props) {
