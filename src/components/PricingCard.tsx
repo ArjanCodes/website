@@ -57,7 +57,7 @@ function formatPrice(
   });
   return formatter
     .format(price.amount)
-    .replace(/(\.00|,00)$/, "")
+    .replace(/(\.00|,00)/, "")
     .replace(/^\$/, price.currency === "usd" ? "US$" : "$");
 }
 
