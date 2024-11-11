@@ -49,46 +49,47 @@ export const GET: APIRoute = async ({ params, request, props }) => {
 
   const { productIds = [] } = props as { productIds: string[] };
 
-  console.log(productIds.map((id) => `product:${id}`).join(" OR "));
-
   const prices = await stripe.prices.search({
     query: productIds.map((id) => `product:"${id}"`).join(" OR "),
     expand: ["data.product", "data.currency_options"],
   });
 
   const products = await Promise.all(
-    prices.data.map(async (p) => ({
-      order: productIds.indexOf(p.product.id) + 1,
-      name: p.product.metadata.display_name,
-      description: p.product.metadata.tagline,
-      imageUrl: p.product.images[0],
-      features: p.product.marketing_features,
-      highlight: p.product.metadata.highlight,
-      payment_link: (
-        await stripe.paymentLinks.list({
-          limit: 100,
-          expand: ["data.line_items"],
-        })
-      ).data
-        .filter((link) =>
-          link.line_items?.data.some((item) => item.price.id === p.id),
-        )
-        .map((link) => link.url)[0],
-      prices: Object.entries(p.currency_options || {}).map(
-        ([currency, price]) => ({
-          currency,
-          amount: price.unit_amount / 100,
-        }),
-      ),
-    })),
+    prices.data.map(async (price) => {
+      const product = price.product as Stripe.Product;
+
+      const paymentLinks = await stripe.paymentLinks.list({
+        limit: 100,
+        expand: ["data.line_items"],
+      });
+
+      return {
+        id: product.id,
+        name: product.metadata.display_name,
+        description: product.metadata.tagline,
+        imageUrl: product.images[0],
+        features: product.marketing_features,
+        highlight: product.metadata.highlight,
+        payment_link: paymentLinks.data
+          .filter((link) =>
+            link.line_items?.data.some((item) => item.price?.id === price.id),
+          )
+          .map((link) => link.url)[0],
+        prices: Object.entries(price.currency_options || {}).map(
+          ([currency, price]) => ({
+            currency,
+            amount: (price.unit_amount || 0) / 100,
+          }),
+        ),
+      };
+    }),
   );
 
   return new Response(
     JSON.stringify({
-      ...products
-        .sort((a, b) => a.order - b.order)
-        //   Remove order field
-        .map(({ order, ...rest }) => rest),
+      ...products.sort(
+        (a, b) => productIds.indexOf(a.id) - productIds.indexOf(b.id),
+      ),
     }),
     {
       headers: {
