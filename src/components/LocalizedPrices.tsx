@@ -39,11 +39,11 @@ const fetchWithFallback = async (url: string, fallbackUrl: string) => {
 };
 
 const getCurrencyRates = async () => {
-  const now = new Date();
+  const now = new Date().getTime();
   const storedData = localStorage.getItem("currencyRates");
   if (storedData) {
     const { timestamp, rates } = JSON.parse(storedData);
-    if (now.getTime() - timestamp < 24 * 60 * 60 * 1000) {
+    if (now - timestamp < 24 * 60 * 60 * 1000) {
       return rates;
     }
   }
@@ -55,75 +55,74 @@ const getCurrencyRates = async () => {
   localStorage.setItem(
     "currencyRates",
     JSON.stringify({
-      timestamp: now.getTime(),
+      timestamp: now,
       rates,
     }),
   );
   return rates;
 };
 
-const getUserLocation = async (): Promise<string> => {
-  const storedCountryCode = localStorage.getItem("country_code");
-  if (storedCountryCode) return storedCountryCode;
+const getUserData = async (): Promise<{
+  country: string;
+  currency: string;
+  locale: string;
+}> => {
+  const storedCountry = localStorage.getItem("country_code");
+  const storedCurrency = localStorage.getItem("currency");
+  const storedLocale = localStorage.getItem("locale");
+
+  if (storedCountry && storedCurrency && storedLocale) {
+    return {
+      country: storedCountry,
+      currency: storedCurrency,
+      locale: storedLocale,
+    };
+  }
 
   try {
     const { country_code } = await fetch(LOCATION_API_URL).then((res) =>
       res.json(),
     );
+    const currency = currencyLookup.get(country_code) || "USD";
+    const locale = localeLookup.get(country_code) || "en-US";
+
     localStorage.setItem("country_code", country_code);
-    return country_code;
+    localStorage.setItem("currency", currency);
+    localStorage.setItem("locale", locale);
+
+    return { country: country_code, currency, locale };
   } catch (error) {
     console.error("Error fetching user location:", error);
-    return "US";
+    return { country: "US", currency: "USD", locale: "en-US" };
   }
 };
 
-const getCurrency = (country: string): string => {
-  const storedCurrency = localStorage.getItem("currency");
-  if (storedCurrency) return storedCurrency;
-
-  const currency = currencyLookup.get(country) || "USD";
-  localStorage.setItem("currency", currency);
-  return currency;
-};
-
 export default function LocalizedPrices(props: Props) {
-  const [location] = createResource(getUserLocation);
+  const [userData] = createResource(getUserData);
   const [currencyRates] = createResource(getCurrencyRates);
 
   const [prices, setPrices] = createSignal<{ main: Price; estimated?: Price }>({
     main: props.prices[0],
   });
-  const [userLocale, setUserLocale] = createSignal("en-US");
 
   createEffect(() => {
-    if (!location() || !currencyRates()) return;
+    if (!userData() || !currencyRates()) return;
 
-    const userCountry = location();
-    const userCurrency = getCurrency(userCountry!);
+    const { country, currency } = userData()!;
+    const rates = currencyRates();
 
-    setUserLocale(localeLookup.get(userCountry!) || "en-US");
-
-    const isEuropean =
-      euCountries.has(userCountry!) &&
-      currencyRates()[userCurrency.toLowerCase()];
-    const mainCurrency = isEuropean ? "eur" : "usd";
+    const mainCurrency =
+      euCountries.has(country) && rates[currency.toLowerCase()] ? "eur" : "usd";
     const mainPrice =
       props.prices.find((p) => p.currency === mainCurrency) || props.prices[0];
 
-    const estimatedPrice = isEuropean
-      ? {
-          amount:
-            mainPrice.amount * currencyRates()[userCurrency.toLowerCase()],
-          currency: userCurrency,
-        }
-      : {
-          amount:
-            props.prices.find((p) => p.currency === "eur")?.amount! *
-            (currencyRates()[userCurrency.toLowerCase()] || 1) *
-            1.02,
-          currency: userCurrency,
-        };
+    const estimatedPrice = {
+      amount:
+        props.prices.find((p) => p.currency === "eur")?.amount! *
+        (rates[currency.toLowerCase()] || 1) *
+        1.02,
+      currency,
+    };
 
     setPrices({
       main: mainPrice,
@@ -137,15 +136,21 @@ export default function LocalizedPrices(props: Props) {
   return (
     <div>
       <Show
-        when={!location.loading && !currencyRates.loading}
-        fallback={<p>Loading...</p>}
+        when={!userData.loading && !currencyRates.loading}
+        fallback={
+          <div>
+            {/* Create skeleton */}
+            <div class="mx-auto h-10 w-1/2 animate-pulse rounded-lg bg-gray-200"></div>
+            <div class="mx-auto mt-1 h-7 w-1/3 animate-pulse rounded-lg bg-gray-200"></div>
+          </div>
+        }
       >
         <h5 class="text-center text-4xl font-bold">
-          {formatPrice(prices().main, userLocale())}
+          {formatPrice(prices().main, userData()?.locale || "en-US")}
         </h5>
         {prices().estimated && (
           <h6 class="mt-1 text-center text-lg font-normal">
-            {formatPrice(prices().estimated!, userLocale())}
+            {formatPrice(prices().estimated!, userData()?.locale || "en-US")}
           </h6>
         )}
       </Show>
