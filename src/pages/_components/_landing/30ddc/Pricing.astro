@@ -1,5 +1,5 @@
 ---
-import PricingCard from "./PricingCard.astro";
+import PricingCard from "@/components/LocalizedPricingCard.astro";
 
 const response = await fetch(`http://localhost:4321/courses/30ddc.json`, {
   method: "GET",
@@ -38,16 +38,16 @@ const { products } = await response.json();
     </div>
     <div class="flex w-full flex-wrap justify-center gap-4" id="offers">
       {
-        products.map((price: any) => (
+        products.map((product: any) => (
           <div class="sm:max-w-[calc(50%-.5rem)] lg:max-w-[calc(33%-.5rem)]">
             <PricingCard
-              stripeProductId={price.stripeProductId}
-              name={price.name}
-              prices={price.prices}
-              description={price.description}
-              features={price.features}
-              paymentLink={price.payment_link}
-              highlight={price.highlight || false}
+              stripeProductId={product.stripeProductId}
+              name={product.name}
+              prices={product.prices}
+              description={product.description}
+              features={product.features}
+              paymentLink={product.payment_link}
+              highlight={product.highlight || false}
             />
           </div>
         ))
