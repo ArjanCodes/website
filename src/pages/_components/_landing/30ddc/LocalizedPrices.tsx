@@ -1,3 +1,4 @@
+import { localeLookup } from "@/consts";
 import { createSignal, createEffect, createResource, Show } from "solid-js";
 
 type Price = {
@@ -67,9 +68,11 @@ export default function LocalizedPrices(props: Props) {
 
   createEffect(() => {
     if (location() && currencyRates()) {
-      setUserLocale(navigator.language || "en-US");
-      const userCountry = location();
-      const rates = currencyRates();
+      const userCountry = location() || "US";
+      const rates = currencyRates() || { eur: {} };
+      setUserLocale(
+        localeLookup.get(userCountry) || navigator.language || "en-US",
+      );
 
       if (
         userCountry === "US" ||
