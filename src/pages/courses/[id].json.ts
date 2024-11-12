@@ -42,7 +42,7 @@ export function getStaticPaths(): {
   ];
 }
 
-export const GET: APIRoute = async ({ params, request, props }) => {
+export const GET: APIRoute = async ({ props }) => {
   const stripe = new Stripe(import.meta.env.STRIPE_KEY, {
     typescript: true,
   });

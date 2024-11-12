@@ -1,4 +1,4 @@
-import { localeLookup } from "@/consts";
+import { currencyLookup, localeLookup } from "@/consts";
 import { createSignal, createEffect, createResource, Show } from "solid-js";
 
 type Price = {
@@ -82,7 +82,15 @@ export default function LocalizedPrices(props: Props) {
         const usdPrice =
           props.prices.find((p) => p.currency === "usd") || props.prices[0];
         setMainPrice(usdPrice);
-        setEstimatedPrice(usdPrice);
+        const euroPrice = props.prices.find((p) => p.currency === "eur");
+        const localPrice =
+          rates.eur[currencyLookup.get(userCountry)!] *
+          euroPrice?.amount! *
+          1.02;
+        setEstimatedPrice({
+          amount: localPrice,
+          currency: currencyLookup.get(userCountry) || "USD",
+        });
       } else {
         // User is in Europe, show EUR and estimate in local currency
         const eurPrice =
@@ -110,7 +118,7 @@ export default function LocalizedPrices(props: Props) {
         <h6 class="mt-1 text-center text-lg font-normal">
           {estimatedPrice() &&
             mainPrice()?.currency !== estimatedPrice()?.currency &&
-            `Estimated ${formatPrice(estimatedPrice()!, userLocale())}`}
+            formatPrice(estimatedPrice()!, userLocale())}
         </h6>
       </Show>
     </div>
