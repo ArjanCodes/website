@@ -192,42 +192,7 @@ testimonials:
       course, and I must say, it's been an incredible experience diving into the
       content. I've found it immensely beneficial and am eager to explore more
       of what you offer.
-prices:
-  - name: basic
-    stripeProductId: prod_QxeGDmSg5yhlX3
-    price: $449
-    heading: Everything you need to become a Software Architecture expert
-    features:
-      - text: "In-depth video lessons (almost 7 hours of material)"
-      - text: "PDF downloads"
-      - text: "Quizzes"
-      - text: "Exercises"
-      - text: "Custom-built case study platform \U0001F92F"
-      - text: "Lifetime Access"
-      - text: "Certificate of Completion"
-    buyLink: "https://buy.stripe.com/dR63cddo35U50xi006"
-  - name: complete
-    stripeProductId: prod_QxeHMzn4LJEaIl
-    price: $599
-    heading: Take your software architecture skills to the next level
-    features:
-      - text: "Everything in BASIC, plus over 5 hours of extra video material:"
-      - text: "Access to the module: Scalability, Performance and Cost"
-      - text: "2 extra case studies"
-      - text: "Q&A session recordings"
-      - text: "More quizzes"
-      - text: "BONUS lesson: my past architectural mistakes and how to avoid them"
-    buyLink: "https://buy.stripe.com/dR69AB97N4Q14Ny149"
-    mostPopular: true
-  - name: professional
-    stripeProductId: prod_QxeIUR4ma4JBHR
-    price: $1199
-    heading: "A premium, personalized course experience"
-    features:
-      - text: "Everything in COMPLETE, plus:"
-      - text: "A custom video delivered by Arjan with an in-depth review of your code
-        and architectural setup as well as tips and general feedback."
-    buyLink: "https://buy.stripe.com/6oE6op5VB82dbbW6ov"
+
 suggestedCourses:
   - title: The Software Designer Mindset
     image: /images/courses/tsdm.webp

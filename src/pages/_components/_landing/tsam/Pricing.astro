@@ -1,14 +1,8 @@
 ---
 import PricingCard from "@/components/LocalizedPricingCard.astro";
-const response = await fetch(`http://localhost:4321/courses/tsam.json`, {
-  method: "GET",
-});
+import { getEntry } from "astro:content";
 
-if (!response.ok) {
-  throw new Error("Failed to fetch product");
-}
-
-const { products } = await response.json();
+const { data: prices } = await getEntry("course-prices", "tsam");
 ---
 
 <section class="bg-primary-dark text-fog" id="pricing">
@@ -65,8 +59,8 @@ const { products } = await response.json();
     </div>
     <div class="flex flex-wrap justify-center gap-4" id="offers">
       {
-        products.map((product: any) => (
-          <div class="max-w-lg">
+        prices.map((product: any) => (
+          <div class="sm:max-w-[calc(50%-.5rem)] lg:max-w-[calc(33%-.5rem)]">
             <PricingCard
               stripeProductId={product.stripeProductId}
               name={product.name}
