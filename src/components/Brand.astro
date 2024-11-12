@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import brand from "../../public/images/logo.png";
 ---
 
@@ -9,5 +10,11 @@ import brand from "../../public/images/logo.png";
   data-home-link
 >
   <span class="sr-only">Home</span>
-  <img src={brand.src} alt="logo" width={brand.width} height={brand.height} />
+  <Image
+    src={brand}
+    alt="logo"
+    width={brand.width}
+    height={brand.height}
+    loading="eager"
+  />
 </a>
