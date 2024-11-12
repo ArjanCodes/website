@@ -1,5 +1,5 @@
 import { createEffect, createResource, createSignal, Show } from "solid-js";
-import { currencyLookup, localeLookup } from "@/consts";
+import { currencyLookup, euCountries, localeLookup } from "@/consts";
 
 type Price = {
   amount: number;
@@ -38,8 +38,29 @@ const fetchWithFallback = async (url: string, fallbackUrl: string) => {
   }
 };
 
-const getCurrencyRates = () =>
-  fetchWithFallback(CURRENCY_API_URL, FALLBACK_CURRENCY_API_URL);
+const getCurrencyRates = async () => {
+  const now = new Date();
+  const storedData = localStorage.getItem("currencyRates");
+  if (storedData) {
+    const { timestamp, rates } = JSON.parse(storedData);
+    if (now.getTime() - timestamp < 24 * 60 * 60 * 1000) {
+      return rates;
+    }
+  }
+
+  const { eur: rates } = await fetchWithFallback(
+    CURRENCY_API_URL,
+    FALLBACK_CURRENCY_API_URL,
+  );
+  localStorage.setItem(
+    "currencyRates",
+    JSON.stringify({
+      timestamp: now.getTime(),
+      rates,
+    }),
+  );
+  return rates;
+};
 
 const getUserLocation = async (): Promise<string> => {
   const storedCountryCode = localStorage.getItem("country_code");
@@ -57,6 +78,15 @@ const getUserLocation = async (): Promise<string> => {
   }
 };
 
+const getCurrency = (country: string): string => {
+  const storedCurrency = localStorage.getItem("currency");
+  if (storedCurrency) return storedCurrency;
+
+  const currency = currencyLookup.get(country) || "USD";
+  localStorage.setItem("currency", currency);
+  return currency;
+};
+
 export default function LocalizedPrices(props: Props) {
   const [location] = createResource(getUserLocation);
   const [currencyRates] = createResource(getCurrencyRates);
@@ -70,28 +100,27 @@ export default function LocalizedPrices(props: Props) {
     if (!location() || !currencyRates()) return;
 
     const userCountry = location();
-    const rates = currencyRates()?.eur || {};
-    const userCurrency = currencyLookup.get(userCountry!) || "USD";
-    const localeCurrency = userLocale().split("-")[0].toLowerCase();
+    const userCurrency = getCurrency(userCountry!);
 
-    setUserLocale(
-      localeLookup.get(userCountry!) || navigator.language || "en-US",
-    );
+    setUserLocale(localeLookup.get(userCountry!) || "en-US");
 
-    const isEuropean = userCountry !== "US" && rates[localeCurrency];
+    const isEuropean =
+      euCountries.has(userCountry!) &&
+      currencyRates()[userCurrency.toLowerCase()];
     const mainCurrency = isEuropean ? "eur" : "usd";
     const mainPrice =
       props.prices.find((p) => p.currency === mainCurrency) || props.prices[0];
 
     const estimatedPrice = isEuropean
       ? {
-          amount: mainPrice.amount * rates[userCurrency.toLowerCase()],
+          amount:
+            mainPrice.amount * currencyRates()[userCurrency.toLowerCase()],
           currency: userCurrency,
         }
       : {
           amount:
             props.prices.find((p) => p.currency === "eur")?.amount! *
-            (rates[userCurrency.toLowerCase()] || 1) *
+            (currencyRates()[userCurrency.toLowerCase()] || 1) *
             1.02,
           currency: userCurrency,
         };
