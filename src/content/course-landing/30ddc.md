@@ -23,37 +23,6 @@ testimonials:
     title: "Data scientist"
     description: "Hands down the API / SQL ORM course. Often docs are too dry and examples do not clearly show how it works. [Arjan's] style of breaking down a project into bite-size segments is perfect for me."
 
-prices:
-  - name: "lite"
-    stripeProductId: prod_QwiZik1ne8hiO5
-    price: "$79"
-    heading: "Ease yourself into senior problem-solving thinking"
-    features:
-      - text: "Access to 20 intermediate-to-advanced level challenges"
-      - text: "A video solution and explanation of each of the challenges"
-      - text: "Code downloads"
-      - text: "Lifetime access"
-    buyLink: "https://buy.stripe.com/cN27stabR4Q1bbW28a"
-  - name: "standard"
-    stripeProductId: prod_QwicJY1KUIuGUB
-    price: "$99"
-    heading: "Immerse yourself into a wide variety of design challenges"
-    features:
-      - text: "Everything included in LITE, plus:"
-      - text: "Access to an additional 10 challenges including 7 problems focused on API building and testing"
-      - text: "A solution video and explanation of each challenge"
-      - text: "Certificate of Completion"
-    buyLink: "https://buy.stripe.com/cN2aEF6ZFaalcg0bIJ"
-    mostPopular: true
-  - name: "premium"
-    stripeProductId: prod_QwiReouXQL6ufF
-    price: "$299"
-    heading: "Supercharge your learning by getting custom feedback on your work"
-    features:
-      - text: "Everything included in STANDARD, plus:"
-      - text: "Custom feedback on your solution to 3 challenges of your choice - by a real human!"
-    buyLink: "https://buy.stripe.com/fZe4ghbfVcit7ZKcMP"
-
 suggestedCourses:
   - title: "Next-Level Python"
     image: "/images/courses/nlp.webp"

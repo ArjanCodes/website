@@ -23,22 +23,6 @@ testimonials:
     title: "System Administrator"
     description: "The explanations are clear and to the point. Arjan's experience as a teacher is clearly evident."
 
-prices:
-  - name: "next-level python"
-    stripeProductId: prod_QwiCrGFT2ZrFGI
-    price: "$49"
-    heading: "Gain a deeper understanding of Python"
-    features:
-      - text: "Everything included in this course:"
-      - text: "1.5 hours of video training material"
-      - text: "Quizzes and exercises"
-      - text: "Practical code examples"
-      - text: "Exercises"
-      - text: "Certificate of Completion"
-      - text: "Lifetime access (including any future updates)"
-    buyLink: "https://buy.stripe.com/cN2bIJfwb3LXeo83cg"
-    mostPopular: true
-
 suggestedCourses:
   - title: "The Software Architect Mindset"
     image: "/images/courses/tsam.webp"
