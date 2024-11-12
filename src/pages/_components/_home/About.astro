@@ -1,9 +1,23 @@
+---
+import { Image } from "astro:assets";
+import AboutImage from "../../../../public/images/home/arjan.webp";
+---
+
 <!-- Features -->
 <section id="about" class="mx-auto max-w-[85rem] px-4 py-16 sm:px-8 sm:py-36">
   <!-- Grid -->
   <div class="grid gap-12 md:grid-cols-2 md:items-center xl:gap-32">
     <div>
-      <img class="rounded-xl" src="/images/home/arjan.webp" alt="Arjan" />
+      <Image
+        class="rounded-xl"
+        src={AboutImage}
+        alt="Arjan"
+        width={AboutImage.width}
+        height={AboutImage.height}
+        loading="eager"
+        decoding="sync"
+        quality="max"
+      />
     </div>
     <!-- End Col -->
 
