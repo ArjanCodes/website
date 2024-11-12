@@ -1,24 +1,15 @@
 ---
-import PricingCard from "@/components/PricingCard.tsx";
+import PricingCard from "./PricingCard.astro";
 
-type Props = {
-  prices: {
-    name: string;
-    price: string;
-    stripeProductId: string;
-    heading: string;
-    features: {
-      text: string;
-      isNew?: boolean;
-    }[];
-    euroLink?: string;
-    installmentsLink?: string;
-    buyLink: string;
-    mostPopular?: boolean;
-  }[];
-};
+const response = await fetch(`http://localhost:4321/courses/30ddc.json`, {
+  method: "GET",
+});
 
-const { prices } = Astro.props;
+if (!response.ok) {
+  throw new Error("Failed to fetch product");
+}
+
+const { products } = await response.json();
 ---
 
 <section class="bg-primary-dark text-fog" id="pricing">
@@ -47,11 +38,16 @@ const { prices } = Astro.props;
     </div>
     <div class="flex w-full flex-wrap justify-center gap-4" id="offers">
       {
-        prices.map((price) => (
+        products.map((price) => (
           <div class="sm:max-w-[calc(50%-.5rem)] lg:max-w-[calc(33%-.5rem)]">
             <PricingCard
               stripeProductId={price.stripeProductId}
-              client:only="solid-js"
+              name={price.name}
+              prices={price.prices}
+              description={price.description}
+              features={price.features}
+              paymentLink={price.payment_link}
+              highlight={price.highlight || false}
             />
           </div>
         ))

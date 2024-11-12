@@ -68,7 +68,7 @@ export const GET: APIRoute = async ({ params, request, props }) => {
         name: product.metadata.display_name,
         description: product.metadata.tagline,
         imageUrl: product.images[0],
-        features: product.marketing_features,
+        features: product.marketing_features.map((feature) => feature.name),
         highlight: product.metadata.highlight,
         payment_link: paymentLinks.data
           .filter((link) =>
@@ -87,14 +87,9 @@ export const GET: APIRoute = async ({ params, request, props }) => {
 
   return new Response(
     JSON.stringify({
-      ...products.sort(
+      products: products.sort(
         (a, b) => productIds.indexOf(a.id) - productIds.indexOf(b.id),
       ),
     }),
-    {
-      headers: {
-        "content-type": "application/json",
-      },
-    },
   );
 };
