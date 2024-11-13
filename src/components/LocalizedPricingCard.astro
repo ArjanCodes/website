@@ -15,11 +15,19 @@ type Props = {
   highlight: boolean;
 };
 
-const { name, prices, description, features, paymentLink, highlight } =
-  Astro.props;
+const {
+  name,
+  prices,
+  description,
+  features: initialFeatures,
+  paymentLink,
+  highlight,
+} = Astro.props;
 
-const everythingIn = features[0]?.includes("Everything in");
-const firstFeature = everythingIn ? features.shift() : undefined;
+const firstFeature = initialFeatures[0]?.includes("Everything in")
+  ? initialFeatures[0]
+  : null;
+const features = firstFeature ? initialFeatures.slice(1) : initialFeatures;
 ---
 
 <div class="h-full w-full rounded-md bg-white p-4 text-primary-light sm:p-8">
