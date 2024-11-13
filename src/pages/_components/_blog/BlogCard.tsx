@@ -1,11 +1,12 @@
 import type { CollectionEntry } from "astro:content";
 
 export interface Props {
+  index: number;
   href?: string;
   data: CollectionEntry<"blog">["data"];
 }
 
-export default function BlogCard({ href, data }: Props) {
+export default function BlogCard({ index, href, data }: Props) {
   const { title, description, heroImage, heroImageAlt, tags = [] } = data;
 
   return (
@@ -21,6 +22,7 @@ export default function BlogCard({ href, data }: Props) {
               src={heroImage}
               alt={heroImageAlt}
               class="h-full w-full object-cover transition-transform duration-500 ease-in-out"
+              loading={index < 3 ? "eager" : "lazy"}
             />
           </div>
         </a>

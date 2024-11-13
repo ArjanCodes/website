@@ -71,16 +71,24 @@ export default function BlogContainer(props: Props) {
       </div>
       <Show when={props.showFilter && searchResults().length > 0}>
         <ul class="mt-4 flex flex-col gap-4">
-          {searchResults().map(({ item }) => (
-            <BlogCard href={`/blog/${item.slug}`} data={item.data} />
+          {searchResults().map(({ item }, index) => (
+            <BlogCard
+              index={index}
+              href={`/blog/${item.slug}`}
+              data={item.data}
+            />
           ))}
         </ul>
       </Show>
 
       <Show when={inputVal().length < 3 && !searchResults().length}>
         <ul class={`flex flex-col gap-4 ${!props.showFilter && "mt-8"}`}>
-          {props.searchList.map((item) => (
-            <BlogCard href={`/blog/${item.slug}`} data={item.data} />
+          {props.searchList.map((item, index) => (
+            <BlogCard
+              href={`/blog/${item.slug}`}
+              data={item.data}
+              index={index}
+            />
           ))}
         </ul>
       </Show>
