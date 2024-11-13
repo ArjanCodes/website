@@ -540,3 +540,14 @@ export const euCountries = new Set([
   "SI",
   "SK",
 ]);
+
+export const currenciesWithDollarSign = new Map<string, string>([
+  ["aud", "AU$"],
+  ["cad", "CA$"],
+  ["nzd", "NZ$"],
+  ["sgd", "S$"],
+  ["usd", "US$"],
+  ["hk", "HK$"],
+  ["twd", "NT$"],
+  ["jmd", "J$"],
+]);

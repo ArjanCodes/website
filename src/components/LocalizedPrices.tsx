@@ -1,5 +1,10 @@
 import { createEffect, createResource, createSignal, Show } from "solid-js";
-import { currencyLookup, euCountries, localeLookup } from "@/consts";
+import {
+  currencyLookup,
+  euCountries,
+  localeLookup,
+  currenciesWithDollarSign,
+} from "@/consts";
 
 type Price = {
   amount: number;
@@ -17,14 +22,30 @@ const FALLBACK_CURRENCY_API_URL =
 const LOCATION_API_URL = "https://ipapi.co/json";
 
 const formatPrice = (price: Price, locale: string): string => {
-  const formatter = new Intl.NumberFormat(locale, {
+  const localeWithFallback =
+    [...localeLookup.values()].find((l) => l === locale) || "en-US";
+
+  const formatter = new Intl.NumberFormat(localeWithFallback, {
     style: "currency",
-    currency: price.currency,
+    currency: [...currencyLookup.values()].find((v) => v === price.currency)
+      ? price.currency
+      : "USD",
+    minimumFractionDigits: price.amount % 1 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
   });
-  return formatter
-    .format(price.amount)
-    .replace(/(\.00|,00)/, "")
-    .replace(/^\$/, price.currency === "usd" ? "US$" : "$");
+
+  const parts = formatter.formatToParts(price.amount);
+
+  const formattedPrice = formatter.format(price.amount);
+
+  if (currenciesWithDollarSign.has(price.currency)) {
+    return formattedPrice.replace(
+      parts.find((part) => part.type === "currency")!.value,
+      currenciesWithDollarSign.get(price.currency)!,
+    );
+  }
+
+  return formattedPrice;
 };
 
 const fetchWithFallback = async (url: string, fallbackUrl: string) => {
@@ -71,11 +92,17 @@ const getUserData = async (): Promise<{
   const storedCurrency = localStorage.getItem("currency");
   const storedLocale = localStorage.getItem("locale");
 
-  if (storedCountry && storedCurrency && storedLocale) {
+  if (
+    storedCountry &&
+    storedCurrency &&
+    storedLocale &&
+    currencyLookup.get(storedCountry) === storedCurrency &&
+    localeLookup.get(storedCountry) === storedLocale
+  ) {
     return {
       country: storedCountry,
-      currency: storedCurrency,
-      locale: storedLocale,
+      currency: storedCurrency!,
+      locale: storedLocale!,
     };
   }
 
@@ -119,7 +146,7 @@ export default function LocalizedPrices(props: Props) {
     const estimatedPrice = {
       amount:
         props.prices.find((p) => p.currency === "eur")?.amount! *
-        (rates[currency.toLowerCase()] || 1) *
+        (rates[currency.toLowerCase()] || 0) *
         1.02,
       currency,
     };
@@ -127,7 +154,8 @@ export default function LocalizedPrices(props: Props) {
     setPrices({
       main: mainPrice,
       estimated:
-        estimatedPrice.currency !== mainPrice.currency
+        estimatedPrice.currency !== mainPrice.currency &&
+        estimatedPrice.amount > 0
           ? estimatedPrice
           : undefined,
     });
@@ -150,7 +178,7 @@ export default function LocalizedPrices(props: Props) {
         </h5>
         {prices().estimated && (
           <h6 class="mt-1 text-center text-lg font-normal">
-            {formatPrice(prices().estimated!, userData()?.locale || "en-US")}
+            ~ {formatPrice(prices().estimated!, userData()?.locale || "en-US")}
           </h6>
         )}
       </Show>
