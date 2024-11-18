@@ -1,7 +1,6 @@
 ---
 title: "The Software Architect Mindset"
 image: "/images/courses/tsam.webp"
-priceText: "From $449"
 series: "mindset"
 href: "/courses/tsam"
 ---

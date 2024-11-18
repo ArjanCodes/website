@@ -22,7 +22,6 @@ const courses = defineCollection({
   schema: z.object({
     title: z.string(),
     image: z.string(),
-    priceText: z.string(),
     series: z.string(),
     href: z.string(),
   }),
@@ -70,23 +69,6 @@ const landing = defineCollection({
         description: z.string(),
       }),
     ),
-    prices: z.array(
-      z.object({
-        name: z.string(),
-        heading: z.string(),
-        price: z.string(),
-        features: z.array(
-          z.object({
-            text: z.string(),
-            isNew: z.boolean().optional(),
-          }),
-        ),
-        installmentsLink: z.string().optional(),
-        euroLink: z.string().optional(),
-        buyLink: z.string(),
-        mostPopular: z.boolean().optional(),
-      }),
-    ),
     suggestedCourses: z.array(
       z.object({
         title: z.string(),
@@ -97,4 +79,25 @@ const landing = defineCollection({
   }),
 });
 
-export const collections = { blog, courses, legal, landing };
+const prices = defineCollection({
+  type: "data",
+  schema: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      description: z.string(),
+      imageUrl: z.string(),
+      features: z.array(z.string()),
+      highlight: z.boolean().default(false),
+      payment_link: z.string(),
+      prices: z.array(
+        z.object({
+          currency: z.string(),
+          amount: z.number(),
+        }),
+      ),
+    }),
+  ),
+});
+
+export const collections = { blog, courses, legal, landing, prices };

@@ -5,7 +5,7 @@ type Props = CollectionEntry<"course-cards">;
 
 const { data, render } = Astro.props;
 
-const { title, image, priceText, href } = data;
+const { title, image, href } = data;
 
 const { Content } = await render();
 ---
@@ -19,6 +19,8 @@ const { Content } = await render();
       src={image}
       alt={title}
       class="h-full w-full object-cover transition-transform duration-500 ease-in-out hover:brightness-110"
+      loading="eager"
+      decoding="sync"
     />
   </a>
   <div class="flex h-auto flex-col p-4">
@@ -29,12 +31,11 @@ const { Content } = await render();
     <a
       href={href}
       class:list={[
-        "my-4 rounded-md bg-secondary-dark py-2 text-center text-base font-semibold uppercase tracking-wide text-primary-dark shadow-md",
+        "my-4 mb-2 rounded-md bg-secondary-dark py-2 text-center text-base font-semibold uppercase tracking-wide text-primary-dark shadow-md",
         "transition-colors duration-300 ease-in-out hover:brightness-105",
       ]}
     >
       Read more</a
     >
-    <p class="mt-2 text-base font-semibold text-gray-600">{priceText}</p>
   </div>
 </div>

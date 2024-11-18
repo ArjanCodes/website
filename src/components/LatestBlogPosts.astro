@@ -20,7 +20,11 @@ const latestPosts = (await getCollection("blog"))
 
 <section id="latest-blog-posts">
   <div class="mx-auto w-full max-w-[85rem] px-4 py-10 sm:px-8 sm:py-20 xl:px-0">
-    <h2 class="mb-8 text-center text-primary-dark">Recent posts</h2>
+    {
+      latestPosts.length ? (
+        <h2 class="mb-8 text-center text-primary-dark">Recent posts</h2>
+      ) : null
+    }
     <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
         latestPosts.map((post) => {
@@ -44,6 +48,7 @@ const latestPosts = (await getCollection("blog"))
                       src={heroImage}
                       alt={heroImageAlt}
                       class="h-full w-full object-cover transition-transform duration-500 ease-in-out"
+                      loading="lazy"
                     />
                   </div>
                 </a>

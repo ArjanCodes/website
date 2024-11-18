@@ -1,4 +1,4 @@
-name: Publish to Cloudflare Pages
+name: Develop - Publish to Cloudflare Pages
 on:
   push:
     branches:

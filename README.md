@@ -18,6 +18,10 @@ Inside of this Astro project, you'll see the following folders and files:
 │   ├── layouts/
 │   ├── pages/
 │   └── styles/
+├── scripts/
+    ├── deployment/
+        ├── create_course_price_card_data
+        ├── generate_md_from_notion
 ├── astro.config.mjs
 ├── tailwind.config.mjs
 ├── README.md

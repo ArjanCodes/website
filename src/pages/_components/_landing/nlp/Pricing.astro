@@ -1,23 +1,8 @@
 ---
-import PricingCard from "@/components/PricingCard.astro";
+import PricingCard from "@/components/LocalizedPricingCard.astro";
+import { getEntry } from "astro:content";
 
-type Props = {
-  prices: {
-    name: string;
-    price: string;
-    heading: string;
-    features: {
-      text: string;
-      isNew?: boolean;
-    }[];
-    euroLink?: string;
-    installmentsLink?: string;
-    buyLink: string;
-    mostPopular?: boolean;
-  }[];
-};
-
-const { prices } = Astro.props;
+const { data: prices } = await getEntry("course-prices", "nlp");
 ---
 
 <section class="bg-primary-dark text-fog" id="pricing">
@@ -26,17 +11,16 @@ const { prices } = Astro.props;
   >
     <div class="flex w-full flex-wrap justify-center gap-4" id="offers">
       {
-        prices.map((price) => (
-          <div>
+        prices.map((product: any) => (
+          <div class="sm:max-w-[calc(50%-.5rem)] lg:max-w-[calc(33%-.5rem)]">
             <PricingCard
-              name={price.name}
-              price={price.price}
-              heading={price.heading}
-              features={price.features}
-              euroLink={price.euroLink}
-              installmentsLink={price.installmentsLink}
-              buyLink={price.buyLink}
-              mostPopular={price.mostPopular}
+              stripeProductId={product.stripeProductId}
+              name={product.name}
+              prices={product.prices}
+              description={product.description}
+              features={product.features}
+              paymentLink={product.payment_link}
+              highlight={product.highlight || false}
             />
           </div>
         ))

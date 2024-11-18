@@ -1,7 +1,6 @@
 ---
 title: "Next-level Python"
 image: "/images/courses/nlp.webp"
-priceText: "$49"
 series: "other"
 href: "/courses/nlp"
 ---

@@ -26,6 +26,7 @@ const { courses = [] } = Astro.props;
               src={course.image}
               alt={course.title}
               class="h-full w-full rounded-lg object-cover"
+              loading="lazy"
             />
           </a>
         ))

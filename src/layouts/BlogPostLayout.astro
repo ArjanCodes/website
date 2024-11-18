@@ -10,6 +10,7 @@ import CodeDiagnosisForm from "@/components/forms/CodeDiagnosisForm.astro";
 import Youtube from "@/components/Youtube.astro";
 import LeadMagnetCard from "@/components/lead-magnets/LeadMagnetCard.astro";
 import TSDMLaunchBanner from "@/components/_banner/TSDMLaunchBanner.astro";
+import { Image } from "astro:assets";
 
 type Props = { slug: string } & CollectionEntry<"blog">["data"];
 
@@ -60,12 +61,15 @@ const {
             <div>
               {
                 heroImage && (
-                  <img
+                  <Image
                     width={1920}
                     height={1080}
                     src={heroImage}
-                    alt={heroImageAlt}
+                    alt={heroImageAlt!}
                     class="max-h-[720px] rounded-xl object-cover object-top"
+                    loading="eager"
+                    decoding="sync"
+                    quality="max"
                   />
                 )
               }

@@ -7,6 +7,9 @@ import solid from "@astrojs/solid-js";
 // https://astro.build/config
 export default defineConfig({
   site: "https://arjancodes.com",
+  prefetch: {
+    defaultStrategy: "viewport",
+  },
   image: {
     service: squooshImageService(),
   },
