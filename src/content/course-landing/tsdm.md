@@ -198,7 +198,6 @@ curriculum:
       following design wins to improve your design without focusing on certain
       patterns and principles. These wins only take a few minutes and will
       improve your software design.
-
 suggestedCourses:
   - title: The Architect Designer Mindset
     image: /images/courses/tsam.webp

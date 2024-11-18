@@ -192,7 +192,6 @@ testimonials:
       course, and I must say, it's been an incredible experience diving into the
       content. I've found it immensely beneficial and am eager to explore more
       of what you offer.
-
 suggestedCourses:
   - title: The Software Designer Mindset
     image: /images/courses/tsdm.webp
