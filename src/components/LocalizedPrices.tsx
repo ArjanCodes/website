@@ -120,7 +120,7 @@ const getUserData = async (): Promise<{
     return { country: country_code, currency, locale };
   } catch (error) {
     console.error("Error fetching user location:", error);
-    return { country: "US", currency: "USD", locale: "en-US" };
+    return { country: "US", currency: "usd", locale: "en-US" };
   }
 };
 
