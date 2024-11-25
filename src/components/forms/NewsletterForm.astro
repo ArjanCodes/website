@@ -24,12 +24,7 @@ import Button from "@/components/Button.astro";
 </form>
 
 <script>
-  import Toastify from "toastify-js";
-  import "toastify-js/src/toastify.css";
-
-  const formId = 6361755;
-  const convertKitApiKey = "3STeFMQQhdoaZyGpyTd4-g";
-  const formUrl = `https://api.convertkit.com/v3/forms/${formId}/subscribe`;
+  import { handleFormSubmission } from "./index";
 
   document.addEventListener("DOMContentLoaded", () => {
     document
@@ -40,49 +35,13 @@ import Button from "@/components/Button.astro";
           document.getElementById("newsletter-email") as HTMLInputElement
         )?.value;
 
-        fetch(formUrl, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json; charset=utf-8",
+        handleFormSubmission(
+          "6361755",
+          {
+            email_address: email,
           },
-          body: JSON.stringify({
-            api_key: convertKitApiKey,
-            email: email,
-          }),
-        })
-          .then((response) => response.json())
-          .then((data) => {
-            if (data.error) {
-              throw new Error();
-            }
-
-            Toastify({
-              text: "You have successfully subscribed to The Friday Loop! ",
-              duration: 3000,
-              close: true,
-              gravity: "bottom", // `top` or `bottom`
-              position: "right", // `left`, `center` or `right`
-              stopOnFocus: true, // Prevents dismissing of toast on hover
-              style: {
-                background: "green",
-                fontFamily: "inherit",
-              },
-            }).showToast();
-          })
-          .catch(() => {
-            Toastify({
-              text: "Something went wrong. Please try again later.",
-              duration: 3000,
-              close: true,
-              gravity: "bottom", // `top` or `bottom`
-              position: "right", // `left`, `center` or `right`
-              stopOnFocus: true, // Prevents dismissing of toast on hover
-              style: {
-                background: "red",
-                fontFamily: "inherit",
-              },
-            }).showToast();
-          });
+          "You have successfully subscribed to The Friday Loop!",
+        );
       });
   });
 </script>
