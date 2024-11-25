@@ -5,6 +5,7 @@ import Button from "@/components/Button.astro";
 <form
   id="convertkit-diagnosis-form"
   class="mb-2 flex flex-wrap items-center gap-3 sm:flex-nowrap"
+  onsubmit="return false;"
 >
   <input
     class="focus:ring-offset-3 h-12 w-full rounded-md bg-fog px-4 text-base text-primary-dark focus:outline-none focus:ring-2 focus:ring-secondary-dark/55 focus:ring-offset-primary-dark"
@@ -25,23 +26,22 @@ import Button from "@/components/Button.astro";
 <script>
   import { handleFormSubmission } from "./index";
 
-  document.addEventListener("DOMContentLoaded", () => {
-    document
-      .getElementById("convertkit-diagnosis-form")
-      ?.addEventListener("submit", function (e) {
-        e.preventDefault(); // Prevent the default form submission
+  document
+    .getElementById("convertkit-diagnosis-form")
+    ?.addEventListener("submit", function (e) {
+      console.log(e);
+      e.preventDefault(); // Prevent the default form submission
 
-        const email = (
-          document.getElementById("diagnosis-email") as HTMLInputElement
-        )?.value;
+      const email = (
+        document.getElementById("diagnosis-email") as HTMLInputElement
+      )?.value;
 
-        handleFormSubmission(
-          "6361721",
-          {
-            email_address: email,
-          },
-          "You're all set! Check your inbox for the video.",
-        );
-      });
-  });
+      handleFormSubmission(
+        "6361721",
+        {
+          email_address: email,
+        },
+        "You're all set! Check your inbox for the video.",
+      );
+    });
 </script>
