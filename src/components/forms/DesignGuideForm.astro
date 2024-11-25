@@ -22,65 +22,24 @@ import Button from "@/components/Button.astro";
   />
 </form>
 <script>
-  import Toastify from "toastify-js";
-  import "toastify-js/src/toastify.css";
+  import { handleFormSubmission } from "./index";
+  document.addEventListener("DOMContentLoaded", () => {
+    document
+      .getElementById("convertkit-designguide-form")
+      ?.addEventListener("submit", function (e) {
+        e.preventDefault(); // Prevent the default form submission
 
-  const formId = 6361584;
-  const convertKitApiKey = "3STeFMQQhdoaZyGpyTd4-g";
-  const formUrl = `https://api.convertkit.com/v3/forms/${formId}/subscribe`;
+        const email = (
+          document.getElementById("designguide-email") as HTMLInputElement
+        )?.value;
 
-  document
-    .getElementById("convertkit-designguide-form")
-    ?.addEventListener("submit", function (e) {
-      e.preventDefault(); // Prevent the default form submission
-
-      const email = (
-        document.getElementById("designguide-email") as HTMLInputElement
-      )?.value;
-
-      fetch(formUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json; charset=utf-8",
-        },
-        body: JSON.stringify({
-          api_key: convertKitApiKey,
-          email: email,
-        }),
-      })
-        .then((response) => response.json())
-        .then((data) => {
-          if (data.error) {
-            throw new Error();
-          }
-
-          Toastify({
-            text: "You are all set! Check your email for the guide.",
-            duration: 3000,
-            close: true,
-            gravity: "bottom", // `top` or `bottom`
-            position: "right", // `left`, `center` or `right`
-            stopOnFocus: true, // Prevents dismissing of toast on hover
-            style: {
-              background: "green",
-              fontFamily: "inherit",
-            },
-          }).showToast();
-        })
-        .catch(() => {
-          Toastify({
-            text: "Something went wrong. Please try again later.",
-            duration: 3000,
-            close: true,
-            gravity: "bottom", // `top` or `bottom`
-            position: "right", // `left`, `center` or `right`
-            stopOnFocus: true, // Prevents dismissing of toast on hover
-            style: {
-              background: "red",
-              fontFamily: "inherit",
-            },
-          }).showToast();
-          return;
-        });
-    });
+        handleFormSubmission(
+          "6361584",
+          {
+            email_address: email,
+          },
+          "You are all set! Check your email for the guide.",
+        );
+      });
+  });
 </script>

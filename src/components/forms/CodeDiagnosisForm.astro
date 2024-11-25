@@ -23,12 +23,7 @@ import Button from "@/components/Button.astro";
 </form>
 
 <script>
-  import Toastify from "toastify-js";
-  import "toastify-js/src/toastify.css";
-
-  const formId = 6361721;
-  const convertKitApiKey = "3STeFMQQhdoaZyGpyTd4-g";
-  const formUrl = `https://api.convertkit.com/v3/forms/${formId}/subscribe`;
+  import { handleFormSubmission } from "./index";
 
   document.addEventListener("DOMContentLoaded", () => {
     document
@@ -39,49 +34,14 @@ import Button from "@/components/Button.astro";
         const email = (
           document.getElementById("diagnosis-email") as HTMLInputElement
         )?.value;
-        fetch(formUrl, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json; charset=utf-8",
-          },
-          body: JSON.stringify({
-            api_key: convertKitApiKey,
-            email: email,
-          }),
-        })
-          .then((response) => response.json())
-          .then((data) => {
-            if (data.error) {
-              throw new Error();
-            }
 
-            Toastify({
-              text: "You're all set! Check your inbox for the video.",
-              duration: 3000,
-              close: true,
-              gravity: "bottom", // `top` or `bottom`
-              position: "right", // `left`, `center` or `right`
-              stopOnFocus: true, // Prevents dismissing of toast on hover
-              style: {
-                background: "green",
-                fontFamily: "inherit",
-              },
-            }).showToast();
-          })
-          .catch(() => {
-            Toastify({
-              text: "Something went wrong. Please try again later.",
-              duration: 3000,
-              close: true,
-              gravity: "bottom", // `top` or `bottom`
-              position: "right", // `left`, `center` or `right`
-              stopOnFocus: true, // Prevents dismissing of toast on hover
-              style: {
-                background: "red",
-                fontFamily: "inherit",
-              },
-            }).showToast();
-          });
+        handleFormSubmission(
+          "6361721",
+          {
+            email_address: email,
+          },
+          "You're all set! Check your inbox for the video.",
+        );
       });
   });
 </script>
