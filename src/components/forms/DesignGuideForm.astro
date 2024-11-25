@@ -5,10 +5,11 @@ import Button from "@/components/Button.astro";
 <form
   id="convertkit-designguide-form"
   class="mb-2 flex flex-wrap items-center gap-2 sm:flex-nowrap"
+  onsubmit="return false;"
 >
   <input
     class="focus:ring-offset-3 h-12 w-full rounded-md bg-fog px-4 text-base text-primary-dark focus:outline-none focus:ring-2 focus:ring-secondary-dark/55 focus:ring-offset-primary-dark"
-    name="form_email"
+    name="email"
     id="designguide-email"
     type="email"
     placeholder="Your email"
@@ -23,23 +24,22 @@ import Button from "@/components/Button.astro";
 </form>
 <script>
   import { handleFormSubmission } from "./index";
-  document.addEventListener("DOMContentLoaded", () => {
-    document
-      .getElementById("convertkit-designguide-form")
-      ?.addEventListener("submit", function (e) {
-        e.preventDefault(); // Prevent the default form submission
 
-        const email = (
-          document.getElementById("designguide-email") as HTMLInputElement
-        )?.value;
+  document
+    .getElementById("convertkit-designguide-form")
+    ?.addEventListener("submit", function (e) {
+      e.preventDefault(); // Prevent the default form submission
 
-        handleFormSubmission(
-          "6361584",
-          {
-            email_address: email,
-          },
-          "You are all set! Check your email for the guide.",
-        );
-      });
-  });
+      const email = (
+        document.getElementById("designguide-email") as HTMLInputElement
+      )?.value;
+
+      handleFormSubmission(
+        "6361584",
+        {
+          email_address: email,
+        },
+        "You are all set! Check your email for the guide.",
+      );
+    });
 </script>
