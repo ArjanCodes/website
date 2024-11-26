@@ -31,6 +31,7 @@ const ConvertkitForm = (props: Props) => {
         position: "right",
         backgroundColor: "#EF4444",
       }).showToast();
+      setIsSubmitting(false);
       return;
     }
 
