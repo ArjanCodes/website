@@ -10,7 +10,12 @@ type Props = {
 };
 
 const ConvertkitForm = (props: Props) => {
-  const { formId, submitButtonLabel = "Submit" } = props;
+  const {
+    formId,
+    submitButtonLabel = "Submit",
+    successToastMessage,
+    errorToastMessage = "Something went wrong. Please try again.",
+  } = props;
 
   const [isSubmitting, setIsSubmitting] = createSignal(false);
 
@@ -29,52 +34,88 @@ const ConvertkitForm = (props: Props) => {
         close: true,
         gravity: "bottom",
         position: "right",
-        backgroundColor: "#EF4444",
+        style: {
+          background: "#EF4444",
+        },
       }).showToast();
       setIsSubmitting(false);
       return;
     }
 
-    const response = await fetch(
-      `https://api.convertkit.com/v3/forms/${formId}/subscribe`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json; charset=utf-8",
+    try {
+      const response = await fetch(
+        "https://europe-west1-arjancodes-gcp.cloudfunctions.net/kit_proxy",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            data: { email_address: email },
+            path: `/forms/${formId}/subscribers`,
+          }),
         },
-        body: JSON.stringify({
-          api_key: "3STeFMQQhdoaZyGpyTd4-g",
-          email: (event.target as HTMLFormElement).email.value,
-        }),
-      },
-    );
+      );
 
-    if (!response.ok) {
+      if (!response.ok)
+        throw new Error("Primary API failed. Trying fallback...");
+
       Toastify({
-        text: props.errorToastMessage,
+        text: successToastMessage,
         duration: 3000,
         close: true,
         gravity: "bottom",
         position: "right",
-        backgroundColor: "#EF4444",
+        style: {
+          background: "#10B981",
+        },
       }).showToast();
+    } catch (error) {
+      const response = await fetch(
+        `https://api.convertkit.com/v3/forms/${formId}/subscribe`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json; charset=utf-8",
+          },
+          body: JSON.stringify({
+            api_key: "3STeFMQQhdoaZyGpyTd4-g",
+            email: (event.target as HTMLFormElement).email.value,
+          }),
+        },
+      );
 
+      if (!response.ok) {
+        Toastify({
+          text: errorToastMessage,
+          duration: 3000,
+          close: true,
+          gravity: "bottom",
+          position: "right",
+          style: {
+            background: "#EF4444",
+          },
+        }).showToast();
+
+        (event.target as HTMLFormElement).reset();
+        setIsSubmitting(false);
+        return;
+      }
+
+      Toastify({
+        text: successToastMessage,
+        duration: 3000,
+        close: true,
+        gravity: "bottom",
+        position: "right",
+        style: {
+          background: "#10B981",
+        },
+      }).showToast();
+    } finally {
       (event.target as HTMLFormElement).reset();
       setIsSubmitting(false);
-      return;
     }
-
-    Toastify({
-      text: props.successToastMessage,
-      duration: 3000,
-      close: true,
-      gravity: "bottom",
-      position: "right",
-      backgroundColor: "#10B981",
-    }).showToast();
-
-    (event.target as HTMLFormElement).reset();
-    setIsSubmitting(false);
   };
   return (
     <form
