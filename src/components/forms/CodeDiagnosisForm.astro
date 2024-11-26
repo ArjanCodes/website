@@ -5,8 +5,8 @@ import Button from "@/components/Button.astro";
 <form
   id="convertkit-diagnosis-form"
   class="mb-2 flex flex-wrap items-center gap-3 sm:flex-nowrap"
-  onsubmit="return false;"
 >
+  <label for="diagnosis-email" class="sr-only">Your email</label>
   <input
     class="focus:ring-offset-3 h-12 w-full rounded-md bg-fog px-4 text-base text-primary-dark focus:outline-none focus:ring-2 focus:ring-secondary-dark/55 focus:ring-offset-primary-dark"
     name="email"
@@ -27,14 +27,12 @@ import Button from "@/components/Button.astro";
   import { handleFormSubmission } from "./index";
 
   document
-    .getElementById("convertkit-diagnosis-form")
-    ?.addEventListener("submit", function (e) {
-      console.log(e);
-      e.preventDefault(); // Prevent the default form submission
+    .querySelector("#convertkit-diagnosis-form")
+    ?.addEventListener("submit", function (this: HTMLFormElement, e) {
+      e.preventDefault();
 
-      const email = (
-        document.getElementById("diagnosis-email") as HTMLInputElement
-      )?.value;
+      const email = (this.querySelector("#diagnosis-email") as HTMLInputElement)
+        ?.value;
 
       handleFormSubmission(
         "6361721",
