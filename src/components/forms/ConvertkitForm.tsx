@@ -1,3 +1,4 @@
+import { createSignal, Show } from "solid-js";
 import Toastify from "toastify-js";
 import "toastify-js/src/toastify.css";
 
@@ -10,8 +11,13 @@ type Props = {
 
 const ConvertkitForm = (props: Props) => {
   const { formId, submitButtonLabel = "Submit" } = props;
+
+  const [isSubmitting, setIsSubmitting] = createSignal(false);
+
   const handleSubmit = async (event: Event) => {
     event.preventDefault();
+
+    setIsSubmitting(true);
 
     const email = ((event.target as HTMLFormElement).email as HTMLInputElement)
       ?.value;
@@ -53,6 +59,7 @@ const ConvertkitForm = (props: Props) => {
       }).showToast();
 
       (event.target as HTMLFormElement).reset();
+      setIsSubmitting(false);
       return;
     }
 
@@ -64,6 +71,9 @@ const ConvertkitForm = (props: Props) => {
       position: "right",
       backgroundColor: "#10B981",
     }).showToast();
+
+    (event.target as HTMLFormElement).reset();
+    setIsSubmitting(false);
   };
   return (
     <form
@@ -86,7 +96,25 @@ const ConvertkitForm = (props: Props) => {
         type="submit"
         class="inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-md bg-secondary-dark font-bold uppercase text-primary-dark transition-colors hover:brightness-110 focus:ring-2 focus:ring-secondary-dark focus:ring-offset-2 focus:ring-offset-white focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 sm:w-1/2 md:w-1/3"
         form={`convertkit-${formId}-form`}
+        disabled={isSubmitting()}
       >
+        <Show when={isSubmitting()}>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="mr-2 size-5 animate-spin"
+          >
+            <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+          </svg>
+        </Show>
+
         {submitButtonLabel}
       </button>
     </form>
