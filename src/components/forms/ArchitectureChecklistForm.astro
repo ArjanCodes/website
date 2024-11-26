@@ -5,8 +5,8 @@ import Button from "@/components/Button.astro";
 <form
   id="convertkit-checklist-form"
   class="mb-2 flex flex-wrap items-center gap-2 sm:flex-nowrap"
-  onsubmit="return false;"
 >
+  <label for="checklist-email" class="sr-only">Your email</label>
   <input
     class="focus:ring-offset-3 h-12 w-full rounded-md bg-fog px-4 text-base text-primary-dark focus:outline-none focus:ring-2 focus:ring-secondary-dark/55 focus:ring-offset-primary-dark"
     name="email"
@@ -24,16 +24,15 @@ import Button from "@/components/Button.astro";
 </form>
 
 <script>
-  import { handleFormSubmission } from "./index";
+  import { handleFormSubmission } from "./index.ts";
 
   document
-    .getElementById("convertkit-checklist-form")
-    ?.addEventListener("submit", function (e) {
-      e.preventDefault(); // Prevent the default form submission
+    .querySelector("#convertkit-checklist-form")
+    ?.addEventListener("submit", function (this: HTMLFormElement, e) {
+      e.preventDefault();
 
-      const email = (
-        document.getElementById("checklist-email") as HTMLInputElement
-      )?.value;
+      const email = (this.querySelector("#checklist-email") as HTMLInputElement)
+        ?.value;
 
       handleFormSubmission(
         "6472542",

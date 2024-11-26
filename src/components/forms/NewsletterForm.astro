@@ -5,8 +5,8 @@ import Button from "@/components/Button.astro";
 <form
   id="convertkit-newsletter-form"
   class="mb-2 flex w-full items-center gap-3"
-  onsubmit="return false;"
 >
+  <label for="newsletter-email" class="sr-only">Your email</label>
   <input
     placeholder="Email"
     type="email"
@@ -29,11 +29,12 @@ import Button from "@/components/Button.astro";
 
   document.addEventListener("DOMContentLoaded", () => {
     document
-      .getElementById("convertkit-newsletter-form")
-      ?.addEventListener("submit", function (e) {
+      .querySelector("#convertkit-newsletter-form")
+      ?.addEventListener("submit", function (this: HTMLFormElement, e) {
         e.preventDefault();
+
         const email = (
-          document.getElementById("newsletter-email") as HTMLInputElement
+          this.querySelector("#newsletter-email") as HTMLInputElement
         )?.value;
 
         handleFormSubmission(
