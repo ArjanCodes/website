@@ -1,6 +1,5 @@
 import { createSignal, Show } from "solid-js";
-import Toastify from "toastify-js";
-import "toastify-js/src/toastify.css";
+import { showErrorToast, showSuccessToast } from "../toast";
 
 type Props = {
   formId: string;
@@ -28,16 +27,7 @@ const ConvertkitForm = (props: Props) => {
       ?.value;
 
     if (!email) {
-      Toastify({
-        text: "Please enter your email",
-        duration: 3000,
-        close: true,
-        gravity: "bottom",
-        position: "right",
-        style: {
-          background: "#EF4444",
-        },
-      }).showToast();
+      showErrorToast("Please enter your email");
       setIsSubmitting(false);
       return;
     }
@@ -60,16 +50,7 @@ const ConvertkitForm = (props: Props) => {
       if (!response.ok)
         throw new Error("Primary API failed. Trying fallback...");
 
-      Toastify({
-        text: successToastMessage,
-        duration: 3000,
-        close: true,
-        gravity: "bottom",
-        position: "right",
-        style: {
-          background: "#10B981",
-        },
-      }).showToast();
+      showSuccessToast(successToastMessage);
     } catch (error) {
       const response = await fetch(
         `https://api.convertkit.com/v3/forms/${formId}/subscribe`,
@@ -86,32 +67,13 @@ const ConvertkitForm = (props: Props) => {
       );
 
       if (!response.ok) {
-        Toastify({
-          text: errorToastMessage,
-          duration: 3000,
-          close: true,
-          gravity: "bottom",
-          position: "right",
-          style: {
-            background: "#EF4444",
-          },
-        }).showToast();
-
+        showErrorToast(errorToastMessage);
         (event.target as HTMLFormElement).reset();
         setIsSubmitting(false);
         return;
       }
 
-      Toastify({
-        text: successToastMessage,
-        duration: 3000,
-        close: true,
-        gravity: "bottom",
-        position: "right",
-        style: {
-          background: "#10B981",
-        },
-      }).showToast();
+      showSuccessToast(successToastMessage);
     } finally {
       (event.target as HTMLFormElement).reset();
       setIsSubmitting(false);
