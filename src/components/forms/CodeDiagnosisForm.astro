@@ -6,7 +6,6 @@ import Button from "@/components/Button.astro";
   id="convertkit-diagnosis-form"
   class="mb-2 flex flex-wrap items-center gap-3 sm:flex-nowrap"
 >
-  <label for="diagnosis-email" class="sr-only">Your email</label>
   <input
     class="focus:ring-offset-3 h-12 w-full rounded-md bg-fog px-4 text-base text-primary-dark focus:outline-none focus:ring-2 focus:ring-secondary-dark/55 focus:ring-offset-primary-dark"
     name="email"
@@ -24,22 +23,63 @@ import Button from "@/components/Button.astro";
 </form>
 
 <script>
-  import { handleFormSubmission } from "./index";
+  import Toastify from "toastify-js";
+  import "toastify-js/src/toastify.css";
+
+  const formId = 6361721;
+  const convertKitApiKey = "3STeFMQQhdoaZyGpyTd4-g";
+  const formUrl = `https://api.convertkit.com/v3/forms/${formId}/subscribe`;
 
   document
-    .querySelector("#convertkit-diagnosis-form")
-    ?.addEventListener("submit", function (this: HTMLFormElement, e) {
-      e.preventDefault();
+    .getElementById("convertkit-diagnosis-form")
+    ?.addEventListener("submit", function (e) {
+      e.preventDefault(); // Prevent the default form submission
 
-      const email = (this.querySelector("#diagnosis-email") as HTMLInputElement)
-        ?.value;
-
-      handleFormSubmission(
-        "6361721",
-        {
-          email_address: email,
+      const email = (
+        document.getElementById("diagnosis-email") as HTMLInputElement
+      )?.value;
+      fetch(formUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
         },
-        "You're all set! Check your inbox for the video.",
-      );
+        body: JSON.stringify({
+          api_key: convertKitApiKey,
+          email: email,
+        }),
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.error) {
+            throw new Error();
+          }
+
+          Toastify({
+            text: "You're all set! Check your inbox for the video.",
+            duration: 3000,
+            close: true,
+            gravity: "bottom", // `top` or `bottom`
+            position: "right", // `left`, `center` or `right`
+            stopOnFocus: true, // Prevents dismissing of toast on hover
+            style: {
+              background: "green",
+              fontFamily: "inherit",
+            },
+          }).showToast();
+        })
+        .catch(() => {
+          Toastify({
+            text: "Something went wrong. Please try again later.",
+            duration: 3000,
+            close: true,
+            gravity: "bottom", // `top` or `bottom`
+            position: "right", // `left`, `center` or `right`
+            stopOnFocus: true, // Prevents dismissing of toast on hover
+            style: {
+              background: "red",
+              fontFamily: "inherit",
+            },
+          }).showToast();
+        });
     });
 </script>
