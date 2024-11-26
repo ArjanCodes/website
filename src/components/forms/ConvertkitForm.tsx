@@ -34,46 +34,25 @@ const ConvertkitForm = (props: Props) => {
 
     try {
       const response = await fetch(
-        "https://europe-west1-arjancodes-gcp.cloudfunctions.net/kit_proxy",
+        "https://europe-west1-arjancodes-gcp.cloudfunctions.net/subscribe_to_form",
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            data: { email_address: email },
-            path: `/forms/${formId}/subscribers`,
+            form_id: formId,
+            email,
           }),
         },
       );
 
       if (!response.ok)
-        throw new Error("Primary API failed. Trying fallback...");
+        throw new Error("Something went wrong. Please try again.");
 
       showSuccessToast(successToastMessage);
     } catch (error) {
-      const response = await fetch(
-        `https://api.convertkit.com/v3/forms/${formId}/subscribe`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json; charset=utf-8",
-          },
-          body: JSON.stringify({
-            api_key: "3STeFMQQhdoaZyGpyTd4-g",
-            email: (event.target as HTMLFormElement).email.value,
-          }),
-        },
-      );
-
-      if (!response.ok) {
-        showErrorToast(errorToastMessage);
-        (event.target as HTMLFormElement).reset();
-        setIsSubmitting(false);
-        return;
-      }
-
-      showSuccessToast(successToastMessage);
+      showErrorToast(errorToastMessage);
     } finally {
       (event.target as HTMLFormElement).reset();
       setIsSubmitting(false);
