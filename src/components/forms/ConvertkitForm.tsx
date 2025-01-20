@@ -1,4 +1,4 @@
-import { createSignal, Show } from "solid-js";
+import { createSignal, onMount, Show } from "solid-js";
 import { showErrorToast, showSuccessToast } from "../toast";
 
 type Props = {
@@ -17,6 +17,16 @@ const ConvertkitForm = (props: Props) => {
   } = props;
 
   const [isSubmitting, setIsSubmitting] = createSignal(false);
+  const [source, setSource] = createSignal("");
+
+  onMount(() => {
+    const urlSearchParams = new URLSearchParams(window.location.search);
+    const params = Object.fromEntries(urlSearchParams.entries());
+
+    if (params.utm_source) {
+      setSource(params.utm_source);
+    }
+  });
 
   const handleSubmit = async (event: Event) => {
     event.preventDefault();
@@ -43,6 +53,7 @@ const ConvertkitForm = (props: Props) => {
           body: JSON.stringify({
             form_id: formId,
             email,
+            source: source(),
           }),
         },
       );
