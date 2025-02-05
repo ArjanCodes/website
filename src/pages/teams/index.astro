@@ -20,10 +20,9 @@ const pageData = {
   title: "Setup your development team for success",
   description:
     "Whether your team is made up of software developers, data scientists, or researchers: give them the tools to produce high-quality code and make deploying and maintaining complex software products a breeze. Improving the skills of your development team is one of the best investments you can make.",
-  tailoredLink: "/teams/premium",
 };
 
-const { title, description, tailoredLink } = pageData;
+const { title, description } = pageData;
 
 const testimonials = [
   {
@@ -46,104 +45,6 @@ const testimonials = [
   },
 ];
 
-const prices = [
-  {
-    name: "The Software Designer Mindset",
-    price: "€315 / team member",
-    heading: "Design robust, clean software that's easy to work on.",
-    features: [
-      {
-        text: "Full access to The Software Designer Mindset - COMPLETE (10+ hours of material)",
-      },
-      {
-        text: "Code examples",
-      },
-      {
-        text: "Exercises and quizzes",
-      },
-      {
-        text: "Mastering the domain (~1 hour of material)",
-      },
-      {
-        text: "Building an API from scratch (~2 hours of material)",
-      },
-      {
-        text: "Quick wins to improve your software design (15 videos)",
-      },
-      {
-        text: "Lifetime Access",
-      },
-      {
-        text: "Certificate of Completion",
-      },
-    ],
-    buyLink:
-      "mailto:business@arjancodes.com?subject=Quote%20Request%20The%20Software%20Designer%20Mindset",
-  },
-  {
-    name: "The Software Architect Mindset",
-    price: "€555 / team member",
-    heading: "Run software in the cloud that's scalable and cost-effective.",
-    features: [
-      {
-        text: "Full access to The Software Architect Mindset - COMPLETE (12+ hours of material)",
-      },
-      {
-        text: "Code examples",
-      },
-      {
-        text: "Exercises and quizzes",
-      },
-      {
-        text: "Custom-built case study platform",
-      },
-      {
-        text: "BONUS lessons and case studies",
-      },
-      {
-        text: "Lifetime Access",
-      },
-      {
-        text: "Certificate of Completion",
-      },
-    ],
-    buyLink:
-      "mailto:business@arjancodes.com?subject=Quote%20Request%20The%20Software%20Architect%20Mindset",
-  },
-  {
-    name: "The COMPLETE Mindset Program (most popular)",
-    price: "€799 / team member",
-    heading:
-      "Train your team in both software design an architecture to build beautiful, scalable software.",
-    features: [
-      {
-        text: "Full access to both The Software Designer Mindset - COMPLETE and The Software Architect Mindset - COMPLETE",
-      },
-      {
-        text: "Code examples",
-      },
-      {
-        text: "Exercises and quizzes",
-      },
-      {
-        text: "Custom-built case study platform",
-      },
-      {
-        text: "BONUS lessons and case studies",
-      },
-      {
-        text: "Lifetime Access",
-      },
-      {
-        text: "Certificate of Completion",
-      },
-    ],
-    buyLink:
-      "mailto:business@arjancodes.com?subject=Quote%20Request%20The%20COMPLETE%20Mindset%20Program",
-    mostPopular: true,
-  },
-];
-
 const suggestedCourses = [
   {
     title: "The Architect Designer Mindset",
@@ -159,13 +60,12 @@ const suggestedCourses = [
 ---
 
 <MainLayout title={metadata.title} description={metadata.description}>
-  <Hero title={title} description={description} link={tailoredLink} />
+  <Hero title={title} description={description} />
   <Testimonials testimonials={testimonials} />
   <SalesCopy1 />
   <AboutArjan />
   <SalesCopy2 />
   <Reviews />
-  <Pricing prices={prices} />
   <FAQ />
   <SuggestedCourses courses={suggestedCourses} />
 </MainLayout>
