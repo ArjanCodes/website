@@ -3,10 +3,8 @@ import MainLayout from "@/layouts/MainLayout.astro";
 import Hero from "../_components/_landing/teams/Hero.astro";
 import Testimonials from "../_components/_landing/teams/Testimonials.astro";
 import SalesCopy1 from "../_components/_landing/teams/SalesCopy1.astro";
-import SalesCopy2 from "../_components/_landing/teams/SalesCopy2.astro";
 import AboutArjan from "@/components/AboutArjan.astro";
 import Reviews from "@/components/Reviews.astro";
-import FAQ from "../_components/_landing/teams/FAQ.astro";
 import SuggestedCourses from "../_components/_landing/teams/SuggestedCourses.astro";
 
 const metadata = {
@@ -43,19 +41,6 @@ const testimonials = [
       "I actually went through most of the course material before getting unexpectedly moved into a development-heavy team, which I've never worked on before. I feel much more prepared to tackle some of the challenges, especially knowing the level of code scrutiny and review is much higher than I've ever dealt with.",
   },
 ];
-
-const suggestedCourses = [
-  {
-    title: "The Architect Designer Mindset",
-    image: "/images/courses/tsam.webp",
-    href: "/courses/tsam",
-  },
-  {
-    title: "Next-Level Python",
-    image: "/images/courses/nlp.webp",
-    href: "/courses/nlp",
-  },
-];
 ---
 
 <MainLayout title={metadata.title} description={metadata.description}>
@@ -64,6 +49,4 @@ const suggestedCourses = [
   <SalesCopy1 />
   <AboutArjan />
   <Reviews />
-  <FAQ />
-  <SuggestedCourses courses={suggestedCourses} />
 </MainLayout>
