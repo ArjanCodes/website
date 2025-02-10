@@ -26,7 +26,8 @@ function extractID(idOrUrl: string) {
 }
 
 const videoid = extractID(id);
-const posterURL = poster || `https://i.ytimg.com/vi/${videoid}/hqdefault.jpg`;
+const posterURL =
+  poster || `https://i.ytimg.com/vi/${videoid}/maxresdefault.jpg`;
 ---
 
 <lite-youtube

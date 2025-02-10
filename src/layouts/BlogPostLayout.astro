@@ -9,8 +9,8 @@ import LatestBlogPosts from "@/components/LatestBlogPosts.astro";
 import CodeDiagnosisForm from "@/components/forms/CodeDiagnosisForm.astro";
 import Youtube from "@/components/Youtube.astro";
 import LeadMagnetCard from "@/components/lead-magnets/LeadMagnetCard.astro";
-import TSDMLaunchBanner from "@/components/_banner/TSDMLaunchBanner.astro";
 import { Image } from "astro:assets";
+import BusinessPortalBanner from "@/components/_banner/BusinessPortalBanner.astro";
 
 type Props = { slug: string } & CollectionEntry<"blog">["data"];
 
@@ -34,7 +34,7 @@ const {
 
   <body class="bg-fog text-primary-dark dark:bg-primary-dark dark:text-fog">
     <Header />
-    <TSDMLaunchBanner />
+    <BusinessPortalBanner />
 
     <div class="mx-auto my-4 max-w-[85rem] px-4 pb-10 sm:px-8">
       <a
