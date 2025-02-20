@@ -1,13 +1,13 @@
 ---
 import Link from "@/components/Link.astro";
+import Youtube from "@/components/Youtube.astro";
 
 type Props = {
   title: string;
   description: string;
-  link?: string;
 };
 
-const { title, description, link } = Astro.props;
+const { title, description } = Astro.props;
 ---
 
 <section id="hero" class="bg-primary-dark px-8 py-8 text-fog sm:py-16">
@@ -16,19 +16,17 @@ const { title, description, link } = Astro.props;
       <h1 class="text-center">
         {title}
       </h1>
+      <div class="w-full">
+        <Youtube id="DgGx5jfbm88" />
+      </div>
       <p class="max-w-5xl text-center">{description}</p>
       <div class="flex w-full flex-wrap justify-center gap-2 sm:flex-nowrap">
         <Link
-          href="#offers"
+          href="https://business.arjancodes.com/auth/signup"
           text="Enroll your team"
           variant="contained"
-          class="w-full sm:w-fit"
-        />
-        <Link
-          href={link}
-          text="Get a tailored package"
-          variant="outlined"
-          class="w-full sm:w-fit"
+          target="_blank"
+          class="w-full px-4 py-5 text-xl sm:w-fit"
         />
       </div>
     </div>

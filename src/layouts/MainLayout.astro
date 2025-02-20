@@ -5,6 +5,7 @@ import Footer from "@/components/Footer.astro";
 import BaseHead from "@/components/BaseHead.astro";
 import "@/styles/global.css";
 import BlackFridayBanner from "@/components/_banner/BlackFridayBanner.astro";
+import BusinessPortalBanner from "@/components/_banner/BusinessPortalBanner.astro";
 
 // Props
 type Props = {
@@ -26,7 +27,7 @@ const {
 
   <body class="flex min-h-screen flex-col">
     <Header />
-
+    <BusinessPortalBanner />
     <main class="flex flex-auto flex-col">
       <slot />
     </main>
