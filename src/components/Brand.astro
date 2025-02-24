@@ -1,20 +1,30 @@
 ---
 import { Image } from "astro:assets";
-import brand from "../../public/images/logo.png";
+import lightLogo from "../../public/images/light-logo.png";
+import darkLogo from "../../public/images/dark-logo.png";
 ---
 
 <a
   href="/"
   title="Home"
-  class="max-w-[155px] hover:brightness-[0.95] sm:max-w-[190px] md:max-w-[220px]"
+  class="max-w-[155px] sm:max-w-[190px] md:max-w-[220px]"
   data-home-link
 >
   <span class="sr-only">Home</span>
   <Image
-    src={brand}
-    alt="logo"
-    width={brand.width}
-    height={brand.height}
+    src={lightLogo}
+    alt="ArjanCodes Logo - Light"
+    width={lightLogo.width}
+    height={lightLogo.height}
     loading="eager"
+    class="block hover:brightness-[0.95] dark:hidden"
+  />
+  <Image
+    src={darkLogo}
+    alt="ArjanCodes Logo - Dark"
+    width={darkLogo.width}
+    height={darkLogo.height}
+    loading="eager"
+    class="hidden hover:brightness-120 dark:block"
   />
 </a>
