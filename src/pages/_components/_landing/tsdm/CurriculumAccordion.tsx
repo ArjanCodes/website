@@ -38,7 +38,7 @@ const CurriculumAccordion = (props: Props) => {
           </div>
         ),
         content: (
-          <div class="text-primary space-y-4 px-4 py-4 text-base">
+          <div class="text-foreground space-y-4 px-4 py-4 text-base">
             {item.description && <p>{item.description}</p>}
             {item.sections && (
               <ul class="list-inside space-y-2">
@@ -66,7 +66,7 @@ const CurriculumAccordion = (props: Props) => {
         </div>
       ),
       content: (
-        <div class="text-primary space-y-4 px-4 py-4 text-base">
+        <div class="text-foreground space-y-4 px-4 py-4 text-base">
           <p>
             <span class="font-bold">Design Patterns</span> are like the dovetail
             joint in carpentry—reliable, reusable solutions. The classic 1994

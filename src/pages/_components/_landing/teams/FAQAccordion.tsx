@@ -54,7 +54,7 @@ const FAQAccordion = () => {
             help along the way, feel free to send us an email at{" "}
             <a
               href="mailto:business@arjancodes.com"
-              class="text-primary hover:brightness-110"
+              class="text-foreground hover:brightness-110"
             >
               business@arjancodes.com
             </a>

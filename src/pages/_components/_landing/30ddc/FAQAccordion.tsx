@@ -74,7 +74,7 @@ const FAQAccordion = () => {
             I'm excited for you to take the next step in your career and I'd be
             honoured to be part of your journey. If you need help along the way,
             feel free to send me an email via{" "}
-            <span class="text-primary">
+            <span class="text-foreground">
               <a href="mailto:support@arjancodes.com">support@arjancodes.com</a>
             </span>
             .

@@ -74,7 +74,7 @@ const Accordion = (props: { items: AccordionItem[] }) => {
               class={`overflow-hidden transition-all duration-300 ease-in-out ${item().isExpanded ? "shadow-md" : "shadow-none"}`}
               {...getCollapseAriaAttrs(index)}
             >
-              <p class="text-primary block text-base sm:text-lg">
+              <p class="text-foreground block text-base sm:text-lg">
                 {item().content}
               </p>
             </Collapse>

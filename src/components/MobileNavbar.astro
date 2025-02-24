@@ -27,7 +27,7 @@ const currentPath = Astro.url.pathname;
           href="/"
           class:list={[
             "text-3xl underline-offset-8 hover:underline",
-            currentPath === "/" && "border-primary text-primary underline",
+            currentPath === "/" && "border-primary text-foreground underline",
           ]}
           data-mobile-link
         >
@@ -41,7 +41,7 @@ const currentPath = Astro.url.pathname;
                 class:list={[
                   "text-3xl underline-offset-8 hover:underline",
                   href === currentPath &&
-                    "border-primary text-primary underline",
+                    "border-primary text-foreground underline",
                 ]}
                 {...(external ? { target: "_blank", rel: "noopener" } : {})}
                 data-mobile-link
