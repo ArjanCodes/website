@@ -4,7 +4,7 @@ import { getEntry } from "astro:content";
 
 const entry = await getEntry("coursePrices", "30ddc");
 
-const prices = entry?.data.prices || [];
+const prices = entry?.data || [];
 ---
 
 <section class="bg-primary-dark text-fog" id="pricing">
@@ -33,10 +33,10 @@ const prices = entry?.data.prices || [];
     </div>
     <div class="flex w-full flex-wrap justify-center gap-4" id="offers">
       {
-        prices.map((product: any) => (
+        prices.map((product) => (
           <div class="sm:max-w-[calc(50%-.5rem)] lg:max-w-[calc(33%-.5rem)]">
             <PricingCard
-              stripeProductId={product.stripeProductId}
+              stripeProductId={product.id}
               name={product.name}
               prices={product.prices}
               description={product.description}

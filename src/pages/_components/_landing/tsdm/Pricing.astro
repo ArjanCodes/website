@@ -23,10 +23,10 @@ const prices = entry?.data || [];
     </div>
     <div class="flex flex-wrap justify-center gap-4" id="offers">
       {
-        prices.map((product: any) => (
+        prices.map((product) => (
           <div class="sm:max-w-[calc(50%-.5rem)] lg:max-w-[calc(33%-.5rem)]">
             <PricingCard
-              stripeProductId={product.stripeProductId}
+              stripeProductId={product.id}
               name={product.name}
               prices={product.prices}
               description={product.description}

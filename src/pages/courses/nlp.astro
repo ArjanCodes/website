@@ -16,7 +16,7 @@ const nlp = (await getEntry(
   "nlp",
 )) as CollectionEntry<"courseLanding">;
 
-const { metadata, pageData, testimonials, prices, suggestedCourses } = nlp.data;
+const { metadata, pageData, testimonials, suggestedCourses } = nlp.data;
 
 const { title, description, imageUrl, imageAlt, primaryLink } = pageData;
 ---
@@ -32,7 +32,7 @@ const { title, description, imageUrl, imageAlt, primaryLink } = pageData;
   <SalesCopy />
   <Testimonials testimonials={testimonials} />
   <Reviews />
-  <Pricing prices={prices} />
+  <Pricing />
   <MoneyBackGuarantee />
   <FAQ />
   <SuggestedCourses courses={suggestedCourses} />

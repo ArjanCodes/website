@@ -21,8 +21,7 @@ const tsam = (await getEntry(
   "tsam",
 )) as CollectionEntry<"courseLanding">;
 
-const { metadata, pageData, testimonials, prices, suggestedCourses } =
-  tsam.data;
+const { metadata, pageData, testimonials, suggestedCourses } = tsam.data;
 
 const { title, description, imageUrl, imageAlt, primaryLink, secondaryLink } =
   pageData;
@@ -45,7 +44,7 @@ const { title, description, imageUrl, imageAlt, primaryLink, secondaryLink } =
   <SalesCopy2 />
   <SalesCopy3 />
   <Reviews />
-  <Pricing prices={prices} />
+  <Pricing />
   <MoneyBackGuarantee />
   <B2BOffer href={secondaryLink!} />
   <FAQ />

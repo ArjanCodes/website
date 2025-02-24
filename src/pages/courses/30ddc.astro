@@ -19,7 +19,7 @@ const designChallenge = (await getEntry(
   "30ddc",
 )) as CollectionEntry<"courseLanding">;
 
-const { metadata, pageData, testimonials, prices, suggestedCourses } =
+const { metadata, pageData, testimonials, suggestedCourses } =
   designChallenge.data;
 
 const { title, description, imageUrl, imageAlt, primaryLink } = pageData;
@@ -38,7 +38,7 @@ const { title, description, imageUrl, imageAlt, primaryLink } = pageData;
   <SalesCopy2 />
   <AboutArjan />
   <Testimonials testimonials={testimonials} />
-  <Pricing prices={prices} />
+  <Pricing />
   <MoneyBackGuarantee />
   <FAQ />
   <SuggestedCourses courses={suggestedCourses} />

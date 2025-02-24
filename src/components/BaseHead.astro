@@ -1,5 +1,5 @@
 ---
-import { ViewTransitions } from "astro:transitions";
+import { ClientRouter } from "astro:transitions";
 interface Props {
   title?: string;
   description?: string;
@@ -65,7 +65,7 @@ const {
 <meta property="twitter:image" content={new URL(image, Astro.url)} />
 <meta property="twitter:image" content={new URL(image, Astro.url)} />
 
-<ViewTransitions fallback="animate" />
+<ClientRouter fallback="animate" />
 
 <!-- Cookie banner -->
 <script

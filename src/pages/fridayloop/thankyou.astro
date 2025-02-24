@@ -18,7 +18,7 @@ const latestPosts = (await getCollection("blog"))
 
 <MainLayout title={title} description={description}>
   <section
-    class="flex grow flex-col bg-fog text-primary-dark dark:bg-primary-dark dark:text-fog"
+    class="bg-fog text-primary-dark dark:bg-primary-dark dark:text-fog flex grow flex-col"
   >
     <div
       class="mx-auto flex max-w-[85rem] flex-grow flex-col items-center py-8 sm:py-16"
@@ -39,7 +39,7 @@ const latestPosts = (await getCollection("blog"))
 
         <div class="space-y-6">
           <h2
-            class="text-center text-2xl text-primary-dark sm:text-left sm:text-3xl"
+            class="text-primary-dark text-center text-2xl sm:text-left sm:text-3xl"
           >
             Articles you might like
           </h2>
@@ -54,7 +54,7 @@ const latestPosts = (await getCollection("blog"))
                   tags = [],
                 } = post.data;
 
-                const href = `/blog/${post.slug}`;
+                const href = `/blog/${post.id}`;
 
                 return (
                   <li class="group h-full backdrop-blur-lg transition">
@@ -71,14 +71,14 @@ const latestPosts = (await getCollection("blog"))
                       </a>
                       <div class="flex grow flex-col justify-around space-y-4 overflow-hidden bg-white p-6">
                         <a href={href} class="block">
-                          <h3 class="font-bold text-primary-dark">{title}</h3>
-                          <p class="mt-2 text-ellipsis text-base text-gray-600">
+                          <h3 class="text-primary-dark font-bold">{title}</h3>
+                          <p class="mt-2 text-base text-ellipsis text-gray-600">
                             {description}
                           </p>
                         </a>
                         <a
                           href={href}
-                          class="text-base font-semibold text-primary-dark underline-offset-2 hover:underline"
+                          class="text-primary-dark text-base font-semibold underline-offset-2 hover:underline"
                         >
                           Continue Reading...
                         </a>
@@ -87,7 +87,7 @@ const latestPosts = (await getCollection("blog"))
                         {tags.map((tag) => (
                           <a
                             href={`/blog/tags/${tag.replace(/ /g, "-").replace(/&/g, "and")}/`}
-                            class="z-20 rounded-full bg-secondary-dark px-3 py-1 text-center text-xs font-medium capitalize hover:brightness-110"
+                            class="bg-secondary-dark z-20 rounded-full px-3 py-1 text-center text-xs font-medium capitalize hover:brightness-110"
                           >
                             {tag}
                           </a>
