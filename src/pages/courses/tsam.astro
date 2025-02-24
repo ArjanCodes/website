@@ -14,9 +14,12 @@ import MoneyBackGuarantee from "../_components/_landing/tsam/MoneyBackGuarantee.
 import FAQ from "../_components/_landing/tsam/FAQ.astro";
 import B2BOffer from "../_components/_landing/tsam/B2BOffer.astro";
 import SuggestedCourses from "../_components/_landing/tsam/SuggestedCourses.astro";
-import { getEntry } from "astro:content";
+import { getEntry, type CollectionEntry } from "astro:content";
 
-const tsam = await getEntry("course-landing", "tsam");
+const tsam = (await getEntry(
+  "course-landing",
+  "tsam",
+)) as CollectionEntry<"course-landing">;
 
 const { metadata, pageData, testimonials, prices, suggestedCourses } =
   tsam.data;

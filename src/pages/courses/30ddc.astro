@@ -12,8 +12,12 @@ import SuggestedCourses from "../_components/_landing/30ddc/SuggestedCourses.ast
 import AboutArjan from "@/components/AboutArjan.astro";
 
 import { getEntry } from "astro:content";
+import type { CollectionEntry } from "astro:content";
 
-const designChallenge = await getEntry("course-landing", "30ddc");
+const designChallenge = (await getEntry(
+  "course-landing",
+  "30ddc",
+)) as CollectionEntry<"course-landing">;
 
 const { metadata, pageData, testimonials, prices, suggestedCourses } =
   designChallenge.data;

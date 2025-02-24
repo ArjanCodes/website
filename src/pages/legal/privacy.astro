@@ -2,9 +2,12 @@
 import LegalLayout from "@/layouts/LegalLayout.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
 
-import { getEntry } from "astro:content";
+import { getEntry, type CollectionEntry } from "astro:content";
 
-const privacyPolicy = await getEntry("legal", "privacy");
+const privacyPolicy = (await getEntry(
+  "legal",
+  "privacy",
+)) as CollectionEntry<"legal">;
 
 const { Content } = await privacyPolicy.render();
 ---

@@ -4,7 +4,7 @@ import CurriculumAccordion from "./CurriculumAccordion";
 
 const collection = await getEntry("course-landing", "tsam");
 
-const curriculum = collection.data.curriculum || [];
+const curriculum = collection?.data.curriculum || [];
 ---
 
 <section id="curriculum" class="bg-primary-dark text-fog">
@@ -12,7 +12,7 @@ const curriculum = collection.data.curriculum || [];
     class="mx-auto flex max-w-[85rem] flex-col items-center space-y-6 p-8 py-16"
   >
     <h2
-      class="text-center text-4xl text-secondary-dark sm:text-left sm:text-5xl"
+      class="text-secondary-dark text-center text-4xl sm:text-left sm:text-5xl"
     >
       Full course curriculum
     </h2>
@@ -20,7 +20,7 @@ const curriculum = collection.data.curriculum || [];
       <CurriculumAccordion client:load curriculum={curriculum} />
     </div>
 
-    <p class="rounded-md border border-secondary-dark p-4 text-base">
+    <p class="border-secondary-dark rounded-md border p-4 text-base">
       Each module of the course has <b>code examples written in Python</b> that you
       can download. There are also <b>quizzes and exercises</b> so you can sharpen
       your design skills. Each lesson is filled to the brim with <b

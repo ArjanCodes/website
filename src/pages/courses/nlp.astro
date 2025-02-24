@@ -9,12 +9,14 @@ import MoneyBackGuarantee from "../_components/_landing/nlp/MoneyBackGuarantee.a
 import FAQ from "../_components/_landing/nlp/FAQ.astro";
 import SuggestedCourses from "../_components/_landing/nlp/SuggestedCourses.astro";
 
-import { getEntry } from "astro:content";
+import { getEntry, type CollectionEntry } from "astro:content";
 
-const nlp = await getEntry("course-landing", "nlp");
+const nlp = (await getEntry(
+  "course-landing",
+  "nlp",
+)) as CollectionEntry<"course-landing">;
 
-const { metadata, pageData, testimonials, prices, suggestedCourses } =
-  nlp!.data;
+const { metadata, pageData, testimonials, prices, suggestedCourses } = nlp.data;
 
 const { title, description, imageUrl, imageAlt, primaryLink } = pageData;
 ---
