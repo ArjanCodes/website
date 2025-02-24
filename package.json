@@ -6,7 +6,7 @@
     "dev": "astro sync && astro dev",
     "start": "astro sync && astro dev",
     "format": "prettier --write .",
-    "build": "yarn format && astro check && astro build",
+    "build": "pnpm format && astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "scripts": "tsc scripts/deployment/index.ts && node scripts/deployment/index.js",
