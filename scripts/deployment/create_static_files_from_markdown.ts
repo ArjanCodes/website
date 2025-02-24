@@ -45,7 +45,7 @@ const writeImageToFile = async (image: Image, filepath: string) => {
     writer.end();
 
     return new Promise((resolve, reject) => {
-      writer.on("finish", resolve);
+      writer.on("finish", () => resolve("Success!"));
       writer.on("error", reject);
     });
   } catch (err) {

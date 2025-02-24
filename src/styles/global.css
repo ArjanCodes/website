@@ -1,5 +1,8 @@
 /* The integration's default injected base.css file */
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @font-face {
   font-family: "Cabin Variable";
@@ -16,8 +19,24 @@
   font-display: swap;
 }
 
+@theme {
+  --color-primary-light: #2a5677;
+  --color-primary-dark: #142d45;
+  --color-secondary-light: #a1f7db;
+  --color-secondary-dark: #00d396;
+  --color-fog: #ededf0;
+  --font-mulish:
+    "Mulish Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-cabin:
+    "Cabin Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
 body {
-  @apply overflow-y-scroll bg-fog font-mulish text-base text-primary-dark sm:text-lg;
+  @apply bg-fog font-mulish text-primary-dark overflow-y-scroll text-base sm:text-lg;
 }
 
 h1 {
@@ -40,6 +59,32 @@ button {
 ul.list-checkmark li::before {
   content: "✓";
   margin-right: 0.5rem;
-  color: #00d396;
+  color: var(--color-secondary-light);
   font-weight: bold;
+}
+
+/* typography: (theme) => ({
+        DEFAULT: {
+          css: {
+            fontFamily: theme("fontFamily.mulish").join(","),
+            "code::before": { content: "" },
+            "code::after": { content: "" },
+            code: {
+              backgroundColor: theme("colors.gray.300"),
+              borderRadius: theme("borderRadius.sm"),
+              padding: theme("padding.1"),
+            },
+            "p code": {
+              fontWeight: theme("fontWeight.light"),
+            },
+          },
+}, */
+
+p code {
+  @apply rounded-sm bg-gray-300 p-1 font-light;
+}
+
+p code::before,
+p code::after {
+  content: "";
 }
