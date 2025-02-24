@@ -15,12 +15,12 @@ const posts = (await getCollection("blog"))
       new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
   );
 
-const searchList = posts.map(({ data, slug }) => {
+const searchList = posts.map(({ data, id }) => {
   return {
     title: data.title,
     description: data.description,
     data,
-    slug,
+    slug: id,
     tags: data.tags || [],
   };
 });
@@ -31,7 +31,7 @@ const title = "Blog";
 <MainLayout title={title}>
   <section id="blog-posts">
     <div
-      class="mx-auto flex max-w-[85rem] flex-col px-4 pb-16 pt-4 sm:px-6 lg:px-8 lg:pb-28 lg:pt-10"
+      class="mx-auto flex max-w-[85rem] flex-col px-4 pt-4 pb-16 sm:px-6 lg:px-8 lg:pt-10 lg:pb-28"
     >
       <BlogContainer client:load searchList={searchList} showFilter>
         <div class="mx-auto flex w-full grow justify-center">
@@ -45,7 +45,7 @@ const title = "Blog";
       class="mx-auto flex max-w-[85rem] flex-col items-center justify-center"
     >
       <div
-        class="max-w-4xl rounded-md px-4 py-8 text-center text-fog sm:px-10 sm:py-10"
+        class="text-fog max-w-4xl rounded-md px-4 py-8 text-center sm:px-10 sm:py-10"
       >
         <div class="space-y-2 sm:space-y-4">
           <h2 class="text-3xl sm:text-4xl">

@@ -38,12 +38,12 @@ const allPostsWithTag = (await getCollection("blog"))
       new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
   );
 
-const searchList = allPostsWithTag.map(({ data, slug }) => {
+const searchList = allPostsWithTag.map(({ data, id }) => {
   return {
     title: data.title,
     description: data.description,
     data,
-    slug,
+    slug: id,
   };
 });
 
@@ -60,7 +60,7 @@ const title = tag.toString().charAt(0).toUpperCase() + tag.toString().slice(1);
 <MainLayout title={title}>
   <section id="blog-posts">
     <div
-      class="mx-auto flex max-w-[85rem] flex-col px-4 pb-16 pt-4 sm:px-6 lg:px-8 lg:pb-28 lg:pt-10"
+      class="mx-auto flex max-w-[85rem] flex-col px-4 pt-4 pb-16 sm:px-6 lg:px-8 lg:pt-10 lg:pb-28"
     >
       <BlogContainer client:load searchList={searchList} showFilter>
         <div class="mx-auto flex w-full grow justify-center">
@@ -74,7 +74,7 @@ const title = tag.toString().charAt(0).toUpperCase() + tag.toString().slice(1);
       class="mx-auto flex max-w-[85rem] flex-col items-center justify-center"
     >
       <div
-        class="max-w-4xl rounded-md px-4 py-8 text-center text-fog sm:px-10 sm:py-10"
+        class="text-fog max-w-4xl rounded-md px-4 py-8 text-center sm:px-10 sm:py-10"
       >
         <div class="space-y-2 sm:space-y-4">
           <h2 class="text-3xl sm:text-4xl">
