@@ -158,10 +158,20 @@ ul.list-checkmark li::before {
 }
 
 p code {
-  @apply rounded-sm bg-gray-300 p-1 font-light;
+  @apply bg-muted-foreground rounded-sm p-1 font-light;
 }
 
 p code::before,
 p code::after {
   content: "";
+}
+
+.prose,
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  @apply bg-background text-foreground;
 }

@@ -31,14 +31,14 @@ const CurriculumAccordion = (props: Props) => {
                 : null}
             </span>
             {item.isNew && (
-              <span class="whitespace-nowrap rounded-lg bg-secondary-dark px-2 py-1 text-center text-sm font-bold uppercase">
+              <span class="bg-primary rounded-lg px-2 py-1 text-center text-sm font-bold whitespace-nowrap uppercase">
                 Brand new!
               </span>
             )}
           </div>
         ),
         content: (
-          <div class="space-y-4 px-4 py-4 text-base text-primary-dark">
+          <div class="text-primary space-y-4 px-4 py-4 text-base">
             {item.description && <p>{item.description}</p>}
             {item.sections && (
               <ul class="list-inside space-y-2">
@@ -60,13 +60,13 @@ const CurriculumAccordion = (props: Props) => {
             {curriculum.length + 1}. Pythonic Patterns Course Extension
           </span>
 
-          <span class="whitespace-nowrap rounded-lg bg-secondary-dark px-2 py-1 text-center text-sm font-bold uppercase">
+          <span class="bg-primary rounded-lg px-2 py-1 text-center text-sm font-bold whitespace-nowrap uppercase">
             Now Available!
           </span>
         </div>
       ),
       content: (
-        <div class="space-y-4 px-4 py-4 text-base text-primary-dark">
+        <div class="text-primary space-y-4 px-4 py-4 text-base">
           <p>
             <span class="font-bold">Design Patterns</span> are like the dovetail
             joint in carpentry—reliable, reusable solutions. The classic 1994

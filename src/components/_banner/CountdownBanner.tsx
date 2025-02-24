@@ -96,12 +96,12 @@ const CountdownBanner = (props: Props) => {
       classList={{
         block: showBanner(),
         hidden: !showBanner(),
-        "left-0 z-10 w-full bg-secondary-dark relative": true,
+        "left-0 z-10 w-full bg-primary relative": true,
       }}
       data-banner
     >
       <div class="mx-auto flex max-w-[85rem] flex-col items-center gap-4 px-4 py-4 lg:flex-row lg:justify-between lg:px-8">
-        <h4 class="text-center font-semibold text-primary-dark md:text-left md:text-[1.25rem]">
+        <h4 class="text-primary text-center font-semibold md:text-left md:text-[1.25rem]">
           {children}
         </h4>
         <div class="flex gap-2">
@@ -112,7 +112,7 @@ const CountdownBanner = (props: Props) => {
         </div>
         {showCloseButton && (
           <button
-            class="z-10 text-primary-dark hover:text-primary-light lg:ml-16"
+            class="text-primary hover:text-primary z-10 lg:ml-16"
             onClick={() => {
               setShowBanner(false);
               document.cookie = "showBdayBanner=false; max-age=31536000";

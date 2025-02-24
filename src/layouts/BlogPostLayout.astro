@@ -27,18 +27,18 @@ const {
 } = Astro.props;
 ---
 
-<html lang="en" class="antialiased">
+<html lang="en" class="dark antialiased">
   <head>
     <BaseHead title={title} description={description} image={heroImage} />
   </head>
 
-  <body class="bg-fog text-primary-dark dark:bg-primary-dark dark:text-fog">
+  <body>
     <Header />
     <BusinessPortalBanner />
 
     <div class="mx-auto my-4 max-w-[85rem] px-4 pb-10 sm:px-8">
       <a
-        class="mb-4 inline-flex items-center gap-x-1.5 rounded-md border-[1.5px] border-primary-dark/20 px-2 py-2 text-sm font-semibold uppercase tracking-wide no-underline hover:bg-gray-300/25 sm:text-base"
+        class="border-primary/20 text-primary hover:bg-primary/5 mb-4 inline-flex items-center gap-x-1.5 rounded-md border-[1.5px] px-2 py-2 text-sm font-semibold tracking-wide uppercase no-underline sm:text-base"
         href="/blog/"
       >
         <svg
@@ -74,7 +74,7 @@ const {
                 )
               }
             </div>
-            <div class="prose max-w-none lg:prose-xl">
+            <div class="prose lg:prose-xl max-w-none">
               <div>
                 <div class="mt-8">
                   <FormattedDate date={pubDate} />
@@ -84,7 +84,7 @@ const {
                   authorName ? (
                     <p>
                       By{" "}
-                      <span class="font-semibold text-primary-dark">
+                      <span class="text-foreground font-semibold">
                         {authorName}
                       </span>
                     </p>
@@ -95,7 +95,7 @@ const {
                     tags.map((tag) => (
                       <a
                         href={`/blog/tags/${tag.replace(/ /g, "-").replace(/&/g, "and")}/`}
-                        class="rounded-full bg-secondary-dark px-4 py-1 text-sm font-semibold capitalize no-underline hover:brightness-110"
+                        class="bg-primary rounded-full px-4 py-1 text-sm font-semibold capitalize no-underline hover:brightness-110"
                       >
                         {tag}
                       </a>
@@ -119,12 +119,12 @@ const {
         </aside>
       </div>
     </div>
-    <section id="diagnosis-form" class="bg-primary-dark">
+    <section id="diagnosis-form">
       <div
         class="mx-auto flex max-w-[85rem] flex-col items-center justify-center"
       >
         <div
-          class="max-w-4xl rounded-md px-4 py-8 text-center text-fog sm:px-10 sm:py-10"
+          class="text-foreground max-w-4xl rounded-md px-4 py-8 text-center sm:px-10 sm:py-10"
         >
           <div class="space-y-2 sm:space-y-4">
             <h2 class="text-3xl sm:text-4xl">

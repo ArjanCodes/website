@@ -46,7 +46,7 @@ const FAQAccordion = () => {
         <div class="space-y-2 px-4 py-4">
           <p>
             The short answer is "yes!". You can visit the{" "}
-            <span class="font-bold text-secondary-dark">
+            <span class="text-primary font-bold">
               <a href="/teams">Teams package offers here</a>
             </span>{" "}
             to know more.

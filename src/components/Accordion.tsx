@@ -44,9 +44,9 @@ const Accordion = (props: { items: AccordionItem[] }) => {
     <div class="flex w-full flex-col place-content-center items-center gap-4 sm:gap-7">
       <Index each={items()}>
         {(item, index) => (
-          <section class="w-full rounded-md bg-white text-primary-dark">
+          <section class="bg-card text-foreground w-full rounded-md">
             <button
-              class={`m-0 flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg p-4 text-left font-bold text-inherit ${item().isExpanded ? "shadow-none hover:rounded-none" : "shadow-md"} transition-all duration-300 ease-in-out hover:bg-gray-100 sm:text-xl`}
+              class={`m-0 flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg p-4 text-left font-bold text-inherit ${item().isExpanded ? "shadow-none hover:rounded-none" : "shadow-md"} hover:bg-muted transition-all duration-300 ease-in-out sm:text-xl`}
               onClick={() => handleAccordion(index)}
               {...getToggleAriaAttrs(index, item().isExpanded)}
             >
@@ -74,7 +74,7 @@ const Accordion = (props: { items: AccordionItem[] }) => {
               class={`overflow-hidden transition-all duration-300 ease-in-out ${item().isExpanded ? "shadow-md" : "shadow-none"}`}
               {...getCollapseAriaAttrs(index)}
             >
-              <p class="block text-base text-primary-light sm:text-lg">
+              <p class="text-primary block text-base sm:text-lg">
                 {item().content}
               </p>
             </Collapse>

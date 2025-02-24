@@ -29,14 +29,14 @@ const CurriculumAccordion = (props: Props) => {
               : null}
           </span>
           {item.isNew && (
-            <span class="whitespace-nowrap rounded-lg bg-secondary-dark px-2 py-1 text-center text-sm font-bold uppercase">
+            <span class="bg-primary rounded-lg px-2 py-1 text-center text-sm font-bold whitespace-nowrap uppercase">
               Brand new!
             </span>
           )}
         </div>
       ),
       content: (
-        <div class="space-y-4 px-4 py-4 text-base text-primary-dark">
+        <div class="text-foreground space-y-4 px-4 py-4 text-base">
           {item.description && <p>{item.description}</p>}
           {item.sections && (
             <ul class="list-inside space-y-2">
