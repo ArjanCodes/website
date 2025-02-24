@@ -1,17 +1,13 @@
-import { defineConfig, squooshImageService } from "astro/config";
+import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
-import tailwind from "@astrojs/tailwind";
 import solid from "@astrojs/solid-js";
-// import serviceWorker from "astrojs-service-worker";
+import tailwindcss from "@tailwindcss/vite";
 
-// https://astro.build/config
 export default defineConfig({
   site: "https://arjancodes.com",
+  vite:{plugins:[tailwindcss()]},
   prefetch: {
     defaultStrategy: "viewport",
-  },
-  image: {
-    service: squooshImageService(),
   },
   markdown: {
     shikiConfig: {
@@ -32,9 +28,6 @@ export default defineConfig({
     },
   },
   integrations: [
-    tailwind({
-      applyBaseStyles: false,
-    }),
     sitemap({
       filter: (page) => {
         if (page.includes("/diagnosis/4857205310")) return false;
@@ -44,6 +37,5 @@ export default defineConfig({
       },
     }),
     solid(),
-    // serviceWorker(),
   ],
 });
