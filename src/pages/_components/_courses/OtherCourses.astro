@@ -2,7 +2,7 @@
 import CourseCard from "./CourseCard.astro";
 import { getCollection } from "astro:content";
 
-const courses = await getCollection("course-cards");
+const courses = await getCollection("courseCards");
 
 const otherCourses = courses.filter((course) => course.data.series === "other");
 ---
@@ -14,7 +14,7 @@ const otherCourses = courses.filter((course) => course.data.series === "other");
     <h2 class="uppercase">Other Courses</h2>
 
     <div class="grid gap-6 lg:grid-cols-2">
-      {otherCourses.map((course) => <CourseCard {...course} />)}
+      {otherCourses.map((card) => <CourseCard card={card} />)}
     </div>
   </div>
 </section>

@@ -38,7 +38,7 @@
       "More quizzes",
       "BONUS lesson: my past architectural mistakes and how to avoid them"
     ],
-    "highlight": "true",
+    "highlight": true,
     "payment_link": "https://buy.stripe.com/dR69AB97N4Q14Ny149",
     "prices": [
       {

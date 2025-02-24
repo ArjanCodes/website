@@ -12,9 +12,9 @@ import SuggestedCourses from "../_components/_landing/nlp/SuggestedCourses.astro
 import { getEntry, type CollectionEntry } from "astro:content";
 
 const nlp = (await getEntry(
-  "course-landing",
+  "courseLanding",
   "nlp",
-)) as CollectionEntry<"course-landing">;
+)) as CollectionEntry<"courseLanding">;
 
 const { metadata, pageData, testimonials, prices, suggestedCourses } = nlp.data;
 

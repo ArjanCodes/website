@@ -17,9 +17,9 @@ import SuggestedCourses from "../_components/_landing/tsam/SuggestedCourses.astr
 import { getEntry, type CollectionEntry } from "astro:content";
 
 const tsam = (await getEntry(
-  "course-landing",
+  "courseLanding",
   "tsam",
-)) as CollectionEntry<"course-landing">;
+)) as CollectionEntry<"courseLanding">;
 
 const { metadata, pageData, testimonials, prices, suggestedCourses } =
   tsam.data;

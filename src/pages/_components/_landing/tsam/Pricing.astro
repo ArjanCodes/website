@@ -2,9 +2,9 @@
 import PricingCard from "@/components/LocalizedPricingCard.astro";
 import { getEntry } from "astro:content";
 
-const collection = await getEntry("course-prices", "tsam");
+const entry = await getEntry("coursePrices", "tsam");
 
-const prices = collection?.data.prices || [];
+const prices = entry?.data.prices || [];
 ---
 
 <section class="bg-primary-dark text-fog" id="pricing">

@@ -13,7 +13,7 @@
       "Certificate of Completion",
       "Lifetime access (including any future updates)"
     ],
-    "highlight": "true",
+    "highlight": true,
     "payment_link": "https://buy.stripe.com/cN2bIJfwb3LXeo83cg",
     "prices": [
       {

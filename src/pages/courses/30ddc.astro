@@ -15,9 +15,9 @@ import { getEntry } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
 const designChallenge = (await getEntry(
-  "course-landing",
+  "courseLanding",
   "30ddc",
-)) as CollectionEntry<"course-landing">;
+)) as CollectionEntry<"courseLanding">;
 
 const { metadata, pageData, testimonials, prices, suggestedCourses } =
   designChallenge.data;

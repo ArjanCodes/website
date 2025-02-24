@@ -2,9 +2,9 @@
 import { getEntry } from "astro:content";
 import CurriculumAccordion from "./CurriculumAccordion";
 
-const collection = await getEntry("course-landing", "tsam");
+const entry = await getEntry("courseLanding", "tsam");
 
-const curriculum = collection?.data.curriculum || [];
+const curriculum = entry?.data.curriculum || [];
 ---
 
 <section id="curriculum" class="bg-primary-dark text-fog">

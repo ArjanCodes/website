@@ -1,8 +1,8 @@
 import { defineCollection, z } from "astro:content";
+import { glob } from "astro/loaders";
 
 const blog = defineCollection({
-  type: "content",
-  // Type-check frontmatter using a schema
+  loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -17,8 +17,8 @@ const blog = defineCollection({
   }),
 });
 
-const courses = defineCollection({
-  type: "content",
+const courseCards = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/courses/cards" }),
   schema: z.object({
     title: z.string(),
     image: z.string(),
@@ -28,11 +28,11 @@ const courses = defineCollection({
 });
 
 const legal = defineCollection({
-  type: "content",
+  loader: glob({ pattern: "**/*.md", base: "./src/content/legal" }),
 });
 
-const landing = defineCollection({
-  type: "content",
+const courseLanding = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/courses/landing" }),
   schema: z.object({
     pageData: z.object({
       title: z.string(),
@@ -79,8 +79,8 @@ const landing = defineCollection({
   }),
 });
 
-const prices = defineCollection({
-  type: "data",
+const coursePrices = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "./src/content/courses/prices" }),
   schema: z.array(
     z.object({
       id: z.string(),
@@ -100,4 +100,10 @@ const prices = defineCollection({
   ),
 });
 
-export const collections = { blog, courses, legal, landing, prices };
+export const collections = {
+  blog,
+  courseCards,
+  legal,
+  courseLanding,
+  coursePrices,
+};
