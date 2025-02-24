@@ -1,5 +1,5 @@
 ---
-import Link from "@/components/Link.astro";
+import Button from "@/components/Button.astro";
 
 type Testimonial = {
   description: string;
@@ -19,21 +19,21 @@ const { testimonials = [] } = Astro.props;
     class="mx-auto flex max-w-[85rem] flex-col items-center space-y-8 px-8 py-8 sm:py-16"
   >
     <div>
-      <h2 class="mb-10 text-center text-secondary-dark">
+      <h2 class="text-secondary-dark mb-10 text-center">
         Our Impact: What Teams Say About Working with Us
       </h2>
       <div class="flex flex-wrap justify-center gap-6">
         {
           testimonials.map((testimonial) => (
-            <div class="flex flex-col rounded-xl border border-gray-200 bg-neutral-50 shadow-sm lg:max-w-sm">
+            <div class="bg-card flex flex-col rounded-xl border border-gray-200 shadow-sm lg:max-w-sm">
               <div class="flex-auto p-4 md:p-6">
-                <p class="md: mt-3 text-base text-primary-dark sm:mt-6">
+                <p class="md: text-primary-dark mt-3 text-base sm:mt-6">
                   <em>"{testimonial.description}"</em>
                 </p>
               </div>
 
               <div class="rounded-b-xl p-4 md:px-6">
-                <span class="text-base font-semibold text-primary-dark sm:text-lg">
+                <span class="text-primary-dark text-base font-semibold sm:text-lg">
                   {testimonial.name}
                 </span>
                 <div class="text-sm text-gray-500">{testimonial.title}</div>
@@ -44,7 +44,7 @@ const { testimonials = [] } = Astro.props;
       </div>
     </div>
     <div class="flex flex-col items-center space-y-8">
-      <Link
+      <Button
         variant="contained"
         text="Work with us"
         href="mailto:business@arjancodes.com"

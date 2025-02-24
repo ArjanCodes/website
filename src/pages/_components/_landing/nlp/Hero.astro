@@ -1,5 +1,5 @@
 ---
-import Link from "@/components/Link.astro";
+import Button from "@/components/Button.astro";
 
 type Props = {
   title: string;
@@ -12,7 +12,7 @@ type Props = {
 const { title, description, imageUrl, imageAlt, href } = Astro.props;
 ---
 
-<section id="hero" class="bg-primary-dark px-8 py-8 text-fog sm:py-16">
+<section id="hero" class="bg-primary-dark text-fog px-8 py-8 sm:py-16">
   <div class="mx-auto flex w-full max-w-[85rem] flex-col items-center">
     <img class="pb-10" alt={imageAlt} src={imageUrl} loading="eager" />
     <div class="flex flex-col items-center gap-10">
@@ -21,7 +21,7 @@ const { title, description, imageUrl, imageAlt, href } = Astro.props;
       </h1>
       <p class="max-w-3xl text-center">{description}</p>
       <div class="flex w-full flex-wrap justify-center gap-2 sm:flex-nowrap">
-        <Link
+        <Button
           href={href}
           text="Take me to the next level"
           variant="contained"

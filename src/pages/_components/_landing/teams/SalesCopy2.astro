@@ -1,5 +1,5 @@
 ---
-import Link from "@/components/Link.astro";
+import Button from "@/components/Button.astro";
 import Card from "@/components/Card.astro";
 import CardContent from "@/components/CardContent.astro";
 import CardFooter from "@/components/CardFooter.astro";
@@ -12,7 +12,7 @@ import CardHeader from "@/components/CardHeader.astro";
   >
     <div class="space-y-8">
       <div>
-        <h2 class="text-center font-bold text-secondary-dark">
+        <h2 class="text-secondary-dark text-center font-bold">
           Meet The Mindset Program ⚡️
         </h2>
       </div>
@@ -104,7 +104,7 @@ import CardHeader from "@/components/CardHeader.astro";
             </p>
           </CardContent>
           <CardFooter class="flex grow flex-col justify-end">
-            <Link
+            <Button
               variant="outlined"
               text="Get the course for your team"
               href="#pricing"
@@ -157,7 +157,7 @@ import CardHeader from "@/components/CardHeader.astro";
             </p>
           </CardContent>
           <CardFooter>
-            <Link
+            <Button
               variant="outlined"
               text="Get the course for your team"
               href="#pricing"
@@ -170,7 +170,7 @@ import CardHeader from "@/components/CardHeader.astro";
   </div>
 </section>
 
-<section class="space-y-4 bg-primary-dark py-8 text-fog">
+<section class="bg-primary-dark text-fog space-y-4 py-8">
   <div class="mx-auto max-w-5xl space-y-4">
     <h3 class="text-center text-4xl font-bold">
       Our courses will help your team:
@@ -213,6 +213,6 @@ import CardHeader from "@/components/CardHeader.astro";
       </li>
     </ul>
   </div><div class="flex w-full flex-col items-center justify-center">
-    <Link href="#offers" text="Enroll your team" variant="contained" />
+    <Button href="#offers" text="Enroll your team" variant="contained" />
   </div>
 </section>

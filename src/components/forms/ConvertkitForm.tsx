@@ -84,11 +84,11 @@ const ConvertkitForm = (props: Props) => {
         type="email"
         placeholder="Your email"
         required
-        class="focus:ring-offset-3 h-12 w-full rounded-md bg-fog px-4 text-base text-primary-dark focus:outline-none focus:ring-2 focus:ring-secondary-dark/55 focus:ring-offset-primary-dark"
+        class="border-primary/55 bg-background text-foreground focus:ring-primary h-12 w-full rounded-md border px-4 text-base focus:ring-2 focus:outline-none"
       />
       <button
         type="submit"
-        class="inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-md bg-secondary-dark font-bold uppercase text-primary-dark transition-colors hover:brightness-110 focus:ring-2 focus:ring-secondary-dark focus:ring-offset-2 focus:ring-offset-white focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 sm:w-1/2 md:w-1/3"
+        class="bg-primary text-foreground focus:ring-primary inline-flex h-12 w-full items-center justify-center rounded-md font-bold whitespace-nowrap uppercase transition-colors hover:brightness-110 focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 sm:w-1/2 md:w-1/3"
         form={`convertkit-${formId}-form`}
         disabled={isSubmitting()}
       >

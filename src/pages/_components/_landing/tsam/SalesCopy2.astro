@@ -1,5 +1,5 @@
 ---
-import Link from "@/components/Link.astro";
+import Button from "@/components/Button.astro";
 ---
 
 <section class="bg-fog text-primary-dark">
@@ -13,7 +13,7 @@ import Link from "@/components/Link.astro";
         <h3 class="font-bold">
           This course is <span class="text-secondary-dark">for you</span> if:
         </h3>
-        <ul class="ml-5 list-outside list-disc text-primary-light">
+        <ul class="text-primary-light ml-5 list-outside list-disc">
           <li>You are an intermediate to senior-level developer</li>
           <li>
             You are comfortable reading Python and Typescript code (though you
@@ -30,7 +30,7 @@ import Link from "@/components/Link.astro";
         <h3 class="font-bold">
           This course is <span class="text-red-500">NOT for you</span> if:
         </h3>
-        <ul class="ml-5 list-outside list-disc text-primary-light">
+        <ul class="text-primary-light ml-5 list-outside list-disc">
           <li>You're a beginner programmer</li>
           <li>
             You're a seasoned engineer with many years of experience developing
@@ -45,7 +45,7 @@ import Link from "@/components/Link.astro";
       </div>
     </div>
     <div class="flex w-full items-center justify-center">
-      <Link href="#offers" text="Get the course" variant="outlined" />
+      <Button href="#offers" text="Get the course" variant="outlined" />
     </div>
   </div>
 </section>

@@ -1,5 +1,5 @@
 ---
-import Link from "@/components/Link.astro";
+import Button from "@/components/Button.astro";
 
 type Props = {
   title: string;
@@ -10,7 +10,7 @@ type Props = {
 const { title, description, link } = Astro.props;
 ---
 
-<section id="hero" class="bg-primary-dark px-8 py-8 text-fog sm:py-16">
+<section id="hero" class="bg-primary-dark text-fog px-8 py-8 sm:py-16">
   <div class="mx-auto flex w-full max-w-[85rem] flex-col items-center">
     <div class="flex flex-col items-center gap-10">
       <h1 class="max-w-3xl text-center">
@@ -18,13 +18,13 @@ const { title, description, link } = Astro.props;
       </h1>
       <p class="max-w-3xl text-center">{description}</p>
       <div class="flex w-full flex-wrap justify-center gap-2 sm:flex-nowrap">
-        <Link
+        <Button
           href="mailto:business@arjancodes.com"
           text="Work with us"
           variant="contained"
           class="w-full sm:w-fit"
         />
-        <Link
+        <Button
           href={link}
           text="Explore standard packages"
           variant="outlined"

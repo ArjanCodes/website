@@ -1,5 +1,5 @@
 ---
-import Link from "@/components/Link.astro";
+import Button from "@/components/Button.astro";
 
 type Props = {
   href: string;
@@ -8,10 +8,10 @@ type Props = {
 const { href = "#" } = Astro.props;
 ---
 
-<section id="b2b" class="bg-white text-primary-dark">
+<section id="b2b" class="text-primary-dark bg-white">
   <div class="mx-auto max-w-[85rem] p-8">
     <div
-      class="space-y-8 rounded-md border-4 border-dashed border-secondary-dark p-4 sm:p-8 md:px-16"
+      class="border-secondary-dark space-y-8 rounded-md border-4 border-dashed p-4 sm:p-8 md:px-16"
     >
       <h2 class="text-center md:text-5xl">
         Get ArjanCodes Courses for Your Team
@@ -34,7 +34,7 @@ const { href = "#" } = Astro.props;
       </div>
 
       <div class="flex justify-center">
-        <Link href={href} text="Enroll your team" variant="contained" />
+        <Button href={href} text="Enroll your team" variant="contained" />
       </div>
     </div>
   </div>

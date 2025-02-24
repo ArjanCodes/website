@@ -1,8 +1,8 @@
 ---
-import Link from "@/components/Link.astro";
+import Button from "@/components/Button.astro";
 ---
 
-<section class="bg-fog px-8 py-8 text-primary-light sm:py-16">
+<section class="bg-fog text-primary-light px-8 py-8 sm:py-16">
   <div class="mx-auto flex w-full max-w-5xl flex-col items-center space-y-8">
     <div class="space-y-4">
       <h2>Why go premium?</h2>
@@ -42,7 +42,7 @@ import Link from "@/components/Link.astro";
       <h2>How does it work?</h2>
       <p>
         Contact my team at <a
-          class="font-semibold text-secondary-dark hover:brightness-110"
+          class="text-secondary-dark font-semibold hover:brightness-110"
           href="mailto:business@arjancodes.com">business@arjancodes.com</a
         > and let us know what you're struggling with. We will then ask you to fill
         in a form with more details. After filling in the form, we'll review the
@@ -62,14 +62,14 @@ import Link from "@/components/Link.astro";
       <p>
         If you think your team can benefit from working with us, simply contact
         us at <a
-          class="font-semibold text-secondary-dark hover:brightness-110"
+          class="text-secondary-dark font-semibold hover:brightness-110"
           href="mailto:business@arjancodes.com">business@arjancodes.com</a
         > and we'll reach out within 2 working days.
       </p>
     </div>
     <div class="flex flex-col items-center space-y-8">
       <h2>Don't let your team suffer. <u>Let us help you.</u></h2>
-      <Link
+      <Button
         variant="contained"
         text="Work with us"
         href="mailto:business@arjancodes.com"

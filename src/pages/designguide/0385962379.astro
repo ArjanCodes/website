@@ -1,5 +1,5 @@
 ---
-import Link from "@/components/Link.astro";
+import Button from "@/components/Button.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
 
 const title = "Software Design Guide";
@@ -9,10 +9,10 @@ const title = "Software Design Guide";
   <section class="flex grow flex-col bg-[url('/images/home/code.webp')]">
     <div
       id="overlay"
-      class="flex flex-grow flex-col items-center justify-center bg-fog/80 backdrop-brightness-50"
+      class="bg-fog/80 flex flex-grow flex-col items-center justify-center backdrop-brightness-50"
     >
       <div
-        class="mx-4 max-w-4xl rounded-md p-8 text-center text-primary-dark sm:px-10 sm:py-20"
+        class="text-primary-dark mx-4 max-w-4xl rounded-md p-8 text-center sm:px-10 sm:py-20"
       >
         <div class="space-y-4 sm:space-y-8">
           <div class="space-y-2 sm:space-y-4">
@@ -22,7 +22,7 @@ const title = "Software Design Guide";
             </p>
           </div>
 
-          <Link
+          <Button
             variant="contained"
             text="Download guide"
             download="software_design_guide"
