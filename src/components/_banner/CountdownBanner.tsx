@@ -109,34 +109,34 @@ const CountdownBanner = (props: Props) => {
           <TimeUnit unit={hoursLeft()} label="hours" />
           <TimeUnit unit={minutesLeft()} label="minutes" />
           <TimeUnit unit={secondsLeft()} label="seconds" />
-        </div>
-        {showCloseButton && (
-          <button
-            class="z-10 text-primary-dark hover:text-primary-light lg:ml-16"
-            onClick={() => {
-              setShowBanner(false);
-              document.cookie = "showBdayBanner=false; max-age=31536000";
-            }}
-            aria-label="Close banner"
-          >
-            <span class="sr-only">Close banner</span>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="size-8"
+          {showCloseButton && (
+            <button
+              class="z-10 ml-4 text-primary-dark hover:text-primary-light lg:ml-16"
+              onClick={() => {
+                setShowBanner(false);
+                document.cookie = "showBdayBanner=false; max-age=31536000";
+              }}
+              aria-label="Close banner"
             >
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
-            </svg>
-          </button>
-        )}
+              <span class="sr-only">Close banner</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-8"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          )}
+        </div>
       </div>
       {href && <a href={href} class="absolute inset-0"></a>}
     </div>
