@@ -15,7 +15,7 @@ const TimeUnit = (props: Props) => {
   }, [props.unit]);
 
   return (
-    <div class="bg-background/80 text-foreground flex size-14 flex-col items-center justify-center rounded-md md:size-16">
+    <div class="flex size-14 flex-col items-center justify-center rounded-md bg-slate-800 text-stone-100 md:size-16">
       <div class="text-lg font-bold md:text-2xl">
         {unit().toString().padStart(2, "0")}
       </div>

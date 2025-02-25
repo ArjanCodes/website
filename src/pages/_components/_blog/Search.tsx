@@ -23,15 +23,14 @@ const Search = (props: Props) => {
         <span class="absolute inset-y-0 left-0 flex items-center pl-2 opacity-75">
           <span role="img" aria-label="search">
             <svg
-              fill="#000000"
               height="200px"
               width="200px"
               version="1.1"
               id="Capa_1"
               xmlns="http://www.w3.org/2000/svg"
               viewBox="-29.42 -29.42 549.24 549.24"
-              stroke="#000000"
               stroke-width="14.711999999999998"
+              fill="currentColor"
             >
               <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
               <g
@@ -49,7 +48,7 @@ const Search = (props: Props) => {
           <span class="sr-only">Search</span>
         </span>
         <input
-          class="block w-full rounded border border-opacity-40 py-3 pl-10 pr-3 placeholder:italic placeholder:text-opacity-75 focus:outline-none"
+          class="border-opacity-40 placeholder:text-opacity-75 block w-full rounded border py-3 pr-3 pl-10 placeholder:italic focus:outline-none"
           placeholder="Search for blog posts..."
           type="text"
           name="search"

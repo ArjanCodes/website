@@ -14,11 +14,19 @@ type Props = {
   href?: string;
   showConfetti?: boolean;
   showCloseButton?: boolean;
+  campaignName: string;
 };
 
 const CountdownBanner = (props: Props) => {
-  const { children, startDate, endDate, href, showConfetti, showCloseButton } =
-    props;
+  const {
+    children,
+    startDate,
+    endDate,
+    href,
+    showConfetti,
+    showCloseButton,
+    campaignName,
+  } = props;
 
   const [showBanner, setShowBanner] = createSignal(false);
   const [daysLeft, setDaysLeft] = createSignal(0);
@@ -54,7 +62,7 @@ const CountdownBanner = (props: Props) => {
   createEffect(() => {
     const currentDate = new Date().getTime();
     if (
-      !document.cookie.includes("showBdayBanner=false") &&
+      !document.cookie.includes(`show${campaignName}Banner=false`) &&
       currentDate > startDate &&
       currentDate < endDate
     ) {
@@ -101,7 +109,7 @@ const CountdownBanner = (props: Props) => {
       data-banner
     >
       <div class="mx-auto flex max-w-[85rem] flex-col items-center gap-4 px-4 py-4 lg:flex-row lg:justify-between lg:px-8">
-        <h4 class="text-center font-semibold text-slate-900 md:text-left md:text-[1.25rem]">
+        <h4 class="text-primary-foreground text-center font-semibold md:text-left md:text-[1.25rem]">
           {children}
         </h4>
         <div class="flex gap-2">
@@ -111,10 +119,10 @@ const CountdownBanner = (props: Props) => {
           <TimeUnit unit={secondsLeft()} label="seconds" />
           {showCloseButton && (
             <button
-              class="text-muted-foreground hover:text-muted-foreground/80 z-10 ml-4 lg:ml-16"
+              class="text-primary-foreground hover:text-primary-foreground/80 z-10 ml-4 lg:ml-16"
               onClick={() => {
                 setShowBanner(false);
-                document.cookie = "showBdayBanner=false; max-age=31536000";
+                document.cookie = `show${campaignName}Banner=false; m}age=3153600`;
               }}
               aria-label="Close banner"
             >
