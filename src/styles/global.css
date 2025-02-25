@@ -11,7 +11,7 @@
   --card: var(--color-white);
   --card-foreground: var(--color-slate-900);
 
-  --primary: var(--color-emerald-400);
+  --primary: var(--color-emerald-500);
   --primary-foreground: var(--color-slate-950);
 
   --muted: hsl(210 40% 96.1%);
@@ -124,7 +124,7 @@ button {
 ul.list-checkmark li::before {
   content: "✓";
   margin-right: 0.5rem;
-  color: var(--color-secondary-light);
+  color: var(--color-primary);
   font-weight: bold;
 }
 

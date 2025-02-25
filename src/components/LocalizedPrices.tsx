@@ -168,8 +168,8 @@ export default function LocalizedPrices(props: Props) {
         fallback={
           <div>
             {/* Create skeleton */}
-            <div class="mx-auto h-10 w-1/2 animate-pulse rounded-lg bg-gray-200"></div>
-            <div class="mx-auto mt-1 h-7 w-1/3 animate-pulse rounded-lg bg-gray-200"></div>
+            <div class="bg-card mx-auto h-10 w-1/2 animate-pulse rounded-lg"></div>
+            <div class="bg-card mx-auto mt-1 h-7 w-1/3 animate-pulse rounded-lg"></div>
           </div>
         }
       >
@@ -177,7 +177,7 @@ export default function LocalizedPrices(props: Props) {
           {formatPrice(prices().main, userData()?.locale || "en-US")}
         </h5>
         {prices().estimated && (
-          <h6 class="mt-1 text-center text-lg font-normal">
+          <h6 class="text-muted-foreground mt-1 text-center text-lg font-normal">
             ~ {formatPrice(prices().estimated!, userData()?.locale || "en-US")}
           </h6>
         )}
