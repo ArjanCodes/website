@@ -1,5 +1,5 @@
 ---
-import Link from "@/components/Link.astro";
+import Button from "@/components/Button.astro";
 import Youtube from "@/components/Youtube.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
 
@@ -10,7 +10,7 @@ const title = "The Software Designer Mindset - Quick Win - Keep Classes Small";
   <section class="flex grow flex-col">
     <div id="overlay" class="flex flex-grow flex-col items-center">
       <div
-        class="mx-4 w-full rounded-md p-8 text-center text-primary-dark sm:px-10 sm:py-20"
+        class="text-primary-dark mx-4 w-full rounded-md p-8 text-center sm:px-10 sm:py-20"
       >
         <div class="flex w-full flex-col items-center space-y-4 sm:space-y-10">
           <h1 class="text-3xl font-bold sm:text-4xl">
@@ -29,7 +29,7 @@ const title = "The Software Designer Mindset - Quick Win - Keep Classes Small";
             for more information.
           </div>
 
-          <Link href="/courses/tsdm" text="Learn more" variant="contained" />
+          <Button href="/courses/tsdm" text="Learn more" variant="contained" />
         </div>
       </div>
     </div>
