@@ -32,6 +32,9 @@ export default defineConfig({
       filter: (page) => {
         if (page.includes("/diagnosis/4857205310")) return false;
         if (page.includes("/designguide/0385962379")) return false;
+        if (page.includes("/tsdm-type-hints-345087")) return false;
+        if (page.includes("/tsdm-quick-win-small-classes-234876")) return false;
+        if (page.includes("/pythonic-patterns-985674")) return false;
 
         return true;
       },
