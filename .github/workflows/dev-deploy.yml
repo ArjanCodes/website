@@ -1,16 +1,8 @@
 name: Development - Publish to Cloudflare Pages
 on:
-  push:
+  pull_request:
     branches:
-      - develop
-    paths:
-      - "src/**"
-      - "public/**"
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - "astro.config.mjs"
-      - "tailwind.config.js"
-      - ".github/workflows/dev-deploy.yml"
+      - main
   repository_dispatch:
     types: [trigger_build]
 
