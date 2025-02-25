@@ -1,0 +1,34 @@
+---
+import Link from "@/components/Link.astro";
+import Youtube from "@/components/Youtube.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+
+const title = "The Software Designer Mindset - Types And Type Hints";
+---
+
+<MainLayout title={title}>
+  <section class="flex grow flex-col">
+    <div id="overlay" class="flex flex-grow flex-col items-center">
+      <div
+        class="mx-4 w-full rounded-md p-8 text-center text-primary-dark sm:px-10 sm:py-20"
+      >
+        <div class="flex w-full flex-col items-center space-y-4 sm:space-y-10">
+          <h1 class="text-3xl font-bold sm:text-4xl">Types And Type Hints</h1>
+          <div class="w-full max-w-3xl">
+            <Youtube id="pwyfM00oQr8" poster="/images/tsdm-poster.jpg" />
+          </div>
+          <div class="max-w-4xl text-center">
+            I hope you enjoyed this sneak peek, thanks for watching! - Arjan
+          </div>
+          <div class="space-y-6">
+            <h4 class="max-w-4xl font-bold">
+              The Software Designer Mindset: Take A Quantum Leap In Your
+              Software Development Career
+            </h4>
+            <Link href="/courses/tsdm" text="Enroll now" variant="contained" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
