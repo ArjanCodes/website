@@ -101,7 +101,7 @@ const CountdownBanner = (props: Props) => {
       data-banner
     >
       <div class="mx-auto flex max-w-[85rem] flex-col items-center gap-4 px-4 py-4 lg:flex-row lg:justify-between lg:px-8">
-        <h4 class="text-foreground text-center font-semibold md:text-left md:text-[1.25rem]">
+        <h4 class="text-center font-semibold text-slate-900 md:text-left md:text-[1.25rem]">
           {children}
         </h4>
         <div class="flex gap-2">
