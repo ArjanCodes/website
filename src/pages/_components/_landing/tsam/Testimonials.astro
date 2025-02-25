@@ -20,7 +20,7 @@ const { testimonials = [] } = Astro.props;
     <div class="flex flex-wrap justify-center gap-6">
       {
         testimonials.map((testimonial) => (
-          <div class="bg-card flex flex-col rounded-xl border border-gray-200 shadow-sm lg:max-w-md xl:max-w-[26rem]">
+          <div class="bg-card border-muted flex flex-col rounded-xl border shadow-sm lg:max-w-md xl:max-w-[26rem]">
             <div class="flex-auto p-4 md:p-6">
               <p class="md: text-foreground mt-3 text-base sm:mt-6">
                 <em>{testimonial.description}</em>
@@ -31,7 +31,9 @@ const { testimonials = [] } = Astro.props;
               <span class="text-foreground text-base font-semibold sm:text-lg">
                 {testimonial.name}
               </span>
-              <div class="text-sm text-gray-500">{testimonial.title}</div>
+              <div class="text-muted-foreground text-sm">
+                {testimonial.title}
+              </div>
             </div>
           </div>
         ))

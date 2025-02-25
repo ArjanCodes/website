@@ -188,7 +188,7 @@ testimonials:
   - name: David
     title: A recent graduate
     description: >-
-      I've recently purchased the 'Software Architect Mindset [Early Bird]'
+      I've recently purchased the 'Software Architect Mindset'
       course, and I must say, it's been an incredible experience diving into the
       content. I've found it immensely beneficial and am eager to explore more
       of what you offer.
