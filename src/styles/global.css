@@ -104,12 +104,21 @@ body {
   @apply bg-background font-mulish text-foreground overflow-y-scroll text-base sm:text-lg;
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply font-cabin font-semibold;
+}
+
 h1 {
-  @apply font-cabin text-4xl font-semibold sm:text-5xl;
+  @apply text-4xl sm:text-5xl;
 }
 
 h2 {
-  @apply font-cabin text-3xl font-semibold sm:text-4xl;
+  @apply text-3xl sm:text-4xl;
 }
 
 h3 {

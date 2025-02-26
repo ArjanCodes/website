@@ -15,7 +15,7 @@ const { Content } = await render(card);
 ---
 
 <div
-  class="bg-card dark:border-muted flex flex-col overflow-hidden rounded-lg shadow-lg transition dark:border"
+  class="bg-card text-card-foreground dark:border-muted flex flex-col overflow-hidden rounded-lg shadow-lg transition dark:border"
 >
   <a href={href} class="overflow-hidden">
     <span class="sr-only">{title}</span>
@@ -37,6 +37,7 @@ const { Content } = await render(card);
       text="Read more"
       class="my-4 mb-2"
       variant="contained"
+      size="medium"
     />
   </div>
 </div>
