@@ -64,6 +64,11 @@ import Button from "@/components/Button.astro";
       downloadDialog.showModal();
     });
 
+    // Close dialog on submit
+    downloadDialog.addEventListener("submit", () => {
+      downloadDialog.close();
+    });
+
     // Close dialog when clicking on close button
     closeDialogButton.addEventListener("click", () => {
       downloadDialog.close();
