@@ -66,7 +66,10 @@ import Button from "@/components/Button.astro";
 
     // Close dialog on submit
     downloadDialog.addEventListener("submit", () => {
-      downloadDialog.close();
+      // wait for the form to submit and cleanup after the user has submitted the form
+      setTimeout(() => {
+        downloadDialog.close();
+      }, 800);
     });
 
     // Close dialog when clicking on close button
