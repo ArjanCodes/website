@@ -55,6 +55,7 @@ const ConvertkitForm = (props: Props) => {
             email,
             source: source(),
           }),
+          keepalive: true,
         },
       );
 
@@ -76,6 +77,7 @@ const ConvertkitForm = (props: Props) => {
       id={`convertkit-${formId}-form`}
       class="mb-2 flex flex-wrap items-center gap-2 sm:flex-nowrap"
       onSubmit={handleSubmit}
+      data-astro-reload
     >
       <label for={`convertkit-${formId}-email`} class="sr-only">
         Your email
