@@ -1,10 +1,10 @@
 import { createSignal, onMount, Show } from "solid-js";
-import { showErrorToast, showSuccessToast } from "../toast";
+import { showErrorToast } from "../toast";
 
 type Props = {
   formId: string;
   submitButtonLabel: string;
-  successToastMessage: string;
+  thankYouUrl: string;
   errorToastMessage: string;
 };
 
@@ -12,7 +12,7 @@ const ConvertkitForm = (props: Props) => {
   const {
     formId,
     submitButtonLabel = "Submit",
-    successToastMessage,
+    thankYouUrl,
     errorToastMessage = "Something went wrong. Please try again.",
   } = props;
 
@@ -61,7 +61,9 @@ const ConvertkitForm = (props: Props) => {
       if (!response.ok)
         throw new Error("Something went wrong. Please try again.");
 
-      showSuccessToast(successToastMessage);
+      if (typeof window !== "undefined") {
+        window.location.href = thankYouUrl;
+      }
     } catch (error) {
       showErrorToast(errorToastMessage);
     } finally {

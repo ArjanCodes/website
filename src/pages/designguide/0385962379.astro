@@ -1,6 +1,7 @@
 ---
 import Link from "@/components/Link.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
+import designGuidePDF from "../../assets/software_design_guide.pdf";
 
 const title = "Software Design Guide";
 ---
@@ -26,7 +27,7 @@ const title = "Software Design Guide";
             variant="contained"
             text="Download guide"
             download="software_design_guide"
-            href="/assets/software_design_guide.pdf"
+            href={designGuidePDF}
           />
         </div>
       </div>
