@@ -25,11 +25,35 @@ const {
   slug,
   authorName,
 } = Astro.props;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: title,
+  description: description,
+  keywords: tags,
+  author: {
+    "@type": "Person",
+    name: authorName || "Arjan",
+  },
+  datePublished: pubDate.toISOString().substring(0, 10),
+  ...(heroImage && {
+    image: {
+      "@type": "ImageObject",
+      url: Astro.site + heroImage.replace(/^\//, ""),
+    },
+  }),
+};
 ---
 
 <html lang="en" class="antialiased">
   <head>
     <BaseHead title={title} description={description} image={heroImage} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(schema)}
+      is:inline
+    />
   </head>
 
   <body class="bg-fog text-primary-dark dark:bg-primary-dark dark:text-fog">
