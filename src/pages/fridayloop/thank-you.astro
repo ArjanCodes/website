@@ -17,22 +17,22 @@ const latestPosts = (await getCollection("blog"))
 ---
 
 <MainLayout title={title} description={description}>
-  <section
-    class="bg-background text-foreground dark: dark:text-foreground flex grow flex-col"
-  >
+  <section class="flex grow flex-col bg-[url('/images/home/code.webp')]">
     <div
-      class="mx-auto flex max-w-[85rem] flex-grow flex-col items-center py-8 sm:py-16"
+      id="overlay"
+      class="flex flex-grow flex-col items-center justify-center bg-fog/80 backdrop-brightness-50"
     >
-      <div class="space-y-10 px-8 py-8">
-        <div class="mx-auto max-w-3xl space-y-6 sm:space-y-10">
-          <h1 class="text-center text-3xl font-semibold sm:text-5xl">
+      <div class="mx-auto max-w-[85rem] space-y-10 px-8 py-8">
+        <div class="mx-auto max-w-3xl space-y-4">
+          <h1 class="text-center text-3xl font-semibold">
             Thank you for subscribing to the Friday Loop!
           </h1>
-          <div class="flex w-full justify-center">
+          <div class="space-y-4 text-center">
+            <p class="text-lg font-light">By the way...</p>
             <Button
-              href="/courses/30ddc"
               text="Are you up for a challenge?"
               variant="contained"
+              href="/courses/30ddc"
             />
           </div>
         </div>
@@ -72,7 +72,7 @@ const latestPosts = (await getCollection("blog"))
                       <div class="bg-background flex grow flex-col justify-around space-y-4 overflow-hidden p-6">
                         <a href={href} class="block">
                           <h3 class="text-foreground font-bold">{title}</h3>
-                          <p class="mt-2 text-base text-ellipsis text-gray-600">
+                          <p class="mt-2 text-ellipsis text-base text-gray-600">
                             {description}
                           </p>
                         </a>

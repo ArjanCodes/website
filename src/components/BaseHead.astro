@@ -43,6 +43,29 @@ const {
 
 <!-- Sitemap -->
 <link rel="sitemap" href="/sitemap-index.xml" />
+<script
+  type="application/ld+json"
+  is:inline
+  set:html={JSON.stringify({
+    title: `ArjanCodes | ${title}`,
+    description: description,
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      inLanguage: "en-US",
+      "@id": canonicalURL,
+      url: canonicalURL,
+      name: `ArjanCodes | ${title}`,
+      description: description,
+      isPartOf: {
+        "@type": "WebSite",
+        url: canonicalURL,
+        name: `ArjanCodes | ${title}`,
+        description: description,
+      },
+    },
+  })}
+/>
 
 <!-- Primary Meta Tags -->
 <title>ArjanCodes | {title}</title>

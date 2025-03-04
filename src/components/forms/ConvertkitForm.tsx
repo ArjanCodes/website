@@ -1,10 +1,10 @@
 import { createSignal, onMount, Show } from "solid-js";
-import { showErrorToast, showSuccessToast } from "../toast";
+import { showErrorToast } from "../toast";
 
 type Props = {
   formId: string;
   submitButtonLabel: string;
-  successToastMessage: string;
+  thankYouUrl: string;
   errorToastMessage: string;
 };
 
@@ -12,7 +12,7 @@ const ConvertkitForm = (props: Props) => {
   const {
     formId,
     submitButtonLabel = "Submit",
-    successToastMessage,
+    thankYouUrl,
     errorToastMessage = "Something went wrong. Please try again.",
   } = props;
 
@@ -55,13 +55,16 @@ const ConvertkitForm = (props: Props) => {
             email,
             source: source(),
           }),
+          keepalive: true,
         },
       );
 
       if (!response.ok)
         throw new Error("Something went wrong. Please try again.");
 
-      showSuccessToast(successToastMessage);
+      if (typeof window !== "undefined") {
+        window.location.href = thankYouUrl;
+      }
     } catch (error) {
       showErrorToast(errorToastMessage);
     } finally {
@@ -74,6 +77,7 @@ const ConvertkitForm = (props: Props) => {
       id={`convertkit-${formId}-form`}
       class="mb-2 flex flex-wrap items-center gap-2 sm:flex-nowrap"
       onSubmit={handleSubmit}
+      data-astro-reload
     >
       <label for={`convertkit-${formId}-email`} class="sr-only">
         Your email
