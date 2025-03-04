@@ -16,7 +16,7 @@ import Button from "@/components/Button.astro";
 >
   <div class="space-y-4 sm:space-y-6">
     <h2 class="text-2xl sm:text-3xl">Become a software design expert</h2>
-    <p class="mb-5 text-base sm:text-lg">
+    <p class="pb-5 text-base sm:text-lg">
       Get the free guide that will help you consistently design better software
       in 7 steps.
     </p>
@@ -63,6 +63,13 @@ import Button from "@/components/Button.astro";
     // Open dialog when clicking on download button
     downloadButton.addEventListener("click", () => {
       downloadDialog.showModal();
+    });
+
+    downloadDialog.addEventListener("submit", () => {
+      // wait for the form to submit and cleanup after the user has submitted the form
+      setTimeout(() => {
+        downloadDialog.close();
+      }, 800);
     });
 
     // Close dialog when clicking on close button
