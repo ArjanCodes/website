@@ -1,0 +1,45 @@
+---
+import Button from "@/components/Button.astro";
+import { Image } from "astro:assets";
+
+type Props = {
+  courses: {
+    title: string;
+    image: {
+      src: string;
+      height: number;
+      width: number;
+      format: "svg" | "avif" | "png" | "webp" | "jpeg" | "jpg" | "tiff" | "gif";
+    };
+    href: string;
+  }[];
+};
+
+const { courses = [] } = Astro.props;
+---
+
+<section id="suggested-courses" class="bg-background text-foreground">
+  <div class="mx-auto max-w-[85rem] space-y-8 p-8">
+    <h2 class="text-center text-3xl font-bold">Other courses you might like</h2>
+    <div class="flex flex-col items-center gap-4 md:flex-row">
+      {
+        courses.map((course) => (
+          <a
+            href={course.href}
+            class="flex transform flex-col items-center gap-2 rounded-md transition-all duration-300 hover:brightness-110"
+          >
+            <Image
+              src={course.image}
+              alt={course.title}
+              class="h-full w-full rounded-lg object-cover"
+              loading="lazy"
+            />
+          </a>
+        ))
+      }
+      <div>
+        <Button href="/courses" text="View all courses" class="w-max" />
+      </div>
+    </div>
+  </div>
+</section>

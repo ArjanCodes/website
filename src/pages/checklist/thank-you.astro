@@ -1,5 +1,5 @@
 ---
-import Link from "@/components/Link.astro";
+import Button from "@/components/Button.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
 
 const title =
@@ -10,9 +10,9 @@ const title =
   <section class="flex grow flex-col bg-[url('/images/home/code.webp')]">
     <div
       id="overlay"
-      class="flex flex-grow flex-col items-center justify-center bg-fog/80 backdrop-brightness-50"
+      class="bg-fog/80 flex flex-grow flex-col items-center justify-center backdrop-brightness-50"
     >
-      <div class="mx-4 max-w-4xl rounded-md text-center text-primary-dark">
+      <div class="text-primary-dark mx-4 max-w-4xl rounded-md text-center">
         <div class="space-y-8 sm:space-y-10">
           <div class="space-y-4">
             <h2 class="text-3xl sm:text-4xl">Thank you!</h2>
@@ -22,7 +22,7 @@ const title =
           </div>
           <div class="space-y-4">
             <p class="text-lg font-light">By the way...</p>
-            <Link
+            <Button
               text="Are you up for a challenge?"
               variant="contained"
               href="/courses/30ddc"

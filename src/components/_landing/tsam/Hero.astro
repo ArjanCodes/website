@@ -1,10 +1,16 @@
 ---
 import Button from "@/components/Button.astro";
+import { Image } from "astro:assets";
 
 type Props = {
   title: string;
   description: string;
-  image: string;
+  image: {
+    src: string;
+    height: number;
+    width: number;
+    format: "svg" | "avif" | "png" | "webp" | "jpeg" | "jpg" | "tiff" | "gif";
+  };
   alt: string;
   primaryLink: string;
   secondaryLink?: string;
@@ -16,7 +22,7 @@ const { title, description, image, alt, primaryLink, secondaryLink } =
 
 <section id="hero" class="text-foreground px-8 py-8 sm:py-16">
   <div class="mx-auto flex w-full max-w-[85rem] flex-col items-center">
-    <img class="pb-10" alt={alt} src={image} />
+    <Image class="pb-10" alt={alt} src={image} />
     <div class="flex flex-col items-center gap-10">
       <h2 class="text-center sm:text-left">
         {title}

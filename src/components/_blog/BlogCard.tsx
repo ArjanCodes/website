@@ -16,11 +16,11 @@ export default function BlogCard({ index, href, data }: Props) {
           href={href}
           class="block h-64 rounded-t-xl sm:w-64 sm:rounded-tr-none sm:rounded-bl-xl lg:w-96"
         >
-          <span class="sr-only">{alt}</span>
+          <span class="sr-only">{alt || title}</span>
           <div class="h-64 sm:h-80 sm:w-64 lg:w-96">
             <img
-              src={image}
-              alt={alt}
+              src={image.src}
+              alt={alt || title}
               class="h-full w-full object-cover transition-transform duration-500 ease-in-out"
               loading={index < 3 ? "eager" : "lazy"}
             />

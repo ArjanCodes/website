@@ -1,13 +1,22 @@
 ---
+import Button from "@/components/Button.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
+import cultureImage from "@/assets/images/common/culture.jpeg";
+import { getImage } from "astro:assets";
+
+const img = await getImage({
+  src: cultureImage,
+});
+
+console.log(`'${new URL(img.src, Astro.url)}'`);
 ---
 
 <MainLayout title="Culture">
   <section
     id="culture"
-    class="text-foreground flex flex-grow flex-col bg-[url('/images/culture.jpeg')]"
+    class={`text-foreground flex flex-grow flex-col bg-[url('${new URL(img.src, Astro.url)}')]`}
   >
-    <div id="overlay" class="/30 flex-grow backdrop-brightness-50">
+    <div id="overlay" class="bg-background/30 flex-grow backdrop-brightness-50">
       <div class="flex flex-col items-center space-y-8 px-6 py-48 text-center">
         <h1>Culture: Our Shared Beliefs, Values and Practices</h1>
 
@@ -27,11 +36,12 @@ import MainLayout from "@/layouts/MainLayout.astro";
           </p>
         </div>
 
-        <a
-          class="bg-primary text-foreground rounded px-16 py-4 hover:brightness-110"
+        <Button
+          text="Read our culture document"
           href="/assets/ac_culture.pdf"
-          target="_blank">Read our culture document</a
-        >
+          target="_blank"
+          variant="contained"
+        />
       </div>
     </div>
   </section>
