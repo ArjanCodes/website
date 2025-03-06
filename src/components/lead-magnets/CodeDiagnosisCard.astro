@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import Button from "../Button.astro";
 ---
 
 <div class="space-y-4">
@@ -23,9 +24,11 @@ import { Image } from "astro:assets";
       a <span class="font-semibold">3-part code diagnosis framework</span>.
     </p>
   </div>
-  <a
+  <Button
     href="/diagnosis?utm_source=blog"
-    class="bg-primary text-foreground inline-block rounded-md px-6 py-2 font-semibold tracking-wide uppercase no-underline hover:brightness-110"
-    >Watch now</a
-  >
+    text="Watch now"
+    size="medium"
+    variant="contained"
+    class="w-full"
+  />
 </div>
