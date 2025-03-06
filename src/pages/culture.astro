@@ -4,22 +4,22 @@ import MainLayout from "@/layouts/MainLayout.astro";
 import cultureImage from "@/assets/images/common/culture.jpeg";
 import { getImage } from "astro:assets";
 
-const img = await getImage({
-  src: cultureImage,
-});
+const image = await getImage({ src: cultureImage });
 ---
 
 <MainLayout title="Culture">
-  <section
-    id="culture"
-    class={`text-foreground flex flex-grow flex-col bg-[url('${new URL(img.src, Astro.url)}')]`}
-  >
-    <div id="overlay" class="bg-background/30 flex-grow backdrop-brightness-50">
-      <div class="flex flex-col items-center space-y-8 px-6 py-48 text-center">
+  <section id="culture" class="text-foreground flex flex-grow flex-col">
+    <div
+      id="overlay"
+      class="bg-background/80 dark:bg-background/70 flex-grow backdrop-brightness-80 dark:backdrop-brightness-50"
+    >
+      <div
+        class="mx-auto flex max-w-3xl flex-col items-center space-y-8 px-6 py-48 text-center"
+      >
         <h1>Culture: Our Shared Beliefs, Values and Practices</h1>
 
         <div
-          class="w-full max-w-md space-y-4 font-light sm:max-w-2xl sm:text-[1.25rem]"
+          class="w-full max-w-md space-y-4 text-left sm:max-w-2xl sm:text-[1.25rem]"
         >
           <p>
             ArjanCodes wants to help people and businesses write better
@@ -34,13 +34,27 @@ const img = await getImage({
           </p>
         </div>
 
-        <Button
-          text="Read our culture document"
-          href="/assets/ac_culture.pdf"
-          target="_blank"
-          variant="contained"
-        />
+        <div>
+          <Button
+            text="Read our culture document"
+            href="/assets/ac_culture.pdf"
+            target="_blank"
+            variant="contained"
+          />
+        </div>
       </div>
     </div>
   </section>
 </MainLayout>
+
+<style
+  define:vars={{
+    image: `url('${image.src}')`,
+  }}
+>
+  #culture {
+    background-image: var(--image);
+    background-size: cover;
+    background-position: center;
+  }
+</style>
