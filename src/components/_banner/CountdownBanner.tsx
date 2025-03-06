@@ -14,11 +14,19 @@ type Props = {
   href?: string;
   showConfetti?: boolean;
   showCloseButton?: boolean;
+  campaignName: string;
 };
 
 const CountdownBanner = (props: Props) => {
-  const { children, startDate, endDate, href, showConfetti, showCloseButton } =
-    props;
+  const {
+    children,
+    startDate,
+    endDate,
+    href,
+    showConfetti,
+    showCloseButton,
+    campaignName,
+  } = props;
 
   const [showBanner, setShowBanner] = createSignal(false);
   const [daysLeft, setDaysLeft] = createSignal(0);
@@ -54,7 +62,7 @@ const CountdownBanner = (props: Props) => {
   createEffect(() => {
     const currentDate = new Date().getTime();
     if (
-      !document.cookie.includes("showBdayBanner=false") &&
+      !document.cookie.includes(`show${campaignName}Banner=false`) &&
       currentDate > startDate &&
       currentDate < endDate
     ) {
@@ -114,7 +122,7 @@ const CountdownBanner = (props: Props) => {
               class="z-10 ml-4 text-primary-dark hover:text-primary-light lg:ml-16"
               onClick={() => {
                 setShowBanner(false);
-                document.cookie = "showBdayBanner=false; max-age=31536000";
+                document.cookie = `show${campaignName}Banner=false; max-age=31536000`;
               }}
               aria-label="Close banner"
             >
