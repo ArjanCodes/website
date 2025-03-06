@@ -10,7 +10,7 @@ pageData:
   description: >-
     Learn the mindset that will allow you to effortlessly build and maintain
     scalable software systems. Become a software architect.
-  image: "@/assets/images/landing/tsam-hero.png"
+  image: "@/assets/images/courses/tsam/card.webp"
   alt: The Software Architect Mindset
   primaryLink: "#offers"
   secondaryLink: /teams
@@ -194,9 +194,9 @@ testimonials:
       of what you offer.
 suggestedCourses:
   - title: The Software Designer Mindset
-    image: "@/assets/images/courses/tsdm.webp"
+    image: "@/assets/images/courses/tsdm/card.webp"
     href: /courses/tsdm
   - title: Next-Level Python
-    image: "@/assets/images/courses/nlp.webp"
+    image: "@/assets/images/courses/nlp/card.webp"
     href: /courses/nlp
 ---

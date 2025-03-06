@@ -1,6 +1,6 @@
 ---
 title: "The Software Designer Mindset"
-image: "@/assets/images/courses/tsdm.webp"
+image: "@/assets/images/courses/tsdm/card.webp"
 series: "mindset"
 href: "/courses/tsdm"
 ---

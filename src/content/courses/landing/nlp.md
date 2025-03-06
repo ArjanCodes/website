@@ -6,7 +6,7 @@ metadata:
 pageData:
   title: "Become a Python Expert"
   description: "Expand your Python knowledge and learn benefit from the many possibilities that the language offers. Take your Python coding skills to the next level."
-  image: "@/assets/images/landing/next-level-python-hero.png"
+  image: "@/assets/images/courses/nlp/card.webp"
   alt: "Next Level Python: Become a Python Expert"
   primaryLink: "https://buy.stripe.com/cN2bIJfwb3LXeo83cg"
 
@@ -25,9 +25,9 @@ testimonials:
 
 suggestedCourses:
   - title: "The Software Architect Mindset"
-    image: "@/assets/images/courses/tsam.webp"
+    image: "@/assets/images/courses/tsam/card.webp"
     href: "/courses/tsam"
   - title: "30-Day Design Challenge"
-    image: "@/assets/images/courses/30ddc.webp"
+    image: "@/assets/images/courses/30ddc/card.webp"
     href: "/courses/30ddc"
 ---
