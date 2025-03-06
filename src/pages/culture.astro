@@ -7,8 +7,6 @@ import { getImage } from "astro:assets";
 const img = await getImage({
   src: cultureImage,
 });
-
-console.log(`'${new URL(img.src, Astro.url)}'`);
 ---
 
 <MainLayout title="Culture">

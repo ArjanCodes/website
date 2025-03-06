@@ -4,8 +4,7 @@ description: >-
   Learn to streamline complexity with class design best practices in
   object-oriented programming. Start optimizing today!
 pubDate: "2024-02-19"
-image: >-
-  "@/assets/images/blog/best-practices-for-class-design-in-object-oriented-programming-leading.jpeg"
+image: "@/assets/images/blog/best-practices-for-class-design-in-object-oriented-programming-leading.jpeg"
 alt: >-
   Contemporary coding workspace featuring Apple iMac and MacBook, exemplifying
   an environment where best practices for class design in object-oriented

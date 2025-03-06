@@ -37,7 +37,13 @@ const schema = {
     name: authorName || "Arjan",
   },
   datePublished: pubDate.toISOString().substring(0, 10),
-  image: new URL(Astro.url, image.src),
+  image: {
+    type: "ImageObject",
+    url: image.src,
+    width: image.width,
+    height: image.height,
+    format: image.format,
+  },
 };
 ---
 
