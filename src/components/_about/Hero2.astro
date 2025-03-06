@@ -1,14 +1,15 @@
+---
+import code from "@/assets/images/about/code.webp";
+import { Image } from "astro:assets";
+---
+
 <!-- Features -->
 <section id="hero-2" class="dark: dark:text-foreground">
   <div class="mx-auto flex max-w-[85rem] flex-col items-center p-4 sm:p-8">
     <!-- Grid -->
     <div class="md:grid md:grid-cols-2 md:items-center md:gap-12 xl:gap-24">
       <div class="order-last">
-        <img
-          class="rounded-xl"
-          src="/images/about/code2.webp"
-          alt="Childhood code of Arjan"
-        />
+        <Image class="rounded-xl" src={code} alt="Childhood code of Arjan" />
       </div>
       <!-- End Col -->
 

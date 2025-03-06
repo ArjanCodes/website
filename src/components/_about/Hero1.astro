@@ -1,10 +1,14 @@
+---
+import aboutArjan from "@/assets/images/about/arjan.webp";
+import { Image } from "astro:assets";
+---
+
 <section id="hero-1" class="dark: dark:text-foreground">
   <div class="mx-auto flex max-w-[85rem] flex-col items-center p-4 sm:p-8">
     <div class="md:grid md:grid-cols-5 md:items-center md:gap-12 xl:gap-24">
       <div class="col-span-2">
-        <img class="rounded-xl" src="/images/about/arjan2.webp" alt="Arjan" />
+        <Image class="rounded-xl" src={aboutArjan} alt="Arjan" />
       </div>
-
       <div class="col-span-3 mt-5 justify-self-end sm:mt-10 lg:mt-0">
         <div class="space-y-6">
           <div class="space-y-4 md:space-y-6">
