@@ -122,7 +122,7 @@ const CountdownBanner = (props: Props) => {
               class="text-primary-foreground hover:text-primary-foreground/80 z-10 ml-4 lg:ml-16"
               onClick={() => {
                 setShowBanner(false);
-                document.cookie = `show${campaignName}Banner=false; m}age=3153600`;
+                document.cookie = `show${campaignName}Banner=false; max-age=31536000`;
               }}
               aria-label="Close banner"
             >
