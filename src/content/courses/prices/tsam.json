@@ -3,7 +3,7 @@
     "id": "prod_QxeGDmSg5yhlX3",
     "name": "Basic",
     "description": "Everything you need to become a Software Architecture expert",
-    "imageUrl": "https://files.stripe.com/links/MDB8YWNjdF8xUHlaNlBHSEIyU3IzOHZPfGZsX2xpdmVfdjY3NXlicFpndVhnbFRqc29jV3BJeVhS00bNnpAoaG",
+    "image": "https://files.stripe.com/links/MDB8YWNjdF8xUHlaNlBHSEIyU3IzOHZPfGZsX2xpdmVfdjY3NXlicFpndVhnbFRqc29jV3BJeVhS00bNnpAoaG",
     "features": [
       "In-depth video lessons (almost 7 hours of material)",
       "PDF downloads",
@@ -29,7 +29,7 @@
     "id": "prod_QxeHMzn4LJEaIl",
     "name": "Complete",
     "description": "Take your software architecture skills to the next level",
-    "imageUrl": "https://files.stripe.com/links/MDB8YWNjdF8xUHlaNlBHSEIyU3IzOHZPfGZsX2xpdmVfWXlhZXY4dGZ3NG1FUUZpV3RoQXlSYm9D00AKFn54DT",
+    "image": "https://files.stripe.com/links/MDB8YWNjdF8xUHlaNlBHSEIyU3IzOHZPfGZsX2xpdmVfWXlhZXY4dGZ3NG1FUUZpV3RoQXlSYm9D00AKFn54DT",
     "features": [
       "Everything in BASIC, plus over 5 hours of extra video material:",
       "Access to the module: Scalability, Performance and Cost",
@@ -55,7 +55,7 @@
     "id": "prod_QxeIUR4ma4JBHR",
     "name": "Professional",
     "description": "A premium, personalized course experience",
-    "imageUrl": "https://files.stripe.com/links/MDB8YWNjdF8xUHlaNlBHSEIyU3IzOHZPfGZsX2xpdmVfNlBjNHFKVkRnWHZpazJmUXhIRjhMdEI400dNu4sDaV",
+    "image": "https://files.stripe.com/links/MDB8YWNjdF8xUHlaNlBHSEIyU3IzOHZPfGZsX2xpdmVfNlBjNHFKVkRnWHZpazJmUXhIRjhMdEI400dNu4sDaV",
     "features": [
       "Everything in COMPLETE, plus:",
       "Custom video by Arjan with code and architecture review, tips, and feedback."

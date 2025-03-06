@@ -10,7 +10,7 @@ pageData:
   description: >-
     Solve intricate software design challenges, craft code that's clean and easy
     to work on. Completely change the way you approach software design.
-  imageUrl: /images/landing/tsdm-hero.webp
+  image: "@/assets/images/landing/tsdm-hero.webp"
   imageAlt: The Software Designer Mindset
   primaryLink: "#offers"
   secondaryLink: /teams
@@ -200,9 +200,9 @@ curriculum:
       improve your software design.
 suggestedCourses:
   - title: The Architect Designer Mindset
-    image: /images/courses/tsam.webp
+    image: "@/assets/images/courses/tsam.webp"
     href: /courses/tsam
   - title: Next-Level Python
-    image: /images/courses/nlp.webp
+    image: "@/assets/images/courses/nlp.webp"
     href: /courses/nlp
 ---

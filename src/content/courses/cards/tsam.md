@@ -1,6 +1,6 @@
 ---
 title: "The Software Architect Mindset"
-image: "/images/courses/tsam.webp"
+image: "@/assets/images/courses/tsam.webp"
 series: "mindset"
 href: "/courses/tsam"
 ---

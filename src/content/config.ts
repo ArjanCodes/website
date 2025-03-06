@@ -19,12 +19,13 @@ const blog = defineCollection({
 
 const courseCards = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/courses/cards" }),
-  schema: z.object({
-    title: z.string(),
-    image: z.string(),
-    series: z.string(),
-    href: z.string(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      image: image(),
+      series: z.string(),
+      href: z.string(),
+    }),
 });
 
 const legal = defineCollection({
@@ -33,71 +34,73 @@ const legal = defineCollection({
 
 const courseLanding = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/courses/landing" }),
-  schema: z.object({
-    pageData: z.object({
-      title: z.string(),
-      description: z.string(),
-      imageUrl: z.string(),
-      imageAlt: z.string(),
-      primaryLink: z.string(),
-      secondaryLink: z.string().optional(),
-    }),
-    metadata: z.object({
-      title: z.string(),
-      description: z.string(),
-    }),
-    curriculum: z.array(
-      z.object({
+  schema: ({ image }) =>
+    z.object({
+      pageData: z.object({
         title: z.string(),
-        package: z.array(z.string()).optional(),
-        description: z.string().optional(),
-        isNew: z.boolean().optional(),
-        sections: z
-          .array(
-            z.object({
-              title: z.string(),
-              content: z.string(),
-            }),
-          )
-          .optional(),
+        description: z.string(),
+        image: image(),
+        imageAlt: z.string(),
+        primaryLink: z.string(),
+        secondaryLink: z.string().optional(),
       }),
-    ),
-    testimonials: z.array(
-      z.object({
-        name: z.string(),
-        title: z.string().optional(),
+      metadata: z.object({
+        title: z.string(),
         description: z.string(),
       }),
-    ),
-    suggestedCourses: z.array(
-      z.object({
-        title: z.string(),
-        image: z.string(),
-        href: z.string(),
-      }),
-    ),
-  }),
+      curriculum: z.array(
+        z.object({
+          title: z.string(),
+          package: z.array(z.string()).optional(),
+          description: z.string().optional(),
+          isNew: z.boolean().optional(),
+          sections: z
+            .array(
+              z.object({
+                title: z.string(),
+                content: z.string(),
+              }),
+            )
+            .optional(),
+        }),
+      ),
+      testimonials: z.array(
+        z.object({
+          name: z.string(),
+          title: z.string().optional(),
+          description: z.string(),
+        }),
+      ),
+      suggestedCourses: z.array(
+        z.object({
+          title: z.string(),
+          image: image(),
+          href: z.string(),
+        }),
+      ),
+    }),
 });
 
 const coursePrices = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "./src/content/courses/prices" }),
-  schema: z.array(
-    z.object({
-      id: z.string(),
-      name: z.string(),
-      description: z.string(),
-      imageUrl: z.string(),
-      features: z.array(z.string()),
-      highlight: z.boolean().default(false),
-      payment_link: z.string(),
-      prices: z.array(
-        z.object({
-          currency: z.string(),
-          amount: z.number(),
-        }),
-      ),
-    }),
-  ),
+  schema: ({ image }) =>
+    z.array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        description: z.string(),
+        image: image(),
+        features: z.array(z.string()),
+        highlight: z.boolean().default(false),
+        payment_link: z.string(),
+        prices: z.array(
+          z.object({
+            currency: z.string(),
+            amount: z.number(),
+          }),
+        ),
+      }),
+    ),
 });
 
 export const collections = {

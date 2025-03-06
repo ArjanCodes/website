@@ -3,7 +3,7 @@
     "id": "prod_QxeCzYGd4uCF8N",
     "name": "Basic",
     "description": "Everything you need to become a software design expert",
-    "imageUrl": "https://files.stripe.com/links/MDB8YWNjdF8xUHlaNlBHSEIyU3IzOHZPfGZsX2xpdmVfRWZpVVI3Q1VrSml3M2tFYktSOXkxUWhX00fBdjkAZh",
+    "image": "https://files.stripe.com/links/MDB8YWNjdF8xUHlaNlBHSEIyU3IzOHZPfGZsX2xpdmVfRWZpVVI3Q1VrSml3M2tFYktSOXkxUWhX00fBdjkAZh",
     "features": [
       "Full access to the main course content (10+ hours of material)",
       "Exercises and quizzes",
@@ -27,7 +27,7 @@
     "id": "prod_QxeDs8Jl4pY0Cx",
     "name": "Complete",
     "description": "Take your software design skills to the next level",
-    "imageUrl": "https://files.stripe.com/links/MDB8YWNjdF8xUHlaNlBHSEIyU3IzOHZPfGZsX2xpdmVfeThRQnFVSkMzN1lzOFBBWUlWNHNLSEVQ00Zc6eSbJK",
+    "image": "https://files.stripe.com/links/MDB8YWNjdF8xUHlaNlBHSEIyU3IzOHZPfGZsX2xpdmVfeThRQnFVSkMzN1lzOFBBWUlWNHNLSEVQ00Zc6eSbJK",
     "features": [
       "Everything in BASIC, plus:",
       "Mastering the Domain (~1 hour)",
@@ -51,7 +51,7 @@
     "id": "prod_QxeElGKBgyqqSw",
     "name": "Professional",
     "description": "A premium, personalized course experience",
-    "imageUrl": "https://files.stripe.com/links/MDB8YWNjdF8xUHlaNlBHSEIyU3IzOHZPfGZsX2xpdmVfeG1pUkY4WWU0dVV3ZzBVOUh0ejhaU2w500zl8fzGnV",
+    "image": "https://files.stripe.com/links/MDB8YWNjdF8xUHlaNlBHSEIyU3IzOHZPfGZsX2xpdmVfeG1pUkY4WWU0dVV3ZzBVOUh0ejhaU2w500zl8fzGnV",
     "features": [
       "Everything in COMPLETE, plus:",
       "Custom video by Arjan with in-depth code review, tips, and general feedback."

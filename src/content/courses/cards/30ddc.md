@@ -1,6 +1,6 @@
 ---
 title: "30-Day Design Challenge"
-image: "/images/courses/30ddc.webp"
+image: "@/assets/images/courses/30ddc.webp"
 series: "other"
 href: "/courses/30ddc"
 ---

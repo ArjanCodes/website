@@ -1,6 +1,6 @@
 ---
 title: "Next-level Python"
-image: "/images/courses/nlp.webp"
+image: "@/assets/images/courses/nlp.webp"
 series: "other"
 href: "/courses/nlp"
 ---

@@ -1,20 +1,26 @@
 ---
 import Button from "@/components/Button.astro";
+import { Image } from "astro:assets";
 
 type Props = {
   title: string;
   description: string;
-  imageUrl: string;
+  image: {
+    height: number;
+    src: string;
+    width: number;
+    format: "png" | "jpg" | "jpeg" | "tiff" | "webp" | "gif" | "svg" | "avif";
+  };
   imageAlt: string;
   href: string;
 };
 
-const { title, description, imageUrl, imageAlt, href } = Astro.props;
+const { title, description, image, imageAlt, href } = Astro.props;
 ---
 
 <section id="hero" class="text-foreground px-8 py-8 sm:py-16">
   <div class="mx-auto flex w-full max-w-[85rem] flex-col items-center">
-    <img class="pb-10" alt={imageAlt} src={imageUrl} />
+    <Image class="pb-10" alt={imageAlt} src={image} />
     <div class="flex flex-col items-center gap-10">
       <h1 class="text-center">
         {title}

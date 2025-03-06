@@ -4,6 +4,7 @@ import Card from "@/components/Card.astro";
 import CardContent from "@/components/CardContent.astro";
 import CardFooter from "@/components/CardFooter.astro";
 import CardHeader from "@/components/CardHeader.astro";
+import tsam from "@/assets/images/courses/tsam.webp";
 ---
 
 <section class="bg-background text-foreground">
@@ -67,7 +68,7 @@ import CardHeader from "@/components/CardHeader.astro";
           <CardHeader>
             <a href="/courses/tsam">
               <img
-                src="/images/courses/tsam.webp"
+                src={tsam.src}
                 alt="The Software Architect Mindset"
                 class="h-auto w-full rounded-md hover:brightness-110"
               />
@@ -116,7 +117,7 @@ import CardHeader from "@/components/CardHeader.astro";
           <CardHeader>
             <a href="/courses/tsdm">
               <img
-                src="/images/courses/tsdm.webp"
+                src="@/assets/images/courses/tsdm.webp"
                 alt="The Software Desinger Mindset"
                 class="h-auto w-full rounded-md hover:brightness-110"
               />

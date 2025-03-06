@@ -1,10 +1,16 @@
 ---
 import Button from "@/components/Button.astro";
+import { Image } from "astro:assets";
 
 type Props = {
   courses: {
     title: string;
-    image: string;
+    image: {
+      src: string;
+      width: number;
+      height: number;
+      format: "png" | "jpg" | "jpeg" | "tiff" | "webp" | "gif" | "svg" | "avif";
+    };
     href: string;
   }[];
 };
@@ -22,7 +28,7 @@ const { courses = [] } = Astro.props;
             href={course.href}
             class="flex transform flex-col items-center gap-2 rounded-md transition-all duration-300 hover:brightness-110"
           >
-            <img
+            <Image
               src={course.image}
               alt={course.title}
               class="h-full w-full rounded-lg object-cover"

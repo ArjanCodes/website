@@ -22,14 +22,14 @@ const designChallenge = (await getEntry(
 const { metadata, pageData, testimonials, suggestedCourses } =
   designChallenge.data;
 
-const { title, description, imageUrl, imageAlt, primaryLink } = pageData;
+const { title, description, image, imageAlt, primaryLink } = pageData;
 ---
 
 <MainLayout title={metadata.title} description={metadata.description}>
   <Hero
     title={title}
     description={description}
-    imageUrl={imageUrl}
+    image={image}
     imageAlt={imageAlt}
     href={primaryLink}
   />

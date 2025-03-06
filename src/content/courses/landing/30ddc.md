@@ -6,7 +6,7 @@ metadata:
 pageData:
   title: "Learn to solve a variety of software design problems."
   description: "Get the practice you're missing. Have fun, challenge yourself and get out of your comfort zone."
-  imageUrl: "/images/landing/30ddc-hero.webp"
+  image: "@/assets/images/landing/30ddc-hero.webp"
   imageAlt: "The 30-Day Design Challenge"
   primaryLink: "#offers"
 
@@ -25,9 +25,9 @@ testimonials:
 
 suggestedCourses:
   - title: "Next-Level Python"
-    image: "/images/courses/nlp.webp"
+    image: "@/assets/images/courses/nlp.webp"
     href: "/courses/nlp"
   - title: "The Software Designer Mindset"
-    image: "/images/courses/tsdm.webp"
+    image: "@/assets/images/courses/tsdm.webp"
     href: "/courses/tsdm"
 ---

@@ -1,5 +1,6 @@
 ---
 import Button from "@/components/Button.astro";
+import thirtyDayDDC from "@/assets/images/courses/30ddc.webp";
 ---
 
 <section class="bg-background text-foreground">
@@ -14,8 +15,8 @@ import Button from "@/components/Button.astro";
       <div class="grid grid-cols-1 items-center gap-4 lg:grid-cols-2 lg:gap-8">
         <img
           class="w-full rounded-md"
-          src="/images/courses/30ddc.webp"
-          alt="A frustrated picture of Arjan"
+          src={thirtyDayDDC.src}
+          alt="30-Day Design Challenge"
         />
 
         <div class="space-y-4">
