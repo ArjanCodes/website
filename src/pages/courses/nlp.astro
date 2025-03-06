@@ -18,15 +18,15 @@ const nlp = (await getEntry(
 
 const { metadata, pageData, testimonials, suggestedCourses } = nlp.data;
 
-const { title, description, imageUrl, imageAlt, primaryLink } = pageData;
+const { title, description, image, alt, primaryLink } = pageData;
 ---
 
 <MainLayout title={metadata.title} description={metadata.description}>
   <Hero
     title={title}
     description={description}
-    imageUrl={imageUrl}
-    imageAlt={imageAlt}
+    image={image}
+    alt={alt}
     href={primaryLink}
   />
   <SalesCopy />

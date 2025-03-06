@@ -7,7 +7,7 @@ export interface Props {
 }
 
 export default function BlogCard({ index, href, data }: Props) {
-  const { title, description, heroImage, heroImageAlt, tags = [] } = data;
+  const { title, description, image, alt, tags = [] } = data;
 
   return (
     <li class="group backdrop-blur-lg transition">
@@ -16,11 +16,11 @@ export default function BlogCard({ index, href, data }: Props) {
           href={href}
           class="block h-64 rounded-t-xl sm:w-64 sm:rounded-tr-none sm:rounded-bl-xl lg:w-96"
         >
-          <span class="sr-only">{heroImageAlt}</span>
+          <span class="sr-only">{alt}</span>
           <div class="h-64 sm:h-80 sm:w-64 lg:w-96">
             <img
-              src={heroImage}
-              alt={heroImageAlt}
+              src={image}
+              alt={alt}
               class="h-full w-full object-cover transition-transform duration-500 ease-in-out"
               loading={index < 3 ? "eager" : "lazy"}
             />

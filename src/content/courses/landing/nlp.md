@@ -7,7 +7,7 @@ pageData:
   title: "Become a Python Expert"
   description: "Expand your Python knowledge and learn benefit from the many possibilities that the language offers. Take your Python coding skills to the next level."
   image: "@/assets/images/landing/next-level-python-hero.png"
-  imageAlt: "Next Level Python: Become a Python Expert"
+  alt: "Next Level Python: Become a Python Expert"
   primaryLink: "https://buy.stripe.com/cN2bIJfwb3LXeo83cg"
 
 curriculum: []

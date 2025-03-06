@@ -5,18 +5,18 @@ type Props = {
   title: string;
   description: string;
   image: string;
-  imageAlt: string;
+  alt: string;
   primaryLink: string;
   secondaryLink?: string;
 };
 
-const { title, description, imageUrl, imageAlt, primaryLink, secondaryLink } =
+const { title, description, image, alt, primaryLink, secondaryLink } =
   Astro.props;
 ---
 
 <section id="hero" class="text-foreground px-8 py-8 sm:py-16">
   <div class="mx-auto flex w-full max-w-[85rem] flex-col items-center">
-    <img class="pb-10" alt={imageAlt} src={imageUrl} />
+    <img class="pb-10" alt={alt} src={image} />
     <div class="flex flex-col items-center gap-10">
       <h2 class="text-center sm:text-left">
         {title}

@@ -7,7 +7,7 @@ pageData:
   title: "Learn to solve a variety of software design problems."
   description: "Get the practice you're missing. Have fun, challenge yourself and get out of your comfort zone."
   image: "@/assets/images/landing/30ddc-hero.webp"
-  imageAlt: "The 30-Day Design Challenge"
+  alt: "The 30-Day Design Challenge"
   primaryLink: "#offers"
 
 curriculum: []

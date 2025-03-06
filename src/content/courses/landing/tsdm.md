@@ -11,7 +11,7 @@ pageData:
     Solve intricate software design challenges, craft code that's clean and easy
     to work on. Completely change the way you approach software design.
   image: "@/assets/images/landing/tsdm-hero.webp"
-  imageAlt: The Software Designer Mindset
+  alt: The Software Designer Mindset
   primaryLink: "#offers"
   secondaryLink: /teams
 testimonials:

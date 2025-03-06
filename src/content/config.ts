@@ -3,18 +3,19 @@ import { glob } from "astro/loaders";
 
 const blog = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    // Transform string to Date object
-    pubDate: z.coerce.date(),
-    updatedDate: z.coerce.date().optional(),
-    heroImage: z.string().optional(),
-    heroImageAlt: z.string().optional(),
-    tags: z.array(z.string()).optional(),
-    videoUrl: z.string().optional(),
-    authorName: z.string().optional(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      // Transform string to Date object
+      pubDate: z.coerce.date(),
+      updatedDate: z.coerce.date().optional(),
+      image: image(),
+      alt: z.string().optional(),
+      tags: z.array(z.string()).optional(),
+      videoUrl: z.string().optional(),
+      authorName: z.string().optional(),
+    }),
 });
 
 const courseCards = defineCollection({
@@ -40,7 +41,7 @@ const courseLanding = defineCollection({
         title: z.string(),
         description: z.string(),
         image: image(),
-        imageAlt: z.string(),
+        alt: z.string(),
         primaryLink: z.string(),
         secondaryLink: z.string().optional(),
       }),

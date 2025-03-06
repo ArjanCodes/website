@@ -1,3 +1,8 @@
+---
+import { Image } from "astro:assets";
+import aboutArjan from "@/assets/images/landing/about-arjan.webp";
+---
+
 <section id="hero-1" class="text-foreground">
   <div class="mx-auto flex max-w-[85rem] flex-col items-center p-8 lg:py-16">
     <div
@@ -27,11 +32,7 @@
         </div>
       </div>
       <div class="col-span-2">
-        <img
-          class="rounded-xl"
-          src="@/assets/images/landing/about-arjan.webp"
-          alt="Arjan"
-        />
+        <Image class="rounded-xl" src={aboutArjan} alt="Arjan" />
       </div>
     </div>
   </div>

@@ -23,16 +23,15 @@ const tsam = (await getEntry(
 
 const { metadata, pageData, testimonials, suggestedCourses } = tsam.data;
 
-const { title, description, imageUrl, imageAlt, primaryLink, secondaryLink } =
-  pageData;
+const { title, description, image, alt, primaryLink, secondaryLink } = pageData;
 ---
 
 <MainLayout title={metadata.title} description={metadata.description}>
   <Hero
     title={title}
     description={description}
-    imageUrl={imageUrl}
-    imageAlt={imageAlt}
+    image={image}
+    alt={alt}
     primaryLink={primaryLink}
     secondaryLink={secondaryLink}
   />

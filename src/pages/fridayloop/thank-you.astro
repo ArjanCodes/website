@@ -20,7 +20,7 @@ const latestPosts = (await getCollection("blog"))
   <section class="flex grow flex-col bg-[url('/images/home/code.webp')]">
     <div
       id="overlay"
-      class="flex flex-grow flex-col items-center justify-center bg-fog/80 backdrop-brightness-50"
+      class="bg-fog/80 flex flex-grow flex-col items-center justify-center backdrop-brightness-50"
     >
       <div class="mx-auto max-w-[85rem] space-y-10 px-8 py-8">
         <div class="mx-auto max-w-3xl space-y-4">
@@ -46,13 +46,7 @@ const latestPosts = (await getCollection("blog"))
           <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {
               latestPosts.map((post) => {
-                const {
-                  title,
-                  description,
-                  heroImage,
-                  heroImageAlt,
-                  tags = [],
-                } = post.data;
+                const { title, description, image, alt, tags = [] } = post.data;
 
                 const href = `/blog/${post.id}`;
 
@@ -60,11 +54,11 @@ const latestPosts = (await getCollection("blog"))
                   <li class="group h-full backdrop-blur-lg transition">
                     <div class="flex h-full flex-col overflow-hidden rounded-xl">
                       <a href={href} class="block h-64 rounded-t-xl">
-                        <span class="sr-only">{heroImageAlt}</span>
+                        <span class="sr-only">{alt}</span>
                         <div class="h-64">
                           <img
-                            src={heroImage}
-                            alt={heroImageAlt}
+                            src={image}
+                            alt={alt}
                             class="h-full w-full object-cover transition-transform duration-500 ease-in-out"
                           />
                         </div>
@@ -72,7 +66,7 @@ const latestPosts = (await getCollection("blog"))
                       <div class="bg-background flex grow flex-col justify-around space-y-4 overflow-hidden p-6">
                         <a href={href} class="block">
                           <h3 class="text-foreground font-bold">{title}</h3>
-                          <p class="mt-2 text-ellipsis text-base text-gray-600">
+                          <p class="mt-2 text-base text-ellipsis text-gray-600">
                             {description}
                           </p>
                         </a>

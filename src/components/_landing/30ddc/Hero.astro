@@ -11,16 +11,16 @@ type Props = {
     width: number;
     format: "png" | "jpg" | "jpeg" | "tiff" | "webp" | "gif" | "svg" | "avif";
   };
-  imageAlt: string;
+  alt: string;
   href: string;
 };
 
-const { title, description, image, imageAlt, href } = Astro.props;
+const { title, description, image, alt, href } = Astro.props;
 ---
 
 <section id="hero" class="text-foreground px-8 py-8 sm:py-16">
   <div class="mx-auto flex w-full max-w-[85rem] flex-col items-center">
-    <Image class="pb-10" alt={imageAlt} src={image} />
+    <Image class="pb-10" alt={alt} src={image} />
     <div class="flex flex-col items-center gap-10">
       <h1 class="text-center">
         {title}

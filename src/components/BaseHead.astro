@@ -1,24 +1,51 @@
 ---
+import { getImage } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
+import ogImage from "@/assets/images/meta/og.jpeg";
+import faviconSrc from "@/assets/images/favicon.png";
+import faviconSvgSrc from "@/assets/images/favicon.svg";
+
 interface Props {
   title?: string;
   description?: string;
-  image?: string;
+  image?: {
+    src: string;
+    height: number;
+    width: number;
+    format: "svg" | "avif" | "png" | "webp" | "jpeg" | "jpg" | "tiff" | "gif";
+  };
 }
-
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const {
   title = "Home",
   description = "I'm Arjan Egges, a software developer and educator with a passion for building beautiful, efficient, and reliable software. My goal is to help people and businesses write better software.",
-  image = "/images/banner.jpeg",
+  image,
 } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+const socialImage = await getImage({
+  src: image ?? ogImage,
+  width: 1200,
+  height: 600,
+});
+
+const faviconSvg = await getImage({
+  src: faviconSvgSrc,
+  format: "svg",
+});
+
+const appleTouchIcon = await getImage({
+  src: faviconSrc,
+  width: 180,
+  height: 180,
+  format: "png",
+});
 ---
 
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="icon" href="/images/favicon.png" type="image/png" />
 <meta name="generator" content={Astro.generator} />
 <meta name="author" content="ArjanCodes" />
 
@@ -77,16 +104,29 @@ const {
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={`ArjanCodes | ${title}`} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image, Astro.url)} />
-<meta property="og:image:secure_url" content={new URL(image, Astro.url)} />
+<meta property="og:image" content={new URL(socialImage.src, Astro.url)} />
+<meta content="1200" property="og:image:width" />
+<meta content="600" property="og:image:height" />
+<meta content="image/png" property="og:image:type" />
+<meta
+  property="og:image:secure_url"
+  content={new URL(socialImage.src, Astro.url)}
+/>
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:url" content={Astro.url} />
 <meta property="twitter:title" content={`ArjanCodes | ${title}`} />
 <meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={new URL(image, Astro.url)} />
-<meta property="twitter:image" content={new URL(image, Astro.url)} />
+<meta property="twitter:image" content={new URL(socialImage.src, Astro.url)} />
+<meta property="twitter:image" content={new URL(socialImage.src, Astro.url)} />
+
+<!-- Favicons -->
+<link href="/favicon.ico" rel="icon" sizes="any" type="image/x-icon" />
+<link href={faviconSvg.src} rel="icon" type="image/svg+xml" sizes="any" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link href={appleTouchIcon.src} rel="apple-touch-icon" />
+<link href={appleTouchIcon.src} rel="shortcut icon" />
 
 <ClientRouter fallback="animate" />
 

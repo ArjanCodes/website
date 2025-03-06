@@ -22,7 +22,7 @@ const designChallenge = (await getEntry(
 const { metadata, pageData, testimonials, suggestedCourses } =
   designChallenge.data;
 
-const { title, description, image, imageAlt, primaryLink } = pageData;
+const { title, description, image, alt, primaryLink } = pageData;
 ---
 
 <MainLayout title={metadata.title} description={metadata.description}>
@@ -30,7 +30,7 @@ const { title, description, image, imageAlt, primaryLink } = pageData;
     title={title}
     description={description}
     image={image}
-    imageAlt={imageAlt}
+    alt={alt}
     href={primaryLink}
   />
   <SalesCopy1 />

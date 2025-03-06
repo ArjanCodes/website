@@ -11,7 +11,7 @@ pageData:
     Learn the mindset that will allow you to effortlessly build and maintain
     scalable software systems. Become a software architect.
   image: "@/assets/images/landing/tsam-hero.png"
-  imageAlt: The Software Architect Mindset
+  alt: The Software Architect Mindset
   primaryLink: "#offers"
   secondaryLink: /teams
 curriculum:
