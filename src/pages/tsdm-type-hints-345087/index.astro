@@ -2,6 +2,10 @@
 import Button from "@/components/Button.astro";
 import Youtube from "@/components/Youtube.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
+import tsdmImage from "@/assets/images/courses/tsdm/card.webp";
+import { getImage } from "astro:assets";
+
+const tsdmUrl = await getImage({ src: tsdmImage });
 
 const title = "The Software Designer Mindset - Types And Type Hints";
 ---
@@ -13,7 +17,7 @@ const title = "The Software Designer Mindset - Types And Type Hints";
         <div class="flex w-full flex-col items-center space-y-4 sm:space-y-10">
           <h1 class="text-3xl font-bold sm:text-4xl">Types And Type Hints</h1>
           <div class="w-full max-w-3xl">
-            <Youtube id="pwyfM00oQr8" poster="/images/tsdm-poster.jpg" />
+            <Youtube id="pwyfM00oQr8" poster={tsdmUrl.src} />
           </div>
           <div class="max-w-4xl text-center">
             I hope you enjoyed this sneak peek, thanks for watching! - Arjan

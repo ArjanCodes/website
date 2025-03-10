@@ -2,6 +2,10 @@
 import Button from "@/components/Button.astro";
 import Youtube from "@/components/Youtube.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
+import tsdmImage from "@/assets/images/courses/tsdm/card.webp";
+import { getImage } from "astro:assets";
+
+const tsdmUrl = await getImage({ src: tsdmImage });
 
 const title = "The Software Designer Mindset - Quick Win - Keep Classes Small";
 ---
@@ -16,7 +20,7 @@ const title = "The Software Designer Mindset - Quick Win - Keep Classes Small";
           </h1>
 
           <div class="w-full max-w-3xl">
-            <Youtube id="kN0lGYDqivI" poster="/images/tsdm-poster.jpg" />
+            <Youtube id="kN0lGYDqivI" poster={tsdmUrl.src} />
           </div>
 
           <div class="max-w-4xl text-center">
