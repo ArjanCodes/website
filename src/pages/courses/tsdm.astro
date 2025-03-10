@@ -1,6 +1,6 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
-import Hero from "@/components/_landing/tsdm/Hero.astro";
+
 import Testimonials from "@/components/_landing/tsdm/Testimonials.astro";
 import SalesCopy1 from "@/components/_landing/tsdm/SalesCopy1.astro";
 import SalesCopy2 from "@/components/_landing/tsdm/SalesCopy2.astro";
@@ -15,6 +15,7 @@ import B2BOffer from "@/components/_landing/tsdm/B2BOffer.astro";
 import SuggestedCourses from "@/components/courses/common/SuggestedCourses.astro";
 import SalesCopy3 from "@/components/_landing/tsdm/SalesCopy3.astro";
 import { getEntry, type CollectionEntry } from "astro:content";
+import Hero from "@/components/courses/common/Hero.astro";
 
 const tsdm = (await getEntry(
   "courseLanding",
@@ -30,11 +31,18 @@ const { title, description, image, alt, primaryLink, secondaryLink } = pageData;
 <MainLayout title={metadata.title} description={metadata.description}>
   <Hero
     title={title}
+    tagline={metadata.title}
     description={description}
     image={image}
     alt={alt}
-    primaryLink={primaryLink}
-    secondaryLink={secondaryLink}
+    primaryButton={{
+      href: primaryLink,
+      text: "Enroll now",
+    }}
+    secondaryButton={{
+      href: secondaryLink!,
+      text: "Enroll your team",
+    }}
   />
   <Testimonials testimonials={testimonials} />
   <SalesCopy1 />

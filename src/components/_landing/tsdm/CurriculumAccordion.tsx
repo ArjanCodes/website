@@ -60,7 +60,7 @@ const CurriculumAccordion = (props: Props) => {
             {curriculum.length + 1}. Pythonic Patterns Course Extension
           </span>
 
-          <span class="bg-primary rounded-lg px-2 py-1 text-center text-sm font-bold whitespace-nowrap uppercase">
+          <span class="bg-primary text-primary-foreground rounded-lg px-2 py-1 text-center text-sm font-bold whitespace-nowrap uppercase">
             Now Available!
           </span>
         </div>

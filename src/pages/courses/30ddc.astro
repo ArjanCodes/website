@@ -1,6 +1,6 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
-import Hero from "@/components/_landing/30ddc/Hero.astro";
+import Hero from "@/components/courses/common/Hero.astro";
 import Testimonials from "@/components/_landing/30ddc/Testimonials.astro";
 import SalesCopy1 from "@/components/_landing/30ddc/SalesCopy1.astro";
 import SalesCopy2 from "@/components/_landing/30ddc/SalesCopy2.astro";
@@ -28,10 +28,18 @@ const { title, description, image, alt, primaryLink } = pageData;
 <MainLayout title={metadata.title} description={metadata.description}>
   <Hero
     title={title}
+    tagline={metadata.title}
     description={description}
     image={image}
     alt={alt}
-    href={primaryLink}
+    primaryButton={{
+      href: primaryLink,
+      text: "Join the challenge",
+    }}
+    secondaryButton={{
+      href: "/teams",
+      text: "Enroll your team",
+    }}
   />
   <SalesCopy1 />
   <Reviews />
