@@ -12,7 +12,6 @@ export type SearchItem = {
 };
 
 interface Props {
-  showFilter: boolean;
   searchList: SearchItem[];
   children?: any;
 }
@@ -53,9 +52,8 @@ export default function BlogContainer(props: Props) {
   return (
     <>
       <div class="my-1 sm:my-2">
-        <Show when={props.showFilter}>
-          <Search inputVal={inputVal} setInputVal={setInputVal} />
-        </Show>
+        <Search inputVal={inputVal} setInputVal={setInputVal} />
+
         {props.children}
       </div>
       <div class="my-1 sm:my-2">
@@ -69,7 +67,7 @@ export default function BlogContainer(props: Props) {
           </div>
         </Show>
       </div>
-      <Show when={props.showFilter && searchResults().length > 0}>
+      <Show when={searchResults().length > 0}>
         <ul class="mt-4 flex flex-col gap-4">
           {searchResults().map(({ item }, index) => (
             <BlogCard
@@ -82,7 +80,7 @@ export default function BlogContainer(props: Props) {
       </Show>
 
       <Show when={inputVal().length < 3 && !searchResults().length}>
-        <ul class={`flex flex-col gap-4 ${!props.showFilter && "mt-8"}`}>
+        <ul class={`flex flex-col gap-4`}>
           {props.searchList.map((item, index) => (
             <BlogCard
               href={`/blog/${item.slug}`}
