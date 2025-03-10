@@ -1,5 +1,7 @@
 ---
 import Button from "@/components/Button.astro";
+import { Image } from "astro:assets";
+import arjanImg from "@/assets/images/home/arjan.webp";
 ---
 
 <section class="text-foreground">
@@ -33,12 +35,7 @@ import Button from "@/components/Button.astro";
           <p>Arjan.</p>
         </div>
         <div>
-          <img
-            src="/images/home/arjan.webp"
-            alt="Arjan"
-            class="rounded-md"
-            loading="lazy"
-          />
+          <Image src={arjanImg} alt="Arjan" class="rounded-md" loading="lazy" />
         </div>
       </div>
     </div>

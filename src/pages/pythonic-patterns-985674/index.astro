@@ -2,6 +2,10 @@
 import Button from "@/components/Button.astro";
 import Youtube from "@/components/Youtube.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
+import posterImg from "@/assets/images/courses/pypat/poster.png";
+import { getImage } from "astro:assets";
+
+const posterUrl = await getImage({ src: posterImg });
 
 const title = "The Software Designer Mindset - Pythonic Patterns";
 ---
@@ -14,7 +18,7 @@ const title = "The Software Designer Mindset - Pythonic Patterns";
           <h1>Pythonic Patterns</h1>
 
           <div class="w-full max-w-3xl">
-            <Youtube id="ery5-Jk_9cs" poster="/images/pypat-poster.png" />
+            <Youtube id="ery5-Jk_9cs" poster={posterUrl.src} />
           </div>
 
           <Button
