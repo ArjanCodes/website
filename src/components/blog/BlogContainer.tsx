@@ -61,11 +61,11 @@ export default function BlogContainer(props: Props) {
       <div class="my-1 sm:my-2">
         <Show when={inputVal().length > 2}>
           <div class="text-center sm:text-left">
-            Found {searchResults().length}
+            Found {searchResults().length ? searchResults().length : "no"}{" "}
             {searchResults().length && searchResults().length === 1
               ? " result"
               : " results"}{" "}
-            for '{inputVal()}':
+            for '{inputVal()}'{searchResults().length ? ":" : "."}
           </div>
         </Show>
       </div>
