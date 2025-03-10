@@ -108,41 +108,43 @@
   --color-fog: #ededf0;
 } */
 
-body {
-  @apply bg-background font-mulish text-foreground overflow-y-scroll text-base sm:text-lg;
-}
+@layer base {
+  body {
+    @apply bg-background font-mulish text-foreground overflow-y-scroll text-base sm:text-lg;
+  }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  @apply font-cabin font-semibold;
-}
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-cabin font-semibold;
+  }
 
-h1 {
-  @apply text-4xl sm:text-5xl;
-}
+  h1 {
+    @apply text-4xl sm:text-5xl;
+  }
 
-h2 {
-  @apply text-3xl sm:text-4xl;
-}
+  h2 {
+    @apply text-3xl sm:text-4xl;
+  }
 
-h3 {
-  @apply text-xl font-semibold sm:text-2xl;
-}
+  h3 {
+    @apply text-xl font-semibold sm:text-2xl;
+  }
 
-a,
-button {
-  @apply hover:cursor-pointer disabled:cursor-not-allowed;
-}
+  a,
+  button {
+    @apply hover:cursor-pointer disabled:cursor-not-allowed;
+  }
 
-ul.list-checkmark li::before {
-  content: "✓";
-  margin-right: 0.5rem;
-  color: var(--color-primary);
-  font-weight: bold;
+  ul.list-checkmark li::before {
+    content: "✓";
+    margin-right: 0.5rem;
+    color: var(--color-primary);
+    font-weight: bold;
+  }
 }
 
 p code {

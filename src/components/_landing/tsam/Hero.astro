@@ -20,15 +20,27 @@ const { title, description, image, alt, primaryLink, secondaryLink } =
   Astro.props;
 ---
 
-<section id="hero" class="text-foreground px-8 py-8 sm:py-16">
-  <div class="mx-auto flex w-full max-w-[85rem] flex-col items-center">
-    <Image class="pb-10" alt={alt} src={image} />
-    <div class="flex flex-col items-center gap-10">
-      <h2 class="text-center sm:text-left">
-        {title}
-      </h2>
-      <p class="max-w-3xl text-center">{description}</p>
-      <div class="flex w-full flex-wrap justify-center gap-2 sm:flex-nowrap">
+<section
+  id="hero"
+  class="text-foreground mx-auto max-w-[85rem] px-8 py-8 md:py-16"
+>
+  <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
+    <div class="order-2 space-y-10 lg:order-1">
+      <div class="space-y-4">
+        <div>
+          <h1
+            class="text-primary text-base font-light tracking-wider uppercase sm:text-lg"
+          >
+            The Software Architect Mindset
+          </h1>
+          <h2 class="">
+            {title}
+          </h2>
+        </div>
+        <p>{description}</p>
+      </div>
+
+      <div class="flex w-full flex-wrap gap-2 sm:flex-nowrap">
         <Button
           href={primaryLink}
           text="Get the course"
@@ -42,6 +54,9 @@ const { title, description, image, alt, primaryLink, secondaryLink } =
           class="w-full sm:w-fit"
         />
       </div>
+    </div>
+    <div class="order-1 lg:order-2">
+      <Image class="rounded-lg" alt={alt} src={image} />
     </div>
   </div>
 </section>
