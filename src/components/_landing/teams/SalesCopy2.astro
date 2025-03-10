@@ -5,6 +5,8 @@ import CardContent from "@/components/CardContent.astro";
 import CardFooter from "@/components/CardFooter.astro";
 import CardHeader from "@/components/CardHeader.astro";
 import tsam from "@/assets/images/courses/tsam/card.webp";
+import { Image } from "astro:assets";
+import cardImage from "@/assets/images/courses/tsdm/card.webp";
 ---
 
 <section class="bg-background text-foreground">
@@ -116,8 +118,8 @@ import tsam from "@/assets/images/courses/tsam/card.webp";
         <Card class="w-full sm:max-w-xl">
           <CardHeader>
             <a href="/courses/tsdm">
-              <img
-                src="@/assets/images/courses/tsdm/card.webp"
+              <Image
+                src={cardImage}
                 alt="The Software Desinger Mindset"
                 class="h-auto w-full rounded-md hover:brightness-110"
               />
