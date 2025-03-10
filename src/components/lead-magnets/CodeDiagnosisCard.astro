@@ -1,13 +1,17 @@
 ---
 import { Image } from "astro:assets";
 import Button from "../Button.astro";
+import diagnosis from "@/assets/images/lm/diagnosis/card.webp";
 ---
 
 <div class="space-y-4">
-  <a href="/diagnosis" class="overflow-hidden hover:brightness-110">
+  <a
+    href="/diagnosis"
+    class="inline-block overflow-hidden hover:brightness-110"
+  >
     <span class="sr-only">Code diagnosis workshop</span>
     <Image
-      src="/images/diagnosis.webp"
+      src={diagnosis}
       alt="Code diagnosis workshop"
       width={400}
       height={400}

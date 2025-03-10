@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import DesignGuideForm from "@/components/forms/DesignGuideForm.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
+import designguide from "@/assets/images/lm/design-guide/card.png";
 
 const title = "Software Design Guide";
 ---
@@ -27,14 +28,13 @@ const title = "Software Design Guide";
         >
           <div class="w-full lg:w-2/5">
             <Image
-              src="/images/design-guide.png"
+              src={designguide}
               alt="Software Design Guide"
-              width={1000}
-              height={1000}
               quality="max"
               loading="eager"
               decoding="sync"
               class="aspect-video h-[250px] overflow-hidden rounded-md object-cover sm:h-auto lg:aspect-square"
+              format="webp"
             />
           </div>
           <div class="space-y-4 lg:w-3/5">

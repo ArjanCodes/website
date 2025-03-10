@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import CodeDiagnosisForm from "@/components/forms/CodeDiagnosisForm.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
+import diagnosis from "@/assets/images/lm/diagnosis/hero.png";
 
 const title = "Diagnosis";
 ---
@@ -27,14 +28,13 @@ const title = "Diagnosis";
         >
           <div class="w-full lg:w-2/5">
             <Image
-              src="/images/diagnosis-lead-magnet.png"
+              src={diagnosis}
               alt="Code Diagnosis Workshop"
-              width={1000}
-              height={1000}
               quality="max"
               loading="eager"
               decoding="sync"
               class="aspect-video h-[250px] overflow-hidden rounded-md object-cover sm:h-auto lg:aspect-square"
+              format="webp"
             />
           </div>
           <div class="space-y-4 lg:w-3/5">

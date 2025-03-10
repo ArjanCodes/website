@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import Button from "../Button.astro";
+import designguide from "@/assets/images/lm/design-guide/card.png";
 ---
 
 <div class="space-y-4">
@@ -10,14 +11,15 @@ import Button from "../Button.astro";
   >
     <span class="sr-only">Software design guide</span>
     <Image
-      src="/images/design-guide.png"
-      alt="Software design guide"
+      src={designguide}
+      alt="The Software Design Guide"
       width={400}
       height={400}
       quality="max"
       loading="eager"
       decoding="sync"
       class="scale-[1.5] transform object-cover"
+      format="webp"
     />
   </a>
   <div class="space-y-2">
