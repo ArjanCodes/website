@@ -13,12 +13,25 @@ type Props = {
     format: "svg" | "avif" | "png" | "webp" | "jpeg" | "jpg" | "tiff" | "gif";
   };
   alt: string;
-  primaryLink: string;
-  secondaryLink?: string;
+  primaryButton: {
+    href: string;
+    text: string;
+  };
+  secondaryButton?: {
+    href: string;
+    text: string;
+  };
 };
 
-const { title, description, tagline, image, alt, primaryLink, secondaryLink } =
-  Astro.props;
+const {
+  title,
+  description,
+  tagline,
+  image,
+  alt,
+  primaryButton,
+  secondaryButton,
+} = Astro.props;
 ---
 
 <section
@@ -43,17 +56,21 @@ const { title, description, tagline, image, alt, primaryLink, secondaryLink } =
 
       <div class="flex w-full flex-wrap gap-2 sm:flex-nowrap">
         <Button
-          href={primaryLink}
-          text="Get the course"
+          href={primaryButton.href}
+          text={primaryButton.text}
           variant="contained"
           class="w-full sm:w-fit"
         />
-        <Button
-          href={secondaryLink}
-          text="Enroll your team"
-          variant="outlined"
-          class="w-full sm:w-fit"
-        />
+        {
+          secondaryButton ? (
+            <Button
+              href={secondaryButton.href}
+              text={secondaryButton.text}
+              variant="outlined"
+              class="w-full sm:w-fit"
+            />
+          ) : null
+        }
       </div>
     </div>
     <div class="order-1 lg:order-2">

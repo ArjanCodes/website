@@ -33,8 +33,14 @@ const { title, description, image, alt, primaryLink, secondaryLink } = pageData;
     description={description}
     image={image}
     alt={alt}
-    primaryLink={primaryLink}
-    secondaryLink={secondaryLink}
+    primaryButton={{
+      href: primaryLink,
+      text: "Get the course",
+    }}
+    secondaryButton={{
+      href: secondaryLink!,
+      text: "Enroll your team",
+    }}
   />
   <Testimonials testimonials={testimonials} />
   <SalesCopy1 />
