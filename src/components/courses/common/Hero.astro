@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 
 type Props = {
   title: string;
+  tagline: string;
   description: string;
   image: {
     src: string;
@@ -16,7 +17,7 @@ type Props = {
   secondaryLink?: string;
 };
 
-const { title, description, image, alt, primaryLink, secondaryLink } =
+const { title, description, tagline, image, alt, primaryLink, secondaryLink } =
   Astro.props;
 ---
 
@@ -31,9 +32,9 @@ const { title, description, image, alt, primaryLink, secondaryLink } =
           <h1
             class="text-primary text-base font-light tracking-wider uppercase sm:text-lg"
           >
-            The Software Architect Mindset
+            {tagline}
           </h1>
-          <h2 class="">
+          <h2>
             {title}
           </h2>
         </div>

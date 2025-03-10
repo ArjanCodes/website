@@ -1,6 +1,6 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
-import Hero from "@/components/_landing/tsam/Hero.astro";
+import Hero from "@/components/courses/common/Hero.astro";
 import Testimonials from "@/components/_landing/tsam/Testimonials.astro";
 import SalesCopy1 from "@/components/_landing/tsam/SalesCopy1.astro";
 import SalesCopy2 from "@/components/_landing/tsam/SalesCopy2.astro";
@@ -29,6 +29,7 @@ const { title, description, image, alt, primaryLink, secondaryLink } = pageData;
 <MainLayout title={metadata.title} description={metadata.description}>
   <Hero
     title={title}
+    tagline={metadata.title}
     description={description}
     image={image}
     alt={alt}
