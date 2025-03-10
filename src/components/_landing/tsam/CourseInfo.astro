@@ -1,5 +1,7 @@
 ---
 import Button from "@/components/Button.astro";
+import ipadImg from "@/assets/images/courses/tsam/ipad.webp";
+import { Image } from "astro:assets";
 ---
 
 <section class="bg-background text-foreground">
@@ -36,11 +38,7 @@ import Button from "@/components/Button.astro";
 
     <div class="lg:grid lg:grid-cols-6 lg:items-center lg:gap-12">
       <div class="col-span-3">
-        <img
-          class="rounded-xl"
-          src="@/assets/images/landing/tsam1.webp"
-          alt="Arjan"
-        />
+        <Image class="rounded-xl" src={ipadImg} alt="Arjan" format="webp" />
       </div>
       <div class="col-span-3 mt-5 justify-self-end sm:mt-10 lg:mt-0">
         <div class="space-y-2">

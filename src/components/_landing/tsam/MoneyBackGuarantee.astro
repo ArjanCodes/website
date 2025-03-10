@@ -1,12 +1,19 @@
+---
+import moneybackImg from "@/assets/images/common/money-back.png";
+import { Image } from "astro:assets";
+---
+
 <section class="text-foreground bg-background">
   <div class="mx-auto max-w-[85rem] space-y-4 p-8 sm:space-y-8">
     <h2 class="text-center">Don't forget: it's completely risk-free</h2>
     <div class="flex flex-col items-center gap-4 lg:flex-row">
       <div class="w-1/3">
-        <img
-          src="@/assets/images/landing/money-back.png"
-          alt="Money back guarantee"
+        <Image
+          src={moneybackImg}
+          alt="Moneyback guarantee"
           class="h-auto max-w-full"
+          loading="lazy"
+          format="webp"
         />
       </div>
       <div class="space-y-2">
