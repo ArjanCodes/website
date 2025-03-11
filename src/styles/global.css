@@ -75,30 +75,47 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  --font-mulish:
+  --font-cabin:
+    "Cabin Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* --font-mulish:
     "Mulish Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-cabin:
-    "Cabin Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+     */
+
+  --font-inter:
+    "Inter Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 
 @font-face {
-  font-family: "Cabin Variable";
-  src: url("/fonts/cabin-latin-wght-normal.woff2") format("woff2");
-  font-weight: 200 1000;
+  font-family: "Inter Variable";
+  src: url("/fonts/inter-variable.woff2") format("woff2");
+  font-weight: 100 200 300 400 500 600 700 800 900 1000;
   font-style: normal;
   font-display: swap;
 }
+
+@font-face {
+  font-family: "Cabin Variable";
+  src: url("/fonts/cabin-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 200 300 400 500 600 700 800 900 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*
 @font-face {
   font-family: "Mulish Variable";
   src: url("/fonts/mulish-latin-wght-normal.woff2") format("woff2");
   font-weight: 200 1000;
   font-style: normal;
   font-display: swap;
-}
+} */
 
 /* @theme {
   --color-primary-light: #2a5677;
@@ -110,7 +127,7 @@
 
 @layer base {
   body {
-    @apply bg-background font-mulish text-foreground overflow-y-scroll text-base sm:text-lg;
+    @apply bg-background font-inter text-foreground overflow-y-scroll text-base sm:text-lg;
   }
 
   h1,
