@@ -4,99 +4,101 @@ import Button from "@/components/Button.astro";
 
 <section class="bg-background text-foreground">
   <div
-    class="mx-auto flex max-w-[85rem] flex-col items-center space-y-8 px-8 pb-10"
+    class="mx-auto flex max-w-[85rem] flex-col items-center gap-8 space-y-8 px-8 pb-10"
   >
-    <div class="space-y-4">
-      <h3 class="font-bold">
+    <div class="space-y-6">
+      <h3 class="text-2xl leading-tight font-bold md:text-3xl">
         You're a junior or an intermediate-level developer who already knows
         programming. But you can't find a clear, step-by-step approach on how to
         turn your prototype software into a running, scalable software system
         that is available to your users.
       </h3>
-      <div class="space-y-4">
-        <p>
-          There's a lot that goes into building a complex software system. Of
-          course, you need to think about how to write clean code that's easy to
-          maintain. But building a software product involves a lot more. You
-          need to think about:
-        </p>
-        <ul class="ml-4 list-inside list-disc sm:ml-6">
-          <li>What APIs and services your software talks with,</li>
-          <li>What the components of your software are on a system level,</li>
-          <li>
-            How you store data in a way that is aligned with what your software
-            does,
-          </li>
-          <li>
-            How you manage access to that data by your users in a secure manner.
-          </li>
-        </ul>
 
-        <p>
-          On top of that, you need to decide how your application is going to be
-          hosted and what types of cloud resources you'll need for that! 🤯
-        </p>
-      </div>
+      <p class="text-lg">
+        There's a lot that goes into building a complex software system. Of
+        course, you need to think about how to write clean code that's easy to
+        maintain. But building a software product involves a lot more. You need
+        to think about:
+      </p>
+      <ul class="list-disc space-y-2 pl-6">
+        <li>What APIs and services your software talks with,</li>
+        <li>What the components of your software are on a system level,</li>
+        <li>
+          How you store data in a way that is aligned with what your software
+          does,
+        </li>
+        <li>
+          How you manage access to that data by your users in a secure manner.
+        </li>
+      </ul>
+
+      <p class="text-lg">
+        On top of that, you need to decide how your application is going to be
+        hosted and what types of cloud resources you'll need for that! 🤯
+      </p>
     </div>
-    <div class="space-y-4">
-      <h3 class="font-bold">
+    <div class="space-y-6">
+      <h3 class="text-2xl font-bold md:text-3xl">
         Most resources online will provide just a single piece of the puzzle,
         leaving you to come up with the rest of the solution.
       </h3>
-      <div class="space-y-4">
-        <p>
-          Or they'll be way too specific, so it doesn't apply to your own use
-          case at all. And since cloud technology evolves all the time, you may
-          not even realize that a solution is outdated, and you run into
-          problems when you try to implement it.
-        </p>
-        <p>
-          <b
-            >As a result, you find yourself diving into a spiral of scrolling
-            through Wikipedia and endless StackOverflow discussions.</b
-          > Even ChatGPT is not going to help you since it will give you generic
-          advice that's hard to translate into actions because you don't know the
-          right questions to ask.
-        </p>
-        <p>
-          Unfortunately, making the wrong architectural choices at the start
-          often has devastating consequences. Your software won't run smoothly,
-          the user experience will be bad, it's going to be very hard to scale,
-          and maintenance is going to be a nightmare. On top of that, you'll
-          likely be overpaying for a ton of unnecessary cloud resources, which
-          gets very expensive very quickly. <b
-            >Fixing these problems after the fact is a lot of work.</b
-          >
-        </p>
-      </div>
-    </div>
-    <div>
-      <h3 class="font-bold">
-        It really makes me sad when I hear stories like this because Software
-        Architecture doesn't have to be hard. If you know how to lay a solid
-        foundation and follow a basic set of best practices, you'll make way
-        better choices and avoid most pitfalls. Once you have this understanding
-        and know what to look for when building your application, this will save
-        you and your colleagues a ton of time and money.
-      </h3>
-    </div>
-    <p>
-      I've created many complete software products from scratch and every time
-      has been an immense learning process. I now have a standard approach to
-      creating software products that avoids a lot of development time, focuses
-      on keeping things as simple as possible, uses minimal cloud resources, and
-      applies scale only when it makes sense and in a cost-effective way.
-    </p>
 
-    <div>
-      <p>
+      <p class="text-lg">
+        Or they'll be way too specific, so it doesn't apply to your own use case
+        at all. And since cloud technology evolves all the time, you may not
+        even realize that a solution is outdated, and you run into problems when
+        you try to implement it.
+      </p>
+      <p class="text-lg">
+        <b
+          >As a result, you find yourself diving into a spiral of scrolling
+          through Wikipedia and endless StackOverflow discussions.</b
+        > Even ChatGPT is not going to help you since it will give you generic advice
+        that's hard to translate into actions because you don't know the right questions
+        to ask.
+      </p>
+      <p class="text-lg">
+        Unfortunately, making the wrong architectural choices at the start often
+        has devastating consequences. Your software won't run smoothly, the user
+        experience will be bad, it's going to be very hard to scale, and
+        maintenance is going to be a nightmare. On top of that, you'll likely be
+        overpaying for a ton of unnecessary cloud resources, which gets very
+        expensive very quickly. <b
+          >Fixing these problems after the fact is a lot of work.</b
+        >
+      </p>
+    </div>
+
+    <div class="space-y-6">
+      <h3 class="text-2xl font-bold md:text-3xl">
+        It really makes me sad when I hear stories like this because Software
+        Architecture doesn't have to be hard.
+      </h3>
+      <p class="text-lg">
+        If you know how to lay a solid foundation and follow a basic set of best
+        practices, you'll make way better choices and avoid most pitfalls. Once
+        you have this understanding and know what to look for when building your
+        application, this will save you and your colleagues a ton of time and
+        money.
+      </p>
+
+      <p class="text-lg">
+        I've created many complete software products from scratch and every time
+        has been an immense learning process. I now have a standard approach to
+        creating software products that avoids a lot of development time,
+        focuses on keeping things as simple as possible, uses minimal cloud
+        resources, and applies scale only when it makes sense and in a
+        cost-effective way.
+      </p>
+
+      <p class="text-lg">
         Most of the courses out there are theoretical and cover concepts at a
         high-level without providing the practical path you need to actually get
         your software out there. I'm not saying that an architecture course
         shouldn't cover theory. However, in my view the ideal software
         architecture course should do more than that:
       </p>
-      <ul class="ml-4 list-inside list-disc sm:ml-6">
+      <ul class="list-disc space-y-2 pl-6">
         <li>It should show you how it's actually done, from A to Z</li>
         <li>
           You should be able to easily use any of the code examples and settings
@@ -112,9 +114,9 @@ import Button from "@/components/Button.astro";
         </li>
       </ul>
     </div>
+  </div>
 
-    <div class="flex w-full items-center justify-center">
-      <Button href="#offers" text="Get the course" variant="outlined" />
-    </div>
+  <div class="flex w-full items-center justify-center">
+    <Button href="#offers" text="Get the course" variant="outlined" />
   </div>
 </section>

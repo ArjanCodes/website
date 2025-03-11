@@ -134,6 +134,10 @@
     @apply text-xl font-semibold sm:text-2xl;
   }
 
+  p {
+    @apply text-lg;
+  }
+
   a,
   button {
     @apply hover:cursor-pointer disabled:cursor-not-allowed;

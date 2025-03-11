@@ -9,16 +9,18 @@ import { Image } from "astro:assets";
     class="mx-auto flex max-w-[85rem] flex-col items-center space-y-8 px-8 py-10"
   >
     <div class="space-y-10">
-      <h2>
-        If you have a computer science or ICT education, you know it's difficult
-        to transition to work on actual production code.
-      </h2>
       <div class="space-y-4">
-        <p class="text-xl font-bold">
+        <h2 class="text-4xl sm:text-5xl">
+          If you have a computer science or ICT education, you know it's
+          difficult to transition to work on actual production code.
+        </h2>
+        <p class="border-primary border-l-4 pl-5 text-xl font-semibold italic">
           I realized this when I stopped teaching at university and started a
           software company. Traditional Computer Science education doesn't
           prepare you all that well for the job market.
         </p>
+      </div>
+      <div class="space-y-4">
         <p>
           <b>You may know the theoretical concepts</b>. But it's <b
             class="text-foreground"
@@ -31,87 +33,116 @@ import { Image } from "astro:assets";
           switched to IT because there are more job opportunities. Whereas one
           of your colleagues might have started in a coding school.
         </p>
-        <p class="text-xl font-bold">
-          <span class="text-primary">Whether you're a junior developer</span>
+        <p class="">
+          <span class="text-primary font-semibold"
+            >Whether you're a junior developer</span
+          >
           looking to get better at writing complex software <span
-            class="text-foreground">or a data scientist</span
-          > looking to organize your code better, <span class="text-primary"
+            class="text-primary font-semibold">or a data scientist</span
+          > looking to organize your code better, <span
+            class="text-primary font-semibold"
             >you likely struggle to find qualitative practice material online</span
           > and aimed at the intermediate-to-advanced development level.
         </p>
       </div>
       <div class="space-y-8">
         <div class="space-y-4">
-          <Image
-            class="float-none rounded-md sm:float-right sm:mb-2 sm:ml-5 sm:w-[33%] md:ml-10 lg:w-[30%]"
-            src={arjan}
-            alt="A frustrated picture of Arjan"
-            format="webp"
-          />
-          <h3 class="text-2xl font-bold">
-            It can be really frustrating to grow your skills on your own.
-          </h3>
-          <p>
-            There's a lot of beginner-level material or very specific “how-to”
-            tutorials out there that don't explain the “why”, <b
-              >and not many intermediate-advanced level courses out there</b
-            >.
-          </p>
-
-          <p>
-            Out of the few that exist, even <b
-              >fewer have corresponding exercises, since they require more work
-              upfront</b
-            > for teachers and they contain mostly open-ended challenges, which do
-            not provide the learner with detailed feedback.
-          </p>
-          <p>
-            There are training programs that go deeper, but then you're
-            confronted with a new problem: <b class="text-foreground"
-              >these trainings are painfully expensive</b
-            >
-            <b>(think $1000 or more 🤯)</b>. They also take up a lot of your
-            time, which you need to fit somehow into your busy work and life
-            schedule.
-          </p>
-          <p class="text-xl font-bold">
-            Of course, you could choose to simply stick to learning from the
-            tasks you currently have... But <span class="text-primary"
-              >you'll grow much slower that way.</span
-            >
-            And you're letting your job decide what you're going to learn and at
-            what pace.
-          </p>
+          <div
+            class="float-none space-y-2 sm:mb-2 sm:ml-5 md:float-right md:ml-10 md:w-[33%]"
+          >
+            <Image
+              class="size-full rounded-md"
+              src={arjan}
+              alt="A frustrated picture of Arjan"
+              format="webp"
+            />
+            <p class="text-center text-base italic md:text-left">
+              It can be really frustrating to grow your skills on your own.
+            </p>
+          </div>
+          <div class="space-y-4">
+            <h3 class="text-3xl md:text-4xl">
+              Why you might feel stuck in advancing your skills:
+            </h3>
+            <div class="space-y-4">
+              <h4 class="text-2xl">1. Limited Quality Resources</h4>
+              <p>
+                There's a lot of beginner-level material or very specific
+                “how-to” tutorials out there that don't explain the “why”, <b
+                  >and not many intermediate-advanced level courses out there</b
+                >.
+              </p>
+              <p>
+                Out of the few that exist, even <b
+                  >fewer have corresponding exercises, since they require more
+                  work upfront</b
+                > for teachers and they contain mostly open-ended challenges, which
+                do not provide the learner with detailed feedback.
+              </p>
+            </div>
+            <div class="space-y-4">
+              <h4 class="text-2xl">2. Expensive Training Options</h4>
+              <p>
+                There are training programs that go deeper, but then you're
+                confronted with a new problem: <b class="text-foreground"
+                  >these trainings are painfully expensive</b
+                >
+                <b>(think $1000 or more 🤯)</b>. They also take up a lot of your
+                time, which you need to fit somehow into your busy work and life
+                schedule.
+              </p>
+              <p></p>
+            </div>
+            <div class="space-y-4">
+              <h4 class="text-2xl">3. Career Stagnation</h4>
+              <p>
+                Of course, you could choose to simply stick to learning from the
+                tasks you currently have... But <span class="text-primary"
+                  >you'll grow much slower that way.</span
+                >
+                And you're letting your job decide what you're going to learn and
+                at what pace.
+              </p>
+            </div>
+          </div>
         </div>
         <div class="space-y-4">
-          <p>As a result, <b>you simply stop evolving:</b></p>
+          <p>
+            As a result, <span class="font-bold">you simply stop evolving:</span
+            >
+          </p>
           <ul class="ml-4 list-inside list-disc sm:ml-6">
-            <li>You remain stuck in <b>“tutorial hell”</b></li>
             <li>
-              You're <b>unable to distinguish good from bad quality</b> practice
-              material, trying to navigate conflicting practices
+              You remain stuck in <span class="font-bold">“tutorial hell”</span>
             </li>
             <li>
-              You're lost, <b>aimlessly playing around with code</b> and not feeling
-              like you're making any progress
+              You're <span class="font-bold"
+                >unable to distinguish good from bad quality</span
+              > practice material, trying to navigate conflicting practices
             </li>
             <li>
-              You'll most likely end up <b
-                >behind your colleagues who actively invest in their learning.</b
+              You're lost, <span class="font-bold"
+                >aimlessly playing around with code</span
+              > and not feeling like you're making any progress
+            </li>
+            <li>
+              You'll most likely end up <span class="font-bold"
+                >behind your colleagues who actively invest in their learning.</span
               >
             </li>
           </ul><p>
-            And finally, <b
+            And finally, <span class="font-bold"
               >AI tools will most likely take over basic coding jobs in the near
-              future.</b
-            > It's crucial to stay ahead of this trend and <b
-              >train your high-level skills.</b
+              future.</span
+            > It's crucial to stay ahead of this trend and <span
+              class="text-primary font-semibold"
+              >train your high-level skills.</span
             >
           </p>
         </div>
       </div>
       <div class="space-y-4">
-        <h3 class="text-3xl font-bold">
+        <h3 class="text-3xl font-bold md:text-4xl">
           So how do you effectively develop your higher-level thinking and
           transition to more senior skills?
         </h3>
