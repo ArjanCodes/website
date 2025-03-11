@@ -80,24 +80,10 @@
     Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
-  /* --font-mulish:
+  --font-mulish:
     "Mulish Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-     */
-
-  --font-inter:
-    "Inter Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-}
-
-@font-face {
-  font-family: "Inter Variable";
-  src: url("/fonts/inter-variable.woff2") format("woff2");
-  font-weight: 100 200 300 400 500 600 700 800 900 1000;
-  font-style: normal;
-  font-display: swap;
 }
 
 @font-face {
@@ -108,14 +94,13 @@
   font-display: swap;
 }
 
-/*
 @font-face {
   font-family: "Mulish Variable";
   src: url("/fonts/mulish-latin-wght-normal.woff2") format("woff2");
-  font-weight: 200 1000;
+  font-weight: 100 200 300 400 500 600 700 800 900 1000;
   font-style: normal;
   font-display: swap;
-} */
+}
 
 /* @theme {
   --color-primary-light: #2a5677;
@@ -127,7 +112,7 @@
 
 @layer base {
   body {
-    @apply bg-background font-inter text-foreground overflow-y-scroll text-base sm:text-lg;
+    @apply bg-background font-mulish text-foreground overflow-y-scroll text-base sm:text-lg;
   }
 
   h1,
@@ -140,19 +125,27 @@
   }
 
   h1 {
-    @apply text-4xl sm:text-5xl;
+    @apply scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl;
   }
 
   h2 {
-    @apply text-3xl sm:text-4xl;
+    @apply scroll-m-20 pb-2 text-3xl font-semibold first:mt-0;
   }
 
   h3 {
-    @apply text-xl font-semibold sm:text-2xl;
+    @apply scroll-m-20 text-2xl font-semibold tracking-tight;
+  }
+
+  h4 {
+    @apply scroll-m-20 text-xl font-semibold tracking-tight;
+  }
+
+  blockquote {
+    @apply mt-6 border-l-2 pl-6 italic;
   }
 
   p {
-    @apply text-lg;
+    @apply text-lg leading-7 [&:not(:first-child)]:mt-6;
   }
 
   a,

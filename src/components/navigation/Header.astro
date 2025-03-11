@@ -29,7 +29,7 @@ const isActivePath = (path: string) => {
             class:list={[
               "underline-offset-6 hover:underline",
               isActivePath(href) &&
-                "text-primary font-semibold underline decoration-2",
+                "text-primary font-bold underline decoration-2",
             ]}
             {...(external ? { target: "_blank", rel: "noopener" } : {})}
           >
