@@ -1,0 +1,43 @@
+---
+import Link from "@/components/Link.astro";
+import Youtube from "@/components/Youtube.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+
+const title =
+  "The Software Designer Mindset - Quick Design Win: Avoid Redundancy";
+---
+
+<MainLayout title={title}>
+  <section class="flex grow flex-col">
+    <div id="overlay" class="flex flex-grow flex-col items-center">
+      <div
+        class="mx-4 w-full rounded-md p-8 text-center text-primary-dark sm:px-10 sm:py-20"
+      >
+        <div class="flex w-full flex-col items-center space-y-4 sm:space-y-10">
+          <h1 class="text-3xl font-bold sm:text-4xl">
+            Quick Design Win: Avoid Redundancy
+          </h1>
+
+          <div class="w-full max-w-3xl">
+            <Youtube id="kq_uiFVL0vg" poster="/images/tsdm-poster.jpg" />
+          </div>
+
+          <div class="max-w-4xl text-center">
+            I hope you enjoyed this video, thank you for being a subscriber! -
+            Arjan
+          </div>
+
+          <div class="max-w-4xl text-center">
+            This is just one of the many pieces of content that are part of <span
+              class="font-bold">The Software Designer Mindset.</span
+            > If you want to take your software development career to the next level
+            and join a great community of like-minded people, click the button below
+            for more information.
+          </div>
+
+          <Link href="/courses/tsdm" text="Learn more" variant="contained" />
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
