@@ -1,5 +1,5 @@
 import { Index, createSignal, type JSX } from "solid-js";
-import { Collapse } from "./Collapse";
+import { Collapse } from "@/components/ui/accordion/Collapse";
 
 type AccordionItem = {
   title: string | JSX.Element;
