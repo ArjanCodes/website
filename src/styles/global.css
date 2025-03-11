@@ -180,3 +180,7 @@ p code::after {
 .prose strong {
   @apply bg-background text-foreground;
 }
+
+.prose a:not(#tags a) {
+  @apply text-primary underline;
+}
