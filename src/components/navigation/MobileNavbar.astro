@@ -1,5 +1,6 @@
 ---
 import { headerLinks } from "@/consts";
+import Brand from "./Brand.astro";
 
 const currentPath = Astro.url.pathname;
 ---
@@ -23,11 +24,12 @@ const currentPath = Astro.url.pathname;
       class="bg-background float-right h-[100svh] w-[85%] px-6 pt-12 shadow-2xl max-[340px]:w-[100%]"
     >
       <menu class="flex flex-col items-center gap-8 pt-20">
+        <Brand />
         <a
           href="/"
           class:list={[
             "text-3xl underline-offset-8 hover:underline",
-            currentPath === "/" && "border-primary text-foreground underline",
+            currentPath === "/" && "border-primary text-primary underline",
           ]}
           data-mobile-link
         >
@@ -41,7 +43,7 @@ const currentPath = Astro.url.pathname;
                 class:list={[
                   "text-3xl underline-offset-8 hover:underline",
                   href === currentPath &&
-                    "border-primary text-foreground underline",
+                    "border-primary text-primary underline",
                 ]}
                 {...(external ? { target: "_blank", rel: "noopener" } : {})}
                 data-mobile-link
