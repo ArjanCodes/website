@@ -10,17 +10,26 @@ type Props = {
 };
 
 const { testimonials = [] } = Astro.props;
+
+const count = testimonials.length;
 ---
 
-<section class="bg-background text-foreground">
+<section class="text-foreground">
   <div
-    class="mx-auto flex max-w-[85rem] flex-col items-center px-8 py-8 sm:py-16"
+    class="mx-auto flex max-w-[85rem] flex-col items-center px-8 py-8 md:py-16"
   >
-    <h2 class="text-foreground mb-10 text-center">What my students say</h2>
-    <div class="flex max-w-5xl flex-wrap justify-center gap-6">
+    <h2 class="text-foreground mb-10 text-center text-4xl sm:text-5xl">
+      What my students say
+    </h2>
+    <div
+      class:list={[
+        "grid grid-cols-1 justify-center gap-6",
+        count > 3 ? "lg:grid-cols-2" : "lg:grid-cols-3",
+      ]}
+    >
       {
         testimonials.map((testimonial) => (
-          <div class="bg-card border-muted flex flex-col rounded-xl border shadow-sm lg:max-w-md xl:max-w-[31rem]">
+          <div class="bg-card border-muted flex w-full flex-col rounded-xl border shadow-sm lg:max-w-md xl:max-w-[26rem]">
             <div class="flex-auto p-4 md:p-6">
               <p class="md: text-foreground mt-3 text-base sm:mt-6">
                 <em>{testimonial.description}</em>
