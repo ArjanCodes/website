@@ -1,5 +1,5 @@
 import { createSignal, onMount, Show } from "solid-js";
-import { showErrorToast } from "../toast";
+import { showErrorToast } from "@/utils/toast";
 
 type Props = {
   formId: string;
