@@ -40,6 +40,7 @@ export default defineConfig({
         if (page.includes("/tsdm-type-hints-345087")) return false;
         if (page.includes("/tsdm-quick-win-small-classes-234876")) return false;
         if (page.includes("/pythonic-patterns-985674")) return false;
+        if (page.includes("/tsdm-redundancy-982346")) return false; 
 
         return true;
       },
