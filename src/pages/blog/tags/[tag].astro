@@ -1,7 +1,7 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
 import { getCollection } from "astro:content";
-import BlogContainer from "@/components/blog/BlogContainer.tsx";
+import BlogContainer from "@/components/blog/BlogContainer.astro";
 import BlogCategories from "@/components/blog/BlogCategories.astro";
 import CodeDiagnosisForm from "@/components/forms/CodeDiagnosisForm.astro";
 import { isAfter } from "date-fns";
@@ -62,7 +62,7 @@ const title = tag.toString().charAt(0).toUpperCase() + tag.toString().slice(1);
     <div
       class="mx-auto flex max-w-[85rem] flex-col px-4 pt-4 pb-16 sm:px-6 lg:px-8 lg:pt-10 lg:pb-28"
     >
-      <BlogContainer client:load searchList={searchList}>
+      <BlogContainer searchList={searchList}>
         <div class="mx-auto flex w-full grow justify-center">
           <BlogCategories />
         </div>

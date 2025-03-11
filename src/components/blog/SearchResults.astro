@@ -1,0 +1,95 @@
+<div id="search-results-container" class="hidden">
+  <div id="search-results-count" class="mb-4 text-center sm:text-left">
+    Found <span id="results-number">0</span>
+    <span id="results-text">results</span> for '<span id="search-query"
+    ></span>'<span id="colon">:</span>
+  </div>
+
+  <div id="search-results-list">
+    <ul class="flex flex-col gap-4"></ul>
+  </div>
+</div>
+
+<script is:inline>
+  document.addEventListener("astro:page-load", () => {
+    // Function to handle search results
+    function handleSearchResults(results, query) {
+      const container = document.getElementById("search-results-container");
+      const numberElement = document.getElementById("results-number");
+      const textElement = document.getElementById("results-text");
+      const queryElement = document.getElementById("search-query");
+      const colonElement = document.getElementById("colon");
+      const listElement = document.querySelector("#search-results-list ul");
+
+      // Update visibility based on query length
+      if (query.length <= 2) {
+        container.classList.add("hidden");
+        return;
+      }
+
+      // Update count text
+      numberElement.textContent = results.length
+        ? results.length.toString()
+        : "no";
+      textElement.textContent = results.length === 1 ? " result" : " results";
+      queryElement.textContent = query;
+      colonElement.textContent = results.length ? ":" : ".";
+
+      // Clear previous results
+      listElement.innerHTML = "";
+
+      // Show container
+      container.classList.remove("hidden");
+
+      // If no results, don't render anything else
+      if (results.length === 0) return;
+
+      // Render results
+      results.forEach(({ item }, index) => {
+        const li = document.createElement("li");
+        li.className = "group backdrop-blur-lg transition";
+        li.innerHTML = `
+          <div class="flex flex-col overflow-hidden rounded-xl sm:flex-row">
+            <a href="/blog/${item.slug}" class="block h-64 rounded-t-xl sm:w-64 sm:rounded-tr-none sm:rounded-bl-xl lg:w-96">
+              <span class="sr-only">${item.data.alt || item.title}</span>
+              <div class="h-64 sm:h-80 sm:w-64 lg:w-96">
+                <img src="${item.data.image.src}" alt="${item.data.alt || item.title}" class="h-full w-full object-cover transition-transform duration-500 ease-in-out" loading="${index < 3 ? "eager" : "lazy"}">
+              </div>
+            </a>
+            <div class="bg-card flex flex-col justify-around space-y-4 overflow-hidden p-6 sm:rounded-r-xl">
+              <a href="/blog/${item.slug}" class="block">
+                <h3 class="font-bold lg:text-3xl">${item.title}</h3>
+                <p class="text-muted-foreground mt-2 text-base text-ellipsis lg:text-xl lg:font-light">${item.description}</p>
+              </a>
+              <a href="/blog/${item.slug}" class="text-base font-semibold underline-offset-2 hover:underline lg:text-lg lg:underline-offset-[6px]">Continue Reading...</a>
+              <div class="bg-card hidden flex-wrap items-center gap-2 rounded-b-xl sm:flex sm:flex-nowrap">
+                ${(item.data.tags || [])
+                  .map(
+                    (tag) => `
+                  <a href="/blog/tags/${tag.replace(/ /g, "-").replace(/&/g, "and")}/" class="bg-primary text-primary-foreground z-20 rounded-full px-3 py-1 text-center text-xs font-medium capitalize hover:brightness-110 sm:text-sm">${tag}</a>
+                `,
+                  )
+                  .join("")}
+              </div>
+            </div>
+            <div class="bg-card flex flex-wrap items-center gap-2 overflow-hidden rounded-b-xl p-6 pt-0 sm:hidden">
+              ${(item.data.tags || [])
+                .map(
+                  (tag) => `
+                <a href="/blog/tags/${tag.replace(/ /g, "-").replace(/&/g, "and")}/" class="bg-primary text-primary-foreground z-20 rounded-full px-3 py-1 text-center text-xs font-medium capitalize hover:brightness-110 sm:text-sm">${tag}</a>
+              `,
+                )
+                .join("")}
+            </div>
+          </div>
+        `;
+        listElement.appendChild(li);
+      });
+    }
+    // Set up event listener for search results
+    document.addEventListener("blog:searchResults", (e) => {
+      const { results, query } = e.detail;
+      handleSearchResults(results, query);
+    });
+  });
+</script>
