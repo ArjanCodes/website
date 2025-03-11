@@ -46,8 +46,8 @@
   --muted: hsl(217.2 32.6% 17.5%);
   --muted-foreground: hsl(215 20.2% 65.1%);
 
-  --destructive: var(--color-red-700);
-  --destructive-foreground: var(--color-neutral-300);
+  --destructive: var(--color-red-400);
+  --destructive-foreground: var(--color-neutral-50);
 
   --border: hsl(217.2 32.6% 17.5%);
   --input: hsl(217.2 32.6% 17.5%);
