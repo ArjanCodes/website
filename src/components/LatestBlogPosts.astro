@@ -47,11 +47,11 @@ const latestPosts = (await getCollection("blog"))
                     />
                   </div>
                 </a>
-                <div class="flex flex-1 flex-col justify-between overflow-hidden bg-white p-6">
+                <div class="bg-card flex flex-1 flex-col justify-between overflow-hidden p-6">
                   <div>
                     <a href={href} class="block">
                       <h3 class="text-foreground font-bold">{title}</h3>
-                      <p class="mt-2 text-base text-ellipsis text-gray-600">
+                      <p class="text-muted-foreground mt-2 text-base text-ellipsis">
                         {description}
                       </p>
                     </a>
@@ -67,7 +67,7 @@ const latestPosts = (await getCollection("blog"))
                       {tags.map((tag) => (
                         <a
                           href={`/blog/tags/${tag.replace(/ /g, "-").replace(/&/g, "and")}/`}
-                          class="bg-primary z-20 rounded-full px-3 py-1 text-center text-xs font-medium capitalize hover:brightness-110"
+                          class="bg-primary text-primary-foreground z-20 rounded-full px-3 py-1 text-center text-xs font-medium capitalize hover:brightness-110"
                         >
                           {tag}
                         </a>

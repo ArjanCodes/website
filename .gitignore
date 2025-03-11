@@ -31,3 +31,11 @@ pnpm-debug.log*
 
 # scripts
 scripts/deployment/*.js
+
+
+# content 
+src/content/blog/*
+!src/content/blog/best-practices-for-class-design-in-object-oriented-programming.md
+
+src/assets/images/blog/*
+!src/assets/images/best-practices-for-class-design-in-object-oriented-programming.jpeg

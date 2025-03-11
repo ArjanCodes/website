@@ -1,5 +1,5 @@
 ---
-title: Ultimate Guide to Writing Classes
+title: Class Design Best Practices in OOP Explained
 description: >-
   Learn to streamline complexity with class design best practices in
   object-oriented programming. Start optimizing today!
@@ -13,6 +13,7 @@ tags:
   - python
   - programming
 videoUrl: https://www.youtube.com/watch?v=lX9UQp2NwTk&feature=youtu.be
+authorName: Alyce Osbourne
 ---
 
 Creating well-designed classes not only streamlines complexity and enhances code comprehension but also significantly contributes to a system's scalability and robustness. By adhering to principles of good class design, developers can ensure that their software remains flexible in the face of changing requirements, thereby facilitating easier updates and extensions. Today I’ll be exploring this approach which aligns with modern software development practices that prioritize adaptability, performance, and maintainability.
@@ -295,4 +296,4 @@ if __name__ == "__main__":
 
 The well-thought-out design of classes is really important when it comes to efficient software development.
 By following these principles, you can make your classes more user-friendly, easier to maintain, and simpler to test.
-If you want to learn more about improving your function design, you should definitely check out [The Ultimate Guide to Functions](https://www.notion.so/Ultimate-Guide-to-Writing-Classes-46aa00e279414447a9ba61d30f34eff6).
+If you want to learn more about improving your function design, you should definitely check out [Optimize Python Code for Better Maintenance](https://www.arjancodes.com/blog/python-function-optimization-tips-for-better-code-maintainability).
