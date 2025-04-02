@@ -70,9 +70,9 @@ _ArjanCodes Services B.V._
 
 _Attn. Data Protection Office_
 
-_Jan van Eycklaan 2-4_
+_Wolvenplein 25_
 
-_3723 BC Bilthoven_
+_3512 CK Utrecht_
 
 _The Netherlands_
 
