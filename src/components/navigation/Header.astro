@@ -21,13 +21,16 @@ const isActivePath = (path: string) => {
     <div class="block md:hidden">
       <MobileNavbar />
     </div>
-    <div id="desktop-nav" class="hidden gap-4 text-base md:flex md:gap-6">
+    <div
+      id="desktop-nav"
+      class="hidden gap-4 text-base md:flex md:items-center md:gap-6"
+    >
       {
         headerLinks.map(({ href, text, external }) => (
           <a
             href={href}
             class:list={[
-              "underline-offset-6 hover:underline",
+              "text-lg underline-offset-6 hover:underline",
               isActivePath(href) &&
                 "text-primary font-bold underline decoration-2",
             ]}
@@ -37,9 +40,9 @@ const isActivePath = (path: string) => {
           </a>
         ))
       }
-    </div>
-    <div class="hidden lg:block">
-      <ModeToggle />
+      <div class="hidden lg:block">
+        <ModeToggle />
+      </div>
     </div>
   </nav>
 </header>
