@@ -2,7 +2,7 @@
 import MainLayout from "@/layouts/MainLayout.astro";
 import Hero from "@/components/teams/Hero.astro";
 import Testimonials from "@/components/courses/common/Testimonials.astro";
-import SalesCopy1 from "@/components/teams/SalesCopy1.astro";
+import SalesCopy from "@/components/teams/SalesCopy.astro";
 import AboutArjan from "@/components/courses/common/AboutArjan.astro";
 import Reviews from "@/components/Reviews.astro";
 
@@ -45,7 +45,7 @@ const testimonials = [
 <MainLayout title={metadata.title} description={metadata.description}>
   <Hero title={title} description={description} />
   <Testimonials testimonials={testimonials} />
-  <SalesCopy1 />
+  <SalesCopy />
   <AboutArjan />
   <Reviews />
 </MainLayout>
