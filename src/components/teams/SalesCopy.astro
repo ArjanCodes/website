@@ -59,33 +59,36 @@ import Button from "@/components/Button.astro";
       </p>
 
       <div class="my-6 space-y-4">
-        <div class="flex items-start">
+        <div>
           <span class="mr-2 text-red-500">❌</span>
           <em
             >"I have deadlines, so I don't have time to write software tests."</em
           >
         </div>
 
-        <div class="flex items-start">
+        <div>
           <span class="mr-2 text-red-500">❌</span>
           <em>"I just need my code to work. I'll clean it up later."</em>
         </div>
 
-        <div class="flex items-start">
+        <div>
           <span class="mr-2 text-red-500">❌</span>
           <em
             >"We'll improve the software after the project is done and we have
-            more time." (Spoiler alert: that extra time never comes!)</em
-          >
+            more time."
+          </em>
         </div>
       </div>
 
-      <p>
-        Without the right mindset, code quality deteriorates fast. Debugging
-        becomes a nightmare. Cloud costs spiral out of control. Security
-        vulnerabilities creep in. And before you know it, you're dealing with an
-        unmaintainable mess that slows your business down.
-      </p>
+      <div class="space-y-4">
+        <p>(Spoiler alert: that extra time never comes!)</p>
+        <p>
+          Without the right mindset, code quality deteriorates fast. Debugging
+          becomes a nightmare. Cloud costs spiral out of control. Security
+          vulnerabilities creep in. And before you know it, you're dealing with
+          an unmaintainable mess that slows your business down.
+        </p>
+      </div>
 
       <h2 class="mt-12 mb-6 text-3xl font-bold">
         The Solution: Training That Fits Your Team's Workflow
@@ -98,77 +101,82 @@ import Button from "@/components/Button.astro";
       </p>
 
       <div class="my-6 space-y-4">
-        <div class="flex items-start">
-          <span class="mr-2 text-[#00e676]">✅</span>
-          <strong>Order courses in bulk</strong> – Get your entire team trained with
-          just a few clicks. Plus, enjoy bulk discounts.
+        <div>
+          <span class="text-primary mr-2">✅</span>
+          <strong>Order courses in bulk</strong>
+          {" - "} Get your entire team trained with just a few clicks. Plus, enjoy
+          bulk discounts.
         </div>
 
-        <div class="flex items-start">
-          <span class="mr-2 text-[#00e676]">✅</span>
-          <strong>Easily assign course seats</strong> – No back-and-forth emails.
-          Assign courses to your team instantly through the portal.
+        <div>
+          <span class="text-primary mr-2">✅</span>
+          <strong>Easily assign course seats</strong>
+          {" - "} No back-and-forth emails. Assign courses to your team instantly
+          through the portal.
         </div>
 
-        <div class="flex items-start">
-          <span class="mr-2 text-[#00e676]">✅</span>
-          <strong>Streamlined invoicing</strong> – Add company details and purchase
-          order numbers to keep billing compliant with your finance department.
+        <div>
+          <span class="text-primary mr-2">✅</span>
+          <strong>Streamlined invoicing</strong>
+          {" - "} Add company details and purchase order numbers to keep billing
+          compliant with your finance department.
         </div>
 
-        <div class="flex items-start">
-          <span class="mr-2 text-[#00e676]">✅</span>
-          <strong>Flexible payment options</strong> – Pay the way that works best
-          for your company: credit card, Apple Pay, Google Pay, iDeal, bank transfer,
-          and more.
+        <div>
+          <span class="text-primary mr-2">✅</span>
+          <strong>Flexible payment options</strong>
+          {" - "} Pay the way that works best for your company: credit card, Apple
+          Pay, Google Pay, iDeal, bank transfer, and more.
         </div>
 
-        <div class="flex items-start">
-          <span class="mr-2 text-[#00e676]">✅</span>
-          <strong>Seamless API integration</strong> – Automate course assignments
-          through our REST API, so learning fits naturally into your existing tools.
+        <div>
+          <span class="text-primary mr-2">✅</span>
+          <strong>Seamless API integration</strong>
+          {" - "} Automate course assignments through our REST API, so learning fits
+          naturally into your existing tools.
         </div>
       </div>
 
       <h2 class="mt-12 mb-6 text-3xl font-bold">Future-Proof Your Team</h2>
 
-      <p>
-        AI will continue to disrupt the industry, and{" "}
-        <strong
-          >developers who rely only on basic coding skills will become obsolete</strong
-        >. Companies will no longer need engineers who only write code—they need <strong
-          >strategic thinkers</strong
-        > who know how to structure software, optimize performance, and build maintainable
-        systems.
-      </p>
+      <div class="space-y-4">
+        <p>
+          AI will continue to disrupt the industry, and{" "}
+          <strong
+            >developers who rely only on basic coding skills will become
+            obsolete</strong
+          >. Companies will no longer need engineers who only write code—they
+          need <strong>strategic thinkers</strong> who know how to structure software,
+          optimize performance, and build maintainable systems.
+        </p>
 
-      <p>
-        With the <strong>right training</strong>, your team will be equipped to{
-          " "
-        }
-        <strong>work alongside AI instead of being replaced by it</strong>.
-        They'll still rely on AI to massively boost their productivity, but at
-        the same time, they'll have the skill to write clean, maintainable code,
-        optimize cloud resources, and build secure, scalable software that
-        stands the test of time.
-      </p>
+        <p>
+          With the <strong>right training</strong>, your team will be equipped
+          to{" "}
+          <strong>work alongside AI instead of being replaced by it</strong>.
+          They'll still rely on AI to massively boost their productivity, but at
+          the same time, they'll have the skill to write clean, maintainable
+          code, optimize cloud resources, and build secure, scalable software
+          that stands the test of time.
+        </p>
+      </div>
 
-      <div class="mt-12 text-center">
+      <div class="mx-auto mt-12 max-w-4xl text-center">
         <p class="mb-8 text-xl">
           Take control of your team's learning today.{" "}
           <strong
             >Register your business on the ArjanCodes Business Portal</strong
           > and empower your developers to create better software—faster.
         </p>
-      </div>
-      <div class="flex w-full items-center justify-center">
-        <Button
-          href="https://business.arjancodes.com/auth/signup"
-          text="Enroll your team"
-          variant="contained"
-          target="_blank"
-          class="w-full px-4 py-5 text-xl sm:w-fit"
-        />
+        <div class="flex w-full items-center justify-center">
+          <Button
+            href="https://business.arjancodes.com/auth/signup"
+            text="Enroll your team"
+            variant="contained"
+            target="_blank"
+            class="w-full px-4 py-5 text-xl sm:w-fit"
+          />
+        </div>
       </div>
     </div>
   </div>
