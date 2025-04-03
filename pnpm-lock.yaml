@@ -8,6 +8,9 @@ dependencies:
   '@astrojs/check':
     specifier: 0.9.4
     version: 0.9.4(prettier-plugin-astro@0.14.1)(prettier@3.5.2)(typescript@5.7.3)
+  '@astrojs/partytown':
+    specifier: ^2.1.4
+    version: 2.1.4
   '@astrojs/sitemap':
     specifier: ^3.2.1
     version: 3.2.1
@@ -198,6 +201,13 @@ packages:
       vfile: 6.0.3
     transitivePeerDependencies:
       - supports-color
+    dev: false
+
+  /@astrojs/partytown@2.1.4:
+    resolution: {integrity: sha512-loUrAu0cGYFDC6dHVRiomdsBJ41VjDYXPA+B3Br51V5hENFgDSOLju86OIj1TvBACcsB22UQV7BlppODDG5gig==}
+    dependencies:
+      '@qwik.dev/partytown': 0.11.0
+      mrmime: 2.0.1
     dev: false
 
   /@astrojs/prism@3.2.0:
@@ -979,6 +989,14 @@ packages:
 
   /@oslojs/encoding@1.1.0:
     resolution: {integrity: sha512-70wQhgYmndg4GCPxPPxPGevRKqTIJ2Nh4OkiMWmDAVYsTQ+Ta7Sq+rPevXyXGdzr30/qZBnyOalCszoMxlyldQ==}
+    dev: false
+
+  /@qwik.dev/partytown@0.11.0:
+    resolution: {integrity: sha512-MHime7cxj7KGrapGZ1VqLkXXq5BLNqvjNZndRJVvMkUWn92F2bsezlWW1lKDoFaKCKu2xv9LRUZL99RYOs+ccA==}
+    engines: {node: '>=18.0.0'}
+    hasBin: true
+    dependencies:
+      dotenv: 16.4.7
     dev: false
 
   /@rollup/pluginutils@5.1.4:

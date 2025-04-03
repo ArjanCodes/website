@@ -3,9 +3,11 @@ import sitemap from "@astrojs/sitemap";
 import solid from "@astrojs/solid-js";
 import tailwindcss from "@tailwindcss/vite";
 
+import partytown from "@astrojs/partytown";
+
 export default defineConfig({
   site: "https://arjancodes.com",
-  vite:{plugins:[tailwindcss()]},
+  vite: { plugins: [tailwindcss()] },
   prefetch: {
     defaultStrategy: "viewport",
   },
@@ -33,11 +35,16 @@ export default defineConfig({
         if (page.includes("/tsdm-type-hints-345087")) return false;
         if (page.includes("/tsdm-quick-win-small-classes-234876")) return false;
         if (page.includes("/pythonic-patterns-985674")) return false;
-        if (page.includes("/tsdm-redundancy-982346")) return false; 
+        if (page.includes("/tsdm-redundancy-982346")) return false;
 
         return true;
       },
     }),
     solid(),
+    partytown({
+      config: {
+        forward: ["dataLayer.push"],
+      },
+    }),
   ],
 });
