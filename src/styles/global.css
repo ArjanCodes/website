@@ -110,6 +110,7 @@
 @font-face {
   font-family: "Inter Variable";
   src: url("/fonts/inter-latin-wght-normal.ttf") format("truetype");
+  font-weight: 200 300 500 600 800;
   font-style: normal;
   font-display: swap;
 }
@@ -123,6 +124,10 @@
 } */
 
 @layer base {
+  * {
+    font-synthesis: none !important;
+  }
+
   body {
     @apply bg-background font-inter text-foreground overflow-y-scroll text-base sm:text-lg;
   }
@@ -169,7 +174,7 @@
     content: "✓";
     margin-right: 0.5rem;
     color: var(--color-primary);
-    font-weight: bold;
+    font-weight: 700;
   }
 }
 
