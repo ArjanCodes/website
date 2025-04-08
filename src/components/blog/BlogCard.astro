@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 
 export interface Props {
@@ -19,11 +20,14 @@ const { title, description, image, alt, tags = [] } = data;
     >
       <span class="sr-only">{alt || title}</span>
       <div class="h-64 sm:h-80 sm:w-64 lg:w-96">
-        <img
-          src={image.src}
+        <Image
+          src={image}
           alt={alt || title}
           class="h-full w-full object-cover transition-transform duration-500 ease-in-out"
           loading={index < 3 ? "eager" : "lazy"}
+          format="webp"
+          fetchpriority={index < 3 ? "high" : "low"}
+          decoding="async"
         />
       </div>
     </a>

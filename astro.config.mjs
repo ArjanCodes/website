@@ -2,7 +2,7 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import solid from "@astrojs/solid-js";
 import tailwindcss from "@tailwindcss/vite";
-
+import compressor from "astro-compressor";
 import partytown from "@astrojs/partytown";
 
 export default defineConfig({
@@ -41,10 +41,17 @@ export default defineConfig({
       },
     }),
     solid(),
+    compressor({
+      gzip: false,
+      brotli: true,
+    }),
     partytown({
       config: {
         forward: ["dataLayer.push"],
       },
     }),
   ],
+  experimental: {
+    clientPrerender: true,
+  },
 });
