@@ -12,7 +12,7 @@ These are our General Terms and Conditions. These General Terms and Conditions a
 
 1.3. Customer: the natural person and corporation who enters into an Agreement with ArjanCodes Services B.V. and/or is registered on the Website.
 
-1.4. ArjanCodes Services B.V.: based in Bilthoven and registered with the Chamber of Commerce under file number 66536375, trading as ArjanCodes Services B.V.
+1.4. ArjanCodes Services B.V.: based in Utrecht and registered with the Chamber of Commerce under file number 66536375, trading as ArjanCodes Services B.V.
 
 1.5. General Terms and Conditions: these General Terms and Conditions.
 
@@ -148,9 +148,9 @@ _ArjanCodes Services B.V._
 
 _Attn. Data Protection Office_
 
-_Jan van Eycklaan 2-4_
+_Wolvenplein 25_
 
-_3723 BC Bilthoven_
+_3512 CK Utrecht_
 
 _The Netherlands_
 
