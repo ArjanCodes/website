@@ -54,7 +54,6 @@ const fetchWithFallback = async (url: string, fallbackUrl: string) => {
     if (!response.ok) throw new Error("Primary API failed. Trying fallback...");
     return response.json();
   } catch (error) {
-    console.error(error);
     return fetch(fallbackUrl).then((response) => response.json());
   }
 };
@@ -119,7 +118,6 @@ const getUserData = async (): Promise<{
 
     return { country: country_code, currency, locale };
   } catch (error) {
-    console.error("Error fetching user location:", error);
     return { country: "US", currency: "usd", locale: "en-US" };
   }
 };
