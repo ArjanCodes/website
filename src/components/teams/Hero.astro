@@ -10,24 +10,31 @@ type Props = {
 const { title, description } = Astro.props;
 ---
 
-<section id="hero" class="text-foreground px-8 py-8 sm:py-16">
+<section id="hero" class="text-foreground py-8 sm:py-16">
   <div class="container flex w-full flex-col items-center">
-    <div class="flex flex-col items-center gap-10">
-      <h1 class="text-center">
-        {title}
-      </h1>
-      <div class="w-full">
-        <Youtube id="DgGx5jfbm88" />
+    <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
+      <div class="order-2 space-y-4 lg:order-1 lg:space-y-10">
+        <div class="space-y-2 lg:space-y-6">
+          <div>
+            <h1>
+              {title}
+            </h1>
+            <p>{description}</p>
+          </div>
+          <div class="flex w-full flex-wrap gap-2 sm:flex-nowrap">
+            <Button
+              href="https://business.arjancodes.com/auth/signup"
+              text="Enroll your team"
+              variant="contained"
+              target="_blank"
+              class="w-full sm:w-fit"
+            />
+          </div>
+        </div>
       </div>
-      <p class="text-center">{description}</p>
-      <div class="flex w-full flex-wrap justify-center gap-2 sm:flex-nowrap">
-        <Button
-          href="https://business.arjancodes.com/auth/signup"
-          text="Enroll your team"
-          variant="contained"
-          target="_blank"
-          class="w-full px-4 py-5 text-xl sm:w-fit"
-        />
+
+      <div class="order-1 lg:order-2">
+        <Youtube id="DgGx5jfbm88" />
       </div>
     </div>
   </div>
