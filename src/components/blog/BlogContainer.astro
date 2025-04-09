@@ -20,7 +20,6 @@ const { searchList } = Astro.props;
 ---
 
 <div class="blog-container">
-  <!-- Search data for client-side use -->
   <script
     is:inline
     id="search-data"
@@ -28,16 +27,13 @@ const { searchList } = Astro.props;
     set:html={JSON.stringify(searchList)}
   />
 
-  <!-- Search and filters -->
   <div class="my-1 sm:my-2">
     <Search />
     <slot />
   </div>
 
-  <!-- Search results -->
   <SearchResults />
 
-  <!-- All posts (hidden when search is active) -->
   <div id="all-posts" class={"mt-8"}>
     <BlogList items={searchList} />
   </div>

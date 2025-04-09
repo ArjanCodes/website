@@ -150,3 +150,22 @@
     font-weight: 700;
   }
 }
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+
+  width: 100%;
+  @media (width >= 40rem) {
+    max-width: 40rem;
+  }
+  @media (width >= 48rem) {
+    max-width: 48rem;
+  }
+  @media (width >= 64rem) {
+    max-width: 64rem;
+  }
+  @media (width >= 85rem) {
+    max-width: 85rem;
+  }
+}

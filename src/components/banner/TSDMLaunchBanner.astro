@@ -16,7 +16,6 @@ const condition = Astro.url.pathname.includes("/courses/tsdm");
   endDate={new Date(end).getTime()}
   campaignName="TsdmLaunch2024"
 >
-  <!-- Conditionally add href prop -->
   <LinkOrText
     condition={condition}
     class:list={[

@@ -20,7 +20,7 @@ const latestPosts = (await getCollection("blog"))
 ---
 
 <section id="latest-blog-posts">
-  <div class="mx-auto w-full max-w-[85rem] px-4 py-10 sm:px-8 sm:py-20 xl:px-0">
+  <div class="container w-full py-10 sm:py-20">
     {
       latestPosts.length ? (
         <h2 class="text-foreground mb-8 text-center">Recent posts</h2>

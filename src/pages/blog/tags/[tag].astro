@@ -60,7 +60,7 @@ const title = tag.toString().charAt(0).toUpperCase() + tag.toString().slice(1);
 <MainLayout title={title}>
   <section id="blog-posts">
     <div
-      class="mx-auto flex max-w-[85rem] flex-col px-4 pt-4 pb-16 sm:px-6 lg:px-8 lg:pt-10 lg:pb-28"
+      class="container flex flex-col px-4 pt-4 pb-16 sm:px-6 lg:px-8 lg:pt-10 lg:pb-28"
     >
       <BlogContainer searchList={searchList}>
         <div class="mx-auto flex w-full grow justify-center">
@@ -70,9 +70,7 @@ const title = tag.toString().charAt(0).toUpperCase() + tag.toString().slice(1);
     </div>
   </section>
   <section id="diagnosis-form" class="">
-    <div
-      class="mx-auto flex max-w-[85rem] flex-col items-center justify-center"
-    >
+    <div class="container flex flex-col items-center justify-center">
       <div
         class="text-foreground max-w-4xl rounded-md px-4 py-8 text-center sm:px-10 sm:py-10"
       >

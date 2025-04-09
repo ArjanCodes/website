@@ -18,6 +18,9 @@ import darkLogo from "@/assets/images/meta/dark-logo.png";
     height={lightLogo.height}
     loading="eager"
     class="block hover:brightness-[0.95] dark:hidden"
+    fetchpriority="high"
+    widths={[155, 170, 190]}
+    sizes={"(max-width: 768px) 155px, (max-width: 1280px) 170px, 190px"}
   />
   <Image
     src={darkLogo}
@@ -26,5 +29,8 @@ import darkLogo from "@/assets/images/meta/dark-logo.png";
     height={darkLogo.height}
     loading="eager"
     class="hidden hover:brightness-120 dark:block"
+    fetchpriority="high"
+    widths={[155, 170, 190]}
+    sizes={"(max-width: 768px) 155px, (max-width: 1280px) 170px, 190px"}
   />
 </a>

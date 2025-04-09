@@ -3,30 +3,21 @@ import { Image } from "astro:assets";
 import AboutImage from "@/assets/images/home/arjan.webp";
 ---
 
-<!-- Features -->
-<section
-  id="about"
-  class="mx-auto max-w-[85rem] px-4 py-16 sm:px-8 sm:py-36 sm:pb-20"
->
-  <!-- Grid -->
+<section id="about" class="container px-4 py-16 sm:px-8 sm:py-36 sm:pb-20">
   <div class="grid gap-12 md:grid-cols-2 md:items-center xl:gap-32">
     <div>
       <Image
         class="rounded-xl"
         src={AboutImage}
         alt="Arjan"
-        width={AboutImage.width}
-        height={AboutImage.height}
         loading="eager"
         decoding="sync"
-        quality="max"
+        widths={[300, 600, 900]}
       />
     </div>
-    <!-- End Col -->
 
     <div>
       <div class="space-y-6 sm:space-y-8">
-        <!-- Title -->
         <div class="space-y-2 md:space-y-4">
           <h2 class="text-foreground lg:text-4xl">I'm Arjan</h2>
           <p>
@@ -35,7 +26,6 @@ import AboutImage from "@/assets/images/home/arjan.webp";
             software.
           </p>
         </div>
-        <!-- End Title -->
 
         <p class="space-y-2 sm:space-y-4">
           I've been passionate about programming and computer science since I
@@ -55,8 +45,5 @@ import AboutImage from "@/assets/images/home/arjan.webp";
         </p>
       </div>
     </div>
-    <!-- End Col -->
   </div>
-  <!-- End Grid -->
 </section>
-<!-- End Features -->

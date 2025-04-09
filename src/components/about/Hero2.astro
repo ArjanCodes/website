@@ -3,20 +3,15 @@ import code from "@/assets/images/about/code.webp";
 import { Image } from "astro:assets";
 ---
 
-<!-- Features -->
 <section id="hero-2" class="dark: dark:text-foreground">
-  <div class="mx-auto flex max-w-[85rem] flex-col items-center p-4 sm:p-8">
-    <!-- Grid -->
+  <div class="container flex flex-col items-center py-4 sm:py-8">
     <div class="md:grid md:grid-cols-2 md:items-center md:gap-12 xl:gap-24">
       <div class="order-last">
         <Image class="rounded-xl" src={code} alt="Childhood code of Arjan" />
       </div>
-      <!-- End Col -->
 
       <div class="mt-5 sm:mt-10 lg:mt-0">
         <div class="max-w-xl space-y-6 font-light">
-          <!-- List -->
-
           <p>
             I've <span class="font-semibold"
               >always been fascinated by how I could make my programs run more
@@ -34,10 +29,8 @@ import { Image } from "astro:assets";
               when I was only 10 years old!</span
             >
           </p>
-          <!-- End List -->
         </div>
       </div>
-      <!-- End Col -->
     </div>
 
     <div class="space-y-6 pt-8 font-light sm:pt-16">
@@ -65,6 +58,4 @@ import { Image } from "astro:assets";
       </p>
     </div>
   </div>
-  <!-- End Grid -->
 </section>
-<!-- End Features -->
