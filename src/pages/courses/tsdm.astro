@@ -3,7 +3,6 @@ import MainLayout from "@/layouts/MainLayout.astro";
 import Testimonials from "@/components/courses/common/Testimonials.astro";
 import SalesCopy1 from "@/components/courses/tsdm/SalesCopy1.astro";
 import SalesCopy2 from "@/components/courses/tsdm/SalesCopy2.astro";
-import AboutArjan from "@/components/courses/common/AboutArjan.astro";
 import Pricing from "@/components/courses/tsdm/Pricing.astro";
 import CourseInfo from "@/components/courses/tsdm/CourseInfo.astro";
 import Curriculum from "@/components/courses/tsdm/Curriculum.astro";
@@ -15,6 +14,7 @@ import SuggestedCourses from "@/components/courses/common/SuggestedCourses.astro
 import SalesCopy3 from "@/components/courses/tsdm/SalesCopy3.astro";
 import { getEntry, type CollectionEntry } from "astro:content";
 import Hero from "@/components/courses/common/Hero.astro";
+import Teacher from "@/components/courses/tsdm/Teacher.astro";
 
 const tsdm = (await getEntry(
   "courseLanding",
@@ -43,12 +43,12 @@ const { title, description, image, alt, primaryLink, secondaryLink } = pageData;
       text: "Enroll your team",
     }}
   />
-  <!-- <Testimonials testimonials={testimonials} /> -->
   <SalesCopy1 />
-  <AboutArjan />
   <CourseInfo />
-  <Curriculum curriculum={curriculum} />
+  <Teacher />
+  <Testimonials testimonials={testimonials} />
   <SalesCopy2 />
+  <Curriculum curriculum={curriculum} />
   <Reviews />
   <Pricing />
   <MoneyBackGuarantee />
