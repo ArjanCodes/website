@@ -6,10 +6,9 @@ metadata:
     software architecture and shows you practical tips for building software
     products that are ready to operate at scale.
 pageData:
-  title: Become a senior developer
+  title: Design better software
   description: >-
-    Solve intricate software design challenges, craft code that's clean and easy
-    to work on. Completely change the way you approach software design.
+    Stand out in the age of AI. Develop the high-level thinking and design skills that set real developers apart.
   image: "@/assets/images/courses/tsdm/card.webp"
   alt: The Software Designer Mindset
   primaryLink: "#offers"

@@ -1,130 +1,55 @@
 ---
 import Button from "@/components/Button.astro";
-import Card from "@/components/ui/card/Card.astro";
-import CardContent from "@/components/ui/card/CardContent.astro";
 ---
 
 <section class="bg-background text-foreground">
-  <div
-    class="mx-auto flex max-w-[85rem] flex-col items-center space-y-8 px-8 py-10"
-  >
-    <div class="space-y-12">
-      <div class="space-y-4 sm:space-y-8">
-        <h3 class="text-center text-3xl font-bold sm:text-5xl">
-          Did you know the difference in salary between a junior and a senior
-          developer in the US is <a
-            href="https://www.glassdoor.com/Salaries/junior-software-developer-salary-SRCH_KO0,25.htm"
-            class="hover:brightness-110"
-            ><span class="text-primary underline underline-offset-8"
-              >around $65,000 per year?</span
-            ></a
-          >
-        </h3>
-        <p class="text-center text-lg sm:text-2xl">
-          This shows how important it is to invest in yourself: <span
-            class="text-primary font-bold">the potential gain is enormous!</span
-          >
-        </p>
-        <div
-          class="flex flex-col items-center justify-center gap-4 pt-6 md:flex-row"
-        >
-          <Card class="w-full md:w-64">
-            <CardContent class="p-6">
-              <div class="text-center">
-                <p class="text-muted-foreground mb-2">Junior Developer</p>
-                <div>
-                  <span class="text-muted-foreground text-3xl">$</span>
-                  <span class="text-3xl font-bold">85,000</span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="text-primary rotate-90 md:rotate-0"
-            ><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg
-          >
-          <div
-            class="bg-primary hidden h-12 w-0.5 rotate-90 md:block md:rotate-0"
-          >
-          </div>
-
-          <Card class="w-full md:w-64">
-            <CardContent class="p-6">
-              <div class="text-center">
-                <p class="text-primary mb-2">Senior Developer</p>
-                <div>
-                  <span class="text-primary text-3xl">$</span>
-                  <span class="text-3xl font-bold">150,000</span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-      <div class="">
-        <p class="text-xl">
-          Becoming a senior developer means you have to be a great programmer.
-          To become a great programmer, you have to know how to solve the
-          complex problems that no one else can solve. You need to know how to
-          structure problems logically so you can translate them into software.
-        </p>
-      </div>
-      <div class="space-y-4">
-        <h3 class="text-foreground text-left font-bold sm:text-4xl">
-          How do you close the gap between the junior and senior level?
-        </h3>
-        <p>
-          There's a lot of helpful material online, but there's also a lot of
-          <span class="font-bold">wrong, outdated information</span> and <span
-            class="font-bold">bad coding practices</span
-          > that are still being promoted today.
-        </p>
-        <p>
-          You can try to climb that ladder alone and <span class="font-bold"
-            >spend a lot of time</span
-          >
-          figuring out what you need to learn, only to have to <span
-            class="font-bold"
-            >unlearn things if you've followed the wrong advice</span
-          >. You might end up farther away from your goal of becoming a senior
-          developer, <span class="font-bold"
-            >throwing away thousands of dollars per month</span
-          > because you're not able to make that next move in your career.
-        </p>
-      </div>
-
-      <div class="space-y-4">
-        <h3 class="text-foreground text-left font-bold sm:text-4xl">
-          But why make it so hard on yourself if there's another path?
-        </h3>
-        <p>
-          A path where you're <span class="text-primary"
-            >intentional about investing in yourself</span
-          >. A path where you can be <span class="text-primary"
-            >part of a community</span
-          > and be <b>surrounded by peers</b>. A path where I'll be there to <span
-            class="text-primary">guide you</span
-          >, and teach you the
-          <span class="text-primary">best practices of software design</span> that
-          get you results. That path is available to you <span
-            class="text-primary">right now</span
-          >.
-        </p>
-      </div>
+  <div class="mx-auto flex max-w-[85rem] flex-col items-center space-y-8 px-8">
+    <div class="space-y-4">
+      <p>
+        In a world where AI is getting better at writing basic code, knowing how
+        to really solve complex problems is more valuable than ever.
+      </p>
+      <p>
+        Whether you’re building web apps or working with machine learning models
+        in Python, understanding software design is what sets great
+        developers—and data scientists—apart.
+      </p>
+      <p>
+        Knowing how to use libraries like pandas, scikit-learn, or Django is not
+        enough. If you rely only on frameworks, tutorials, or whatever AI spits
+        out, you’ll hit a ceiling. Your code works, but it’s fragile, hard to
+        extend, and even harder to debug. Eventually, it gets in the way.
+      </p>
+      <p>
+        Have you noticed how your code becomes harder and harder to maintain as
+        your projects grow in complexity? Bad design decisions tend to multiply
+        and quickly lead to code that’s incredibly hard to work on. AI coding
+        tools likely make things even worse as the code is being generated
+        without taking the context into account, and it’s typically based on
+        outdated training data, leading to technical debt from the get-go.
+      </p>
     </div>
-
-    <div class="flex w-full items-center justify-center">
-      <Button href="#offers" text="Enroll now" variant="contained" />
+    <div class="space-y-4">
+      <h2 class="text-foreground text-left font-bold sm:text-4xl">
+        The ship needs a captain.
+      </h2>
+      <p>
+        Someone who understands the big picture. Someone who thinks in patterns
+        and principles and turns that into design decisions that make software
+        simple and easy to maintain. Someone who has a long-term mindset. This
+        is who you need to become to stand out.
+      </p>
+      <p>
+        Especially when AI and automation handle more of the routine work, your
+        ability to think clearly and design well becomes your superpower.
+      </p>
+      <p>
+        But just like any other skill, it doesn’t just pop up out of thin air.
+        You need to train and develop it, using the right methods.
+      </p>
+      <div class="">
+        <Button href="#offers" text="Enroll now" variant="contained" />
+      </div>
     </div>
   </div>
 </section>
