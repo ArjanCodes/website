@@ -25,9 +25,8 @@ const { title, description, image, alt, tags = [] } = data;
           alt={alt || title}
           class="h-full w-full object-cover transition-transform duration-500 ease-in-out"
           loading={index < 3 ? "eager" : "lazy"}
-          format="webp"
           fetchpriority={index < 3 ? "high" : "low"}
-          decoding="async"
+          widths={[240, 720, image.width]}
           sizes={`(max-width: 768px) 240px,(max-width: 1280) 720px, ${image.width}px`}
         />
       </div>
