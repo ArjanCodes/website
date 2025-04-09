@@ -1,8 +1,8 @@
 /* The integration's default injected base.css file */
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
-
 @custom-variant dark (&:is(.dark *));
+@config "../../tailwind.config.mjs";
 
 :root {
   --background: var(--color-neutral-50);
@@ -79,33 +79,7 @@
     "Inter Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-
-  /* --font-cabin:
-    "Cabin Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-
-  --font-mulish:
-    "Mulish Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; */
 }
-
-/* @font-face {
-  font-family: "Cabin Variable";
-  src: url("/fonts/cabin-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Mulish Variable";
-  src: url("/fonts/mulish-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-} */
 
 @font-face {
   font-family: "Inter Variable";
@@ -115,14 +89,6 @@
   font-display: swap;
 }
 
-/* @theme {
-  --color-primary-light: #2a5677;
-  --color-primary-dark: #142d45;
-  --color-secondary-light: #a1f7db;
-  --color-secondary-dark: #00d396;
-  --color-fog: #ededf0;
-} */
-
 @layer base {
   * {
     font-synthesis: none !important;
@@ -130,6 +96,14 @@
 
   body {
     @apply bg-background font-inter text-foreground overflow-y-scroll text-base md:text-lg;
+  }
+
+  section {
+    @apply bg-background text-foreground;
+  }
+  /* First div in section */
+  section > div:first-child {
+    @apply bg-background text-foreground;
   }
 
   h1 {
@@ -175,28 +149,4 @@
     color: var(--color-primary);
     font-weight: 700;
   }
-}
-
-p code {
-  @apply bg-muted-foreground rounded-sm p-1 font-light;
-}
-
-p code::before,
-p code::after {
-  content: "";
-}
-
-.prose,
-.prose h1,
-.prose h2,
-.prose h3,
-.prose h4,
-.prose h5,
-.prose h6,
-.prose strong {
-  @apply bg-background text-foreground;
-}
-
-.prose a:not(#tags a) {
-  @apply text-primary underline;
 }

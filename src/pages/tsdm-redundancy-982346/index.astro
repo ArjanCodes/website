@@ -1,9 +1,13 @@
 ---
 import Youtube from "@/components/Youtube.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
+import tsdmImage from "@/assets/images/courses/tsdm/card.webp";
+import { getImage } from "astro:assets";
 
 const title =
   "The Software Designer Mindset - Quick Design Win: Avoid Redundancy";
+
+const tsdmUrl = await getImage({ src: tsdmImage });
 ---
 
 <MainLayout title={title}>
@@ -18,7 +22,7 @@ const title =
           </h1>
 
           <div class="w-full max-w-3xl">
-            <Youtube id="kq_uiFVL0vg" poster="/images/tsdm-poster.jpg" />
+            <Youtube id="kq_uiFVL0vg" poster={tsdmUrl.src} />
           </div>
 
           <div class="max-w-4xl text-center">
