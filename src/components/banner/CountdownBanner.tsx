@@ -1,4 +1,10 @@
-import { createEffect, createSignal, onCleanup, type JSX } from "solid-js";
+import {
+  createEffect,
+  createSignal,
+  onCleanup,
+  Show,
+  type JSX,
+} from "solid-js";
 import confetti from "canvas-confetti";
 import TimeUnit from "./TimeUnit";
 
@@ -100,54 +106,54 @@ const CountdownBanner = (props: Props) => {
   });
 
   return (
-    <div
-      classList={{
-        block: showBanner(),
-        hidden: !showBanner(),
-        "left-0 z-10 w-full bg-primary relative": true,
-      }}
-      data-banner
-    >
-      <div class="mx-auto flex max-w-[85rem] flex-col items-center gap-4 px-4 py-4 lg:flex-row lg:justify-between lg:px-8">
-        <h4 class="text-primary-foreground text-center font-semibold md:text-left md:text-[1.25rem]">
-          {children}
-        </h4>
-        <div class="flex gap-2">
-          <TimeUnit unit={daysLeft()} label="days" />
-          <TimeUnit unit={hoursLeft()} label="hours" />
-          <TimeUnit unit={minutesLeft()} label="minutes" />
-          <TimeUnit unit={secondsLeft()} label="seconds" />
-          {showCloseButton && (
-            <button
-              class="text-primary-foreground hover:text-primary-foreground/80 z-10 ml-4 lg:ml-16"
-              onClick={() => {
-                setShowBanner(false);
-                document.cookie = `show${campaignName}Banner=false; max-age=31536000`;
-              }}
-              aria-label="Close banner"
-            >
-              <span class="sr-only">Close banner</span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="size-8"
+    <Show when={showBanner()}>
+      <div
+        classList={{
+          "left-0 z-10 w-full bg-primary relative": true,
+        }}
+        data-banner
+      >
+        <div class="mx-auto flex max-w-[85rem] flex-col items-center gap-4 px-4 py-4 lg:flex-row lg:justify-between lg:px-8">
+          <h4 class="text-primary-foreground text-center font-semibold md:text-left md:text-[1.25rem]">
+            {children}
+          </h4>
+          <div class="flex gap-2">
+            <TimeUnit unit={daysLeft()} label="days" />
+            <TimeUnit unit={hoursLeft()} label="hours" />
+            <TimeUnit unit={minutesLeft()} label="minutes" />
+            <TimeUnit unit={secondsLeft()} label="seconds" />
+            {showCloseButton && (
+              <button
+                class="text-primary-foreground hover:text-primary-foreground/80 z-10 ml-4 lg:ml-16"
+                onClick={() => {
+                  setShowBanner(false);
+                  document.cookie = `show${campaignName}Banner=false; max-age=31536000`;
+                }}
+                aria-label="Close banner"
               >
-                <path d="M18 6 6 18" />
-                <path d="m6 6 12 12" />
-              </svg>
-            </button>
-          )}
+                <span class="sr-only">Close banner</span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="size-8"
+                >
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+            )}
+          </div>
         </div>
+        {href && <a href={href} class="absolute inset-0"></a>}
       </div>
-      {href && <a href={href} class="absolute inset-0"></a>}
-    </div>
+    </Show>
   );
 };
 
