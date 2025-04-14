@@ -14,10 +14,8 @@ import darkLogo from "@/assets/images/meta/dark-logo.png";
   <Image
     src={lightLogo}
     alt="ArjanCodes Logo - Light"
-    width={lightLogo.width}
-    height={lightLogo.height}
     loading="eager"
-    class="block hover:brightness-[0.95] dark:hidden"
+    class={`block hover:brightness-[0.95] dark:hidden`}
     fetchpriority="high"
     widths={[155, 170, 190]}
     sizes={"(max-width: 768px) 155px, (max-width: 1280px) 170px, 190px"}
@@ -25,10 +23,8 @@ import darkLogo from "@/assets/images/meta/dark-logo.png";
   <Image
     src={darkLogo}
     alt="ArjanCodes Logo - Dark"
-    width={darkLogo.width}
-    height={darkLogo.height}
     loading="eager"
-    class="hidden hover:brightness-120 dark:block"
+    class={`hidden hover:brightness-120 dark:block`}
     fetchpriority="high"
     widths={[155, 170, 190]}
     sizes={"(max-width: 768px) 155px, (max-width: 1280px) 170px, 190px"}

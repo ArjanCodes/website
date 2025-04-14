@@ -26,8 +26,8 @@ const { title, description, image, alt, tags = [] } = data;
           class="h-full w-full object-cover transition-transform duration-500 ease-in-out"
           loading={index < 3 ? "eager" : "lazy"}
           fetchpriority={index < 3 ? "high" : "low"}
-          widths={[240, 720, image.width]}
-          sizes={`(max-width: 768px) 240px,(max-width: 1280) 720px, ${image.width}px`}
+          widths={[300, 600, 700]}
+          sizes="(max-width: 768px) 300px,(max-width: 1280) 600px, 700px"
         />
       </div>
     </a>

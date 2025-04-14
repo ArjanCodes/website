@@ -71,7 +71,14 @@ const {
       </div>
     </div>
     <div class="order-1 lg:order-2">
-      <Image class="rounded-lg" alt={alt} src={image} />
+      <Image
+        class="rounded-lg"
+        alt={alt}
+        src={image}
+        loading="eager"
+        widths={[300, 600, image.width]}
+        sizes={`(max-width: 768px) 300px, (max-width: 1280px) 600px, ${image.width}x`}
+      />
     </div>
   </div>
 </section>

@@ -14,15 +14,13 @@ export default {
             "code::before": { content: "" },
             "code::after": { content: "" },
             code: {
-              backgroundColor: "#00D396",
+              backgroundColor: theme("colors.gray.200"),
+              color: theme("colors.gray.800"),
               borderRadius: theme("borderRadius.sm"),
               padding: theme("padding.1"),
             },
-            "p code": {
-              fontWeight: theme("fontWeight.light"),
-            },
             "a:not(#tags a)": {
-              color: theme("colors.primary"),
+              color: theme("colors.foreground"),
               textDecoration: "underline",
             },
           },
