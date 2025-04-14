@@ -3,7 +3,7 @@ import Button from "@/components/Button.astro";
 ---
 
 <section>
-  <div class="container flex flex-col items-center space-y-8 px-8 py-10">
+  <div class="container flex flex-col items-center gap-8 px-8 py-10">
     <div class="flex flex-col gap-6 lg:flex-row">
       <div
         class="bg-card space-y-4 rounded-md p-4 shadow-md sm:p-8 lg:max-w-md"
@@ -11,16 +11,18 @@ import Button from "@/components/Button.astro";
         <h3 class="font-bold">
           This course is <span class="text-primary">for you</span> if:
         </h3>
-        <ul class="list-disc space-y-2 pl-6">
-          <li>You are an intermediate to senior-level developer</li>
+        <ul>
           <li>
-            You are comfortable reading Python and Typescript code (though you
-            don't need to be an expert in either)
+            You’re a junior or intermediate developer—or a data scientist—who
+            writes Python regularly
           </li>
-          <li>You have time to focus on the course</li>
           <li>
-            You struggle with turning your application idea into a scalable
-            software system that's easy to manage.
+            You can follow Python and TypeScript code (though you don’t need to
+            be an expert at either)
+          </li>
+          <li>
+            You’ve built scripts or small apps, but you’re unsure how to turn
+            them into scalable, maintainable software systems
           </li>
         </ul>
       </div>
@@ -28,16 +30,19 @@ import Button from "@/components/Button.astro";
         <h3 class="font-bold">
           This course is <span class="text-destructive">NOT for you</span> if:
         </h3>
-        <ul class="list-disc space-y-2 pl-6">
-          <li>You're a beginner programmer</li>
+        <ul>
           <li>
-            You're a seasoned engineer with many years of experience developing
-            large-scale cloud applications - you will not learn anything new
-            during this course
+            You’re just starting out and have little or no programming
+            experience
           </li>
           <li>
-            You're not willing to put in the time and effort needed. This course
-            is not a magic bullet.
+            You’re a senior engineer with years of experience building
+            large-scale, cloud-based systems—you likely already know the
+            material
+          </li>
+          <li>
+            You’re looking for a quick fix or shortcut. This course requires
+            time, focus, and a genuine commitment to learning
           </li>
         </ul>
       </div>

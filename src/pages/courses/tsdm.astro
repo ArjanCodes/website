@@ -21,8 +21,7 @@ const tsdm = (await getEntry(
   "tsdm",
 )) as CollectionEntry<"courseLanding">;
 
-const { metadata, pageData, testimonials, suggestedCourses, curriculum } =
-  tsdm.data;
+const { metadata, pageData, testimonials, suggestedCourses } = tsdm.data;
 
 const { title, description, image, alt, primaryLink, secondaryLink } = pageData;
 ---
@@ -48,7 +47,7 @@ const { title, description, image, alt, primaryLink, secondaryLink } = pageData;
   <Teacher />
   <Testimonials testimonials={testimonials} />
   <SalesCopy2 />
-  <Curriculum curriculum={curriculum} />
+  <Curriculum />
   <Reviews />
   <Pricing />
   <MoneyBackGuarantee />

@@ -39,7 +39,7 @@ const CurriculumAccordion = (props: Props) => {
         <div class="text-foreground space-y-4 px-4 py-4 text-base">
           {item.description && <p>{item.description}</p>}
           {item.sections && (
-            <ul class="list-inside space-y-2">
+            <ul class="list-none">
               {item.sections.map((section, innerIndex) => (
                 <li>
                   <b>

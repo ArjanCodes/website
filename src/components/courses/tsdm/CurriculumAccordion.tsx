@@ -41,7 +41,7 @@ const CurriculumAccordion = (props: Props) => {
           <div class="text-foreground space-y-4 px-4 py-4 text-base">
             {item.description && <p>{item.description}</p>}
             {item.sections && (
-              <ul class="list-inside space-y-2">
+              <ul>
                 {item.sections.map((section) => (
                   <li>
                     {section.title && <b>{section.title}:</b>} {section.content}
@@ -92,7 +92,7 @@ const CurriculumAccordion = (props: Props) => {
             before.
           </p>
           <p class="w-full text-left font-bold">Here's what you'll get:</p>
-          <ul class="ml-4 w-full list-inside list-disc space-y-2 sm:ml-6">
+          <ul>
             <li>
               3+ hours of extra video content covering modern versions of{" "}
               <span class="font-bold">
