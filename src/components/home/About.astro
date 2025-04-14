@@ -3,8 +3,10 @@ import { Image } from "astro:assets";
 import AboutImage from "@/assets/images/home/arjan.webp";
 ---
 
-<section id="about" class="container px-4 py-16 sm:px-8 sm:py-36 sm:pb-20">
-  <div class="grid gap-12 md:grid-cols-2 md:items-center xl:gap-32">
+<section id="about" class="container px-4 py-12 lg:px-8 lg:py-36 lg:pb-20">
+  <div
+    class="grid gap-8 md:grid-cols-2 md:items-start lg:items-center lg:gap-12 xl:gap-32"
+  >
     <div>
       <Image
         class="rounded-xl"
@@ -17,33 +19,28 @@ import AboutImage from "@/assets/images/home/arjan.webp";
     </div>
 
     <div>
-      <div class="space-y-6 sm:space-y-8">
-        <div class="space-y-2 md:space-y-4">
-          <h2 class="text-foreground lg:text-4xl">I'm Arjan</h2>
-          <p>
-            I'm a software developer, educator, entrepreneur and content creator
-            with a passion for building beautiful, efficient, and reliable
-            software.
-          </p>
-        </div>
+      <h2>I'm Arjan</h2>
 
-        <p class="space-y-2 sm:space-y-4">
-          I've been passionate about programming and computer science since I
-          was a kid. I've completed a Master's and PhD in Computer Science and I
-          have more than 20 years of teaching experience. I've launched several
-          startups and designed and built complex software products from
-          scratch.
-        </p>
+      <p>
+        I'm a software developer, educator, entrepreneur and content creator
+        with a passion for building beautiful, efficient, and reliable software.
+      </p>
 
-        <p class="font-semibold">
-          Nowadays, I post videos on <a
-            class="text-primary font-medium underline"
-            href="https://www.youtube.com/@ArjanCodes"
-            target="_blank">YouTube</a
-          > about my different experiences and I help developers and companies write
-          better software.
-        </p>
-      </div>
+      <p>
+        I've been passionate about programming and computer science since I was
+        a kid. I've completed a Master's and PhD in Computer Science and I have
+        more than 20 years of teaching experience. I've launched several
+        startups and designed and built complex software products from scratch.
+      </p>
+
+      <p class="font-semibold">
+        Nowadays, I post videos on <a
+          class="text-primary font-medium underline"
+          href="https://www.youtube.com/@ArjanCodes"
+          target="_blank">YouTube</a
+        > about my different experiences and I help developers and companies write
+        better software.
+      </p>
     </div>
   </div>
 </section>

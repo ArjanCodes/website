@@ -128,7 +128,7 @@
   }
 
   p {
-    @apply leading-7 [&:not(:first-child)]:mt-6;
+    @apply leading-7 [&:not(:first-child)]:mt-3 lg:[&:not(:first-child)]:mt-6;
   }
 
   a,
