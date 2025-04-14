@@ -83,9 +83,10 @@
 
 @font-face {
   font-family: "Inter Variable";
-  src: url("/fonts/inter-latin-wght-normal.ttf") format("truetype");
+  src: url("/fonts/inter-latin-wght-normal.ttf") format("truetype")
+    url("/fonts/inter-italic-variable") format("truetype");
   font-weight: 200 300 500 600 800;
-  font-style: normal;
+  font-style: normal, italic;
   font-display: swap;
 }
 
