@@ -21,11 +21,7 @@ const latestPosts = (await getCollection("blog"))
 
 <section id="latest-blog-posts">
   <div class="container w-full py-10 sm:py-20">
-    {
-      latestPosts.length ? (
-        <h2 class="text-foreground mb-8 text-center">Recent posts</h2>
-      ) : null
-    }
+    {latestPosts.length ? <h2 class="text-center">Recent posts</h2> : null}
     <ul class="grid list-none gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
         latestPosts.map((post) => {
