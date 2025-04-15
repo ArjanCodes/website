@@ -4,15 +4,12 @@ import { ClientRouter } from "astro:transitions";
 
 <ClientRouter fallback="animate" />
 
-<!-- Cookie banner -->
 <script
   is:inline
-  type="text/partytown"
   id="cookiebanner"
   src="https://cdn.jsdelivr.net/gh/dobarkod/cookie-banner@1.2.2/dist/cookiebanner.min.js"
   data-moreinfo="/legal/privacy"
   data-moreinfo-target="_self"></script>
-<!-- End Cookie banner -->
 
 <script>
   // On page load or when changing themes, best to add inline in `head` to avoid FOUC
