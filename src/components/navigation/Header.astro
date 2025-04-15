@@ -19,12 +19,9 @@ const isActivePath = (path: string) => {
 ---
 
 <header class="container w-full px-4">
-  <nav class="flex h-20 items-center justify-between sm:h-24">
+  <nav class="flex h-20 items-center sm:h-24">
     <Brand />
-    <div class="block md:hidden">
-      <ModeToggle />
-      <MobileNavbar />
-    </div>
+    <div class="flex-1"></div>
     <div
       id="desktop-nav"
       class="hidden gap-4 text-base md:flex md:items-center md:gap-6"
@@ -44,8 +41,11 @@ const isActivePath = (path: string) => {
           </a>
         ))
       }
-      <div class="hidden lg:block">
-        <ModeToggle />
+    </div>
+    <div class="ml-0 flex items-center md:ml-6">
+      <ModeToggle />
+      <div class="block md:hidden">
+        <MobileNavbar />
       </div>
     </div>
   </nav>

@@ -1,10 +1,9 @@
 <button
   id="theme-toggle"
   type="button"
-  class="group group-hover:bg-muted p-2.5"
+  class="hover:bg-muted-foreground/10 dark:hover:bg-foreground/10 rounded-md p-2"
 >
-  <span class="sr-only">Toggle dark mode</span>
-  <span class="sr-only">Toggle light mode</span>
+  <span id="toggle-dark-text" class="sr-only">Toggle dark mode</span>
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="24"
@@ -22,6 +21,7 @@
       d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path
       d="m19.07 4.93-1.41 1.41"></path></svg
   >
+  <span id="toggle-light-text" class="sr-only">Toggle light mode</span>
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="24"
@@ -39,7 +39,6 @@
 <style>
   #theme-toggle {
     border: 0;
-    background: none;
   }
   .sun {
     stroke: currentColor;
