@@ -14,17 +14,7 @@ import Button from "@/components/Button.astro";
   id="downloadDialog"
   class="top-1/6 mx-auto rounded-md bg-white px-4 pt-16 pb-8 text-center text-slate-900 backdrop:bg-black/90 sm:px-8 sm:py-16 md:max-w-3xl dark:bg-slate-900 dark:text-stone-100 dark:backdrop:bg-black/90"
 >
-  <div class="space-y-4 sm:space-y-6">
-    <h2 class="text-2xl sm:text-3xl">Become a software design expert</h2>
-    <p class="pb-5 text-base sm:text-lg">
-      Get the free guide that will help you consistently design better software
-      in 7 steps.
-    </p>
-    <DesignGuideForm />
-    <div class="text-muted-foreground text-sm sm:text-base">
-      When you sign up, you'll get an email from me regularly with additional
-      free content. You can unsubscribe at any time.
-    </div>
+  <div class="space-y-4 md:space-y-6">
     <button
       class="bg-primary text-primary-foreground hover:bg-primary/75 absolute top-1 right-1 appearance-none rounded-full"
       aria-label="Close"
@@ -44,6 +34,18 @@ import Button from "@/components/Button.astro";
           d="M6 18L18 6M6 6l12 12"></path>
       </svg>
     </button>
+    <div>
+      <h2>Become a software design expert</h2>
+      <p class="mt-0">
+        Get the free guide that will help you consistently design better
+        software in 7 steps.
+      </p>
+    </div>
+    <DesignGuideForm />
+    <div class="text-muted-foreground text-sm sm:text-base">
+      When you sign up, you'll get an email from me regularly with additional
+      free content. You can unsubscribe at any time.
+    </div>
   </div>
 </dialog>
 

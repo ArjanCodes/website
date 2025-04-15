@@ -5,70 +5,164 @@ import Brand from "./Brand.astro";
 const currentPath = Astro.url.pathname;
 ---
 
-<label class="relative z-40 cursor-pointer px-3 py-6" for="mobile-menu">
-  <input class="peer text-foreground hidden" type="checkbox" id="mobile-menu" />
-  <div
-    class="bg-background before:bg-foreground after:bg-foreground relative z-50 block h-[2px] w-7 content-[''] peer-checked:bg-transparent before:absolute before:top-[-0.35rem] before:z-50 before:block before:h-full before:w-full before:transition-all before:duration-200 before:ease-out before:content-[''] before:peer-checked:top-0 before:peer-checked:w-full before:peer-checked:rotate-45 before:peer-checked:transform after:absolute after:right-0 after:bottom-[-0.35rem] after:block after:h-full after:w-full after:transition-all after:duration-200 after:ease-out after:content-[''] after:peer-checked:bottom-0 after:peer-checked:w-full after:peer-checked:-rotate-45 after:peer-checked:transform"
+<button
+  id="menu-button"
+  class="hover:bg-foreground/10 rounded-md p-2"
+  aria-label="Open menu"
+>
+  <span class="sr-only">Open menu</span>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
   >
-    &nbsp;
-  </div>
-  <div
-    class="bg-background/50 text-foreground fixed inset-0 z-40 hidden h-full w-full backdrop-blur-sm peer-checked:block"
-  >
-    &nbsp;
-  </div>
-  <div
-    class="fixed top-0 right-0 z-40 h-full w-full translate-x-full overflow-y-auto overscroll-y-none transition duration-500 peer-checked:translate-x-0"
-  >
-    <div
-      class="bg-background float-right h-[100svh] w-[85%] px-6 pt-12 shadow-2xl max-[340px]:w-[100%]"
+    <line x1="4" y1="12" x2="20" y2="12"></line>
+    <line x1="4" y1="6" x2="20" y2="6"></line>
+    <line x1="4" y1="18" x2="20" y2="18"></line>
+  </svg>
+</button>
+
+<div id="sheet-overlay" class="sheet-overlay"></div>
+<div id="sheet" class="sheet bg-card rounded-t-xl shadow-lg">
+  <div class="border-muted flex items-center justify-between border-b p-4">
+    <Brand />
+    <button
+      id="close-button"
+      class="hover:bg-foreground/10 rounded-md p-2"
+      aria-label="Close menu"
     >
-      <menu class="flex flex-col items-center gap-8 pt-20">
-        <Brand />
+      <span class="sr-only">Close menu</span>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <nav class="p-4">
+    <ul class="mx-auto list-none space-y-6 text-center">
+      <li>
         <a
           href="/"
           class:list={[
-            "text-3xl underline-offset-8 hover:underline",
+            "text-2xl underline-offset-8 hover:underline",
             currentPath === "/" && "border-primary text-primary underline",
           ]}
           data-mobile-link
         >
           Home
         </a>
-        {
-          headerLinks.map(({ href, text, external }) => (
-            <li class="text-xl">
-              <a
-                href={href}
-                class:list={[
-                  "text-3xl underline-offset-8 hover:underline",
-                  href === currentPath &&
-                    "border-primary text-primary underline",
-                ]}
-                {...(external ? { target: "_blank", rel: "noopener" } : {})}
-                data-mobile-link
-              >
-                {text}
-              </a>
-            </li>
-          ))
-        }
-      </menu>
-    </div>
-  </div>
-</label>
+      </li>
+      {
+        headerLinks.map(({ href, text, external }) => (
+          <li class="text-xl">
+            <a
+              href={href}
+              class:list={[
+                "text-2xl underline-offset-8 hover:underline",
+                href === currentPath && "border-primary text-primary underline",
+              ]}
+              {...(external ? { target: "_blank", rel: "noopener" } : {})}
+              data-mobile-link
+            >
+              {text}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</div>
+<style>
+  .sheet {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 80%;
+    max-width: 400px;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    will-change: transform;
+    z-index: 999;
+    height: 100vh;
+  }
+
+  /* When active, show the sheet */
+  .sheet.active {
+    transform: translateX(0);
+  }
+
+  /* Overlay styling */
+  .sheet-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 40;
+  }
+
+  /* When active, show the overlay */
+  .sheet-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+</style>
 
 <script>
   document.addEventListener("astro:page-load", () => {
-    // If the scrollbar is open, disable the body scroll
-    document
-      .getElementById("mobile-menu")
-      ?.addEventListener("change", (e: Event) => {
-        if ((e?.target as HTMLInputElement)?.checked) {
-          document.body.style.overflow = "hidden";
-        } else {
-          document.body.style.overflow = "auto";
-        }
-      });
+    // Get DOM elements
+    const menuButton = document.getElementById(
+      "menu-button",
+    ) as HTMLButtonElement;
+    const closeButton = document.getElementById(
+      "close-button",
+    ) as HTMLButtonElement;
+    const sheet = document.getElementById("sheet") as HTMLDivElement;
+    const overlay = document.getElementById("sheet-overlay") as HTMLDivElement;
+
+    // Function to open the sheet
+    function openSheet() {
+      sheet.classList.add("active");
+      overlay.classList.add("active");
+      document.body.style.overflow = "hidden"; // Prevent scrolling
+    }
+
+    // Function to close the sheet
+    function closeSheet() {
+      sheet.classList.remove("active");
+      overlay.classList.remove("active");
+      document.body.style.overflow = ""; // Re-enable scrolling
+    }
+
+    // Add event listeners
+    menuButton.addEventListener("click", openSheet);
+    closeButton.addEventListener("click", closeSheet);
+    overlay.addEventListener("click", closeSheet);
+
+    // Close on escape key
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && sheet.classList.contains("active")) {
+        closeSheet();
+      }
+    });
   });
 </script>
