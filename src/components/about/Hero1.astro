@@ -7,7 +7,14 @@ import { Image } from "astro:assets";
   <div class="container flex flex-col items-center py-4 sm:py-8">
     <div class="md:grid md:grid-cols-5 md:items-center md:gap-12 xl:gap-24">
       <div class="col-span-2">
-        <Image class="rounded-xl" src={aboutArjan} alt="Arjan" />
+        <Image
+          class="rounded-xl"
+          src={aboutArjan}
+          alt="Arjan"
+          loading="eager"
+          decoding="sync"
+          priority={true}
+        />
       </div>
       <div class="col-span-3 mt-5 justify-self-end sm:mt-10 lg:mt-0">
         <div class="space-y-6">
