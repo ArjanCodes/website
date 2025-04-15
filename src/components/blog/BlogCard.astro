@@ -27,7 +27,7 @@ const { title, description, image, alt, tags = [] } = data;
           loading={index < 3 ? "eager" : "lazy"}
           fetchpriority={index < 3 ? "high" : "low"}
           widths={[300, 600, 700]}
-          sizes="(max-width: 768px) 300px,(max-width: 1280) 600px, 700px"
+          sizes="(max-width: 768px) 300px, (max-width: 1280px) 600px, 700px"
         />
       </div>
     </a>

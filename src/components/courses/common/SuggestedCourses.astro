@@ -33,6 +33,8 @@ const { courses = [] } = Astro.props;
               alt={course.title}
               class="h-full w-full rounded-lg object-cover"
               loading="lazy"
+              widths={[300, 500, 700]}
+              sizes="(max-width: 768px) 300px, (max-width: 1024px) 500px, 700px"
             />
           </a>
         ))

@@ -14,6 +14,8 @@ import { Image } from "astro:assets";
           class="h-auto max-w-full"
           loading="lazy"
           format="webp"
+          widths={[200, 400, 600]}
+          sizes="(max-width: 768px) 200px, (max-width: 1024px) 400px, 600px"
         />
       </div>
       <div class="space-y-2">
