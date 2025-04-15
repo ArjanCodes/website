@@ -2,25 +2,31 @@
 // Imports
 import Header from "@/components/navigation/Header.astro";
 import Footer from "@/components/navigation/Footer.astro";
-import BaseHead from "@/components/BaseHead.astro";
 import "@/styles/global.css";
+import Meta from "@/components/Meta.astro";
+import Scripts from "@/components/Scripts.astro";
+import { SITE } from "@/site-meta";
 
-// Props
-type Props = {
+const { title, description, structuredData, noIndex } = Astro.props;
+
+interface Props {
   title?: string;
   description?: string;
-};
-
-const {
-  title = "Home",
-  description = "I'm Arjan Egges, a software developer and educator with a passion for building beautiful, efficient, and reliable software.",
-} = Astro.props;
+  structuredData?: object;
+  noIndex?: boolean;
+}
 ---
 
 <!doctype html>
 <html lang="en" class="scroll-smooth antialiased">
   <head>
-    <BaseHead title={title} description={description} />
+    <Meta description={description} structuredData={structuredData} />
+    <meta
+      name="robots"
+      content={noIndex ? "noindex, nofollow" : "index, follow"}
+    />
+    <title>{title ? `${title} | ${SITE.title}` : SITE.title}</title>
+    <Scripts />
   </head>
 
   <body class="flex min-h-screen flex-col">

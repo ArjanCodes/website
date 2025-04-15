@@ -5,17 +5,13 @@ import MainLayout from "@/layouts/MainLayout.astro";
 <MainLayout>
   <section id="404" class="px-4 py-64 text-center sm:px-6 lg:px-8">
     <h1 class="text-foreground text-7xl font-bold sm:text-9xl">404</h1>
-    <p class="mt-3 text-gray-600 dark:text-gray-400">
-      Oops, something went wrong.
-    </p>
-    <p class="text-gray-600 dark:text-gray-400">
-      Sorry, we couldn't find your page.
-    </p>
+    <p class="text-muted-foreground mt-3">Oops, something went wrong.</p>
+    <p class="text-muted-foreground">Sorry, we couldn't find your page.</p>
     <div
       class="mt-5 flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-3"
     >
       <a
-        class="bg-primary inline-flex w-full items-center justify-center gap-x-2 rounded-lg px-4 py-3 text-sm font-semibold hover:brightness-105 sm:w-auto"
+        class="bg-primary text-primary-foreground inline-flex w-full items-center justify-center gap-x-2 rounded-lg px-4 py-3 text-sm font-semibold hover:brightness-105 sm:w-auto"
         href="/"
       >
         <svg

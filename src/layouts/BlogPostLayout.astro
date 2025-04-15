@@ -1,6 +1,5 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import BaseHead from "@/components/BaseHead.astro";
 import Header from "@/components/navigation/Header.astro";
 import Footer from "@/components/navigation/Footer.astro";
 import FormattedDate from "@/components/blog/FormattedDate.astro";
@@ -10,6 +9,8 @@ import CodeDiagnosisForm from "@/components/forms/CodeDiagnosisForm.astro";
 import Youtube from "@/components/Youtube.astro";
 import LeadMagnetCard from "@/components/lead-magnets/LeadMagnetCard.astro";
 import { Image } from "astro:assets";
+import Meta from "@/components/Meta.astro";
+import Scripts from "@/components/Scripts.astro";
 
 type Props = { slug: string } & CollectionEntry<"blog">["data"];
 
@@ -25,7 +26,7 @@ const {
   authorName,
 } = Astro.props;
 
-const schema = {
+const structuredData = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: title,
@@ -48,12 +49,9 @@ const schema = {
 
 <html lang="en" class="scroll-smooth antialiased">
   <head>
-    <BaseHead title={title} description={description} image={image} />
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify(schema)}
-      is:inline
-    />
+    <Meta description={description} structuredData={structuredData} />
+    <title>{title ? `${title} | ArjanCodes` : "ArjanCodes"}</title>
+    <Scripts />
   </head>
 
   <body>
