@@ -14,6 +14,7 @@ export default {
             "code::before": { content: "" },
             "code::after": { content: "" },
             code: {
+              lineHeight: "2",
               backgroundColor: theme("colors.gray.300"),
               color: `${theme("colors.gray.800")} !important`,
               borderRadius: theme("borderRadius.sm"),

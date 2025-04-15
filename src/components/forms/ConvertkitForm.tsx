@@ -75,7 +75,7 @@ const ConvertkitForm = (props: Props) => {
   return (
     <form
       id={`convertkit-${formId}-form`}
-      class="mb-2 flex flex-wrap items-center gap-2 sm:flex-nowrap"
+      class="mb-2 flex flex-wrap items-center gap-3 sm:flex-nowrap"
       onSubmit={handleSubmit}
       data-astro-reload
     >
