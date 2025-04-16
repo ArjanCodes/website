@@ -69,21 +69,23 @@ const title = tag.toString().charAt(0).toUpperCase() + tag.toString().slice(1);
       </BlogContainer>
     </div>
   </section>
-  <section id="diagnosis-form" class="">
-    <div class="container flex flex-col items-center justify-center">
+  <section id="diagnosis-form">
+    <div
+      class="container flex flex-col items-start justify-center px-4 md:px-8"
+    >
       <div
-        class="text-foreground max-w-4xl rounded-md px-4 py-8 text-center sm:px-10 sm:py-10"
+        class="bg-card text-foreground mx-auto max-w-4xl rounded-md p-8 text-center shadow-lg"
       >
-        <div class="space-y-2 sm:space-y-4">
-          <h2 class="text-3xl sm:text-4xl">
+        <div>
+          <h2 class="text-left font-bold text-pretty">
             Improve your code with my 3-part code diagnosis framework
           </h2>
-          <p class="mb-5 text-base sm:text-lg">
+          <p class="text-muted-foreground mt-0 mb-6 text-left">
             Watch my free 30 minutes code diagnosis workshop on how to quickly
             detect problems in your code and review your code more effectively.
           </p>
           <CodeDiagnosisForm />
-          <div class="text-sm sm:text-base">
+          <div class="text-muted-foreground mt-6 text-left text-sm">
             When you sign up, you'll get an email from me regularly with
             additional free content. You can unsubscribe at any time.
           </div>
