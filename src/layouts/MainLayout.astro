@@ -15,6 +15,15 @@ interface Props {
   structuredData?: object;
   noIndex?: boolean;
 }
+
+// SEO optimized title length
+// The title should be less than 65 characters for SEO purposes.
+// If the title is longer than 65 characters, it will be truncated to "ArjanCodes".
+const titleTag = title
+  ? title +
+    " | " +
+    (title.length + SITE.title.length + 3 > 65 ? "ArjanCodes" : SITE.title)
+  : SITE.title;
 ---
 
 <!doctype html>
@@ -25,7 +34,7 @@ interface Props {
       name="robots"
       content={noIndex ? "noindex, nofollow" : "index, follow"}
     />
-    <title>{title ? `${title} | ${SITE.title}` : SITE.title}</title>
+    <title>{titleTag}</title>
     <Scripts />
   </head>
 
