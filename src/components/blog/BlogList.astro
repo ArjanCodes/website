@@ -18,7 +18,7 @@ interface Props {
 const { items, className = "" } = Astro.props;
 ---
 
-<ul class={`flex flex-col gap-4 ${className} list-none`}>
+<ul class={`flex flex-col gap-4 ${className} list-none mx-0`}>
   {
     items.map((item, index) => (
       <BlogCard href={`/blog/${item.slug}`} data={item.data} index={index} />

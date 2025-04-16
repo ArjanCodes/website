@@ -20,9 +20,9 @@ const latestPosts = (await getCollection("blog"))
 ---
 
 <section id="latest-blog-posts">
-  <div class="container w-full py-10 sm:py-20">
+  <div class="container w-full px-4 py-10 sm:py-20 md:px-8">
     {latestPosts.length ? <h2 class="text-center">Recent posts</h2> : null}
-    <ul class="grid list-none gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <ul class="mx-0 grid list-none gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
         latestPosts.map((post) => {
           const { title, description, image, alt, tags = [] } = post.data;
