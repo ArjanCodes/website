@@ -3,14 +3,14 @@ import SocialMediaIcons from "./SocialMediaIcons.astro";
 const year = new Date().getFullYear();
 ---
 
-<footer class="container w-full p-8">
+<footer class="container px-4 py-8 md:px-8">
   <div
-    class="grid grid-cols-1 items-center text-center xl:grid-cols-3 xl:gap-5"
+    class="flex flex-col items-center text-center min-[1360px]:flex-row min-[1360px]:justify-around min-[1360px]:gap-5"
   >
-    <div>
+    <div class="min-[1360px]:text-start">
       <a class="flex-none" href="/"> © {year} ArjanCodes</a>
     </div>
-    <ul class="text-center">
+    <ul class="min-[1360px]:ml-32">
       <li
         class="relative inline-block pe-8 before:absolute before:end-3 before:top-1/2 before:-translate-y-1/2 before:text-gray-300 before:content-['/'] last:pe-0 last-of-type:before:hidden dark:before:text-gray-600"
       >

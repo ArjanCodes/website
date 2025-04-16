@@ -3,11 +3,13 @@ import { Image } from "astro:assets";
 import AboutImage from "@/assets/images/home/arjan.webp";
 ---
 
-<section id="about" class="container px-4 py-12 lg:px-8 lg:py-36 lg:pb-20">
+<section id="about" class="container px-4 py-12 md:px-8 md:py-18 lg:py-36">
   <div
-    class="grid gap-8 md:grid-cols-2 md:items-start lg:items-center lg:gap-12 xl:gap-32"
+    class="space-y-4 sm:space-y-0 lg:grid lg:grid-cols-2 lg:items-center lg:gap-12 xl:gap-32"
   >
-    <div>
+    <div
+      class="float-none sm:float-right sm:ml-10 sm:w-1/2 lg:float-none lg:ml-0 lg:w-full"
+    >
       <Image
         class="rounded-xl"
         src={AboutImage}
