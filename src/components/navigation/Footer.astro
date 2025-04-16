@@ -5,30 +5,20 @@ const year = new Date().getFullYear();
 
 <footer class="container px-4 py-8 md:px-8">
   <div
-    class="flex flex-col items-center text-center min-[1360px]:flex-row min-[1360px]:justify-around min-[1360px]:gap-5"
+    class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-4"
   >
-    <div class="min-[1360px]:text-start">
+    <div class="text-center md:text-left">
       <a class="flex-none" href="/"> © {year} ArjanCodes</a>
     </div>
-    <ul class="min-[1360px]:ml-32">
-      <li
-        class="relative inline-block pe-8 before:absolute before:end-3 before:top-1/2 before:-translate-y-1/2 before:text-gray-300 before:content-['/'] last:pe-0 last-of-type:before:hidden dark:before:text-gray-600"
-      >
-        <a class="inline-flex gap-x-2" href="/legal/privacy"> Privacy</a>
-      </li>
-      <li
-        class="relative inline-block pe-8 before:absolute before:end-3 before:top-1/2 before:-translate-y-1/2 before:text-gray-300 before:content-['/'] last:pe-0 last-of-type:before:hidden dark:before:text-gray-600"
-      >
-        <a class="inline-flex gap-x-2" href="/legal/tc">
-          Terms and Conditions</a
-        >
-      </li>
-      <li
-        class="relative inline-block pe-8 before:absolute before:end-3 before:top-1/2 before:-translate-y-1/2 before:text-gray-300 before:content-['/'] last:pe-0 last-of-type:before:hidden dark:before:text-gray-600"
-      >
-        <a class="inline-flex gap-x-2" href="/culture"> Culture</a>
-      </li>
-    </ul>
+    <div
+      class="flex flex-wrap items-center justify-center gap-x-4 md:justify-start"
+    >
+      <a class="hover:underline" href="/legal/privacy"> Privacy</a>
+      <span class="hidden sm:inline">/</span>
+      <a class="hover:underline" href="/legal/tc"> Terms and Conditions </a>
+      <span class="hidden sm:inline">/</span>
+      <a class="hover:underline" href="/culture"> Culture</a>
+    </div>
     <SocialMediaIcons />
   </div>
 </footer>

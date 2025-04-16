@@ -4,8 +4,10 @@ import { Image } from "astro:assets";
 ---
 
 <section id="hero-2" class="dark: dark:text-foreground">
-  <div class="container flex flex-col items-center py-4 sm:py-8">
-    <div class="md:grid md:grid-cols-2 md:items-center md:gap-12 xl:gap-24">
+  <div
+    class="container flex flex-col items-center gap-8 px-4 md:gap-14 md:px-8"
+  >
+    <div class="grid gap-4 md:grid-cols-2 md:items-center md:gap-12 xl:gap-24">
       <div class="order-last">
         <Image
           class="rounded-xl"
@@ -16,7 +18,7 @@ import { Image } from "astro:assets";
         />
       </div>
 
-      <div class="mt-5 sm:mt-10 lg:mt-0">
+      <div>
         <div class="max-w-xl space-y-6">
           <p>
             I've <span class="font-semibold"
@@ -39,7 +41,7 @@ import { Image } from "astro:assets";
       </div>
     </div>
 
-    <div class="space-y-6 pt-8 sm:pt-16">
+    <div>
       <p>
         My passion for coding led me to study Computer Science at the
         university, where <span class="font-semibold"
