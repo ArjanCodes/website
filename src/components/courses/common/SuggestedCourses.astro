@@ -19,14 +19,14 @@ const { courses = [] } = Astro.props;
 ---
 
 <section id="suggested-courses">
-  <div class="container space-y-8 p-8">
+  <div class="container w-full space-y-8 p-8 px-4 md:px-8">
     <h2 class="text-center">Other courses you might like</h2>
-    <div class="flex flex-col items-center gap-4 md:flex-row">
+    <div class="flex w-full flex-col items-center gap-4 md:flex-row">
       {
         courses.map((course) => (
           <a
             href={course.href}
-            class="flex transform flex-col items-center gap-2 rounded-md transition-all duration-300 hover:brightness-110"
+            class="flex w-full transform flex-col items-center gap-2 rounded-md transition-all duration-300 hover:brightness-110"
           >
             <Image
               src={course.image}
