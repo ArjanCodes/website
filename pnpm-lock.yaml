@@ -23,6 +23,9 @@ dependencies:
   '@astrojs/ts-plugin':
     specifier: 1.10.4
     version: 1.10.4
+  '@lucide/astro':
+    specifier: ^0.503.0
+    version: 0.503.0(astro@5.7.4)
   '@notionhq/client':
     specifier: ^2.2.16
     version: 2.2.16
@@ -1161,6 +1164,14 @@ packages:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.0
+    dev: false
+
+  /@lucide/astro@0.503.0(astro@5.7.4):
+    resolution: {integrity: sha512-dmHgsCH8wNcSRmjq4NNK7qYRVdmUhIyRkLZjWyHG9YZRNDs6PYYSjyVk09+tJxswRJ5VItzd8XcAkZDilg4qXA==}
+    peerDependencies:
+      astro: ^4 || ^5
+    dependencies:
+      astro: 5.7.4(@types/node@22.14.1)(typescript@5.8.3)
     dev: false
 
   /@mongodb-js/saslprep@1.2.0:

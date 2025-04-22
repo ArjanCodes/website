@@ -1,6 +1,7 @@
 ---
 import DesignGuideForm from "@/components/forms/DesignGuideForm.astro";
 import Button from "@/components/Button.astro";
+import { XIcon } from "@lucide/astro";
 ---
 
 <Button
@@ -16,23 +17,11 @@ import Button from "@/components/Button.astro";
 >
   <div class="space-y-4 md:space-y-6">
     <button
-      class="bg-primary text-primary-foreground hover:bg-primary/75 absolute top-1 right-1 appearance-none rounded-full"
+      class="text-primary hover:bg-muted-foreground/10 dark:hover:bg-foreground/10 absolute top-2 right-2 appearance-none rounded-md p-1"
       aria-label="Close"
       id="closeDialogButton"
     >
-      <svg
-        id="menu-icon"
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-      >
-        <path
-          stroke-width="2"
-          stroke-line-cap="round"
-          stroke-line-join="round"
-          d="M6 18L18 6M6 6l12 12"></path>
-      </svg>
+      <XIcon id="menu-close" />
     </button>
     <div>
       <h2>Become a software design expert</h2>

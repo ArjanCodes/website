@@ -19,6 +19,7 @@
     "@astrojs/solid-js": "5.0.8",
     "@astrojs/tailwind": "^6.0.2",
     "@astrojs/ts-plugin": "1.10.4",
+    "@lucide/astro": "^0.503.0",
     "@notionhq/client": "^2.2.16",
     "@tailwindcss/typography": "^0.5.16",
     "@tailwindcss/vite": "^4.1.4",

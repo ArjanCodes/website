@@ -1,5 +1,6 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
+import { ChevronLeft } from "@lucide/astro";
 ---
 
 <MainLayout>
@@ -11,21 +12,10 @@ import MainLayout from "@/layouts/MainLayout.astro";
       class="mt-5 flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-3"
     >
       <a
-        class="bg-primary text-primary-foreground inline-flex w-full items-center justify-center gap-x-2 rounded-lg px-4 py-3 text-sm font-semibold hover:brightness-105 sm:w-auto"
+        class="bg-primary text-primary-foreground inline-flex w-full items-center justify-center gap-x-2 rounded-lg px-4 py-3 text-sm font-semibold hover:brightness-110 sm:w-auto"
         href="/"
       >
-        <svg
-          class="h-4 w-4 flex-shrink-0"
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg
-        >
+        <ChevronLeft class="h-4 w-4 flex-shrink-0" />
         Back to home
       </a>
     </div>
