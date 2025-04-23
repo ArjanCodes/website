@@ -14,8 +14,10 @@ const tagSet = new Set(
 const currentPath = Astro.url.pathname;
 ---
 
-<div class="my-4 max-w-3xl overflow-x-auto pb-2 sm:my-8">
-  <div class="flex items-center gap-4 whitespace-nowrap">
+<div class="my-4 max-w-3xl overflow-x-auto pb-2 sm:my-8 md:overflow-x-hidden">
+  <div
+    class="flex items-center gap-4 whitespace-nowrap md:flex-wrap md:justify-center"
+  >
     <a
       href={`/blog/`}
       class:list={[
