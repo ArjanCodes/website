@@ -3,7 +3,7 @@ import Brand from "./Brand.astro";
 
 import { headerLinks } from "@/consts";
 import MobileNavbar from "./MobileNavbar.astro";
-import ModeToggle from "./ModeToggle.astro";
+import ModeToggle from "./ModeToggle";
 
 const currentPath = Astro.url.pathname;
 
@@ -43,7 +43,7 @@ const isActivePath = (path: string) => {
       }
     </div>
     <div class="ml-0 flex items-center md:ml-6">
-      <ModeToggle />
+      <ModeToggle client:load />
       <div class="block md:hidden">
         <MobileNavbar />
       </div>
