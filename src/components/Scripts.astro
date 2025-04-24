@@ -1,28 +1,17 @@
----
-import { ClientRouter } from "astro:transitions";
-import CookieBanner from "./CookieBanner.tsx";
----
-
-<ClientRouter fallback="animate" />
-
-<!-- Immediate theme preload script -->
 <script is:inline>
   (function () {
-    // This script runs immediately during page load
     const theme =
       localStorage.getItem("theme") ||
       (window.matchMedia("(prefers-color-scheme: dark)").matches
         ? "dark"
         : "light");
 
-    // Apply theme immediately to prevent flickering
     document.documentElement.classList.toggle("dark", theme === "dark");
   })();
 </script>
 
 <script>
   function init() {
-    // This function runs after the DOM is loaded
     const theme = (() => {
       const localStorageTheme = localStorage?.getItem("theme") ?? "";
       if (["dark", "light"].includes(localStorageTheme)) {
@@ -34,12 +23,10 @@ import CookieBanner from "./CookieBanner.tsx";
       return "light";
     })();
 
-    // Ensure the theme is applied and stored
     document.documentElement.classList.toggle("dark", theme === "dark");
     window.localStorage.setItem("theme", theme);
   }
 
-  // Listen for system preference changes
   window
     .matchMedia("(prefers-color-scheme: dark)")
     .addEventListener("change", (e) => {
@@ -53,5 +40,3 @@ import CookieBanner from "./CookieBanner.tsx";
   document.addEventListener("DOMContentLoaded", () => init());
   document.addEventListener("astro:after-swap", () => init());
 </script>
-
-<CookieBanner client:load />

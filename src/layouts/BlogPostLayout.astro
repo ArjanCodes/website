@@ -1,17 +1,19 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import "@/styles/global.css";
+import Scripts from "@/components/Scripts.astro";
 import Header from "@/components/navigation/Header.astro";
 import Footer from "@/components/navigation/Footer.astro";
 import FormattedDate from "@/components/blog/FormattedDate.astro";
-import "@/styles/global.css";
 import LatestBlogPosts from "@/components/blog/LatestBlogPosts.astro";
 import CodeDiagnosisForm from "@/components/forms/CodeDiagnosisForm.astro";
 import Youtube from "@/components/Youtube.astro";
 import LeadMagnetCard from "@/components/lead-magnets/LeadMagnetCard.astro";
-import { Image } from "astro:assets";
 import Meta from "@/components/Meta.astro";
-import Scripts from "@/components/Scripts.astro";
 import { ChevronLeft } from "@lucide/astro";
+import CookieBanner from "@/components/CookieBanner";
+import { ClientRouter } from "astro:transitions";
 
 type Props = { slug: string } & CollectionEntry<"blog">["data"];
 
@@ -50,12 +52,14 @@ const structuredData = {
 
 <html lang="en" class="scroll-smooth antialiased">
   <head>
-    <Meta description={description} structuredData={structuredData} />
     <title>{title ? `${title} | ArjanCodes` : "ArjanCodes"}</title>
+    <ClientRouter fallback="animate" />
+    <Meta description={description} structuredData={structuredData} />
     <Scripts />
   </head>
 
   <body>
+    <CookieBanner client:load />
     <Header />
     <div class="container my-4 px-4 pb-10 sm:px-8">
       <a
