@@ -39,7 +39,7 @@ export default function ModeToggle() {
     >
       <span class="sr-only">Toggle {isDark() ? "light" : "dark"} mode</span>
       <svg
-        class={`md:size-5 ${isDark() ? "block" : "hidden"}`}
+        class={`md:size-5 ${isDark() ? "hidden" : "block"}`}
         xmlns="http://www.w3.org/2000/svg"
         width="24"
         height="24"
@@ -53,7 +53,7 @@ export default function ModeToggle() {
         <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
       </svg>
       <svg
-        class={`md:size-5 ${isDark() ? "hidden" : "block"}`}
+        class={`md:size-5 ${isDark() ? "block" : "hidden"}`}
         xmlns="http://www.w3.org/2000/svg"
         width="24"
         height="24"
