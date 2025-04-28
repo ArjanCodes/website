@@ -29,7 +29,7 @@ const CookieBanner = () => {
 
   // Handle accept button click
   const handleAccept = () => {
-    setCookie("cookie-accepted", "true", 365); // Set cookie for 1 year
+    setCookie("cookiebanner-accepted", "true", 365); // Set cookie for 1 year
     setIsVisible(false);
   };
 
@@ -40,7 +40,7 @@ const CookieBanner = () => {
 
   // Check cookie status and show banner if needed
   const checkCookieStatus = () => {
-    if (!getCookie("cookie-accepted")) {
+    if (!getCookie("cookiebanner-accepted")) {
       // Small delay to ensure DOM is ready
       setTimeout(() => {
         setIsVisible(true);
