@@ -1,12 +1,12 @@
 ---
-import aboutArjan from "@/assets/images/about/arjan.webp";
+import aboutArjan from "@/assets/images/about/arjan.png";
 import { Image } from "astro:assets";
 ---
 
 <section id="hero" class="dark: dark:text-foreground">
   <div class="container px-4 md:px-8 lg:py-10">
-    <div class="md:grid md:grid-cols-5 md:items-center md:gap-12 xl:gap-24">
-      <div class="col-span-2">
+    <div class="md:grid md:grid-cols-2 md:items-end md:gap-12 xl:gap-24">
+      <div>
         <Image
           class="rounded-xl"
           src={aboutArjan}
@@ -16,7 +16,7 @@ import { Image } from "astro:assets";
           priority={true}
         />
       </div>
-      <div class="col-span-3 mt-5 justify-self-end sm:mt-10 lg:mt-0">
+      <div class="mt-5 justify-self-end sm:mt-10 lg:mt-0">
         <div class="space-y-6">
           <div class="space-y-4 md:space-y-6">
             <h1>Hi there! ✋🏼</h1>
