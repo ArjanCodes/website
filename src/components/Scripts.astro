@@ -1,23 +1,18 @@
 <script is:inline>
-  // This script runs immediately during HTML parsing
   (function () {
-    // Add a style block to hide body content until theme is applied
     const style = document.createElement("style");
     style.id = "theme-init-style";
     style.textContent = "body{visibility:hidden}";
     document.head.appendChild(style);
 
-    // Get theme from localStorage or system preference
     const theme =
       localStorage.getItem("theme") ||
       (window.matchMedia("(prefers-color-scheme: dark)").matches
         ? "dark"
         : "light");
 
-    // Apply theme immediately
     document.documentElement.classList.toggle("dark", theme === "dark");
 
-    // Remove the temporary style to show content after theme is applied
     window.addEventListener("DOMContentLoaded", function () {
       document.getElementById("theme-init-style").remove();
     });
