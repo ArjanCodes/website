@@ -13,8 +13,8 @@ import { Image } from "astro:assets";
           class="rounded-xl"
           src={code}
           alt="Childhood code of Arjan"
-          loading="eager"
-          decoding="sync"
+          widths={[300, 600, 700]}
+          sizes="(max-width: 768px) 300px, (max-width: 1280px) 600px, 700px"
         />
       </div>
 
