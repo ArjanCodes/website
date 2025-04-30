@@ -1,13 +1,13 @@
 ---
 metadata:
-  title: "Next Level Python"
+  title: "Next-Level Python"
   description: "Become a Python expert with this short course full of quizzes and exercises to help you practice."
 
 pageData:
   title: "Become a Python Expert"
   description: "Expand your Python knowledge and learn benefit from the many possibilities that the language offers. Take your Python coding skills to the next level."
   image: "@/assets/images/courses/nlp/card.webp"
-  alt: "Next Level Python: Become a Python Expert"
+  alt: "Next-Level Python: Become a Python Expert"
   primaryLink: "https://buy.stripe.com/cN2bIJfwb3LXeo83cg"
 
 curriculum: []
