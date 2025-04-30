@@ -1,6 +1,6 @@
 ---
 metadata:
-  title: "Next Level Python: Become a Python Expert"
+  title: "Next Level Python"
   description: "Become a Python expert with this short course full of quizzes and exercises to help you practice."
 
 pageData:
