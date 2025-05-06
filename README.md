@@ -39,13 +39,13 @@ All commands are run from the root of the project, from a terminal:
 
 | Command                    | Action                                           |
 | :------------------------- | :----------------------------------------------- |
-| `yarn install`             | Installs dependencies                            |
-| `yarn dev`                 | Starts local dev server at `localhost:4321`      |
-| `yarn build`               | Build your production site to `./dist/`          |
-| `yarn preview`             | Preview your build locally, before deploying     |
-| `yarn run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `yarn run astro -- --help` | Get help using the Astro CLI                     |
+| `pnpm install`             | Installs dependencies                            |
+| `pnpm dev`                 | Starts local dev server at `localhost:4321`      |
+| `pnpm build`               | Build your production site to `./dist/`          |
+| `pnpm preview`             | Preview your build locally, before deploying     |
+| `pnpm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `pnpm run astro -- --help` | Get help using the Astro CLI                     |
 
 ## 🚀 Deployment
 
-The site is deployed to [Cloudflare Pages](https://pages.cloudflare.com/) using the [Cloudflare Pages GitHub Action](https://github.com/marketplace/actions/cloudflare-pages-github-action). The site is deployed to the `main` branch and is automatically deployed when a new commit is pushed to the `main` branch. The build process includes running `yarn build` and then deploying the contents of the `dist` folder to Cloudflare Pages.
+The site is deployed to [Cloudflare Pages](https://pages.cloudflare.com/) using the [Cloudflare Pages GitHub Action](https://github.com/marketplace/actions/cloudflare-pages-github-action). The site is deployed to the `main` branch and is automatically deployed when a new commit is pushed to the `main` branch. The build process includes running `pnpm build` and then deploying the contents of the `dist` folder to Cloudflare Pages.

@@ -2,18 +2,19 @@
 import { Image } from "astro:assets";
 import DesignGuideForm from "@/components/forms/DesignGuideForm.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
+import designguide from "@/assets/images/lm/design-guide/card.png";
 
 const title = "Software Design Guide";
 ---
 
 <MainLayout title={title}>
   <section
-    class="flex grow flex-col bg-white text-primary-dark dark:bg-primary-dark dark:text-fog"
+    class="text-foreground dark: dark:text-foreground bg-background flex grow flex-col"
   >
     <div
-      class="mx-auto flex max-w-[85rem] flex-grow flex-col items-center justify-center"
+      class="container flex flex-grow flex-col items-center justify-center px-4 md:px-8"
     >
-      <div class="space-y-4 px-8 py-8 sm:space-y-8 sm:py-16">
+      <div class="space-y-4 py-8 sm:space-y-8 sm:py-16">
         <div class="space-y-2 text-center">
           <h1 class="text-3xl font-semibold sm:text-5xl">
             The Software Design Guide
@@ -27,14 +28,13 @@ const title = "Software Design Guide";
         >
           <div class="w-full lg:w-2/5">
             <Image
-              src="/images/design-guide.png"
+              src={designguide}
               alt="Software Design Guide"
-              width={1000}
-              height={1000}
               quality="max"
               loading="eager"
               decoding="sync"
               class="aspect-video h-[250px] overflow-hidden rounded-md object-cover sm:h-auto lg:aspect-square"
+              format="webp"
             />
           </div>
           <div class="space-y-4 lg:w-3/5">
@@ -60,14 +60,14 @@ const title = "Software Design Guide";
                 >.
               </p>
             </div>
-            <div class="space-y-2">
-              <p class="text-lg">
+            <div class="space-y-4">
+              <p>
                 Simply enter your email address below, and you'll receive the
                 guide in your inbox right away:
               </p>
               <div class="space-y-2">
                 <DesignGuideForm />
-                <p class="text-base font-light">
+                <p class="text-base">
                   When you sign up, you'll get an email from me regularly with
                   additional free content. You can unsubscribe at any time.
                 </p>

@@ -1,0 +1,63 @@
+---
+import { type CollectionEntry, getCollection, render } from "astro:content";
+import BlogPostLayout from "@/layouts/BlogPostLayout.astro";
+
+export async function getStaticPaths() {
+  const posts = (await getCollection("blog")) as CollectionEntry<"blog">[];
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: post,
+  }));
+}
+type Props = CollectionEntry<"blog">;
+
+const post = Astro.props;
+
+const { Content } = await render(post);
+---
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    let codeBlocks = Array.from(document.querySelectorAll("pre"));
+
+    for (let codeBlock of codeBlocks) {
+      let wrapper = document.createElement("div");
+      wrapper.className = "relative";
+
+      let copyButton = document.createElement("button");
+      copyButton.className =
+        "absolute hidden sm:block absolute top-2 right-2 bg-transparent p-2 text-foreground hover:bg-background/20 rounded-md";
+      // Replace the innerHTML with an SVG icon for copy functionality
+      copyButton.title = "Copy to clipboard";
+      copyButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+
+      codeBlock.setAttribute("tabindex", "-1");
+      codeBlock.appendChild(copyButton);
+      // Wrap code block with relative parent element
+      codeBlock?.parentNode?.insertBefore(wrapper, codeBlock);
+      wrapper.appendChild(codeBlock);
+
+      copyButton.addEventListener("click", async () => {
+        await copyCode(codeBlock, copyButton);
+      });
+    }
+
+    async function copyCode(block: HTMLPreElement, button: HTMLButtonElement) {
+      let code = block.querySelector("code");
+      let text = code?.innerText || "";
+
+      await navigator.clipboard.writeText(text);
+
+      // Visual feedback that task is completed, you might want to replace or adjust the SVG here as well
+      button.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
+
+      setTimeout(() => {
+        button.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+      }, 700);
+    }
+  });
+</script>
+
+<BlogPostLayout slug={post.id} {...post.data}>
+  <Content />
+</BlogPostLayout>

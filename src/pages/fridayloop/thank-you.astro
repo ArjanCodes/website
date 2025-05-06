@@ -1,8 +1,9 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
-import Link from "@/components/Link.astro";
+import Button from "@/components/Button.astro";
 import { getCollection } from "astro:content";
 import { isAfter } from "date-fns";
+import { Image } from "astro:assets";
 
 const title = "Friday Loop";
 const description = "Thank you for subscribing to the Friday Loop!";
@@ -20,16 +21,16 @@ const latestPosts = (await getCollection("blog"))
   <section class="flex grow flex-col bg-[url('/images/home/code.webp')]">
     <div
       id="overlay"
-      class="flex flex-grow flex-col items-center justify-center bg-fog/80 backdrop-brightness-50"
+      class="bg-fog/80 flex flex-grow flex-col items-center justify-center backdrop-brightness-50"
     >
-      <div class="mx-auto max-w-[85rem] space-y-10 px-8 py-8">
+      <div class="container space-y-10 px-8 py-8">
         <div class="mx-auto max-w-3xl space-y-4">
           <h1 class="text-center text-3xl font-semibold">
             Thank you for subscribing to the Friday Loop!
           </h1>
           <div class="space-y-4 text-center">
-            <p class="text-lg font-light">By the way...</p>
-            <Link
+            <p class="text-lg">By the way...</p>
+            <Button
               text="Are you up for a challenge?"
               variant="contained"
               href="/courses/30ddc"
@@ -39,55 +40,49 @@ const latestPosts = (await getCollection("blog"))
 
         <div class="space-y-6">
           <h2
-            class="text-center text-2xl text-primary-dark sm:text-left sm:text-3xl"
+            class="text-foreground text-center text-2xl sm:text-left sm:text-3xl"
           >
             Articles you might like
           </h2>
           <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {
               latestPosts.map((post) => {
-                const {
-                  title,
-                  description,
-                  heroImage,
-                  heroImageAlt,
-                  tags = [],
-                } = post.data;
+                const { title, description, image, alt, tags = [] } = post.data;
 
-                const href = `/blog/${post.slug}`;
+                const href = `/blog/${post.id}`;
 
                 return (
                   <li class="group h-full backdrop-blur-lg transition">
                     <div class="flex h-full flex-col overflow-hidden rounded-xl">
                       <a href={href} class="block h-64 rounded-t-xl">
-                        <span class="sr-only">{heroImageAlt}</span>
+                        <span class="sr-only">{alt}</span>
                         <div class="h-64">
-                          <img
-                            src={heroImage}
-                            alt={heroImageAlt}
+                          <Image
+                            src={image}
+                            alt={alt || title}
                             class="h-full w-full object-cover transition-transform duration-500 ease-in-out"
                           />
                         </div>
                       </a>
-                      <div class="flex grow flex-col justify-around space-y-4 overflow-hidden bg-white p-6">
+                      <div class="bg-background flex grow flex-col justify-around space-y-4 overflow-hidden p-6">
                         <a href={href} class="block">
-                          <h3 class="font-bold text-primary-dark">{title}</h3>
-                          <p class="mt-2 text-ellipsis text-base text-gray-600">
+                          <h3 class="text-foreground font-bold">{title}</h3>
+                          <p class="mt-2 text-base text-ellipsis text-gray-600">
                             {description}
                           </p>
                         </a>
                         <a
                           href={href}
-                          class="text-base font-semibold text-primary-dark underline-offset-2 hover:underline"
+                          class="text-foreground text-base font-semibold underline-offset-2 hover:underline"
                         >
                           Continue Reading...
                         </a>
                       </div>
-                      <div class="flex flex-wrap items-center gap-2 overflow-hidden rounded-b-xl bg-white p-6 pt-0">
+                      <div class="bg-background flex flex-wrap items-center gap-2 overflow-hidden rounded-b-xl p-6 pt-0">
                         {tags.map((tag) => (
                           <a
                             href={`/blog/tags/${tag.replace(/ /g, "-").replace(/&/g, "and")}/`}
-                            class="z-20 rounded-full bg-secondary-dark px-3 py-1 text-center text-xs font-medium capitalize hover:brightness-110"
+                            class="bg-primary z-20 rounded-full px-3 py-1 text-center text-xs font-medium capitalize hover:brightness-110"
                           >
                             {tag}
                           </a>

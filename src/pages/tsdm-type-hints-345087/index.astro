@@ -1,21 +1,23 @@
 ---
-import Link from "@/components/Link.astro";
+import Button from "@/components/Button.astro";
 import Youtube from "@/components/Youtube.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
+import tsdmImage from "@/assets/images/courses/tsdm/card.webp";
+import { getImage } from "astro:assets";
+
+const tsdmUrl = await getImage({ src: tsdmImage });
 
 const title = "The Software Designer Mindset - Types And Type Hints";
 ---
 
-<MainLayout title={title}>
+<MainLayout title={title} noIndex>
   <section class="flex grow flex-col">
     <div id="overlay" class="flex flex-grow flex-col items-center">
-      <div
-        class="mx-4 w-full rounded-md p-8 text-center text-primary-dark sm:px-10 sm:py-20"
-      >
+      <div class="container mx-auto px-4 text-center md:px-8 lg:py-10">
         <div class="flex w-full flex-col items-center space-y-4 sm:space-y-10">
           <h1 class="text-3xl font-bold sm:text-4xl">Types And Type Hints</h1>
           <div class="w-full max-w-3xl">
-            <Youtube id="pwyfM00oQr8" poster="/images/tsdm-poster.jpg" />
+            <Youtube id="pwyfM00oQr8" poster={tsdmUrl.src} />
           </div>
           <div class="max-w-4xl text-center">
             I hope you enjoyed this sneak peek, thanks for watching! - Arjan
@@ -25,7 +27,11 @@ const title = "The Software Designer Mindset - Types And Type Hints";
               The Software Designer Mindset: Take A Quantum Leap In Your
               Software Development Career
             </h4>
-            <Link href="/courses/tsdm" text="Enroll now" variant="contained" />
+            <Button
+              href="/courses/tsdm"
+              text="Enroll now"
+              variant="contained"
+            />
           </div>
         </div>
       </div>

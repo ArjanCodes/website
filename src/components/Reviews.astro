@@ -1,37 +1,60 @@
-<section id="reviews" class="bg-primary-dark text-fog">
-  <div class="mx-auto max-w-[85rem] space-y-4 px-4 py-4 sm:px-8 sm:py-8">
+---
+import avatar1 from "@/assets/images/reviews/avatar-1.png";
+import avatar2 from "@/assets/images/reviews/avatar-2.png";
+import GoogleReviewCard from "./GoogleReviewCard.astro";
+---
+
+<section id="reviews">
+  <div class="container px-4 py-8 md:px-8 lg:py-16">
     <div id="review-header" class="mx-auto flex flex-col items-center gap-2">
-      <span class="text-5xl">⭐️⭐️⭐️⭐️⭐️</span>
-      <h3 class="text-center text-3xl font-bold lg:text-4xl">
+      <span class="text-3xl md:text-4xl">⭐️⭐️⭐️⭐️⭐️</span>
+      <h2 class="text-center font-bold">
         My courses get 5-star Google reviews!
-      </h3>
+      </h2>
     </div>
     <div class="space-y-4 py-2 sm:space-y-8 sm:py-4">
-      <div class="flex flex-col items-center gap-2">
+      <div class="flex flex-col items-center gap-4">
         <div class="overflow-hidden rounded-md sm:w-2/3">
-          <img src="/images/reviews/review-1.png" alt="review" class="w-full" />
-        </div>
-        <div class="overflow-hidden rounded-md sm:w-2/3">
-          <img
-            src="/images/reviews/review-2.webp"
-            alt="review"
-            class="w-full"
-            loading="lazy"
+          <GoogleReviewCard
+            comment="Arjan delivers complex concepts in a an easy to understand way. His courses are full of good examples and ready-to-apply cases, which makes them totally recommended."
+            date="a year ago"
+            rating={5}
+            nameLength={20}
+            image={avatar1}
           />
         </div>
-        <div class="h-auto overflow-hidden rounded-md sm:w-2/3">
-          <img src="/images/reviews/review-3.png" alt="review" class="w-full" />
+
+        <div class="overflow-hidden rounded-md sm:w-2/3">
+          <GoogleReviewCard
+            comment="Methodology and common sense combined. These courses are really excellent and have enabled me to look at code in an intelligent and structured way. Wikipython man has provided us with a wealth of content that I won't tire of revisiting over time. The youtube channel is a delight, these courses are a nectar. Thank you Arjan!"
+            date="10 months ago"
+            rating={5}
+            nameLength={7}
+            image={avatar2}
+          />
+        </div>
+        <div class="overflow-hidden rounded-md sm:w-2/3">
+          <GoogleReviewCard
+            comment="I very much enjoyed Arjan's courses (the 30-day challenge and Software design mindset)! I hope to see and learn from more great content from him in the future and would recommend his courses to anyone who's starting out in programming and want a more holistic view of how to write clean, extensible, and maintainable code!"
+            date="a year ago"
+            rating={5}
+            nameLength={8}
+            initials="KG"
+          />
         </div>
       </div>
       <div
         id="see-more-reviews"
         class="text-center text-lg font-bold sm:text-xl"
       >
-        See <span class="text-secondary-dark"
+        See <span class="text-primary"
           >more reviews <a
             class="underline"
-            href="https://www.google.com/search?q=arjancodes+reviews&oq=arjancodes+reviews&gs_lcrp=EgZjaHJvbWUqBggAEEUYOzIGCAAQRRg7MgcIARAAGKIEMgcIAhAAGKIE0gEINjE2MmowajeoAgCwAgA&sourceid=chrome&ie=UTF-8#lrd=0x47c66916b51cdc21:0x4402459bc42a4e6,1,,,,"
-            target="_blank">here</a
+            href="https://maps.app.goo.gl/NZnrRHj6E62hb3267"
+            target="_blank"
+          >
+            <span class="sr-only">Google reviews</span>
+            here</a
           ></span
         >.
       </div>

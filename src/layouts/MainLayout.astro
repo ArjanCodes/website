@@ -1,32 +1,49 @@
 ---
 // Imports
-import Header from "@/components/Header.astro";
-import Footer from "@/components/Footer.astro";
-import BaseHead from "@/components/BaseHead.astro";
+import Header from "@/components/navigation/Header.astro";
+import Footer from "@/components/navigation/Footer.astro";
 import "@/styles/global.css";
-import PiDayBanner from "@/components/_banner/PiDayBanner.astro";
+import Meta from "@/components/Meta.astro";
+import Scripts from "@/components/Scripts.astro";
+import { SITE } from "@/site-meta";
+import CookieBanner from "@/components/CookieBanner";
+import { ClientRouter } from "astro:transitions";
 
-// Props
-type Props = {
+const { title, description, structuredData, noIndex } = Astro.props;
+
+interface Props {
   title?: string;
   description?: string;
-};
+  structuredData?: object;
+  noIndex?: boolean;
+}
 
-const {
-  title = "Home",
-  description = "I'm Arjan Egges, a software developer and educator with a passion for building beautiful, efficient, and reliable software. My goal is to help people and businesses write better software.",
-} = Astro.props;
+// SEO optimized title length
+// The title should be less than 65 characters for SEO purposes.
+// If the title is longer than 65 characters, it will be truncated to "ArjanCodes".
+const titleTag = title
+  ? title +
+    " | " +
+    (title.length + SITE.title.length + 3 > 65 ? "ArjanCodes" : SITE.title)
+  : SITE.title;
 ---
 
 <!doctype html>
 <html lang="en" class="scroll-smooth antialiased">
   <head>
-    <BaseHead title={title} description={description} />
+    <title>{titleTag}</title>
+    <meta
+      name="robots"
+      content={noIndex ? "noindex, nofollow" : "index, follow"}
+    />
+    <ClientRouter fallback="animate" />
+    <Meta description={description} structuredData={structuredData} />
+    <Scripts />
   </head>
 
   <body class="flex min-h-screen flex-col">
+    <CookieBanner client:load />
     <Header />
-    <PiDayBanner />
     <main class="flex flex-auto flex-col">
       <slot />
     </main>

@@ -1,0 +1,76 @@
+---
+import Button from "@/components/Button.astro";
+import thirtyDayDDC from "@/assets/images/courses/30ddc/card.webp";
+---
+
+<section>
+  <div
+    class="container flex flex-col items-center space-y-8 px-4 py-8 md:px-8 lg:py-16"
+  >
+    <div class="space-y-4">
+      <h2 class="mb-8">Introducing the 30-Day Design Challenge! ⚡️</h2>
+
+      <div class="grid grid-cols-1 items-center gap-4 lg:grid-cols-2 lg:gap-8">
+        <img
+          class="w-full rounded-md"
+          src={thirtyDayDDC.src}
+          alt="30-Day Design Challenge"
+        />
+
+        <div class="space-y-4">
+          <p class="text-xl font-bold">
+            This challenge pushes you out of your comfort zone. It makes you
+            more confident and skilled in problem-solving and troubleshooting
+            code.
+          </p>
+          <p>
+            You'll be presented with 30 exciting software design problems that
+            will test your creativity and problem-solving abilities 🔥. The
+            challenges range from one-off examples that explore a particular
+            design principle to a group of challenges that really go deep into
+            software design. For example, you'll write a complete API with
+            FastAPI and SQLAlchemy, you'll work with GUI code, you'll explore
+            the intricacies of functional programming and object-oriented
+            programming, in-depth type annotations in Python, and many other
+            things.
+          </p>
+        </div>
+      </div>
+      <p class="text-xl font-bold">
+        Thanks to my background in education and the fact that I launched and
+        run several technical SaaS startups, I'm in the unique position to offer
+        a course that will make a difference for you.
+      </p>
+      <p>
+        I've spent many hours ensuring each problem is the perfect mix of high
+        educational value while remaining close to real-life production code.
+      </p>
+      <p>Here's what you'll get with the 30-Day Design Challenge:</p>
+      <ul>
+        <li>
+          <b>20 or 30 intermediate-to-advanced level challenges</b> (depending on
+          the format you choose)
+        </li>
+        <li>
+          <b>A solution video and explanation of each challenge</b>
+        </li>
+        <li>Code downloads so you have a starting point for each challenge</li>
+        <li>
+          <b>Custom feedback</b>
+          on 3 challenges of your choice (Premium version only)
+        </li>
+        <li>
+          <b>Lifetime access</b>
+          to the material and any future updates
+        </li>
+        <li>
+          <b>Certificate of Completion,</b>
+          so you can brag about being a Software Design Badass (™️) 😊.
+        </li>
+      </ul>
+      <div class="flex justify-center">
+        <Button href="#offers" text="Join the challenge" variant="contained" />
+      </div>
+    </div>
+  </div>
+</section>

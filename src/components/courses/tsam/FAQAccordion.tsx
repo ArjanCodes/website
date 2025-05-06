@@ -1,0 +1,93 @@
+import Accordion from "@/components/ui/accordion/Accordion";
+
+const FAQAccordion = () => {
+  const items = [
+    {
+      title:
+        "What's the difference between this course and The Software Designer Mindset?",
+      content: (
+        <div class="space-y-2 px-4 py-4">
+          <p>
+            The Software Designer Mindset focuses on writing clean code, so it
+            dives into design principles and best practices to write code that's
+            easy to maintain and extend.
+          </p>
+          <p>
+            The Software Architect Mindset doesn't talk as much about code but
+            focuses on <b>systems</b>: different types of architectures such as
+            microservices, client-server or pipelines, and how to create cloud
+            applications that are scalable, secure, and cost-optimal for the
+            stage your application is in.
+          </p>
+        </div>
+      ),
+    },
+    {
+      title: "I'm a senior developer, is this course for me?",
+      content: (
+        <div class="space-y-2 px-4 py-4">
+          <p>
+            This course is definitely for you if you're a newly appointed senior
+            developer. You will get tons of practice through the use cases, the
+            exercises and the quizzes.
+          </p>
+          <p>
+            If you have been a senior developer for a long time and you've had a
+            lot of practice in Software Architecture, then this course might not
+            be beneficial for you as you'll already know the majority of the
+            subjects covered in the course.
+          </p>
+        </div>
+      ),
+    },
+    {
+      title: "Can I get the course for my whole team/company?",
+      content: (
+        <div class="space-y-2 px-4 py-4">
+          <p>
+            The short answer is "yes!". You can visit the{" "}
+            <span class="text-foreground font-bold">
+              <a href="/teams">Teams package offers here</a>
+            </span>{" "}
+            to know more.
+          </p>
+        </div>
+      ),
+    },
+    {
+      title: "Do the videos have subtitles?",
+      content: (
+        <div class="space-y-2 px-4 py-4">
+          <p>
+            Yes, all videos in the course have English subtitles. We are
+            currently looking into adding subtitles in other languages as well,
+            but we can't give a definitive timeline for that yet.
+          </p>
+        </div>
+      ),
+    },
+    {
+      title: "How long does it take to complete this course?",
+      content: (
+        <div class="space-y-2 px-4 py-4">
+          <p>
+            It is difficult to give an accurate estimate of the time needed for
+            a learner to complete this course. This really depends on the
+            learner and their pace.
+          </p>
+          <p>
+            But to give you an idea, to go through The Software Architect
+            Mindset, the learner would need at least 30-40 hours (12 hours of
+            video content and at least 3 hours for the quizzes, examples, and
+            exercises, plus exploring the use case and using it to develop their
+            own product).
+          </p>
+        </div>
+      ),
+    },
+  ];
+
+  return <Accordion items={items} />;
+};
+
+export default FAQAccordion;

@@ -3,8 +3,8 @@ import MainLayout from "@/layouts/MainLayout.astro";
 
 import { getCollection } from "astro:content";
 
-import BlogContainer from "../_components/_blog/BlogContainer.tsx";
-import BlogCategories from "../_components/_blog/BlogCategories.astro";
+import BlogContainer from "@/components/blog/BlogContainer.astro";
+import BlogCategories from "@/components/blog/BlogCategories.astro";
 import CodeDiagnosisForm from "@/components/forms/CodeDiagnosisForm.astro";
 import { isAfter } from "date-fns";
 
@@ -15,12 +15,12 @@ const posts = (await getCollection("blog"))
       new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
   );
 
-const searchList = posts.map(({ data, slug }) => {
+const searchList = posts.map(({ data, id }) => {
   return {
     title: data.title,
     description: data.description,
     data,
-    slug,
+    slug: id,
     tags: data.tags || [],
   };
 });
@@ -31,32 +31,32 @@ const title = "Blog";
 <MainLayout title={title}>
   <section id="blog-posts">
     <div
-      class="mx-auto flex max-w-[85rem] flex-col px-4 pb-16 pt-4 sm:px-6 lg:px-8 lg:pb-28 lg:pt-10"
+      class="container flex flex-col px-4 pt-4 pb-16 sm:px-6 lg:px-8 lg:pt-10"
     >
-      <BlogContainer client:load searchList={searchList} showFilter>
+      <BlogContainer searchList={searchList}>
         <div class="mx-auto flex w-full grow justify-center">
           <BlogCategories />
         </div>
       </BlogContainer>
     </div>
   </section>
-  <section id="diagnosis-form" class="bg-primary-dark">
+  <section id="diagnosis-form">
     <div
-      class="mx-auto flex max-w-[85rem] flex-col items-center justify-center"
+      class="container flex flex-col items-start justify-center px-4 py-10 md:px-8"
     >
       <div
-        class="max-w-4xl rounded-md px-4 py-8 text-center text-fog sm:px-10 sm:py-10"
+        class="border-muted-foreground/20 text-foreground mx-auto max-w-4xl rounded-xl border p-8 text-center shadow-lg"
       >
-        <div class="space-y-2 sm:space-y-4">
-          <h2 class="text-3xl sm:text-4xl">
+        <div>
+          <h2 class="text-left font-bold text-pretty">
             Improve your code with my 3-part code diagnosis framework
           </h2>
-          <p class="mb-5 text-base font-light sm:text-lg">
+          <p class="text-muted-foreground mt-0 mb-6 text-left">
             Watch my free 30 minutes code diagnosis workshop on how to quickly
             detect problems in your code and review your code more effectively.
           </p>
           <CodeDiagnosisForm />
-          <div class="text-sm font-light sm:text-base">
+          <div class="text-muted-foreground mt-6 text-left text-sm">
             When you sign up, you'll get an email from me regularly with
             additional free content. You can unsubscribe at any time.
           </div>

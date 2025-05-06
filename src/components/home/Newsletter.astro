@@ -1,0 +1,39 @@
+---
+import NewsletterForm from "@/components/forms/NewsletterForm.astro";
+---
+
+<section id="newsletter-form">
+  <div
+    class="container flex flex-col items-center px-4 py-12 md:px-8 md:py-18 lg:py-36"
+  >
+    <h2 class="mb-4 text-center text-pretty sm:mb-10 sm:text-left">
+      📫 Subscribe to The Friday Loop
+    </h2>
+    <div class="mb-8 sm:max-w-3xl">
+      <ul class="my-0 ml-0 list-inside list-none space-y-4">
+        <li>
+          <a
+            href="https://thefridayloop.com"
+            target="_blank"
+            class="text-primary font-semibold underline">The Friday Loop</a
+          > is a weekly newsletter that I send out every Friday, with a recap of
+          the most important and exciting Python and coding news as well as updates
+          about the ArjanCodes channel.
+        </li>
+        <li>
+          I also keep everyone posted on my new ArjanCodes courses and any
+          limited offers coming up.
+        </li>
+      </ul>
+    </div>
+    <div class="w-full max-w-3xl">
+      <NewsletterForm />
+      <p
+        class="text-muted-foreground mt-4 text-center text-sm leading-normal sm:text-base"
+      >
+        When you sign up, you'll get an email from me regularly with additional
+        free content. You can unsubscribe at any time.
+      </p>
+    </div>
+  </div>
+</section>

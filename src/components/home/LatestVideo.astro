@@ -1,0 +1,41 @@
+---
+import codeImage from "@/assets/images/home/code.webp";
+import { getImage } from "astro:assets";
+
+const image = await getImage({
+  src: codeImage,
+});
+---
+
+<section id="latest-vid">
+  <div
+    id="overlay"
+    class="bg-background/80 dark:bg-background/70 flex-grow backdrop-brightness-80 dark:backdrop-brightness-50"
+  >
+    <div
+      class="container flex flex-col items-center px-4 py-12 md:px-8 md:py-18 lg:py-36"
+    >
+      <h2 class="mb-4 text-center md:mb-10">Watch my latest video</h2>
+      <div class="aspect-video w-full lg:w-2/3">
+        <iframe
+          class="lazyload h-full w-full rounded-lg"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope;  "
+          data-src="https://latestvid.arjan.codes/embed"
+          allowfullscreen
+          title="Latest Video"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style
+  define:vars={{
+    image: `url('${image.src}')`,
+  }}
+>
+  #latest-vid {
+    background-image: var(--image);
+    background-size: cover;
+    background-position: center;
+  }
+</style>

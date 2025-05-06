@@ -1,0 +1,151 @@
+---
+import Button from "@/components/Button.astro";
+import ipadImg from "@/assets/images/courses/tsam/ipad.webp";
+import { Image } from "astro:assets";
+---
+
+<section>
+  <div class="container flex flex-col space-y-4 px-4 py-10 md:px-8">
+    <h2 class="text-foreground uppercase">
+      Introducing The Software Architect Mindset
+    </h2>
+    <p>
+      Most architecture courses stop at theory. They explain high-level concepts
+      but don’t show you how to apply them in real projects.
+    </p>
+    <p>This course is different.</p>
+    <p>
+      The Software Architect Mindset gives you a practical, end-to-end approach
+      to building scalable systems. You'll learn how to:
+    </p>
+    <ul>
+      <li>Make smart architectural decisions with confidence</li>
+      <li>Apply best practices in both design and structure</li>
+      <li>
+        Use real code and configurations you can adapt to your own projects
+      </li>
+      <li>Build systems that are simple, scalable, and easy to maintain</li>
+    </ul>
+    <p>The course includes:</p>
+    <ul>
+      <li>
+        <b>Bite-sized video lessons</b> with high-quality production
+      </li>
+      <li>
+        <b>Exercises, quizzes, and challenges </b>to apply what you’ve learned
+      </li>
+      <li>
+        <b>Downloadable resources </b> and reference material
+      </li>
+    </ul>
+    <p>
+      I created this to be more than just another online course. In fact, I took
+      this way beyond what a normal course would offer.
+    </p>
+    <p>
+      In fact, I developed a complete production-ready software-as-a-service
+      platform that is used as an example throughout the course. And when I say
+      production-ready, I mean it!
+    </p>
+    <div class="lg:grid lg:grid-cols-6 lg:items-center lg:gap-12">
+      <div class="col-span-3">
+        <Image class="rounded-xl" src={ipadImg} alt="Arjan" format="webp" />
+      </div>
+      <div class="col-span-3 mt-5 justify-self-end sm:mt-10 lg:mt-0">
+        <div class="space-y-2">
+          <p>You’ll get full access to:</p>
+
+          <ul>
+            <li>
+              The complete <b>source code</b> for both the Python (FastAPI) backend
+              and TypeScript (React) frontend
+            </li>
+            <li>
+              <b>DevOps scripts and configuration</b> for deployment and infrastructure
+            </li>
+            <li>
+              <b>Full implementations</b> of various authentication mechanisms and
+              role-based access control
+            </li>
+            <li>
+              Three different <b>authentication implementations</b>, including
+              role-based access control
+            </li>
+            <li>
+              Integration examples with common services like email providers and
+              databases
+            </li>
+            <li>
+              A detailed, step-by-step breakdown of how and why the platform was
+              built the way it was
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-4 md:space-y-6">
+      <p>
+        This isn’t just demo code. You can use the platform as a solid starting
+        point for your own projects—saving you weeks or even months of
+        development time.
+      </p>
+      <p>
+        <b
+          >Building a SaaS platform like this comes with real-world complexity.
+          That’s exactly why we use it in the course.
+        </b>
+      </p>
+
+      <p>We address key challenges such as:</p>
+      <ul>
+        <li>
+          Designing and connecting a frontend and backend across different
+          technologies
+        </li>
+        <li>
+          Structuring communication and separation between services—monolith vs
+          microservices
+        </li>
+        <li>
+          Ensuring testability and modularity, even when integrating with
+          external services
+        </li>
+        <li>Implementing secure authentication and access control</li>
+        <li>
+          Designing a cloud architecture that scales efficiently without
+          breaking the bank
+        </li>
+      </ul>
+      <p>And we didn’t stop there.</p>
+      <ul>
+        <li>
+          We chose Python + FastAPI for the backend and TypeScript + React for
+          the frontend to showcase real-world tech stacks
+        </li>
+        <li>
+          We abstracted key services like email and database access using
+          dependency injection and clean design principles, so they're easily
+          swappable
+        </li>
+        <li>
+          You'll explore three different authentication mechanisms, with the
+          ability to swap them out and compare how they work
+        </li>
+        <li>
+          The course walks you through cloud deployment strategies—from
+          serverless functions to managed containers to Kubernetes—explaining
+          the pros, cons, and cost trade-offs
+        </li>
+      </ul>
+      <p>
+        This platform took months of full-time development to build—and when you
+        join The Software Architect Mindset, it’s all yours.
+      </p>
+    </div>
+
+    <div class="flex w-full">
+      <Button href="#offers" text="Get the course" variant="outlined" />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,96 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Search from "./Search.astro";
+import BlogList from "./BlogList.astro";
+import SearchResults from "./SearchResults.astro";
+
+export type SearchItem = {
+  title: string;
+  description: string;
+  data: CollectionEntry<"blog">["data"];
+  slug: string;
+  tags?: string[];
+};
+
+interface Props {
+  searchList: SearchItem[];
+}
+
+const { searchList } = Astro.props;
+---
+
+<div class="blog-container">
+  <script
+    is:inline
+    id="search-data"
+    type="application/json"
+    set:html={JSON.stringify(searchList)}
+  />
+
+  <div class="my-1 sm:my-2">
+    <Search />
+    <slot />
+  </div>
+
+  <SearchResults />
+
+  <div id="all-posts" class="container mt-8 px-0">
+    <BlogList items={searchList} />
+  </div>
+</div>
+
+<script>
+  import {
+    createSearchIndex,
+    getSearchQueryFromUrl,
+  } from "@/utils/search-utils.ts";
+  document.addEventListener("astro:page-load", () => {
+    // Get search data immediately
+    const searchDataElement = document.getElementById("search-data");
+    const searchList = JSON.parse(searchDataElement?.textContent || "[]");
+
+    // Create search index immediately
+    const searchIndex = createSearchIndex(searchList);
+
+    // DOM elements
+    const allPostsElement = document.getElementById("all-posts");
+
+    // Function to handle search
+    function handleSearch(value: string) {
+      // Perform search if query is long enough
+      if (value.length > 2) {
+        const results = searchIndex.search(value);
+
+        // Dispatch results to SearchResults component
+        document.dispatchEvent(
+          new CustomEvent("blog:searchResults", {
+            detail: { results, query: value },
+          }),
+        );
+
+        allPostsElement?.classList.add("hidden");
+      } else {
+        // Reset to show all posts
+        allPostsElement?.classList.remove("hidden");
+
+        // Clear search results
+        document.dispatchEvent(
+          new CustomEvent("blog:searchResults", {
+            detail: { results: [], query: value },
+          }),
+        );
+      }
+    }
+    // Set up event listener for search events
+    document.addEventListener("blog:search", (e: any) => {
+      const { value } = e.detail;
+      handleSearch(value);
+    });
+
+    // Initialize search from URL if present
+    const initialQuery = getSearchQueryFromUrl();
+    if (initialQuery) {
+      handleSearch(initialQuery);
+    }
+  });
+</script>

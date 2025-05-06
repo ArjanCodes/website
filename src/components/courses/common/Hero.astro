@@ -1,0 +1,84 @@
+---
+import Button from "@/components/Button.astro";
+import { Image } from "astro:assets";
+
+type Props = {
+  title: string;
+  tagline: string;
+  description: string;
+  image: {
+    src: string;
+    height: number;
+    width: number;
+    format: "svg" | "avif" | "png" | "webp" | "jpeg" | "jpg" | "tiff" | "gif";
+  };
+  alt: string;
+  primaryButton: {
+    href: string;
+    text: string;
+  };
+  secondaryButton?: {
+    href: string;
+    text: string;
+  };
+};
+
+const {
+  title,
+  description,
+  tagline,
+  image,
+  alt,
+  primaryButton,
+  secondaryButton,
+} = Astro.props;
+---
+
+<section id="hero" class="text-foreground container px-4 py-8 md:px-8 lg:py-16">
+  <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
+    <div class="order-2 space-y-4 lg:order-1 lg:space-y-10">
+      <div class="space-y-2 lg:space-y-4">
+        <div>
+          <h1
+            class="text-primary text-base font-medium tracking-wide uppercase sm:text-lg"
+          >
+            {tagline}
+          </h1>
+          <h2 class="text-4xl font-bold sm:text-5xl">
+            {title}
+          </h2>
+        </div>
+        <p>{description}</p>
+      </div>
+
+      <div class="flex w-full flex-wrap gap-2 sm:flex-nowrap">
+        <Button
+          href={primaryButton.href}
+          text={primaryButton.text}
+          variant="contained"
+          class="w-full sm:w-fit"
+        />
+        {
+          secondaryButton ? (
+            <Button
+              href={secondaryButton.href}
+              text={secondaryButton.text}
+              variant="outlined"
+              class="w-full sm:w-fit"
+            />
+          ) : null
+        }
+      </div>
+    </div>
+    <div class="order-1 lg:order-2">
+      <Image
+        class="rounded-lg"
+        alt={alt}
+        src={image}
+        loading="eager"
+        widths={[300, 600, image.width]}
+        sizes={`(max-width: 768px) 300px, (max-width: 1280px) 600px, ${image.width}px`}
+      />
+    </div>
+  </div>
+</section>

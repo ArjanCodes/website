@@ -1,17 +1,15 @@
-import { defineConfig, squooshImageService } from "astro/config";
+import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
-import tailwind from "@astrojs/tailwind";
 import solid from "@astrojs/solid-js";
-// import serviceWorker from "astrojs-service-worker";
+import tailwindcss from "@tailwindcss/vite";
+import compressor from "astro-compressor";
+import partytown from "@astrojs/partytown";
 
-// https://astro.build/config
 export default defineConfig({
   site: "https://arjancodes.com",
+  vite: { plugins: [tailwindcss()] },
   prefetch: {
     defaultStrategy: "viewport",
-  },
-  image: {
-    service: squooshImageService(),
   },
   markdown: {
     shikiConfig: {
@@ -32,20 +30,28 @@ export default defineConfig({
     },
   },
   integrations: [
-    tailwind({
-      applyBaseStyles: false,
-    }),
     sitemap({
       filter: (page) => {
         if (page.includes("/tsdm-type-hints-345087")) return false;
         if (page.includes("/tsdm-quick-win-small-classes-234876")) return false;
         if (page.includes("/pythonic-patterns-985674")) return false;
-        if (page.includes("/tsdm-redundancy-982346")) return false; 
+        if (page.includes("/tsdm-redundancy-982346")) return false;
 
         return true;
       },
     }),
     solid(),
-    // serviceWorker(),
+    compressor({
+      gzip: false,
+      brotli: true,
+    }),
+    partytown({
+      config: {
+        forward: ["dataLayer.push"],
+      },
+    }),
   ],
+  experimental: {
+    clientPrerender: true,
+  },
 });

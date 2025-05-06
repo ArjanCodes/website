@@ -1,0 +1,37 @@
+---
+import Button from "@/components/Button.astro";
+import LeadMagnet from "./LeadMagnet.astro";
+---
+
+<section id="hero">
+  <div
+    class="container flex flex-col items-center px-4 py-10 md:px-8 md:py-18 lg:py-36"
+  >
+    <div class="w-full max-w-3xl">
+      <h1>
+        Become a <span class="text-primary">better software developer</span>
+      </h1>
+      <p>
+        I help junior and intermediate-level developers become senior
+        developers. I help software development teams collaborate better and
+        increase the quality of their work.
+      </p>
+
+      <p>
+        If you want to learn how to make better design decisions, download my
+        free guide where I share 7 steps to consistently design great software.
+      </p>
+
+      <div
+        class="flex flex-wrap justify-center gap-2 pt-5 sm:flex-nowrap sm:justify-normal"
+      >
+        <LeadMagnet />
+        <Button
+          class="w-full sm:w-fit"
+          href="/teams"
+          text="Explore team offers"
+        />
+      </div>
+    </div>
+  </div>
+</section>

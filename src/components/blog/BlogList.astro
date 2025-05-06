@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from "astro:content";
+import BlogCard from "./BlogCard.astro";
+
+export type BlogItem = {
+  title: string;
+  description: string;
+  data: CollectionEntry<"blog">["data"];
+  slug: string;
+  tags?: string[];
+};
+
+interface Props {
+  items: BlogItem[];
+  className?: string;
+}
+
+const { items, className = "" } = Astro.props;
+---
+
+<ul class={`flex flex-col gap-4 ${className} list-none mx-0`}>
+  {
+    items.map((item, index) => (
+      <BlogCard href={`/blog/${item.slug}`} data={item.data} index={index} />
+    ))
+  }
+</ul>

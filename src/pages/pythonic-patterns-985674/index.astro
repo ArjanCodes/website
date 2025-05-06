@@ -1,29 +1,33 @@
 ---
-import Link from "@/components/Link.astro";
+import Button from "@/components/Button.astro";
 import Youtube from "@/components/Youtube.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
+import posterImg from "@/assets/images/courses/pypat/poster.png";
+import { getImage } from "astro:assets";
+
+const posterUrl = await getImage({ src: posterImg });
 
 const title = "The Software Designer Mindset - Pythonic Patterns";
 ---
 
-<MainLayout title={title}>
+<MainLayout title={title} noIndex>
   <section class="flex grow flex-col">
     <div id="overlay" class="flex flex-grow flex-col items-center">
-      <div
-        class="mx-4 w-full rounded-md p-8 text-center text-primary-dark sm:px-10 sm:py-20"
-      >
+      <div class="container px-4 md:px-8 lg:py-10">
         <div class="flex w-full flex-col items-center space-y-4 sm:space-y-10">
           <h1>Pythonic Patterns</h1>
 
           <div class="w-full max-w-3xl">
-            <Youtube id="ery5-Jk_9cs" poster="/images/pypat-poster.png" />
+            <Youtube id="ery5-Jk_9cs" poster={posterUrl.src} />
           </div>
 
-          <Link
-            href="https://buy.stripe.com/00g6opabReqB3JubIT"
-            text="Get Pythonic Patterns"
-            variant="contained"
-          />
+          <div class="hidden md:block">
+            <Button
+              href="https://buy.stripe.com/00g6opabReqB3JubIT"
+              text="Get Pythonic Patterns"
+              variant="contained"
+            />
+          </div>
 
           <p class="max-w-4xl text-left">
             Design Patterns are standard, reusable solutions to common problems,
@@ -82,7 +86,7 @@ const title = "The Software Designer Mindset - Pythonic Patterns";
               <li>Lifetime access to all the material</li>
             </ul>
           </div>
-          <Link
+          <Button
             href="https://buy.stripe.com/00g6opabReqB3JubIT"
             text="Get Pythonic Patterns"
             variant="contained"

@@ -1,0 +1,51 @@
+---
+import { Moon, Sun } from "@lucide/astro";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<button
+  id="theme-toggle"
+  type="button"
+  class:list={[
+    "hover:bg-muted-foreground/10 dark:hover:bg-foreground/10 rounded-md p-2",
+    className,
+  ]}
+  data-theme-toggle
+>
+  <span class="sr-only">Toggle theme mode</span>
+  <Sun class="hidden md:size-5 dark:block" aria-hidden="true" />
+  <Moon class="block md:size-5 dark:hidden" aria-hidden="true" />
+</button>
+
+<script>
+  function initTheme() {
+    const storedTheme = localStorage.getItem("theme");
+    const systemPrefersDark = window.matchMedia(
+      "(prefers-color-scheme: dark)",
+    ).matches;
+    const initialTheme = storedTheme || (systemPrefersDark ? "dark" : "light");
+
+    document.documentElement.classList.toggle("dark", initialTheme === "dark");
+    localStorage.setItem("theme", initialTheme);
+  }
+
+  function setupThemeToggle() {
+    const themeToggle = document.querySelector("[data-theme-toggle]");
+    if (themeToggle) {
+      themeToggle.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+      });
+    }
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    initTheme();
+    setupThemeToggle();
+  });
+</script>

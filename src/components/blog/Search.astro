@@ -1,0 +1,62 @@
+---
+import { SearchIcon } from "@lucide/astro";
+---
+
+<div class="search-container">
+  <label class="relative mx-auto block max-w-3xl">
+    <span class="absolute inset-y-0 left-0 flex items-center pl-2 opacity-75">
+      <span role="img" aria-label="search">
+        <SearchIcon class="text-muted-foreground h-6 w-6" aria-hidden="true" />
+      </span>
+      <span class="sr-only">Search</span>
+    </span>
+    <input
+      id="search-input"
+      class="border-opacity-40 placeholder:text-opacity-75 block w-full rounded border py-3 pr-3 pl-10 placeholder:italic focus:outline-none"
+      placeholder="Search for blog posts..."
+      type="text"
+      name="search"
+      autocomplete="off"
+    />
+  </label>
+</div>
+
+<script>
+  import {
+    updateSearchParams,
+    getSearchQueryFromUrl,
+  } from "@/utils/search-utils.ts";
+  document.addEventListener("astro:page-load", () => {
+    // Function to handle search input changes
+    function handleSearchInput(value: string) {
+      // Dispatch custom event for other components
+      const event = new CustomEvent("blog:search", {
+        detail: { value },
+        bubbles: true,
+      });
+      document.dispatchEvent(event);
+
+      // Update URL
+      updateSearchParams(value);
+    }
+    // Set up the search input as soon as this script runs
+    const searchInput = document.getElementById(
+      "search-input",
+    ) as HTMLInputElement;
+    if (searchInput) {
+      // Initialize with URL query if present
+      const searchQuery = getSearchQueryFromUrl();
+      if (searchQuery) {
+        searchInput.value = searchQuery;
+        // Trigger search immediately with the initial value
+        handleSearchInput(searchQuery);
+      }
+
+      // Add event listener for input changes
+      searchInput.addEventListener("input", (e) => {
+        const value = (e.target as HTMLInputElement)?.value;
+        handleSearchInput(value);
+      });
+    }
+  });
+</script>

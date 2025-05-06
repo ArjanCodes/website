@@ -1,0 +1,38 @@
+---
+import CountdownBanner from "./CountdownBanner";
+import LinkOrText from "@/components/ui/LinkOrText.astro";
+
+// Launch on 9AM(NL time) Wed, Sept, 4th until Sept, 11th included, until midnight in US.
+const start = new Date("2024-09-04T09:00:00+02:00");
+
+const end = new Date("2024-09-11T23:59:59-04:00");
+
+const condition = Astro.url.pathname.includes("/courses/tsdm");
+---
+
+<CountdownBanner
+  client:load
+  startDate={new Date(start).getTime()}
+  endDate={new Date(end).getTime()}
+  campaignName="TsdmLaunch2024"
+>
+  <LinkOrText
+    condition={condition}
+    class:list={[
+      "text-center no-underline",
+      !condition && "block hover:underline hover:underline-offset-2",
+    ]}
+    {...condition ? {} : { href: "/courses/tsdm" }}
+  >
+    The Software Designer Mindset course price will increase soon. Get access at
+    the current price until{" "}
+    {
+      new Date(end).toLocaleString("en", {
+        month: "long",
+        day: "numeric",
+        timeZone: "America/New_York",
+      })
+    }{" "}
+    midnight!
+  </LinkOrText>
+</CountdownBanner>

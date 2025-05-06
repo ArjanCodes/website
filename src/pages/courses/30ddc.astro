@@ -1,41 +1,53 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
-import Hero from "../_components/_landing/30ddc/Hero.astro";
-import Testimonials from "../_components/_landing/30ddc/Testimonials.astro";
-import SalesCopy1 from "../_components/_landing/30ddc/SalesCopy1.astro";
-import SalesCopy2 from "../_components/_landing/30ddc/SalesCopy2.astro";
-import Pricing from "../_components/_landing/30ddc/Pricing.astro";
+import Hero from "@/components/courses/common/Hero.astro";
+import Testimonials from "@/components/courses/common/Testimonials.astro";
+import SalesCopy1 from "@/components/courses/30ddc/SalesCopy1.astro";
+import SalesCopy2 from "@/components/courses/30ddc/SalesCopy2.astro";
+import Pricing from "@/components/courses/30ddc/Pricing.astro";
 import Reviews from "@/components/Reviews.astro";
-import MoneyBackGuarantee from "../_components/_landing/30ddc/MoneyBackGuarantee.astro";
-import FAQ from "../_components/_landing/30ddc/FAQ.astro";
-import SuggestedCourses from "../_components/_landing/30ddc/SuggestedCourses.astro";
-import AboutArjan from "@/components/AboutArjan.astro";
+import MoneyBackGuarantee from "@/components/courses/30ddc/MoneyBackGuarantee.astro";
+import FAQ from "@/components/courses/30ddc/FAQ.astro";
+import SuggestedCourses from "@/components/courses/common/SuggestedCourses.astro";
+import AboutArjan from "@/components/courses/common/AboutArjan.astro";
 
 import { getEntry } from "astro:content";
+import type { CollectionEntry } from "astro:content";
 
-const designChallenge = await getEntry("course-landing", "30ddc");
+const designChallenge = (await getEntry(
+  "courseLanding",
+  "30ddc",
+)) as CollectionEntry<"courseLanding">;
 
-const { metadata, pageData, testimonials, prices, suggestedCourses } =
+const { metadata, pageData, testimonials, suggestedCourses } =
   designChallenge.data;
 
-const { title, description, imageUrl, imageAlt, primaryLink } = pageData;
+const { title, description, image, alt, primaryLink } = pageData;
 ---
 
 <MainLayout title={metadata.title} description={metadata.description}>
   <Hero
     title={title}
+    tagline={metadata.title}
     description={description}
-    imageUrl={imageUrl}
-    imageAlt={imageAlt}
-    href={primaryLink}
+    image={image}
+    alt={alt}
+    primaryButton={{
+      href: primaryLink,
+      text: "Join the challenge",
+    }}
+    secondaryButton={{
+      href: "/teams",
+      text: "Enroll your team",
+    }}
   />
   <SalesCopy1 />
-  <Reviews />
   <SalesCopy2 />
   <AboutArjan />
   <Testimonials testimonials={testimonials} />
-  <Pricing prices={prices} />
+  <Pricing />
   <MoneyBackGuarantee />
   <FAQ />
+  <Reviews />
   <SuggestedCourses courses={suggestedCourses} />
 </MainLayout>

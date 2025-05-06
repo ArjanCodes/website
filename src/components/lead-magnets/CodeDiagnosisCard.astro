@@ -1,12 +1,17 @@
 ---
 import { Image } from "astro:assets";
+import Button from "../Button.astro";
+import diagnosis from "@/assets/images/lm/diagnosis/card.webp";
 ---
 
 <div class="space-y-4">
-  <a href="/diagnosis" class="overflow-hidden hover:brightness-110">
+  <a
+    href="/diagnosis"
+    class="inline-block overflow-hidden hover:brightness-110"
+  >
     <span class="sr-only">Code diagnosis workshop</span>
     <Image
-      src="/images/diagnosis.webp"
+      src={diagnosis}
       alt="Code diagnosis workshop"
       width={400}
       height={400}
@@ -14,18 +19,22 @@ import { Image } from "astro:assets";
       loading="eager"
       decoding="sync"
       class="rounded-xl"
+      widths={[300, 400, 600]}
+      sizes="(max-width: 768px) 300px, (max-width: 1024px) 400px, 600px"
     />
   </a>
   <div class="space-y-2">
-    <h3 class="text-lg font-bold">Free Code Diagnosis Workshop</h3>
-    <p class="font-light">
+    <h3>Free Code Diagnosis Workshop</h3>
+    <p class="mt-0">
       Quickly detect problems in your code and review code more effectively with
       a <span class="font-semibold">3-part code diagnosis framework</span>.
     </p>
   </div>
-  <a
+  <Button
     href="/diagnosis?utm_source=blog"
-    class="inline-block rounded-md bg-secondary-dark px-6 py-2 font-semibold uppercase tracking-wide text-primary-dark no-underline hover:brightness-110"
-    >Watch now</a
-  >
+    text="Watch now"
+    size="medium"
+    variant="contained"
+    class="w-full"
+  />
 </div>

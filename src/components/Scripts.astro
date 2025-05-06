@@ -1,0 +1,53 @@
+<script is:inline>
+  (function () {
+    const style = document.createElement("style");
+    style.id = "theme-init-style";
+    style.textContent = "body{visibility:hidden}";
+    document.head.appendChild(style);
+
+    const theme =
+      localStorage.getItem("theme") ||
+      (window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light");
+
+    document.documentElement.classList.toggle("dark", theme === "dark");
+
+    window.addEventListener("DOMContentLoaded", function () {
+      document.getElementById("theme-init-style").remove();
+    });
+  })();
+</script>
+
+<script>
+  function init() {
+    const theme = (() => {
+      const localStorageTheme = localStorage?.getItem("theme") ?? "";
+      if (["dark", "light"].includes(localStorageTheme)) {
+        return localStorageTheme;
+      }
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        return "dark";
+      }
+      return "light";
+    })();
+
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    window.localStorage.setItem("theme", theme);
+  }
+
+  window
+    .matchMedia("(prefers-color-scheme: dark)")
+    .addEventListener("change", (e) => {
+      if (!localStorage.getItem("theme")) {
+        const newTheme = e.matches ? "dark" : "light";
+        document.documentElement.classList.toggle("dark", e.matches);
+        localStorage.setItem("theme", newTheme);
+      }
+    });
+
+  document.addEventListener("DOMContentLoaded", () => init());
+  document.addEventListener("astro:after-swap", () => init());
+</script>
+
+<script src="./lazysizes.min.js"></script>

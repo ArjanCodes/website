@@ -1,0 +1,96 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import { getCollection } from "astro:content";
+import BlogContainer from "@/components/blog/BlogContainer.astro";
+import BlogCategories from "@/components/blog/BlogCategories.astro";
+import CodeDiagnosisForm from "@/components/forms/CodeDiagnosisForm.astro";
+import { isAfter } from "date-fns";
+
+type Props = {
+  tag: string;
+};
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+
+  // Get all tags from all posts and remove duplicates
+  return [...new Set(posts.map((post) => post.data.tags).flat())].map(
+    (tag) => ({
+      params: { tag: tag?.replace(/ /g, "-").replace(/&/g, "and") },
+      props: {
+        posts,
+        tag,
+      },
+    }),
+  );
+}
+
+// Get all posts with the tag
+const allPostsWithTag = (await getCollection("blog"))
+  .filter((post) => {
+    return (
+      (post?.data?.tags || []).includes(Astro.props.tag) &&
+      isAfter(new Date(), post.data.pubDate)
+    );
+  })
+  .sort(
+    (a, b) =>
+      new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
+  );
+
+const searchList = allPostsWithTag.map(({ data, id }) => {
+  return {
+    title: data.title,
+    description: data.description,
+    data,
+    slug: id,
+  };
+});
+
+if (!allPostsWithTag) {
+  return Astro.redirect("/404");
+}
+
+const { tag } = Astro.props;
+
+// Make title capitalized
+const title = tag.toString().charAt(0).toUpperCase() + tag.toString().slice(1);
+---
+
+<MainLayout title={title}>
+  <section id="blog-posts">
+    <div
+      class="container flex flex-col px-4 pt-4 pb-16 sm:px-6 lg:px-8 lg:pt-10 lg:pb-28"
+    >
+      <BlogContainer searchList={searchList}>
+        <div class="mx-auto flex w-full grow justify-center">
+          <BlogCategories />
+        </div>
+      </BlogContainer>
+    </div>
+  </section>
+  <section id="diagnosis-form">
+    <div
+      class="container flex flex-col items-start justify-center px-4 md:px-8"
+    >
+      <div
+        class="border-muted-foreground/20 text-foreground mx-auto max-w-4xl rounded-xl border-1 p-8 text-center"
+      >
+        <div>
+          <h2 class="text-left font-bold text-pretty">
+            Improve your code with my 3-part code diagnosis framework
+          </h2>
+          <p class="text-muted-foreground mt-0 mb-6 text-left">
+            Watch my free 30 minutes code diagnosis workshop on how to quickly
+            detect problems in your code and review your code more effectively.
+          </p>
+          <CodeDiagnosisForm />
+          <div class="text-muted-foreground mt-6 text-left text-sm">
+            When you sign up, you'll get an email from me regularly with
+            additional free content. You can unsubscribe at any time.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

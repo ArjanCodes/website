@@ -1,0 +1,29 @@
+[
+  {
+    "id": "prod_QwiCrGFT2ZrFGI",
+    "name": "Next-Level Python",
+    "description": "Gain a deeper understanding of Python",
+    "image": "https://files.stripe.com/links/MDB8YWNjdF8xUHlaNlBHSEIyU3IzOHZPfGZsX2xpdmVfU2F1dm1vaHVQTWFIbjZKSWJTYnpLN2hk0091Bjjekr",
+    "features": [
+      "Everything included in this course:",
+      "1.5 hours of video training material",
+      "Quizzes",
+      "Exercises",
+      "Practical code examples",
+      "Lifetime access",
+      "Certificate of Completion"
+    ],
+    "highlight": true,
+    "payment_link": "https://buy.stripe.com/cN2bIJfwb3LXeo83cg",
+    "prices": [
+      {
+        "currency": "eur",
+        "amount": 45
+      },
+      {
+        "currency": "usd",
+        "amount": 49
+      }
+    ]
+  }
+]

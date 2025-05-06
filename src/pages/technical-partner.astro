@@ -1,0 +1,303 @@
+---
+import Button from "@/components/Button.astro";
+import Youtube from "@/components/Youtube.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+
+const title = "Clarify. Simplify. Scale.";
+---
+
+<MainLayout title={title}>
+  <section
+    id="hero"
+    class="text-foreground container px-4 py-8 md:px-8 lg:py-16"
+  >
+    <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
+      <div class="order-2 space-y-4 lg:order-1 lg:space-y-10">
+        <div class="space-y-2 lg:space-y-4">
+          <h1>Clarify. Simplify. Scale.</h1>
+          <h3>
+            Technical expertise from the team behind ArjanCodes — now available
+            for your company.
+          </h3>
+
+          <p>
+            At <span class="text-primary font-bold">ArjanCodes</span>, we've
+            helped hundreds of thousands of developers level up through our
+            <a
+              href="https://www.youtube.com/arjancodes"
+              class="underline"
+              target="_blank"
+              rel="noopener noreferrer">YouTube channel</a
+            >. Now, for the first time, we're offering <span
+              class="text-primary font-bold">direct support to companies</span
+            > who want to bring clarity, simplicity, and structure to complex systems
+            — through hands-on reviews, architecture fixes, and clean implementation.
+          </p>
+        </div>
+
+        <div class="flex w-full flex-wrap gap-2 sm:flex-nowrap">
+          <Button
+            href="https://forms.office.com/e/nUXKJtpmNu"
+            target="_blank"
+            rel="noopener noreferrer"
+            text="See If We’re a Fit"
+            variant="contained"
+            class="w-full sm:w-fit"
+          />
+        </div>
+      </div>
+      <div class="order-1 overflow-hidden rounded-lg lg:order-2">
+        <Youtube id="M7FeE8aaMVQ" />
+      </div>
+    </div>
+  </section>
+  <section
+    class="text-foreground container space-y-4 px-4 py-8 md:px-8 lg:py-16"
+  >
+    <div class="pb-8">
+      <h2 class="mb-8">We help companies:</h2>
+
+      <div class="space-y-8">
+        <div class="group">
+          <div class="flex items-start">
+            <div class="mt-1 flex-shrink-0">
+              <span
+                class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd"></path>
+                </svg>
+              </span>
+            </div>
+            <div class="ml-4">
+              <h4
+                class="group-hover:text-primary text-foreground text-xl font-semibold transition"
+              >
+                Simplify complex software systems
+              </h4>
+              <p class="text-muted-foreground mt-2 leading-relaxed">
+                We specialize in making software easier to understand, maintain,
+                and extend. Fewer moving parts. More clarity.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="flex items-start">
+            <div class="mt-1 flex-shrink-0">
+              <span
+                class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd"></path>
+                </svg>
+              </span>
+            </div>
+            <div class="ml-4">
+              <h4
+                class="group-hover:text-primary text-foreground text-xl font-semibold transition"
+              >
+                Implement clean code and modern practices
+              </h4>
+              <p class="text-muted-foreground mt-2 leading-relaxed">
+                We bring clarity to your code with proven design principles and
+                modular architecture. We'll work with your team to upgrade your
+                codebase and development workflow.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="flex items-start">
+            <div class="mt-1 flex-shrink-0">
+              <span
+                class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd"></path>
+                </svg>
+              </span>
+            </div>
+            <div class="ml-4">
+              <h4
+                class="group-hover:text-primary text-foreground text-xl font-semibold transition"
+              >
+                Tackle technical debt
+              </h4>
+              <p class="text-muted-foreground mt-2 leading-relaxed">
+                Legacy systems and quick fixes slow you down. We'll help you
+                clean up, refactor, and build a future-proof codebase your team
+                can be proud of.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="flex items-start">
+            <div class="mt-1 flex-shrink-0">
+              <span
+                class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd"></path>
+                </svg>
+              </span>
+            </div>
+            <div class="ml-4">
+              <h4
+                class="group-hover:text-primary text-foreground text-xl font-semibold transition"
+              >
+                Integrate third-party APIs cleanly and reliably
+              </h4>
+              <p class="text-muted-foreground mt-2 leading-relaxed">
+                Including payment systems like Stripe, as well as accounting tools, email marketing platforms, and other external services critical to your business.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="flex items-start">
+            <div class="mt-1 flex-shrink-0">
+              <span
+                class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd"></path>
+                </svg>
+              </span>
+            </div>
+            <div class="ml-4">
+              <h4
+                class="group-hover:text-primary text-foreground text-xl font-semibold transition"
+              >
+                Use AI tools effectively in your workflows
+              </h4>
+              <p class="text-muted-foreground mt-2 leading-relaxed">
+                AI is changing software development. We help your team integrate
+                tools like GitHub Copilot, ChatGPT, and others in a way that
+                boosts productivity without compromising code quality or
+                understanding.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="flex items-start">
+            <div class="mt-1 flex-shrink-0">
+              <span
+                class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd"></path>
+                </svg>
+              </span>
+            </div>
+            <div class="ml-4">
+              <h4
+                class="group-hover:text-primary text-foreground text-xl font-semibold transition"
+              >
+                Cut cloud costs or switch providers with confidence
+              </h4>
+              <p class="text-muted-foreground mt-2 leading-relaxed">
+                We analyze your infrastructure to cut waste, improve
+                scalability, and lower ongoing costs. Need to migrate? We help
+                you transition smoothly to a different provider — including
+                European cloud platforms for compliance, performance, or
+                cost-efficiency.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="py-8">
+      <h2>Work directly with Arjan and the team behind ArjanCodes</h2>
+      <p>
+        Over the past years, I've taught millions of developers how to write
+        cleaner, more maintainable code through my YouTube channel and advanced
+        programming content. Now, I'm working directly with a small number of
+        companies to bring that same level of clarity and precision into
+        real-world, complex systems.
+      </p>
+      <p>
+        This is a new, highly focused offer, and I'm personally involved in
+        every engagement — alongside a senior developer from my team. We're only
+        working with a limited number of companies this year to make sure each
+        collaboration gets our full attention and delivers real, lasting impact.
+      </p>
+    </div>
+    <div class="space-y-6 pt-8">
+
+      <div class="bg-card space-y-4 rounded-lg p-6 shadow-lg">
+        <h2>
+          Ready to explore if we're a fit?
+        </h2>
+        <p class="text-muted-foreground">
+          We'd love to hear more. Fill out the form below to tell us about your situation. We'll review your submission and get back to you personally within a
+          few days.
+        </p>
+
+        <Button
+          text="See If We're a Fit"
+          variant="contained"
+          href="https://forms.office.com/e/nUXKJtpmNu"
+          target="_blank"
+          rel="noopener noreferrer"
+        />
+      </div>
+    </div>
+  </section>
+</MainLayout>

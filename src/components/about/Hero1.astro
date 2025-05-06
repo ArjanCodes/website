@@ -1,0 +1,53 @@
+---
+import aboutArjan from "@/assets/images/about/arjan.png";
+import { Image } from "astro:assets";
+---
+
+<section id="hero" class="dark: dark:text-foreground">
+  <div class="container px-4 md:px-8 lg:py-10">
+    <div class="md:grid md:grid-cols-2 md:items-end md:gap-12 xl:gap-24">
+      <div>
+        <Image
+          class="rounded-xl"
+          src={aboutArjan}
+          alt="Arjan"
+          loading="eager"
+          decoding="sync"
+          priority={true}
+          widths={[300, 600, 700]}
+          sizes="(max-width: 768px) 300px, (max-width: 1280px) 600px, 700px"
+        />
+      </div>
+      <div class="mt-5 justify-self-end sm:mt-10 lg:mt-0">
+        <div class="space-y-6">
+          <div class="space-y-4 md:space-y-6">
+            <h1>Hi there! ✋🏼</h1>
+            <p class="text-xl font-semibold sm:text-2xl">
+              I'm Arjan, <span class="text-primary"
+                >a software developer and educator</span
+              > with a passion for building beautiful, efficient, and reliable software.
+            </p>
+          </div>
+
+          <div class="space-y-4 sm:space-y-6">
+            <p>
+              I was born in a small village in the northern part of The
+              Netherlands in 1977. <span class="font-semibold"
+                >From a young age, I was fascinated by technology</span
+              >, especially computers. I was always tinkering with electronics
+              and “inventing” things that nearly electrocuted me (or my little
+              sister). <span class="font-semibold"
+                >When I was 9 years old, I convinced my parents to buy me my
+                first computer</span
+              >, a Commodore 16. 😌
+            </p>
+            <p>
+              This sparked my love for coding, and I spent my days and weekends
+              playing games and writing code in Basic.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,47 +1,192 @@
 /* The integration's default injected base.css file */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:is(.dark *));
+@config "../../tailwind.config.mjs";
+
+:root {
+  --background: var(--color-neutral-50);
+  --foreground: var(--color-slate-900);
+
+  --card: var(--color-white);
+  --card-foreground: var(--color-slate-900);
+
+  --primary: var(--color-slate-800);
+  --primary-foreground: var(--color-stone-50);
+
+  --secondary: var(--color-emerald-400);
+  --secondary-foreground: var(--color-slate-950);
+
+  --muted: hsl(210 40% 96.1%);
+  --muted-foreground: hsl(215.4 16.3% 46.9%);
+
+  --destructive: var(--color-red-500);
+  --destructive-foreground: var(--color-neutral-50);
+
+  --border: hsl(214.3 31.8% 91.4%);
+  --input: hsl(214.3 31.8% 91.4%);
+  --ring: var(--color-emerald-400);
+
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: var(--color-slate-950);
+  --foreground: var(--color-neutral-300);
+
+  --card: var(--color-slate-900);
+  --card-foreground: var(--color-neutral-300);
+
+  --primary: var(--color-emerald-400);
+  --primary-foreground: var(--color-slate-950);
+
+  --secondary: var(--color-slate-800);
+  --secondary-foreground: var(--color-stone-200);
+
+  --muted: hsl(217.2 32.6% 17.5%);
+  --muted-foreground: hsl(215 20.2% 65.1%);
+
+  --destructive: var(--color-red-400);
+  --destructive-foreground: var(--color-neutral-50);
+
+  --border: hsl(217.2 32.6% 17.5%);
+  --input: hsl(217.2 32.6% 17.5%);
+  --ring: hsl(212.7 26.8% 83.9%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-inter:
+    "Inter Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
 
 @font-face {
-  font-family: "Cabin Variable";
-  src: url("/fonts/cabin-latin-wght-normal.woff2") format("woff2");
-  font-weight: 200 1000;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Mulish Variable";
-  src: url("/fonts/mulish-latin-wght-normal.woff2") format("woff2");
-  font-weight: 200 1000;
-  font-style: normal;
+  font-family: "Inter Variable";
+  src: url("/fonts/inter-latin-wght-normal.ttf") format("truetype")
+    url("/fonts/inter-italic-variable") format("truetype");
+  font-weight: 200 300 500 600 800;
+  font-style: normal, italic;
   font-display: swap;
 }
 
-body {
-  @apply overflow-y-scroll bg-fog font-mulish text-base text-primary-dark sm:text-lg;
+@layer base {
+  * {
+    font-synthesis: none !important;
+  }
+
+  body {
+    @apply bg-background font-inter text-foreground overflow-y-scroll text-base md:text-lg;
+  }
+
+  section {
+    @apply bg-background text-foreground;
+  }
+  /* First div in section */
+  section > div:first-child {
+    @apply bg-background text-foreground;
+  }
+
+  h1 {
+    @apply scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl;
+  }
+
+  h2 {
+    @apply scroll-m-20 pb-2 text-3xl font-semibold first:mt-0;
+  }
+
+  h3 {
+    @apply scroll-m-20 text-2xl font-semibold tracking-tight;
+  }
+
+  h4 {
+    @apply scroll-m-20 text-xl font-semibold tracking-tight;
+  }
+
+  blockquote {
+    @apply mt-6 border-l-2 pl-6 italic;
+  }
+
+  p {
+    @apply leading-7 [&:not(:first-child)]:mt-3 lg:[&:not(:first-child)]:mt-6;
+  }
+
+  a,
+  button {
+    @apply hover:cursor-pointer disabled:cursor-not-allowed;
+  }
+
+  ul {
+    @apply my-6 ml-6 list-disc [&>li]:mt-2;
+  }
+
+  ul.list-checkmark {
+    @apply my-0 ml-2 list-disc [&>li]:mt-2;
+  }
+
+  ul.list-checkmark li::before {
+    content: "✓";
+    margin-right: 0.5rem;
+    color: var(--color-primary);
+    font-weight: 700;
+  }
 }
 
-h1 {
-  @apply font-cabin text-4xl font-semibold sm:text-5xl;
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+
+  width: 100%;
+  @media (width >= 40rem) {
+    max-width: 40rem;
+  }
+  @media (width >= 48rem) {
+    max-width: 48rem;
+  }
+  @media (width >= 64rem) {
+    max-width: 64rem;
+  }
+  @media (width >= 85rem) {
+    max-width: 85rem;
+  }
 }
 
-h2 {
-  @apply font-cabin text-3xl font-semibold sm:text-4xl;
-}
+@utility prose {
+  @apply text-foreground bg-background;
 
-h3 {
-  @apply text-xl font-semibold sm:text-2xl;
-}
+  code {
+    @apply rounded-sm bg-gray-200 px-1 py-0.5 font-mono leading-8 text-gray-600 dark:bg-gray-700 dark:text-gray-300;
+  }
+  code::after,
+  code::before {
+    content: "";
+  }
 
-a,
-button {
-  @apply hover:cursor-pointer disabled:cursor-not-allowed;
-}
+  pre code {
+    @apply bg-transparent px-0 py-0 dark:bg-transparent;
+  }
 
-ul.list-checkmark li::before {
-  content: "✓";
-  margin-right: 0.5rem;
-  color: #00d396;
-  font-weight: bold;
+  a:not(#tags a) {
+    @apply text-foreground underline-offset-4;
+  }
 }

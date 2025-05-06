@@ -1,37 +1,47 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
-import Hero from "../_components/_landing/nlp/Hero.astro";
-import Testimonials from "../_components/_landing/nlp/Testimonials.astro";
-import SalesCopy from "../_components/_landing/nlp/SalesCopy.astro";
-import Pricing from "../_components/_landing/nlp/Pricing.astro";
+import Hero from "@/components/courses/common/Hero.astro";
+import Testimonials from "@/components/courses/common/Testimonials.astro";
+import SalesCopy from "@/components/courses/nlp/SalesCopy.astro";
+import Pricing from "@/components/courses/nlp/Pricing.astro";
 import Reviews from "@/components/Reviews.astro";
-import MoneyBackGuarantee from "../_components/_landing/nlp/MoneyBackGuarantee.astro";
-import FAQ from "../_components/_landing/nlp/FAQ.astro";
-import SuggestedCourses from "../_components/_landing/nlp/SuggestedCourses.astro";
+import MoneyBackGuarantee from "@/components/courses/nlp/MoneyBackGuarantee.astro";
+import FAQ from "@/components/courses/nlp/FAQ.astro";
+import SuggestedCourses from "@/components/courses/common/SuggestedCourses.astro";
 
-import { getEntry } from "astro:content";
+import { getEntry, type CollectionEntry } from "astro:content";
 
-const nlp = await getEntry("course-landing", "nlp");
+const nlp = (await getEntry(
+  "courseLanding",
+  "nlp",
+)) as CollectionEntry<"courseLanding">;
 
-const { metadata, pageData, testimonials, prices, suggestedCourses } =
-  nlp!.data;
+const { metadata, pageData, testimonials, suggestedCourses } = nlp.data;
 
-const { title, description, imageUrl, imageAlt, primaryLink } = pageData;
+const { title, description, image, alt, primaryLink } = pageData;
 ---
 
 <MainLayout title={metadata.title} description={metadata.description}>
   <Hero
     title={title}
+    tagline={metadata.title}
     description={description}
-    imageUrl={imageUrl}
-    imageAlt={imageAlt}
-    href={primaryLink}
+    image={image}
+    alt={alt}
+    primaryButton={{
+      href: primaryLink,
+      text: "Take me to the next level",
+    }}
+    secondaryButton={{
+      href: "/teams",
+      text: "Enroll your team",
+    }}
   />
-  <SalesCopy />
   <Testimonials testimonials={testimonials} />
-  <Reviews />
-  <Pricing prices={prices} />
+  <SalesCopy />
+  <Pricing />
   <MoneyBackGuarantee />
   <FAQ />
+  <Reviews />
   <SuggestedCourses courses={suggestedCourses} />
 </MainLayout>

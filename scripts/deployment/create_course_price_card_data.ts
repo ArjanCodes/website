@@ -75,7 +75,7 @@ export default async () => {
           id: product.id,
           name: product.metadata.display_name,
           description: product.metadata.tagline,
-          imageUrl: product.images[0],
+          image: product.images[0],
           features: product.marketing_features.map((feature) => feature.name),
           highlight: product.metadata.highlight,
           payment_link: paymentLinks.data

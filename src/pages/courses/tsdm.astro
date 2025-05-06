@@ -1,56 +1,55 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
-import Hero from "../_components/_landing/tsdm/Hero.astro";
-import Testimonials from "../_components/_landing/tsdm/Testimonials.astro";
-import SalesCopy1 from "../_components/_landing/tsdm/SalesCopy1.astro";
-import SalesCopy2 from "../_components/_landing/tsdm/SalesCopy2.astro";
-import AboutArjan from "@/components/AboutArjan.astro";
-import Pricing from "../_components/_landing/tsdm/Pricing.astro";
-import CourseInfo from "../_components/_landing/tsdm/CourseInfo.astro";
-import Curriculum from "../_components/_landing/tsdm/Curriculum.astro";
+import Testimonials from "@/components/courses/common/Testimonials.astro";
+import SalesCopy1 from "@/components/courses/tsdm/SalesCopy1.astro";
+import SalesCopy2 from "@/components/courses/tsdm/SalesCopy2.astro";
+import Pricing from "@/components/courses/tsdm/Pricing.astro";
+import CourseInfo from "@/components/courses/tsdm/CourseInfo.astro";
+import Curriculum from "@/components/courses/tsdm/Curriculum.astro";
 import Reviews from "@/components/Reviews.astro";
-import MoneyBackGuarantee from "../_components/_landing/tsdm/MoneyBackGuarantee.astro";
-import FAQ from "../_components/_landing/tsdm/FAQ.astro";
-import B2BOffer from "../_components/_landing/tsdm/B2BOffer.astro";
-import SuggestedCourses from "../_components/_landing/tsdm/SuggestedCourses.astro";
-import SalesCopy3 from "../_components/_landing/tsdm/SalesCopy3.astro";
+import MoneyBackGuarantee from "@/components/courses/tsdm/MoneyBackGuarantee.astro";
+import FAQ from "@/components/courses/tsdm/FAQ.astro";
+import B2BOffer from "@/components/courses/tsdm/B2BOffer.astro";
+import SuggestedCourses from "@/components/courses/common/SuggestedCourses.astro";
+import SalesCopy3 from "@/components/courses/tsdm/SalesCopy3.astro";
 import { getEntry, type CollectionEntry } from "astro:content";
+import Hero from "@/components/courses/common/Hero.astro";
+import Teacher from "@/components/courses/tsdm/Teacher.astro";
 
 const tsdm = (await getEntry(
-  "course-landing",
+  "courseLanding",
   "tsdm",
-)) as CollectionEntry<"course-landing">;
+)) as CollectionEntry<"courseLanding">;
 
-const {
-  metadata,
-  pageData,
-  testimonials,
-  prices,
-  suggestedCourses,
-  curriculum,
-} = tsdm.data;
+const { metadata, pageData, testimonials, suggestedCourses } = tsdm.data;
 
-const { title, description, imageUrl, imageAlt, primaryLink, secondaryLink } =
-  pageData;
+const { title, description, image, alt, primaryLink, secondaryLink } = pageData;
 ---
 
 <MainLayout title={metadata.title} description={metadata.description}>
   <Hero
     title={title}
+    tagline={metadata.title}
     description={description}
-    imageUrl={imageUrl}
-    imageAlt={imageAlt}
-    primaryLink={primaryLink}
-    secondaryLink={secondaryLink}
+    image={image}
+    alt={alt}
+    primaryButton={{
+      href: primaryLink,
+      text: "Enroll now",
+    }}
+    secondaryButton={{
+      href: secondaryLink!,
+      text: "Enroll your team",
+    }}
   />
-  <Testimonials testimonials={testimonials} />
   <SalesCopy1 />
-  <AboutArjan />
   <CourseInfo />
-  <Curriculum curriculum={curriculum} />
+  <Teacher />
+  <Testimonials testimonials={testimonials} />
   <SalesCopy2 />
+  <Curriculum />
   <Reviews />
-  <Pricing prices={prices} />
+  <Pricing />
   <MoneyBackGuarantee />
   <B2BOffer href={secondaryLink!} />
   <FAQ />

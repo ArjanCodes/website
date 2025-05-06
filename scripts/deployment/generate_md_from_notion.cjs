@@ -78,7 +78,7 @@ const generateMarkdownFrontmatter = async (blog) => {
     properties["Leading image"]?.files[0]?.external?.url ||
     "https://source.unsplash.com/random/1920x1080/";
 
-  const heroImageTag = `/images/blog/${slug}-leading`;
+  const heroImageTag = `@/assets/images/blog/${slug}-leading`;
 
   const leadingImage = {
     url: heroImageUrl,
@@ -110,8 +110,8 @@ const generateMarkdownFrontmatter = async (blog) => {
     title,
     description,
     pubDate,
-    heroImage: encodedImage.tag,
-    heroImageAlt: leadingImageAlt,
+    image: encodedImage.tag,
+    alt: leadingImageAlt,
     tags,
     videoUrl,
     authorName,
@@ -137,7 +137,7 @@ const processBlog = async (blog) => {
       const urlMatch = block.parent.match(/\((.*?)\)/);
       const image = {
         url: urlMatch ? urlMatch[1] : "",
-        tag: `/images/blog/${metadata.slug}-${index + 1}`,
+        tag: `@/assets/images/blog/${metadata.slug}-${index + 1}`,
       };
 
       const encodedImage = await processImage(image);
@@ -167,7 +167,7 @@ const processBlog = async (blog) => {
 };
 
 const insertBlogToDB = async (pageId, updateInput) => {
-  const db = mongoClient.db("website");
+  const db = mongoClient.db("website-revamp");
   const collection = db.collection("posts");
   const filter = {
     pageId,

@@ -1,0 +1,96 @@
+---
+import Button from "@/components/Button.astro";
+
+type Props = {
+  name: string;
+  price: string;
+  heading: string;
+  features: {
+    text: string;
+    isNew?: boolean;
+  }[];
+  installmentsLink?: string;
+  euroLink?: string;
+  buyLink: string;
+  buyButtonText?: string;
+  mostPopular?: boolean;
+};
+
+const {
+  name,
+  price,
+  heading,
+  features = [],
+  buyLink,
+  buyButtonText = "Buy now",
+  euroLink,
+  mostPopular = false,
+} = Astro.props;
+
+// Take the first feature if it includes the words "Everything in" and save it to a variable
+const [firstFeature] = features;
+const everythingIn = firstFeature.text.includes("Everything in");
+
+if (everythingIn) {
+  features.shift();
+}
+---
+
+<div class="text-foreground bg-background h-full w-full rounded-md p-4 sm:p-8">
+  <div class="mx-auto flex h-full w-full flex-col">
+    <div class="space-y-2 lg:min-h-36">
+      <h4 class="text-foreground text-center text-2xl font-bold uppercase">
+        {name}
+      </h4>
+
+      <div>
+        <h5 class="text-center text-4xl font-bold">{price}</h5>
+      </div>
+
+      <h6 class="text-center text-base font-normal">
+        {heading}
+      </h6>
+    </div>
+    <div class="mt-4 mb-8 flex w-full flex-col self-center font-semibold">
+      <p class="text-left text-lg italic">
+        {everythingIn ? firstFeature.text : null}
+      </p>
+      <ul class="list-checkmark">
+        {
+          features.map((feature) => (
+            <li class="flex items-start gap-1">
+              <p set:html={feature.text} class="text-pretty" />
+              {feature?.isNew ? (
+                <span class="mt-1 rounded-lg border-[1.75px] border-[#00B87D] px-1 py-0.5 text-center text-xs font-bold whitespace-nowrap text-[#00B87D] uppercase">
+                  New module
+                </span>
+              ) : null}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="mt-auto space-y-4">
+      {
+        euroLink && (
+          <div class="flex w-full justify-center">
+            <a
+              href={euroLink}
+              class="text-foreground text-lg hover:brightness-110"
+            >
+              Pay in EUR?{" "}
+              <span class="underline underline-offset-2">Click here</span>.
+            </a>
+          </div>
+        )
+      }
+      <Button
+        class="w-full"
+        href={buyLink}
+        text={buyButtonText}
+        variant={mostPopular ? "contained" : "outlined"}
+      />
+    </div>
+  </div>
+</div>

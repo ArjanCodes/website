@@ -22,7 +22,7 @@ export const getMarkdownFromDatabase = async (): Promise<Metadata[]> => {
   const url = String(process.env.MONGO_DB_CONNECTION_STRING);
   const client = await MongoClient.connect(url, {});
 
-  const db = client.db("website");
+  const db = client.db("website-revamp");
 
   try {
     const posts = (await db.collection("posts").find({}).toArray()) as unknown;
@@ -45,7 +45,7 @@ const writeImageToFile = async (image: Image, filepath: string) => {
     writer.end();
 
     return new Promise((resolve, reject) => {
-      writer.on("finish", resolve);
+      writer.on("finish", () => resolve("Success!"));
       writer.on("error", reject);
     });
   } catch (err) {
@@ -54,7 +54,7 @@ const writeImageToFile = async (image: Image, filepath: string) => {
 };
 
 export const createImageFiles = async (data: Metadata[]) => {
-  const imageDir = "./public";
+  const imageDir = "./src/assets";
   if (!fs.existsSync(imageDir)) {
     fs.mkdirSync(imageDir);
   }
@@ -63,7 +63,7 @@ export const createImageFiles = async (data: Metadata[]) => {
     const images = value.images || [];
 
     for (const image of images) {
-      const fileName = image.tag;
+      const fileName = image.tag.replace("@/assets/", "");
       const filePath = path.join(imageDir, fileName);
 
       console.log("Writing image file to " + filePath);

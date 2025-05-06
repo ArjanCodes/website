@@ -1,0 +1,23 @@
+---
+import Button from "@/components/Button.astro";
+import FAQAccordion from "./FAQAccordion";
+---
+
+<section id="faq">
+  <div
+    class="container flex flex-col items-center space-y-6 p-8 px-4 py-8 md:px-8 lg:py-16"
+  >
+    <h2>Frequently Asked Questions</h2>
+    <div class="w-full py-4">
+      <FAQAccordion client:load />
+    </div>
+    <div class="flex w-full justify-center py-4">
+      <Button
+        text="join the challenge now"
+        href="#pricing"
+        size="large"
+        class="sm:text-2xl"
+      />
+    </div>
+  </div>
+</section>

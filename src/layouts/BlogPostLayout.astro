@@ -1,16 +1,19 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import BaseHead from "@/components/BaseHead.astro";
-import Header from "@/components/Header.astro";
-import Footer from "@/components/Footer.astro";
-import FormattedDate from "@/components/FormattedDate.astro";
+import { Image } from "astro:assets";
 import "@/styles/global.css";
-import LatestBlogPosts from "@/components/LatestBlogPosts.astro";
+import Scripts from "@/components/Scripts.astro";
+import Header from "@/components/navigation/Header.astro";
+import Footer from "@/components/navigation/Footer.astro";
+import FormattedDate from "@/components/blog/FormattedDate.astro";
+import LatestBlogPosts from "@/components/blog/LatestBlogPosts.astro";
 import CodeDiagnosisForm from "@/components/forms/CodeDiagnosisForm.astro";
 import Youtube from "@/components/Youtube.astro";
 import LeadMagnetCard from "@/components/lead-magnets/LeadMagnetCard.astro";
-import { Image } from "astro:assets";
-import PiDayBanner from "@/components/_banner/PiDayBanner.astro";
+import Meta from "@/components/Meta.astro";
+import { ChevronLeft } from "@lucide/astro";
+import CookieBanner from "@/components/CookieBanner";
+import { ClientRouter } from "astro:transitions";
 
 type Props = { slug: string } & CollectionEntry<"blog">["data"];
 
@@ -18,15 +21,15 @@ const {
   title,
   description,
   pubDate,
-  heroImage,
-  heroImageAlt,
+  image,
+  alt,
   tags = [],
   videoUrl,
   slug,
   authorName,
 } = Astro.props;
 
-const schema = {
+const structuredData = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: title,
@@ -34,65 +37,54 @@ const schema = {
   keywords: tags,
   author: {
     "@type": "Person",
-    name: authorName || "Arjan",
+    name: authorName || "Arjan Egges",
   },
   datePublished: pubDate.toISOString().substring(0, 10),
-  ...(heroImage && {
-    image: {
-      "@type": "ImageObject",
-      url: Astro.site + heroImage.replace(/^\//, ""),
-    },
-  }),
+  image: {
+    type: "ImageObject",
+    url: image.src,
+    width: image.width,
+    height: image.height,
+    format: image.format,
+  },
 };
 ---
 
-<html lang="en" class="antialiased">
+<html lang="en" class="scroll-smooth antialiased">
   <head>
-    <BaseHead title={title} description={description} image={heroImage} />
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify(schema)}
-      is:inline
-    />
+    <title>{title ? `${title} | ArjanCodes` : "ArjanCodes"}</title>
+    <ClientRouter fallback="animate" />
+    <Meta description={description} structuredData={structuredData} />
+    <Scripts />
   </head>
 
-  <body class="bg-fog text-primary-dark dark:bg-primary-dark dark:text-fog">
+  <body>
+    <CookieBanner client:load />
     <Header />
-    <PiDayBanner />
-    <div class="mx-auto my-4 max-w-[85rem] px-4 pb-10 sm:px-8">
+    <div class="container my-4 px-4 pb-10 sm:px-8">
       <a
-        class="border-primary-dark/20 mb-4 inline-flex items-center gap-x-1.5 rounded-md border-[1.5px] px-2 py-2 text-sm font-semibold tracking-wide uppercase no-underline hover:bg-gray-300/25 sm:text-base"
+        class="border-primary/20 text-foreground hover:bg-primary/5 mb-4 inline-flex items-center gap-x-1.5 rounded-md border-[1.5px] px-2 py-2 text-sm font-semibold tracking-wide uppercase no-underline sm:text-base"
         href="/blog/"
       >
-        <svg
-          class="h-4 w-4 flex-shrink-0"
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg
-        >
+        <ChevronLeft class="h-4 w-4 flex-shrink-0" />
         Back to Posts
       </a>
       <div class="grid w-full grid-cols-8 xl:gap-8">
         <main class="col-span-8 xl:col-span-6">
-          <article class="py-4 sm:py-8">
+          <article class="py-4 md:py-12">
             <div>
               {
-                heroImage && (
+                image && (
                   <Image
-                    width={1920}
-                    height={1080}
-                    src={heroImage}
-                    alt={heroImageAlt!}
+                    width={1080}
+                    height={720}
+                    src={image}
+                    alt={alt!}
                     class="max-h-[720px] rounded-xl object-cover object-top"
                     loading="eager"
-                    decoding="sync"
                     quality="max"
+                    widths={[400, 800, 1080]}
+                    sizes="(max-width: 768px) 400px, (max-width: 1024px) 800px, 1080px"
                   />
                 )
               }
@@ -107,18 +99,18 @@ const schema = {
                   authorName ? (
                     <p>
                       By{" "}
-                      <span class="text-primary-dark font-semibold">
+                      <span class="text-foreground font-semibold">
                         {authorName}
                       </span>
                     </p>
                   ) : null
                 }
-                <div class="flex items-center gap-x-3">
+                <div id="tags" class="flex items-center gap-x-3">
                   {
                     tags.map((tag) => (
                       <a
                         href={`/blog/tags/${tag.replace(/ /g, "-").replace(/&/g, "and")}/`}
-                        class="bg-secondary-dark rounded-full px-4 py-1 text-sm font-semibold capitalize no-underline hover:brightness-110"
+                        class="bg-primary text-primary-foreground rounded-full px-4 py-1 text-center text-sm font-semibold text-pretty capitalize no-underline hover:brightness-110"
                       >
                         {tag}
                       </a>
@@ -142,24 +134,24 @@ const schema = {
         </aside>
       </div>
     </div>
-    <section id="diagnosis-form" class="bg-primary-dark">
+    <section id="diagnosis-form">
       <div
-        class="mx-auto flex max-w-[85rem] flex-col items-center justify-center"
+        class="container flex flex-col items-start justify-center px-4 md:px-8"
       >
         <div
-          class="text-fog max-w-4xl rounded-md px-4 py-8 text-center sm:px-10 sm:py-10"
+          class="bg-card text-foreground mx-auto max-w-4xl rounded-md p-8 text-center shadow-lg"
         >
-          <div class="space-y-2 sm:space-y-4">
-            <h2 class="text-3xl sm:text-4xl">
+          <div>
+            <h2 class="text-left font-bold text-pretty">
               Improve your code with my 3-part code diagnosis framework
             </h2>
-            <p class="mb-5 text-base font-light sm:text-lg">
+            <p class="text-muted-foreground mt-0 mb-6 text-left">
               Watch my free 30 minutes code diagnosis workshop on how to quickly
               detect problems in your code and review your code more
               effectively.
             </p>
             <CodeDiagnosisForm />
-            <div class="text-sm font-light sm:text-base">
+            <div class="text-muted-foreground mt-6 text-left text-sm">
               When you sign up, you'll get an email from me regularly with
               additional free content. You can unsubscribe at any time.
             </div>

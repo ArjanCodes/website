@@ -1,21 +1,25 @@
 ---
+import Button from "@/components/Button.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
+import cultureImage from "@/assets/images/common/culture.jpeg";
+import { getImage } from "astro:assets";
+
+const image = await getImage({ src: cultureImage });
 ---
 
 <MainLayout title="Culture">
-  <section
-    id="culture"
-    class="flex flex-grow flex-col bg-[url('/images/culture.jpeg')] text-fog"
-  >
+  <section id="culture" class="text-foreground flex flex-grow flex-col">
     <div
       id="overlay"
-      class="flex-grow bg-primary-dark/30 backdrop-brightness-50"
+      class="bg-background/80 dark:bg-background/70 flex-grow backdrop-brightness-80 dark:backdrop-brightness-50"
     >
-      <div class="flex flex-col items-center space-y-8 px-6 py-48 text-center">
+      <div
+        class="mx-auto flex max-w-3xl flex-col items-center space-y-8 px-6 py-48 text-center"
+      >
         <h1>Culture: Our Shared Beliefs, Values and Practices</h1>
 
         <div
-          class="w-full max-w-md space-y-4 font-light sm:max-w-2xl sm:text-[1.25rem]"
+          class="w-full max-w-md space-y-4 text-left sm:max-w-2xl sm:text-[1.25rem]"
         >
           <p>
             ArjanCodes wants to help people and businesses write better
@@ -30,12 +34,27 @@ import MainLayout from "@/layouts/MainLayout.astro";
           </p>
         </div>
 
-        <a
-          class="rounded bg-secondary-dark px-16 py-4 text-primary-dark hover:brightness-110"
-          href="/assets/ac_culture.pdf"
-          target="_blank">Read our culture document</a
-        >
+        <div>
+          <Button
+            text="Read our culture document"
+            href="/assets/ac_culture.pdf"
+            target="_blank"
+            variant="contained"
+          />
+        </div>
       </div>
     </div>
   </section>
 </MainLayout>
+
+<style
+  define:vars={{
+    image: `url('${image.src}')`,
+  }}
+>
+  #culture {
+    background-image: var(--image);
+    background-size: cover;
+    background-position: center;
+  }
+</style>

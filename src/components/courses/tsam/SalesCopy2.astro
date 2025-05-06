@@ -1,0 +1,54 @@
+---
+import Button from "@/components/Button.astro";
+---
+
+<section>
+  <div class="container flex flex-col items-center gap-8 px-4 py-10 md:px-8">
+    <div class="flex flex-col gap-6 lg:flex-row">
+      <div
+        class="bg-card space-y-4 rounded-md p-4 shadow-md sm:p-8 lg:max-w-md"
+      >
+        <h3 class="font-bold">
+          This course is <span class="text-primary">for you</span> if:
+        </h3>
+        <ul>
+          <li>
+            You’re a junior or intermediate developer—or a data scientist—who
+            writes Python regularly
+          </li>
+          <li>
+            You can follow Python and TypeScript code (though you don’t need to
+            be an expert at either)
+          </li>
+          <li>
+            You’ve built scripts or small apps, but you’re unsure how to turn
+            them into scalable, maintainable software systems
+          </li>
+        </ul>
+      </div>
+      <div class="bg-card space-y-4 rounded-md p-8 shadow-md lg:max-w-md">
+        <h3 class="font-bold">
+          This course is <span class="text-destructive">NOT for you</span> if:
+        </h3>
+        <ul>
+          <li>
+            You’re just starting out and have little or no programming
+            experience
+          </li>
+          <li>
+            You’re a senior engineer with years of experience building
+            large-scale, cloud-based systems—you likely already know the
+            material
+          </li>
+          <li>
+            You’re looking for a quick fix or shortcut. This course requires
+            time, focus, and a genuine commitment to learning
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="flex w-full items-center justify-center">
+      <Button href="#offers" text="Get the course" variant="outlined" />
+    </div>
+  </div>
+</section>

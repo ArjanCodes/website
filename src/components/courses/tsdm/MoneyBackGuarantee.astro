@@ -1,0 +1,45 @@
+---
+import moneybackImg from "@/assets/images/common/money-back.png";
+import { Image } from "astro:assets";
+---
+
+<section class="text-foreground bg-background">
+  <div class="container space-y-4 p-8 px-4 py-8 sm:space-y-8 md:px-8 lg:py-16">
+    <h2 class="text-center">Don't forget: it's completely risk-free</h2>
+    <div class="flex flex-col items-center gap-4 lg:flex-row">
+      <div class="w-1/3">
+        <Image
+          src={moneybackImg}
+          alt="Moneyback guarantee"
+          class="h-auto max-w-full"
+          loading="lazy"
+          format="webp"
+          widths={[200, 400, 600]}
+          sizes="(max-width: 768px) 200px, (max-width: 1024px) 400px, 600px"
+        />
+      </div>
+      <div class="space-y-2">
+        <p>
+          <span class="italic">The Software Designer Mindset</span> is designed to
+          help you think at a higher level—to move beyond writing code and start
+          designing software with purpose and clarity. I've packed everything into
+          this course to give you the best possible chance of success.
+        </p>
+        <p>
+          And to make it a no-brainer, your purchase comes with a 30-day, 100%
+          money-back guarantee.
+        </p>
+        <p>
+          Go through the course, apply what you learn, and if you don't find it
+          valuable within the first 30 days, just send me an email. I'll refund
+          you—no questions asked, no pressure, no hard feelings.
+        </p>
+        <p>
+          If it's not the right fit, I'd rather you invest your time and energy
+          where it serves you best. My goal is simple: to help you unlock your
+          full potential as a software designer.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

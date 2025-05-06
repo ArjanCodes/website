@@ -1,5 +1,7 @@
 ---
 import { Image } from "astro:assets";
+import Button from "../Button.astro";
+import checklist from "@/assets/images/lm/checklist/card.png";
 ---
 
 <div class="space-y-4">
@@ -9,19 +11,18 @@ import { Image } from "astro:assets";
   >
     <span class="sr-only">The Software Architecture Checklist</span>
     <Image
-      src="/images/checklist.png"
+      src={checklist}
       alt="The Software Architecture Checklist"
-      width={400}
-      height={400}
       quality="max"
       loading="eager"
       decoding="sync"
       class="scale-[1.65] transform object-cover"
+      format="webp"
     />
   </a>
   <div class="space-y-2">
-    <h3 class="text-lg font-bold">Free Software Architecture Checklist</h3>
-    <p class="font-light">
+    <h3>Free Software Architecture Checklist</h3>
+    <p class="mt-0">
       Grab your copy of my <span class="font-semibold"
         >free architecture checklist</span
       > to help you <span class="font-semibold"
@@ -29,9 +30,11 @@ import { Image } from "astro:assets";
       >.
     </p>
   </div>
-  <a
+  <Button
     href="/checklist?utm_source=blog"
-    class="inline-block rounded-md bg-secondary-dark px-6 py-2 font-semibold uppercase tracking-wide text-primary-dark no-underline hover:brightness-110"
-    >Download now</a
-  >
+    text="Download now"
+    size="medium"
+    variant="contained"
+    class="w-full"
+  />
 </div>
