@@ -170,3 +170,23 @@
     max-width: 85rem;
   }
 }
+
+@utility prose {
+  @apply text-foreground bg-background;
+
+  code {
+    @apply rounded-sm bg-gray-200 px-1 py-0.5 font-mono leading-8 text-gray-600 dark:bg-gray-700 dark:text-gray-300;
+  }
+  code::after,
+  code::before {
+    content: "";
+  }
+
+  pre code {
+    @apply bg-transparent px-0 py-0 dark:bg-transparent;
+  }
+
+  a:not(#tags a) {
+    @apply text-foreground underline-offset-4;
+  }
+}

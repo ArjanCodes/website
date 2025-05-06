@@ -10,24 +10,6 @@ export default {
             css: {
               "--tw-prose-headings": theme("colors.foreground.DEFAULT"),
               "--tw-prose-bold": theme("colors.foreground.DEFAULT"),
-              color: theme("colors.foreground.DEFAULT"),
-              backgroundColor: theme("colors.background.DEFAULT"),
-              "code::before": { content: "" },
-              "code::after": { content: "" },
-              code: {
-                lineHeight: "2",
-
-                color: `${theme("colors.muted.foreground")} !important`,
-                borderRadius: theme("borderRadius.sm"),
-                padding: theme("padding.1"),
-              },
-              "p code": {
-                backgroundColor: `${theme("colors.muted.DEFAULT")} !important`,
-              },
-              "a:not(#tags a)": {
-                color: theme("colors.foreground"),
-                textDecoration: "underline",
-              },
             },
           },
         };
