@@ -70,7 +70,7 @@ const CookieBanner = () => {
         transform: isVisible() ? "translateY(0)" : "translateY(100%)",
         transition: "opacity 300ms ease-in-out, transform 300ms ease-in-out",
       }}
-      class="border-muted-foreground/40 bg-card text-card-foreground fixed right-6 bottom-6 z-50 max-w-sm rounded-lg border p-5 shadow-2xl"
+      class="border-muted-foreground/40 bg-card text-card-foreground fixed right-0 bottom-6 z-50 mx-auto w-full max-w-sm rounded-lg border p-5 shadow-2xl sm:right-6 sm:mx-0"
     >
       <div class="flex flex-col gap-2">
         <div class="text-sm md:text-base">
