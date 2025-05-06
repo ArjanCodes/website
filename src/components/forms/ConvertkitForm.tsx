@@ -92,7 +92,7 @@ const ConvertkitForm = (props: Props) => {
       />
       <button
         type="submit"
-        class="bg-primary text-primary-foreground focus:ring-primary inline-flex h-12 w-full items-center justify-center rounded-md font-bold whitespace-nowrap uppercase transition-colors hover:brightness-110 focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 sm:w-1/2 md:w-1/3"
+        class="bg-primary text-primary-foreground inline-flex w-full items-center justify-center rounded-md px-6 py-2.5 font-semibold whitespace-nowrap uppercase transition-colors hover:brightness-110 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 md:w-fit"
         form={`convertkit-${formId}-form`}
         disabled={isSubmitting()}
       >
