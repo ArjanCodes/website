@@ -4,9 +4,9 @@ import { getCollection } from "astro:content";
 
 const courses = await getCollection("courseCards");
 
-const mindsetCourses = courses.filter(
-  (course) => course.data.series === "mindset",
-);
+const mindsetCourses = courses
+  .filter((course) => course.data.series === "mindset")
+  .sort((a, b) => b.data.title.localeCompare(a.data.title));
 ---
 
 <section id="mindset">

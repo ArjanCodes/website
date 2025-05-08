@@ -31,7 +31,7 @@ const latestPosts = (await getCollection("blog"))
 
           return (
             <li class="group backdrop-blur-lg transition">
-              <div class="flex h-full flex-col overflow-hidden rounded-xl">
+              <div class="bg-card flex h-full flex-col overflow-hidden rounded-xl">
                 <a href={href} class="block h-64 rounded-t-xl">
                   <span class="sr-only">{alt}</span>
                   <div class="h-64">

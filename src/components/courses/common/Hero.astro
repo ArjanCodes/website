@@ -54,18 +54,20 @@ const {
       <div class="flex w-full flex-wrap gap-2 sm:flex-nowrap">
         <Button
           href={primaryButton.href}
-          text={primaryButton.text}
           variant="contained"
           class="w-full sm:w-fit"
-        />
+        >
+          {primaryButton.text}
+        </Button>
         {
           secondaryButton ? (
             <Button
               href={secondaryButton.href}
-              text={secondaryButton.text}
               variant="outlined"
               class="w-full sm:w-fit"
-            />
+            >
+              {secondaryButton.text}
+            </Button>
           ) : null
         }
       </div>

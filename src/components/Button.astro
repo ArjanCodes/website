@@ -30,7 +30,6 @@ const baseStyles = cva(
 );
 
 export interface Props extends VariantProps<typeof baseStyles> {
-  text: string;
   class?: string;
   href?: string;
   [key: string]: any;
@@ -39,23 +38,18 @@ export interface Props extends VariantProps<typeof baseStyles> {
 const {
   variant = "outlined",
   size = "large",
-  text = "Button",
   class: _class,
   href,
   ...rest
 } = Astro.props;
 
-const classes = [_class, baseStyles({ variant, size }), "text-center"];
+const Element = href ? "a" : "button";
 ---
 
-{
-  href ? (
-    <a {...rest} class:list={classes} href={href}>
-      {text}
-    </a>
-  ) : (
-    <button {...rest} class:list={classes}>
-      {text}
-    </button>
-  )
-}
+<Element
+  {...rest}
+  class={`${baseStyles({ variant, size })} text-center ${_class}`}
+  href={href}
+>
+  <slot />
+</Element>
