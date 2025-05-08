@@ -33,22 +33,12 @@ const latestPosts = (await getCollection("blog"))
           <h1 class="text-center text-3xl font-semibold">
             Thank you for subscribing to the Friday Loop!
           </h1>
-          <div class="space-y-4 text-center">
-            <p class="text-lg">By the way...</p>
-            <Button
-              text="Are you up for a challenge?"
-              variant="contained"
-              href="/courses/30ddc"
-            />
-          </div>
         </div>
 
         <div class="space-y-6">
-          <h2
-            class="text-foreground text-center text-2xl sm:text-left sm:text-3xl"
-          >
-            Articles you might like
-          </h2>
+          <p class="text-foreground text-center text-xl">
+            Here are some articles you might like:
+          </p>
           <ul class="mx-0 grid list-none gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {
               latestPosts.map((post) => {

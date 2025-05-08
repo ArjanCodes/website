@@ -1,6 +1,5 @@
 ---
 import Button from "@/components/Button.astro";
-import LeadMagnet from "./LeadMagnet.astro";
 ---
 
 <section id="hero">
@@ -12,25 +11,25 @@ import LeadMagnet from "./LeadMagnet.astro";
         Become a <span class="text-primary">better software developer</span>
       </h1>
       <p>
-        I help junior and intermediate-level developers become senior
-        developers. I help software development teams collaborate better and
-        increase the quality of their work.
+        I help junior and intermediate developers grow into senior-level
+        thinkers, and I work with software teams to improve code quality,
+        architecture, and collaboration.
       </p>
 
       <p>
-        If you want to learn how to make better design decisions, download my
-        free guide where I share 7 steps to consistently design great software.
+        Whether you want to level up your own skills or get expert help for your
+        team, there's a path forward.
       </p>
 
       <div
         class="flex flex-wrap justify-center gap-2 pt-5 sm:flex-nowrap sm:justify-normal"
       >
-        <LeadMagnet />
-        <Button
-          class="w-full sm:w-fit"
-          href="/teams"
-          text="Explore team offers"
-        />
+        <Button variant="contained" class="w-full sm:w-fit" href="/courses">
+          Explore Courses
+        </Button>
+        <Button class="w-full sm:w-fit" href="/technical-partner">
+          Work With Us
+        </Button>
       </div>
     </div>
   </div>
