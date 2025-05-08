@@ -7,7 +7,6 @@ import Pricing from "@/components/courses/nlp/Pricing.astro";
 import Reviews from "@/components/Reviews.astro";
 import MoneyBackGuarantee from "@/components/courses/nlp/MoneyBackGuarantee.astro";
 import FAQ from "@/components/courses/nlp/FAQ.astro";
-import SuggestedCourses from "@/components/courses/common/SuggestedCourses.astro";
 
 import { getEntry, type CollectionEntry } from "astro:content";
 
@@ -16,7 +15,7 @@ const nlp = (await getEntry(
   "nlp",
 )) as CollectionEntry<"courseLanding">;
 
-const { metadata, pageData, testimonials, suggestedCourses } = nlp.data;
+const { metadata, pageData, testimonials } = nlp.data;
 
 const { title, description, image, alt, primaryLink } = pageData;
 ---
@@ -43,5 +42,4 @@ const { title, description, image, alt, primaryLink } = pageData;
   <MoneyBackGuarantee />
   <FAQ />
   <Reviews />
-  <SuggestedCourses courses={suggestedCourses} />
 </MainLayout>

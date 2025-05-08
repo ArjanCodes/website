@@ -13,7 +13,6 @@ import Reviews from "@/components/Reviews.astro";
 import MoneyBackGuarantee from "@/components/courses/tsam/MoneyBackGuarantee.astro";
 import FAQ from "@/components/courses/tsam/FAQ.astro";
 import B2BOffer from "@/components/courses/tsam/B2BOffer.astro";
-import SuggestedCourses from "@/components/courses/common/SuggestedCourses.astro";
 import { getEntry, type CollectionEntry } from "astro:content";
 
 const tsam = (await getEntry(
@@ -21,7 +20,7 @@ const tsam = (await getEntry(
   "tsam",
 )) as CollectionEntry<"courseLanding">;
 
-const { metadata, pageData, testimonials, suggestedCourses } = tsam.data;
+const { metadata, pageData, testimonials } = tsam.data;
 
 const { title, description, image, alt, primaryLink, secondaryLink } = pageData;
 ---
@@ -54,5 +53,4 @@ const { title, description, image, alt, primaryLink, secondaryLink } = pageData;
   <B2BOffer href={secondaryLink!} />
   <Reviews />
   <FAQ />
-  <SuggestedCourses courses={suggestedCourses} />
 </MainLayout>

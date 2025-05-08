@@ -8,7 +8,6 @@ import Pricing from "@/components/courses/30ddc/Pricing.astro";
 import Reviews from "@/components/Reviews.astro";
 import MoneyBackGuarantee from "@/components/courses/30ddc/MoneyBackGuarantee.astro";
 import FAQ from "@/components/courses/30ddc/FAQ.astro";
-import SuggestedCourses from "@/components/courses/common/SuggestedCourses.astro";
 import AboutArjan from "@/components/courses/common/AboutArjan.astro";
 
 import { getEntry } from "astro:content";
@@ -19,8 +18,7 @@ const designChallenge = (await getEntry(
   "30ddc",
 )) as CollectionEntry<"courseLanding">;
 
-const { metadata, pageData, testimonials, suggestedCourses } =
-  designChallenge.data;
+const { metadata, pageData, testimonials } = designChallenge.data;
 
 const { title, description, image, alt, primaryLink } = pageData;
 ---
@@ -49,5 +47,4 @@ const { title, description, image, alt, primaryLink } = pageData;
   <MoneyBackGuarantee />
   <FAQ />
   <Reviews />
-  <SuggestedCourses courses={suggestedCourses} />
 </MainLayout>

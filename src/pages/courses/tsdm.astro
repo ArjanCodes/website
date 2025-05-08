@@ -10,7 +10,6 @@ import Reviews from "@/components/Reviews.astro";
 import MoneyBackGuarantee from "@/components/courses/tsdm/MoneyBackGuarantee.astro";
 import FAQ from "@/components/courses/tsdm/FAQ.astro";
 import B2BOffer from "@/components/courses/tsdm/B2BOffer.astro";
-import SuggestedCourses from "@/components/courses/common/SuggestedCourses.astro";
 import SalesCopy3 from "@/components/courses/tsdm/SalesCopy3.astro";
 import { getEntry, type CollectionEntry } from "astro:content";
 import Hero from "@/components/courses/common/Hero.astro";
@@ -21,7 +20,7 @@ const tsdm = (await getEntry(
   "tsdm",
 )) as CollectionEntry<"courseLanding">;
 
-const { metadata, pageData, testimonials, suggestedCourses } = tsdm.data;
+const { metadata, pageData, testimonials } = tsdm.data;
 
 const { title, description, image, alt, primaryLink, secondaryLink } = pageData;
 ---
@@ -54,5 +53,4 @@ const { title, description, image, alt, primaryLink, secondaryLink } = pageData;
   <B2BOffer href={secondaryLink!} />
   <FAQ />
   <SalesCopy3 />
-  <SuggestedCourses courses={suggestedCourses} />
 </MainLayout>
