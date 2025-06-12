@@ -73,7 +73,7 @@ const ServicesForm = () => {
             type="text"
             placeholder="Enter your answer"
             required
-            class="border-primary/55 bg-background text-foreground focus:ring-primary h-10 w-full rounded-md border px-3 text-sm focus:ring-2 focus:outline-none"
+            class="border-primary/55 dark:border-muted bg-background text-foreground focus:ring-primary dark:focus:ring-primary/55 h-10 w-full rounded-md border px-3 text-sm focus:ring-2 focus:outline-none"
           />
         </div>
 
@@ -90,7 +90,7 @@ const ServicesForm = () => {
             type="email"
             placeholder="name@example.com"
             required
-            class="border-primary/55 bg-background text-foreground focus:ring-primary h-10 w-full rounded-md border px-3 text-sm focus:ring-2 focus:outline-none"
+            class="border-primary/55 dark:border-muted bg-background text-foreground focus:ring-primary dark:focus:ring-primary/55 h-10 w-full rounded-md border px-3 text-sm focus:ring-2 focus:outline-none"
           />
         </div>
       </div>
@@ -110,7 +110,7 @@ const ServicesForm = () => {
             type="text"
             placeholder="Enter your answer"
             required
-            class="border-primary/55 bg-background text-foreground focus:ring-primary h-10 w-full rounded-md border px-3 text-sm focus:ring-2 focus:outline-none"
+            class="border-primary/55 dark:border-muted bg-background text-foreground focus:ring-primary dark:focus:ring-primary/55 h-10 w-full rounded-md border px-3 text-sm focus:ring-2 focus:outline-none"
           />
         </div>
 
@@ -127,7 +127,7 @@ const ServicesForm = () => {
             type="url"
             required
             placeholder="Please enter a URL"
-            class="border-primary/55 bg-background text-foreground focus:ring-primary h-10 w-full rounded-md border px-3 text-sm focus:ring-2 focus:outline-none"
+            class="border-primary/55 dark:border-muted bg-background text-foreground focus:ring-primary dark:focus:ring-primary/55 h-10 w-full rounded-md border px-3 text-sm focus:ring-2 focus:outline-none"
           />
         </div>
       </div>
@@ -147,7 +147,7 @@ const ServicesForm = () => {
             type="text"
             placeholder="Enter your answer"
             required
-            class="border-primary/55 bg-background text-foreground focus:ring-primary h-10 w-full rounded-md border px-3 text-sm focus:ring-2 focus:outline-none"
+            class="border-primary/55 dark:border-muted bg-background text-foreground focus:ring-primary dark:focus:ring-primary/55 h-10 w-full rounded-md border px-3 text-sm focus:ring-2 focus:outline-none"
           />
         </div>
 
@@ -163,7 +163,7 @@ const ServicesForm = () => {
               id="team_size"
               name="team_size"
               required
-              class="border-primary/55 bg-background text-foreground focus:ring-primary h-10 w-full appearance-none rounded-md border px-3 pr-8 text-sm focus:ring-2 focus:outline-none"
+              class="border-primary/55 dark:border-muted bg-background text-foreground focus:ring-primary dark:focus:ring-primary/55 h-10 w-full appearance-none rounded-md border px-3 pr-8 text-sm focus:ring-2 focus:outline-none"
             >
               <option value="">Choose an option</option>
               <option value="1-5">1-5</option>
@@ -199,7 +199,7 @@ const ServicesForm = () => {
           type="text"
           placeholder="Enter your answer"
           required
-          class="border-primary/55 bg-background text-foreground focus:ring-primary h-10 w-full rounded-md border px-3 text-sm focus:ring-2 focus:outline-none"
+          class="border-primary/55 dark:border-muted bg-background text-foreground focus:ring-primary dark:focus:ring-primary/55 h-10 w-full rounded-md border px-3 text-sm focus:ring-2 focus:outline-none"
         />
         <p class="mt-1 text-xs text-gray-600">
           For example: Python, React, Terraform, AWS, Django, etc.
@@ -220,7 +220,7 @@ const ServicesForm = () => {
           rows="3"
           placeholder="Enter your answer"
           required
-          class="border-primary/55 bg-background text-foreground focus:ring-primary resize-vertical w-full rounded-md border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
+          class="border-primary/55 dark:border-muted bg-background text-foreground focus:ring-primary dark:focus:ring-primary/55 resize-vertical w-full rounded-md border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
         ></textarea>
         <p class="-mt-1 text-xs text-gray-600">
           For example: improving technical debt, reducing cloud costs, improving
@@ -240,7 +240,7 @@ const ServicesForm = () => {
             id="urgency"
             name="urgency"
             required
-            class="border-primary/55 bg-background text-foreground focus:ring-primary h-10 w-full appearance-none rounded-md border px-3 pr-8 text-sm focus:ring-2 focus:outline-none"
+            class="border-primary/55 dark:border-muted bg-background text-foreground focus:ring-primary dark:focus:ring-primary/55 h-10 w-full appearance-none rounded-md border px-3 pr-8 text-sm focus:ring-2 focus:outline-none"
           >
             <option value="">Choose an option</option>
             <option value="Just exploring options">
@@ -276,7 +276,7 @@ const ServicesForm = () => {
           rows="3"
           placeholder="Enter your answer"
           required
-          class="border-primary/55 bg-background text-foreground focus:ring-primary resize-vertical w-full rounded-md border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
+          class="border-primary/55 dark:border-muted bg-background text-foreground focus:ring-primary dark:focus:ring-primary/55 resize-vertical w-full rounded-md border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
         ></textarea>
       </div>
 
@@ -294,7 +294,7 @@ const ServicesForm = () => {
           rows="3"
           required
           placeholder="Enter your answer"
-          class="border-primary/55 bg-background text-foreground focus:ring-primary resize-vertical w-full rounded-md border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
+          class="border-primary/55 dark:border-muted bg-background text-foreground focus:ring-primary dark:focus:ring-primary/55 resize-vertical w-full rounded-md border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
         ></textarea>
       </div>
 
@@ -310,7 +310,7 @@ const ServicesForm = () => {
           name="additional_info"
           rows="3"
           placeholder="Enter your answer"
-          class="border-primary/55 bg-background text-foreground focus:ring-primary resize-vertical w-full rounded-md border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
+          class="border-primary/55 dark:border-muted bg-background text-foreground focus:ring-primary dark:focus:ring-primary/55 resize-vertical w-full rounded-md border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
         >
           {" "}
         </textarea>
