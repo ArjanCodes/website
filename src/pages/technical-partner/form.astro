@@ -1,5 +1,5 @@
 ---
-import ServicesForm from "@/components/services/ServicesForm";
+import ServicesForm from "@/components/services/ServicesForm.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
 
 const title = "Form | Clarify. Simplify. Scale.";
@@ -23,7 +23,7 @@ const title = "Form | Clarify. Simplify. Scale.";
       and get back to you within a few days.
     </p>
     <div class="py-8">
-      <ServicesForm client:load />
+      <ServicesForm />
     </div>
   </section>
 </MainLayout>

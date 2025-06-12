@@ -3,7 +3,6 @@
   "email": "john@doe.com",
   "company_name": "Doe Industries",
   "company_website": "https://doeindustries.com",
-  "location": "San Francisco, CA",
   "team_size": "5-16",
   "tech_stack": "Python, React, AWS",
   "technical_challenges": "Scaling our backend services",
