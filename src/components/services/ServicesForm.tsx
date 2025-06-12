@@ -65,7 +65,7 @@ const ServicesForm = () => {
             for="name"
             class="text-foreground mb-1 block text-sm font-medium"
           >
-            1. What's your name? *
+            What's your name? *
           </label>
           <input
             id="name"
@@ -82,7 +82,7 @@ const ServicesForm = () => {
             for="email"
             class="text-foreground mb-1 block text-sm font-medium"
           >
-            2. What's your email address? *
+            What's your email address? *
           </label>
           <input
             id="email"
@@ -102,7 +102,7 @@ const ServicesForm = () => {
             for="company_name"
             class="text-foreground mb-1 block text-sm font-medium"
           >
-            3. What's your company name? *
+            What's your company name? *
           </label>
           <input
             id="company_name"
@@ -119,12 +119,13 @@ const ServicesForm = () => {
             for="company_website"
             class="text-foreground mb-1 block text-sm font-medium"
           >
-            4. What's your company's website?
+            What's your company's website? *
           </label>
           <input
             id="company_website"
             name="company_website"
             type="url"
+            required
             placeholder="Please enter a URL"
             class="border-primary/55 bg-background text-foreground focus:ring-primary h-10 w-full rounded-md border px-3 text-sm focus:ring-2 focus:outline-none"
           />
@@ -138,7 +139,7 @@ const ServicesForm = () => {
             for="location"
             class="text-foreground mb-1 block text-sm font-medium"
           >
-            5. Where are you based? *
+            Where are you based? *
           </label>
           <input
             id="location"
@@ -155,7 +156,7 @@ const ServicesForm = () => {
             for="team_size"
             class="text-foreground mb-1 block text-sm font-medium"
           >
-            6. What's the size of your team? *
+            What's the size of your team? *
           </label>
           <div class="relative">
             <select
@@ -190,7 +191,7 @@ const ServicesForm = () => {
           for="tech_stack"
           class="text-foreground mb-1 block text-sm font-medium"
         >
-          7. Briefly describe your current tech stack. *
+          Briefly describe your current tech stack *
         </label>
         <input
           id="tech_stack"
@@ -210,7 +211,7 @@ const ServicesForm = () => {
           for="technical_challenges"
           class="text-foreground mb-1 block text-sm font-medium"
         >
-          8. What are the biggest technical challenges you're facing? *
+          What are the biggest technical challenges you're facing? *
         </label>
 
         <textarea
@@ -232,7 +233,7 @@ const ServicesForm = () => {
           for="urgency"
           class="text-foreground mb-1 block text-sm font-medium"
         >
-          9. How urgent is this for you? *
+          How urgent is this for you? *
         </label>
         <div class="relative">
           <select
@@ -267,13 +268,14 @@ const ServicesForm = () => {
           for="previous_solution_attempts"
           class="text-foreground mb-1 block text-sm font-medium"
         >
-          10. Have you tried solving this internally or with outside help?
+          Have you tried solving this internally or with outside help? *
         </label>
         <textarea
           id="previous_solution_attempts"
           name="previous_solution_attempts"
           rows="3"
           placeholder="Enter your answer"
+          required
           class="border-primary/55 bg-background text-foreground focus:ring-primary resize-vertical w-full rounded-md border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
         ></textarea>
       </div>
@@ -283,13 +285,14 @@ const ServicesForm = () => {
           for="success_criteria"
           class="text-foreground mb-1 block text-sm font-medium"
         >
-          11. What would a successful collaboration look like for you? What
-          would you be hoping for?
+          What would a successful collaboration look like for you? What would
+          you be hoping for? *
         </label>
         <textarea
           id="success_criteria"
           name="success_criteria"
           rows="3"
+          required
           placeholder="Enter your answer"
           class="border-primary/55 bg-background text-foreground focus:ring-primary resize-vertical w-full rounded-md border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
         ></textarea>
@@ -300,7 +303,7 @@ const ServicesForm = () => {
           for="additional_info"
           class="text-foreground mb-1 block text-sm font-medium"
         >
-          12. Anything else you'd like us to know?
+          Anything else you'd like us to know?
         </label>
         <textarea
           id="additional_info"
