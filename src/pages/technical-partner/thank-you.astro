@@ -1,0 +1,46 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import codeImage from "@/assets/images/home/code.webp";
+import { getImage } from "astro:assets";
+
+const image = await getImage({
+  src: codeImage,
+});
+
+const title = "Clarify. Simplify. Scale.";
+---
+
+<MainLayout title={title}>
+  <section id="thank-you" class="flex grow flex-col">
+    <div
+      id="overlay"
+      class="bg-background/80 flex flex-grow flex-col items-center justify-center backdrop-brightness-30"
+    >
+      <div
+        class="text-foreground container mx-4 rounded-md px-4 text-center md:px-8"
+      >
+        <div class="space-y-8 sm:space-y-10">
+          <div class="space-y-4">
+            <h2 class="text-3xl sm:text-4xl">Thank you!</h2>
+            <p class="mb-5 text-lg">
+              We appreciate your interest in working with the ArjanCodes team.
+              Your submission has been received, and we will review it shortly.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style
+  define:vars={{
+    image: `url('${image.src}')`,
+  }}
+>
+  #thank-you {
+    background-image: var(--image);
+    background-size: cover;
+    background-position: center;
+  }
+</style>

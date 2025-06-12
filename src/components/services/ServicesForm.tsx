@@ -42,7 +42,7 @@ const ServicesForm = () => {
         throw new Error("Something went wrong. Please try again.");
 
       if (typeof window !== "undefined") {
-        window.location.href = "/services/thank-you";
+        window.location.href = "/technical-partner/thank-you";
       }
     } catch (error) {
       showErrorToast("Something went wrong. Please try again.");
