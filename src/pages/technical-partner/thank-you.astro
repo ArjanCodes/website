@@ -2,6 +2,7 @@
 import MainLayout from "@/layouts/MainLayout.astro";
 import codeImage from "@/assets/images/home/code.webp";
 import { getImage } from "astro:assets";
+import Button from "@/components/Button.astro";
 
 const image = await getImage({
   src: codeImage,
@@ -27,6 +28,7 @@ const title = "Clarify. Simplify. Scale.";
               Your submission has been received, and we will review it shortly.
             </p>
           </div>
+          <Button href="/">Back to Home</Button>
         </div>
       </div>
     </div>
