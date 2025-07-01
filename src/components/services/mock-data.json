@@ -1,0 +1,13 @@
+{
+  "name": "John Doe",
+  "email": "john@doe.com",
+  "company_name": "Doe Industries",
+  "company_website": "https://doeindustries.com",
+  "team_size": "5-16",
+  "tech_stack": "Python, React, AWS",
+  "technical_challenges": "Scaling our backend services",
+  "urgency": "Would like to start in 1–2 months",
+  "previous_solution_attempts": "Tried hiring a freelancer but didn't work out",
+  "success_criteria": "Improved system performance and reduced downtime",
+  "additional_info": "We are also looking for long-term support"
+}

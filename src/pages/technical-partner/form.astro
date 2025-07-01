@@ -1,0 +1,29 @@
+---
+import ServicesForm from "@/components/services/ServicesForm.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+
+const title = "Form | Clarify. Simplify. Scale.";
+---
+
+<MainLayout title={title}>
+  <section
+    id="hero"
+    class="text-foreground container px-4 py-8 md:px-8 lg:py-16"
+  >
+    <h1>🚀 Work With the ArjanCodes Team</h1>
+    <p>
+      We're currently offering hands-on help to a limited number of companies
+      who want to simplify their software systems, reduce cloud costs, improve
+      code quality, and make better use of AI tools in their development
+      workflow.
+    </p>
+    <p>
+      Fill in this short form to tell us more about your team, your tech stack,
+      and the challenges you're facing. We'll personally review your submission
+      and get back to you within a few days.
+    </p>
+    <div class="py-8">
+      <ServicesForm />
+    </div>
+  </section>
+</MainLayout>
