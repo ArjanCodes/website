@@ -63,9 +63,11 @@
       <input
         id="company_website"
         name="company_website"
-        type="url"
+        type="text"
         required
         placeholder="https://www.example.com"
+        pattern="^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$"
+        title="Please enter a valid website URL (with or without http/https)"
         class="border-primary/55 dark:border-muted bg-background text-foreground focus:ring-primary dark:focus:ring-primary/55 h-10 w-full rounded-md border px-3 text-sm focus:ring-2 focus:outline-none"
       />
     </div>
@@ -313,6 +315,7 @@
           !data.name ||
           !data.email ||
           !data.company_name ||
+          !data.company_website ||
           !data.team_size ||
           !data.tech_stack ||
           !data.technical_challenges ||
