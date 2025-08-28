@@ -9,6 +9,7 @@ import { SITE } from "@/site-meta";
 import CookieBanner from "@/components/CookieBanner";
 import { ClientRouter } from "astro:transitions";
 import BirthdayBanner from "@/components/banner/BirthdayBanner.astro";
+import BTSBanner from "@/components/banner/BTSBanner.astro";
 
 const { title, description, structuredData, noIndex } = Astro.props;
 
@@ -44,6 +45,7 @@ const titleTag = title
 
   <body class="flex min-h-screen flex-col">
     <CookieBanner client:load />
+    <BTSBanner />
     <Header />
     <main class="flex flex-auto flex-col">
       <slot />

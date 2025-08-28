@@ -1,0 +1,18 @@
+---
+import CountdownBanner from "./CountdownBanner";
+
+const start = new Date("2025-09-01T09:00:00+01:00");
+const end = new Date("2025-09-07T23:59:59-08:00");
+---
+
+<CountdownBanner
+  client:load
+  startDate={new Date(start).getTime()}
+  endDate={new Date(end).getTime()}
+  showConfetti
+  campaignName="BackToSchool2025"
+>
+  Back to School sale! 🥳 Use coupon <span
+    class="font-bold underline underline-offset-2">BTS2025</span
+  > to get 15% off all courses
+</CountdownBanner>
