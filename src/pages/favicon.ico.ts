@@ -16,7 +16,7 @@ export const GET: APIRoute = async () => {
   );
 
   // Convert the image to an ICO file
-  const icoBuffer = ico.encode(buffers);
+  const icoBuffer = JSON.stringify(ico.encode(buffers));
 
   return new Response(icoBuffer, {
     headers: { "Content-Type": "image/x-icon" },
