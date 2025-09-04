@@ -1,24 +1,144 @@
 ---
+import { getCollection } from "astro:content";
+import Brand from "./Brand.astro";
 import SocialMediaIcons from "./SocialMediaIcons.astro";
+import { isAfter } from "date-fns";
+
 const year = new Date().getFullYear();
+const posts = (await getCollection("blog"))
+  .filter((post) => isAfter(new Date(), post.data.pubDate))
+  .sort(
+    (a, b) =>
+      new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
+  )
+  .filter((_, index) => index < 3);
+
+const courses = (await getCollection("courseCards"))
+  .filter((course) => course.data.series === "mindset")
+  .sort((a, b) => b.data.title.localeCompare(a.data.title));
+
+type FooterSection = {
+  heading: string;
+  links: { title: string; href: string; external?: boolean }[];
+};
+
+const footerSections: FooterSection[] = [
+  {
+    heading: "More",
+    links: [
+      { title: "About", href: "/about" },
+      {
+        title: "Shop",
+        href: "https://shop.arjancodes.com",
+        external: true,
+      },
+      {
+        title: "Newsletter",
+        href: "https://thefridayloop.com",
+        external: true,
+      },
+      {
+        title: "Login",
+        href: "https://academy.arjancodes.com",
+        external: true,
+      },
+    ],
+  },
+  {
+    heading: "Courses",
+    links: [
+      {
+        title: "All Courses",
+        href: "/courses",
+      },
+      ...courses.map((course) => ({
+        title: course.data.title,
+        href: `/courses/${course.id}`,
+      })),
+    ],
+  },
+  {
+    heading: "Blog",
+    links: [
+      {
+        title: "All Posts",
+        href: "/blog",
+      },
+      ...posts.map((post) => ({
+        title: post.data.title,
+        href: `/blog/${post.id}`,
+      })),
+    ],
+  },
+];
 ---
 
-<footer class="container px-4 py-8 md:px-8">
-  <div
-    class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-4"
-  >
-    <div class="text-center md:text-left">
-      <a class="flex-none" href="/"> © {year} ArjanCodes</a>
+<footer class="border-muted border-t">
+  <div class="mx-auto max-w-screen-xl px-4 2xl:px-0">
+    <div class="py-6 md:py-8 lg:py-16">
+      <div class="md:flex md:justify-between">
+        <div
+          class="mb-6 max-w-[155px] sm:max-w-[170px] md:mb-0 md:max-w-[190px]"
+        >
+          <Brand />
+        </div>
+        <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 md:gap-12">
+          {
+            footerSections.map((section) => (
+              <div class="max-w-64 justify-self-end">
+                <h6 class="mb-4 text-sm font-semibold uppercase">
+                  {section.heading}
+                </h6>
+                <ul class="space-y-3">
+                  {section.links.map((link) => (
+                    <li>
+                      <a
+                        href={link.href}
+                        title={link.title}
+                        class="text-muted-foreground hover:text-primary text-sm"
+                        target={link.external ? "_blank" : "_self"}
+                      >
+                        {link.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
     </div>
-    <div
-      class="flex flex-wrap items-center justify-center gap-x-4 md:justify-start"
-    >
-      <a class="hover:underline" href="/legal/privacy"> Privacy</a>
-      <span class="hidden sm:inline">/</span>
-      <a class="hover:underline" href="/legal/tc"> Terms and Conditions </a>
-      <span class="hidden sm:inline">/</span>
-      <a class="hover:underline" href="/culture"> Culture</a>
+
+    <div class="py-6 md:py-8">
+      <div
+        class="w-full gap-4 space-y-5 lg:flex lg:items-center lg:justify-between lg:space-y-0"
+      >
+        <div class="text-muted-foreground text-sm">
+          &copy; {year} ArjanCodes. All rights reserved.
+        </div>
+
+        <div
+          class="flex flex-wrap items-center justify-center gap-x-4 md:justify-start"
+        >
+          <a class="text-sm hover:underline" href="/legal/privacy"> Privacy</a>
+          <span class="hidden text-sm sm:inline">/</span>
+          <a class="text-sm hover:underline" href="/legal/tc">
+            Terms and Conditions
+          </a>
+          <span class="hidden text-sm sm:inline">/</span>
+          <a class="text-sm hover:underline" href="/culture"> Culture</a>
+        </div>
+        <SocialMediaIcons />
+      </div>
     </div>
-    <SocialMediaIcons />
   </div>
 </footer>
+
+<style is:inline>
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+</style>
