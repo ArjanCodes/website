@@ -94,10 +94,8 @@ const footerSections: FooterSection[] = [
   class="border-muted/60 bg-background/40 supports-[backdrop-filter]:bg-background/60 border-t backdrop-blur"
 >
   <div class="container w-full px-4 md:px-8">
-    {/* Top: brand + link groups */}
     <div class="py-10 md:py-12 lg:py-16">
       <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-        {/* Brand */}
         <div class="md:col-span-4 lg:col-span-3">
           <div class="mb-2 max-w-[180px] sm:max-w-[200px] md:max-w-[220px]">
             <Brand />
@@ -106,11 +104,18 @@ const footerSections: FooterSection[] = [
 
         <nav aria-label="Footer" class="md:col-span-8 lg:col-span-9">
           <div
-            class="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 xl:grid-cols-4"
+            class="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 xl:grid-cols-12"
           >
             {
-              footerSections.map((section) => (
-                <div class="">
+              footerSections.map((section, index) => (
+                <div
+                  class:list={[
+                    section.heading === "Blog" || section.heading === "Products"
+                      ? "xl:col-span-3"
+                      : "xl:col-span-2",
+                    index === 0 ? "xl:col-start-3" : "",
+                  ]}
+                >
                   <h2 class="text-muted-foreground mb-1 text-xs font-semibold tracking-wide uppercase">
                     {section.heading}
                   </h2>
