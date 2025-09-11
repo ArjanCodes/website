@@ -24,31 +24,15 @@ type FooterSection = {
 
 const footerSections: FooterSection[] = [
   {
-    heading: "More",
+    heading: "Products",
     links: [
-      { title: "About", href: "/about" },
       {
-        title: "Shop",
+        title: "Merchandise",
         href: "https://shop.arjancodes.com",
         external: true,
       },
       {
-        title: "Newsletter",
-        href: "https://thefridayloop.com",
-        external: true,
-      },
-      {
-        title: "Login",
-        href: "https://academy.arjancodes.com",
-        external: true,
-      },
-    ],
-  },
-  {
-    heading: "Courses",
-    links: [
-      {
-        title: "All Courses",
+        title: "All courses",
         href: "/courses",
       },
       ...courses.map((course) => ({
@@ -70,66 +54,103 @@ const footerSections: FooterSection[] = [
       })),
     ],
   },
+  {
+    heading: "Company",
+    links: [
+      { title: "About", href: "/about" },
+
+      {
+        title: "Newsletter",
+        href: "https://thefridayloop.com",
+        external: true,
+      },
+      {
+        title: "Work with us",
+        href: "/technical-partner",
+      },
+      {
+        title: "Culture",
+        href: "/culture",
+      },
+    ],
+  },
+  {
+    heading: "Legal",
+    links: [
+      {
+        title: "Privacy Policy",
+        href: "/legal/privacy",
+      },
+      {
+        title: "Terms and Conditions",
+        href: "/legal/tc",
+      },
+    ],
+  },
 ];
 ---
 
-<footer class="border-muted border-t">
-  <div class="mx-auto max-w-screen-xl px-4 2xl:px-0">
-    <div class="py-6 md:py-8 lg:py-16">
-      <div class="md:flex md:justify-between">
-        <div
-          class="mb-6 max-w-[155px] sm:max-w-[170px] md:mb-0 md:max-w-[190px]"
-        >
-          <Brand />
+<footer
+  class="border-muted/60 bg-background/40 supports-[backdrop-filter]:bg-background/60 border-t backdrop-blur"
+>
+  <div class="container w-full px-4 md:px-8">
+    {/* Top: brand + link groups */}
+    <div class="py-10 md:py-12 lg:py-16">
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
+        {/* Brand */}
+        <div class="md:col-span-4 lg:col-span-3">
+          <div class="mb-2 max-w-[180px] sm:max-w-[200px] md:max-w-[220px]">
+            <Brand />
+          </div>
         </div>
-        <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 md:gap-12">
-          {
-            footerSections.map((section) => (
-              <div class="max-w-64 justify-self-end">
-                <h6 class="mb-4 text-sm font-semibold uppercase">
-                  {section.heading}
-                </h6>
-                <ul class="space-y-3">
-                  {section.links.map((link) => (
-                    <li>
-                      <a
-                        href={link.href}
-                        title={link.title}
-                        class="text-muted-foreground hover:text-primary text-sm"
-                        target={link.external ? "_blank" : "_self"}
-                      >
-                        {link.title}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          }
-        </div>
+
+        <nav aria-label="Footer" class="md:col-span-8 lg:col-span-9">
+          <div
+            class="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 xl:grid-cols-4"
+          >
+            {
+              footerSections.map((section) => (
+                <div class="">
+                  <h2 class="text-muted-foreground mb-1 text-xs font-semibold tracking-wide uppercase">
+                    {section.heading}
+                  </h2>
+                  <ul class="mt-4 list-none space-y-3 p-0">
+                    {section.links.map((link) => (
+                      <li>
+                        <a
+                          href={link.href}
+                          title={link.title}
+                          class="text-muted-foreground hover:text-primary focus-visible:ring-primary/40 focus-visible:ring-offset-background rounded-sm text-sm transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                          target={link.external ? "_blank" : "_self"}
+                          rel={
+                            link.external ? "noopener noreferrer" : undefined
+                          }
+                        >
+                          {link.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+        </nav>
       </div>
     </div>
 
+    <hr class="border-muted/60" />
+
     <div class="py-6 md:py-8">
       <div
-        class="w-full gap-4 space-y-5 lg:flex lg:items-center lg:justify-between lg:space-y-0"
+        class="flex w-full flex-col-reverse items-center justify-between gap-6 sm:flex-row"
       >
-        <div class="text-muted-foreground text-sm">
+        <div class="text-muted-foreground text-center text-sm sm:text-left">
           &copy; {year} ArjanCodes. All rights reserved.
         </div>
-
-        <div
-          class="flex flex-wrap items-center justify-center gap-x-4 md:justify-start"
-        >
-          <a class="text-sm hover:underline" href="/legal/privacy"> Privacy</a>
-          <span class="hidden text-sm sm:inline">/</span>
-          <a class="text-sm hover:underline" href="/legal/tc">
-            Terms and Conditions
-          </a>
-          <span class="hidden text-sm sm:inline">/</span>
-          <a class="text-sm hover:underline" href="/culture"> Culture</a>
+        <div aria-label="Social media" class="w-full sm:w-auto">
+          <SocialMediaIcons />
         </div>
-        <SocialMediaIcons />
       </div>
     </div>
   </div>
