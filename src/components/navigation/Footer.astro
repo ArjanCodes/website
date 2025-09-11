@@ -1,24 +1,169 @@
 ---
+import { getCollection } from "astro:content";
+import Brand from "./Brand.astro";
 import SocialMediaIcons from "./SocialMediaIcons.astro";
+import { isAfter } from "date-fns";
+
 const year = new Date().getFullYear();
+const posts = (await getCollection("blog"))
+  .filter((post) => isAfter(new Date(), post.data.pubDate))
+  .sort(
+    (a, b) =>
+      new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
+  )
+  .filter((_, index) => index < 3);
+
+const courses = (await getCollection("courseCards"))
+  .filter((course) => course.data.series === "mindset")
+  .sort((a, b) => b.data.title.localeCompare(a.data.title));
+
+type FooterSection = {
+  heading: string;
+  links: { title: string; href: string; external?: boolean }[];
+};
+
+const footerSections: FooterSection[] = [
+  {
+    heading: "Products",
+    links: [
+      {
+        title: "Merchandise",
+        href: "https://shop.arjancodes.com",
+      },
+      {
+        title: "All courses",
+        href: "/courses",
+      },
+      ...courses.map((course) => ({
+        title: course.data.title,
+        href: `/courses/${course.id}`,
+      })),
+    ],
+  },
+  {
+    heading: "Blog",
+    links: [
+      {
+        title: "All Posts",
+        href: "/blog",
+      },
+      ...posts.map((post) => ({
+        title: post.data.title,
+        href: `/blog/${post.id}`,
+      })),
+    ],
+  },
+  {
+    heading: "Company",
+    links: [
+      { title: "About", href: "/about" },
+
+      {
+        title: "Newsletter",
+        href: "https://thefridayloop.com",
+        external: true,
+      },
+      {
+        title: "Work with us",
+        href: "/technical-partner",
+      },
+      {
+        title: "Culture",
+        href: "/culture",
+      },
+    ],
+  },
+  {
+    heading: "Legal",
+    links: [
+      {
+        title: "Privacy Policy",
+        href: "/legal/privacy",
+      },
+      {
+        title: "Terms and Conditions",
+        href: "/legal/tc",
+      },
+    ],
+  },
+];
 ---
 
-<footer class="container px-4 py-8 md:px-8">
-  <div
-    class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-4"
-  >
-    <div class="text-center md:text-left">
-      <a class="flex-none" href="/"> © {year} ArjanCodes</a>
+<footer
+  class="border-muted/60 bg-background/40 supports-[backdrop-filter]:bg-background/60 border-t backdrop-blur"
+>
+  <div class="container w-full px-4 md:px-8">
+    <div class="py-10 md:py-12 lg:py-16">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+        <div class="md:col-span-4 lg:col-span-3">
+          <div class="mb-2 max-w-[180px] sm:max-w-[200px] md:max-w-[220px]">
+            <Brand />
+          </div>
+        </div>
+
+        <nav aria-label="Footer" class="md:col-span-8 lg:col-span-9">
+          <div
+            class="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 xl:grid-cols-12"
+          >
+            {
+              footerSections.map((section, index) => (
+                <div
+                  class:list={[
+                    section.heading === "Blog" || section.heading === "Products"
+                      ? "xl:col-span-3"
+                      : "xl:col-span-2",
+                    index === 0 ? "xl:col-start-3" : "",
+                  ]}
+                >
+                  <h2 class="text-muted-foreground mb-1 text-xs font-semibold tracking-wide uppercase">
+                    {section.heading}
+                  </h2>
+                  <ul class="mt-4 list-none space-y-3 p-0">
+                    {section.links.map((link) => (
+                      <li>
+                        <a
+                          href={link.href}
+                          title={link.title}
+                          class="text-muted-foreground hover:text-primary focus-visible:ring-primary/40 focus-visible:ring-offset-background rounded-sm text-sm transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                          target={link.external ? "_blank" : "_self"}
+                          rel={
+                            link.external ? "noopener noreferrer" : undefined
+                          }
+                        >
+                          {link.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+        </nav>
+      </div>
     </div>
-    <div
-      class="flex flex-wrap items-center justify-center gap-x-4 md:justify-start"
-    >
-      <a class="hover:underline" href="/legal/privacy"> Privacy</a>
-      <span class="hidden sm:inline">/</span>
-      <a class="hover:underline" href="/legal/tc"> Terms and Conditions </a>
-      <span class="hidden sm:inline">/</span>
-      <a class="hover:underline" href="/culture"> Culture</a>
+
+    <hr class="border-muted/60" />
+
+    <div class="py-6 md:py-8">
+      <div
+        class="flex w-full flex-col-reverse items-center justify-between gap-6 sm:flex-row"
+      >
+        <div class="text-muted-foreground text-center text-sm sm:text-left">
+          &copy; {year} ArjanCodes. All rights reserved.
+        </div>
+        <div aria-label="Social media" class="w-full sm:w-auto">
+          <SocialMediaIcons />
+        </div>
+      </div>
     </div>
-    <SocialMediaIcons />
   </div>
 </footer>
+
+<style is:inline>
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+</style>

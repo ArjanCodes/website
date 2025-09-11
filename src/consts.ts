@@ -7,7 +7,7 @@ export const headerLinks = [
   { href: "/about/", text: "About" },
   { href: "/courses/", text: "Courses" },
   { href: "/blog/", text: "Blog" },
-  { href: "https://thefridayloop.com/", text: "Newsletter", external: true },
+  { href: "https://shop.arjancodes.com/", text: "Shop" },
   {
     href: "https://academy.arjancodes.com/login",
     text: "Login",
