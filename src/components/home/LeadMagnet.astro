@@ -1,0 +1,181 @@
+---
+import DesignGuideForm from "@/components/forms/DesignGuideForm.astro";
+import Button from "@/components/Button.astro";
+import { XIcon } from "@lucide/astro";
+---
+
+<Button
+  id="downloadButton"
+  variant="contained"
+  class="w-full sm:w-fit"
+  aria-label="Download the design guide"
+>
+  Download the guide
+</Button>
+
+<dialog
+  id="downloadDialog"
+  class="top-1/6 mx-auto rounded-lg bg-white px-6 pt-16 pb-8 text-slate-900 shadow-2xl backdrop:bg-black/75 sm:top-1/3 sm:px-8 sm:py-10 md:max-w-2xl dark:bg-slate-900 dark:text-stone-50 dark:backdrop:bg-black/85"
+  aria-labelledby="dialogTitle"
+  aria-describedby="dialogDescription"
+>
+  <div class="space-y-6">
+    <button
+      class="absolute top-4 right-4 appearance-none rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+      aria-label="Close dialog"
+      id="closeDialogButton"
+      type="button"
+    >
+      <XIcon id="menu-close" aria-hidden="true" class="size-5" />
+    </button>
+
+    <div>
+      <h2
+        id="dialogTitle"
+        class="mb-3 text-2xl font-bold tracking-tight sm:text-3xl"
+      >
+        Become a software design expert
+      </h2>
+      <p
+        class="text-base leading-relaxed text-slate-600 dark:text-slate-300"
+        id="dialogDescription"
+      >
+        Get the free guide that will help you consistently design better
+        software in 7 steps.
+      </p>
+    </div>
+
+    <div class="pt-2">
+      <DesignGuideForm />
+    </div>
+
+    <p
+      class="text-xs leading-relaxed text-slate-500 sm:text-sm dark:text-slate-400"
+    >
+      When you sign up, you'll get an email from me regularly with additional
+      free content. You can unsubscribe at any time.
+    </p>
+  </div>
+</dialog>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    // Get elements with null checks
+    const downloadButton = document.getElementById(
+      "downloadButton",
+    ) as HTMLButtonElement | null;
+    const closeDialogButton = document.getElementById(
+      "closeDialogButton",
+    ) as HTMLButtonElement | null;
+    const downloadDialog = document.getElementById(
+      "downloadDialog",
+    ) as HTMLDialogElement | null;
+
+    // Validate all required elements exist
+    if (!downloadButton || !closeDialogButton || !downloadDialog) {
+      return;
+    }
+
+    // Verify dialog methods are available (for browser compatibility)
+    if (typeof downloadDialog.showModal !== "function") {
+      return;
+    }
+
+    // Open dialog when clicking on download button
+    const handleOpenDialog = () => {
+      try {
+        downloadDialog.showModal();
+        // Focus first focusable element in dialog for accessibility
+        const firstFocusable = downloadDialog.querySelector(
+          "button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])",
+        ) as HTMLElement | null;
+        if (firstFocusable) {
+          setTimeout(() => firstFocusable.focus(), 0);
+        }
+      } catch {
+        // Silently fail if dialog cannot be opened
+      }
+    };
+
+    downloadButton.addEventListener("click", handleOpenDialog);
+
+    // Handle keyboard shortcut for opening dialog (Alt+D)
+    const handleKeyboardOpen = (event: KeyboardEvent) => {
+      if (event.altKey && event.key === "d") {
+        event.preventDefault();
+        handleOpenDialog();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyboardOpen);
+
+    // Close dialog when form submits
+    const handleFormSubmit = () => {
+      // wait for the form to submit and cleanup after the user has submitted the form
+      setTimeout(() => {
+        try {
+          downloadDialog.close();
+        } catch {
+          // Silently fail if dialog cannot be closed
+        }
+      }, 3000);
+    };
+
+    downloadDialog.addEventListener("submit", handleFormSubmit);
+
+    // Close dialog when clicking on close button
+    const handleCloseButton = () => {
+      try {
+        downloadDialog.close();
+      } catch {
+        // Silently fail if dialog cannot be closed
+      }
+    };
+
+    closeDialogButton.addEventListener("click", handleCloseButton);
+
+    // Close dialog when clicking outside of it (backdrop click)
+    const handleBackdropClick = (event: MouseEvent) => {
+      // Use the dialog's built-in functionality for backdrop clicks
+      // Only close if click is directly on the dialog element (backdrop)
+      if (event.target === downloadDialog) {
+        try {
+          downloadDialog.close();
+        } catch {
+          // Silently fail if dialog cannot be closed
+        }
+      }
+    };
+
+    downloadDialog.addEventListener("click", handleBackdropClick);
+
+    // Handle ESC key to close dialog (native dialog behavior, but let's ensure it works)
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        try {
+          downloadDialog.close();
+        } catch {
+          // Silently fail if dialog cannot be closed
+        }
+      }
+    };
+
+    downloadDialog.addEventListener("keydown", handleKeyDown);
+
+    // Cleanup function
+    const cleanup = () => {
+      downloadButton.removeEventListener("click", handleOpenDialog);
+      closeDialogButton.removeEventListener("click", handleCloseButton);
+      downloadDialog.removeEventListener("submit", handleFormSubmit);
+      downloadDialog.removeEventListener("click", handleBackdropClick);
+      downloadDialog.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("keydown", handleKeyboardOpen);
+    };
+
+    // Cleanup on page navigation (for Astro view transitions)
+    document.addEventListener("astro:before-swap", cleanup);
+
+    // Return cleanup function for completeness
+    return cleanup;
+  });
+</script>

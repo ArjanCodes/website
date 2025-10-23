@@ -1,5 +1,6 @@
 ---
 import Button from "@/components/Button.astro";
+import LeadMagnet from "./LeadMagnet.astro";
 ---
 
 <section id="hero">
@@ -24,11 +25,9 @@ import Button from "@/components/Button.astro";
       <div
         class="flex flex-wrap justify-center gap-2 pt-5 sm:flex-nowrap sm:justify-normal"
       >
-        <Button variant="contained" class="w-full sm:w-fit" href="/courses">
+        <LeadMagnet />
+        <Button variant="outlined" class="w-full sm:w-fit" href="/courses">
           Explore Courses
-        </Button>
-        <Button class="w-full sm:w-fit" href="/technical-partner">
-          Hire Us
         </Button>
       </div>
     </div>
