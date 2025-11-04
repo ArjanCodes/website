@@ -36,6 +36,8 @@ export default defineConfig({
         if (page.includes("/tsdm-quick-win-small-classes-234876")) return false;
         if (page.includes("/pythonic-patterns-985674")) return false;
         if (page.includes("/tsdm-redundancy-982346")) return false;
+        if (page.includes("/checklist")) return false;
+        if (page.includes("/diagnosis")) return false;
 
         return true;
       },
@@ -53,5 +55,11 @@ export default defineConfig({
   ],
   experimental: {
     clientPrerender: true,
+  },
+  redirects: {
+    "/checklist": "/not-available",
+    "/checklist/thank-you": "/not-available",
+    "/diagnosis": "/not-available",
+    "/diagnosis/thank-you": "/not-available",
   },
 });
