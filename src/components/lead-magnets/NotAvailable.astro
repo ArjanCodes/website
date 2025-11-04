@@ -1,3 +1,7 @@
+---
+import DesignGuideForm from "../forms/DesignGuideForm.astro";
+---
+
 <div
   class="container flex min-h-[500px] flex-grow flex-col items-center justify-center px-4 md:px-8"
 >
@@ -12,16 +16,11 @@
       unavailable.
     </p>
   </div>
-  <div class="max-w-4xl p-8 text-center md:p-10">
+  <div class="max-w-4xl space-y-4 p-2 sm:p-8 md:p-10">
     <p class="text-lg text-pretty md:text-xl">
-      If you'd like to learn how to design software in 7 steps, get my software
-      design guide{" "}
-      <a
-        href="/designguide"
-        class="text-primary font-medium hover:underline hover:underline-offset-4"
-      >
-        here.
-      </a>
+      If you'd like to learn how to design software in 7 steps, enter your email
+      address below to get my free software design guide.
     </p>
+    <DesignGuideForm />
   </div>
 </div>
