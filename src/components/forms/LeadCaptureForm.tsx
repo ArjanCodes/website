@@ -1,5 +1,11 @@
 import { createSignal, onMount, Show } from "solid-js";
 import { showErrorToast } from "@/utils/toast";
+import {
+  validateEmail,
+  subscribeToForm,
+  classifyError,
+  type SubscribePayload,
+} from "./form-service";
 
 type Props = {
   formId: string;
@@ -8,7 +14,9 @@ type Props = {
   errorToastMessage?: string;
 };
 
-const ConvertkitForm = (props: Props) => {
+const isValidFormId = (id: string): boolean => /^\d+$/.test(id);
+
+const LeadCaptureForm = (props: Props) => {
   const {
     formId,
     submitButtonLabel = "Submit",
@@ -16,12 +24,7 @@ const ConvertkitForm = (props: Props) => {
     errorToastMessage = "Something went wrong. Please try again.",
   } = props;
 
-  // Validate required props
-  if (!formId || !submitButtonLabel || !thankYouUrl) {
-    return null;
-  }
-
-  if (!formId.match(/^\d+$/)) {
+  if (!formId || !isValidFormId(formId) || !thankYouUrl) {
     return null;
   }
 
@@ -29,112 +32,72 @@ const ConvertkitForm = (props: Props) => {
   const [source, setSource] = createSignal("");
   const [honeypotFilled, setHoneypotFilled] = createSignal(false);
 
+  onMount(() => {
+    try {
+      const urlSearchParams = new URLSearchParams(window.location.search);
+      const params = Object.fromEntries(urlSearchParams.entries());
+      if (params.utm_source && typeof params.utm_source === "string") {
+        setSource(params.utm_source);
+      }
+    } catch {
+      // Silently fail
+    }
+  });
+
   const handleHoneypotChange = (event: Event) => {
     const input = event.target as HTMLInputElement;
     setHoneypotFilled(input.value.trim().length > 0);
   };
 
-  onMount(() => {
-    try {
-      const urlSearchParams = new URLSearchParams(window.location.search);
-      const params = Object.fromEntries(urlSearchParams.entries());
-
-      if (params.utm_source && typeof params.utm_source === "string") {
-        setSource(params.utm_source);
-      }
-    } catch {
-      // Silently fail if URL parsing fails
-    }
-  });
-
-  const validateEmail = (email: string): boolean => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
+  const extractEmail = (formElement: HTMLFormElement): string | null => {
+    const emailInput = formElement.email as HTMLInputElement | null;
+    return emailInput?.value?.trim() || null;
   };
 
   const handleSubmit = async (event: Event) => {
     event.preventDefault();
-
     setIsSubmitting(true);
 
     try {
       const formElement = event.target as HTMLFormElement | null;
       if (!formElement) {
-        showErrorToast("Form element not found.");
-        setIsSubmitting(false);
-        return;
+        throw new Error("Form element not found.");
       }
 
       if (honeypotFilled()) {
-        setIsSubmitting(false);
         return;
       }
 
-      const emailInput = formElement.email as HTMLInputElement | null;
-      if (!emailInput) {
-        showErrorToast("Email input not found.");
-        setIsSubmitting(false);
-        return;
-      }
-
-      const email = emailInput.value?.trim();
-
+      const email = extractEmail(formElement);
       if (!email) {
-        showErrorToast("Please enter your email.");
-        setIsSubmitting(false);
-        return;
+        throw new Error("Please enter your email.");
       }
 
       if (!validateEmail(email)) {
-        showErrorToast("Please enter a valid email address.");
-        setIsSubmitting(false);
-        return;
+        throw new Error("Please enter a valid email address.");
       }
 
-      const response = await fetch(
-        "https://europe-west1-arjancodes-gcp.cloudfunctions.net/subscribe_to_form",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            form_id: formId,
-            email,
-            source: source(),
-          }),
-          keepalive: true,
-          signal: AbortSignal.timeout(10000), // 10 second timeout
-        },
-      );
+      const payload: SubscribePayload = {
+        form_id: formId,
+        email,
+        source: source(),
+      };
 
-      if (!response.ok) {
-        const errorText = await response.text().catch(() => "Unknown error");
-        throw new Error(
-          `Server error: ${response.status}. ${errorText}`.substring(0, 100),
-        );
-      }
+      await subscribeToForm(payload);
 
       if (typeof window !== "undefined") {
         window.location.href = thankYouUrl;
       }
     } catch (error) {
-      const errorMessage =
-        error instanceof TypeError && error.message.includes("Failed to fetch")
-          ? "Network error. Please check your connection and try again."
-          : error instanceof Error && error.name === "AbortError"
-            ? "Request timeout. Please try again."
-            : errorToastMessage;
-
-      showErrorToast(errorMessage);
+      const message =
+        error instanceof Error ? error.message : errorToastMessage;
+      showErrorToast(message || classifyError(error));
     } finally {
       try {
         const formElement = event.target as HTMLFormElement | null;
-        if (formElement) {
-          formElement.reset();
-        }
+        formElement?.reset();
       } catch {
-        // Silently fail if form reset fails
+        // Silently fail
       }
       setIsSubmitting(false);
     }
@@ -142,16 +105,16 @@ const ConvertkitForm = (props: Props) => {
 
   return (
     <form
-      id={`convertkit-${formId}-form`}
+      id={`${formId}-form`}
       class="mb-2 flex flex-wrap items-center gap-3 md:flex-nowrap"
       onSubmit={handleSubmit}
       data-astro-reload
     >
-      <label for={`convertkit-${formId}-email`} class="sr-only">
+      <label for={`${formId}-email`} class="sr-only">
         Your email
       </label>
       <input
-        id={`convertkit-${formId}-email`}
+        id={`${formId}-email`}
         name="email"
         type="email"
         placeholder="Your email"
@@ -174,7 +137,7 @@ const ConvertkitForm = (props: Props) => {
       <button
         type="submit"
         class="bg-primary text-primary-foreground inline-flex w-full items-center justify-center rounded-md px-6 py-2.5 font-semibold whitespace-nowrap uppercase transition-colors hover:brightness-110 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 md:w-fit"
-        form={`convertkit-${formId}-form`}
+        form={`${formId}-form`}
         disabled={isSubmitting()}
         aria-busy={isSubmitting()}
       >
@@ -195,11 +158,10 @@ const ConvertkitForm = (props: Props) => {
             <path d="M21 12a9 9 0 1 1-6.219-8.56" />
           </svg>
         </Show>
-
         {submitButtonLabel}
       </button>
     </form>
   );
 };
 
-export default ConvertkitForm;
+export default LeadCaptureForm;
