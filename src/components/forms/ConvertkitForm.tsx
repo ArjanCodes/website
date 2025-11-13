@@ -3,9 +3,9 @@ import { showErrorToast } from "@/utils/toast";
 
 type Props = {
   formId: string;
-  submitButtonLabel: string;
+  submitButtonLabel?: string;
   thankYouUrl: string;
-  errorToastMessage: string;
+  errorToastMessage?: string;
 };
 
 const ConvertkitForm = (props: Props) => {
@@ -27,6 +27,12 @@ const ConvertkitForm = (props: Props) => {
 
   const [isSubmitting, setIsSubmitting] = createSignal(false);
   const [source, setSource] = createSignal("");
+  const [honeypotFilled, setHoneypotFilled] = createSignal(false);
+
+  const handleHoneypotChange = (event: Event) => {
+    const input = event.target as HTMLInputElement;
+    setHoneypotFilled(input.value.trim().length > 0);
+  };
 
   onMount(() => {
     try {
@@ -54,14 +60,19 @@ const ConvertkitForm = (props: Props) => {
     try {
       const formElement = event.target as HTMLFormElement | null;
       if (!formElement) {
-        showErrorToast("Form element not found");
+        showErrorToast("Form element not found.");
+        setIsSubmitting(false);
+        return;
+      }
+
+      if (honeypotFilled()) {
         setIsSubmitting(false);
         return;
       }
 
       const emailInput = formElement.email as HTMLInputElement | null;
       if (!emailInput) {
-        showErrorToast("Email input not found");
+        showErrorToast("Email input not found.");
         setIsSubmitting(false);
         return;
       }
@@ -69,13 +80,13 @@ const ConvertkitForm = (props: Props) => {
       const email = emailInput.value?.trim();
 
       if (!email) {
-        showErrorToast("Please enter your email");
+        showErrorToast("Please enter your email.");
         setIsSubmitting(false);
         return;
       }
 
       if (!validateEmail(email)) {
-        showErrorToast("Please enter a valid email address");
+        showErrorToast("Please enter a valid email address.");
         setIsSubmitting(false);
         return;
       }
@@ -150,6 +161,15 @@ const ConvertkitForm = (props: Props) => {
         disabled={isSubmitting()}
         aria-label="Email address"
         aria-required="true"
+      />
+      <input
+        type="text"
+        name="website"
+        autocomplete="off"
+        tabIndex={-1}
+        onChange={handleHoneypotChange}
+        class="hidden"
+        aria-hidden="true"
       />
       <button
         type="submit"
