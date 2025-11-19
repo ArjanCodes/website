@@ -1,6 +1,7 @@
 const SUBSCRIBE_ENDPOINT =
   "https://europe-west1-arjancodes-gcp.cloudfunctions.net/subscribe_to_form";
-const REQUEST_TIMEOUT = 10000;
+// const SUBSCRIBE_ENDPOINT = "http://localhost:8080";
+const REQUEST_TIMEOUT = 10000; // 10 seconds
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export interface SubscribePayload {
@@ -25,19 +26,18 @@ export const subscribeToForm = async (
   });
 
   if (!response.ok) {
-    const errorText = await response.text().catch(() => "Unknown error");
-    throw new Error(
-      `Server error: ${response.status}. ${errorText}`.substring(0, 100),
-    );
-  }
-};
+    let errorMessage = "Something went wrong. Please try again.";
 
-export const classifyError = (error: unknown): string => {
-  if (error instanceof TypeError && error.message.includes("Failed to fetch")) {
-    return "Network error. Please check your connection and try again.";
+    if (response.status === 400) {
+      errorMessage =
+        "Invalid input. Please check your information and try again.";
+    } else if (response.status >= 500) {
+      errorMessage =
+        "We're experiencing technical difficulties. Please try again later.";
+    }
+
+    const error = new Error(errorMessage);
+    (error as any).statusCode = response.status;
+    throw error;
   }
-  if (error instanceof Error && error.name === "AbortError") {
-    return "Request timeout. Please try again.";
-  }
-  return "Something went wrong. Please try again.";
 };

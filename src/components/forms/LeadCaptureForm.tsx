@@ -3,7 +3,6 @@ import { showErrorToast } from "@/utils/toast";
 import {
   validateEmail,
   subscribeToForm,
-  classifyError,
   type SubscribePayload,
 } from "./form-service";
 
@@ -91,7 +90,7 @@ const LeadCaptureForm = (props: Props) => {
     } catch (error) {
       const message =
         error instanceof Error ? error.message : errorToastMessage;
-      showErrorToast(message || classifyError(error));
+      showErrorToast(message || errorToastMessage);
     } finally {
       try {
         const formElement = event.target as HTMLFormElement | null;
