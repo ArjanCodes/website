@@ -1,4 +1,4 @@
-import { createSignal, onMount, Show } from "solid-js";
+import { onMount, Show } from "solid-js";
 import { showErrorToast } from "@/utils/toast";
 import { subscribeToForm, type SubscribePayload } from "./form-service";
 import { createForm } from "@tanstack/solid-form";
@@ -56,8 +56,12 @@ const LeadCaptureForm = (props: Props) => {
         if (typeof window !== "undefined") {
           window.location.href = thankYouUrl;
         }
-      } catch (error) {
-        showErrorToast(errorToastMessage);
+      } catch (error: { message: string } | any) {
+        showErrorToast(
+          error && typeof error === "object" && "message" in error
+            ? error.message
+            : errorToastMessage,
+        );
       }
     },
   }));

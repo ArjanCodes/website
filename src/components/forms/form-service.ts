@@ -25,7 +25,7 @@ export const subscribeToForm = async (
 
     if (response.status === 400) {
       errorMessage =
-        "Invalid input. Please check your information and try again.";
+        "Invalid email. Please try again with a different email address.";
     } else if (response.status >= 500) {
       errorMessage =
         "We're experiencing technical difficulties. Please try again later.";
