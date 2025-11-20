@@ -2,17 +2,12 @@ const SUBSCRIBE_ENDPOINT =
   "https://europe-west1-arjancodes-gcp.cloudfunctions.net/subscribe_to_form";
 // const SUBSCRIBE_ENDPOINT = "http://localhost:8080";
 const REQUEST_TIMEOUT = 10000; // 10 seconds
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export interface SubscribePayload {
   form_id: string;
   email: string;
   source: string;
 }
-
-export const validateEmail = (email: string): boolean => {
-  return EMAIL_REGEX.test(email);
-};
 
 export const subscribeToForm = async (
   payload: SubscribePayload,
