@@ -3,6 +3,7 @@ import { showErrorToast } from "@/utils/toast";
 import { subscribeToForm, type SubscribePayload } from "./form-service";
 import { createForm } from "@tanstack/solid-form";
 import type { AnyFieldApi } from "@tanstack/solid-form";
+import { useSpamDetection } from "./use-spam-shield";
 
 type Props = {
   formId: string;
@@ -33,6 +34,8 @@ const LeadCaptureForm = (props: Props) => {
     errorToastMessage = "Something went wrong. Please try again.",
   } = props;
 
+  const { calculateSpamScore } = useSpamDetection();
+
   const form = createForm(() => ({
     defaultValues: {
       email: "",
@@ -41,6 +44,11 @@ const LeadCaptureForm = (props: Props) => {
     },
     onSubmit: async ({ value }) => {
       if (value.website && value.website.trim().length > 0) {
+        return;
+      }
+
+      const spamScore = calculateSpamScore();
+      if (spamScore >= 0.7) {
         return;
       }
 
