@@ -1,0 +1,22 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import Hero from "@/components/mastery/Hero.astro";
+import Philosophy from "@/components/mastery/Philosophy.astro";
+import About from "@/components/mastery/About.astro";
+import Features from "@/components/mastery/Features.astro";
+import Community from "@/components/mastery/Community.astro";
+import CTA from "@/components/mastery/CTA.astro";
+
+const title = "Design Mastery Waitlist";
+const description =
+  "Learn the design fundamentals that turn working code into software that survives change, scale, and time. Join the waiting list for Software Design Mastery.";
+---
+
+<MainLayout title={title} description={description}>
+  <Hero />
+  <Philosophy />
+  <About />
+  <Features />
+  <Community />
+  <CTA />
+</MainLayout>
