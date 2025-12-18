@@ -1,0 +1,68 @@
+---
+import { ListChecks, MessagesSquare, Sparkles } from "@lucide/astro";
+---
+
+<section class="container mx-auto px-4 py-12 md:py-16">
+  <div class="mx-auto max-w-4xl space-y-10">
+    <div class="space-y-4 text-center">
+      <h2 class="text-3xl font-bold tracking-tight md:text-4xl">
+        Built with its first students
+      </h2>
+      <p
+        class="text-muted-foreground mx-auto max-w-2xl text-xl leading-relaxed"
+      >
+        Joining the waiting list means more than early access.
+      </p>
+    </div>
+
+    <div class="space-y-8">
+      <p class="text-foreground text-center text-lg font-medium">
+        You'll help shape the program through:
+      </p>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="border-border bg-card/20 rounded-2xl border p-6">
+          <div class="flex items-center gap-4 md:items-start">
+            <div
+              class="bg-primary/10 text-primary inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+            >
+              <ListChecks class="size-5" />
+            </div>
+            <div class="text-lg">Feedback on structure and pacing</div>
+          </div>
+        </div>
+
+        <div class="border-border bg-card/20 rounded-2xl border p-6">
+          <div class="flex items-center gap-4 md:items-start">
+            <div
+              class="bg-primary/10 text-primary inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+            >
+              <MessagesSquare class="size-5" />
+            </div>
+            <div class="text-lg">Input on topics and examples</div>
+          </div>
+        </div>
+
+        <div class="border-border bg-card/20 rounded-2xl border p-6">
+          <div class="flex items-center gap-4 md:items-start">
+            <div
+              class="bg-primary/10 text-primary inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+            >
+              <Sparkles class="size-5" />
+            </div>
+            <div class="text-lg">Influence on how the platform evolves</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mx-auto max-w-4xl pt-8">
+        <p
+          class="text-foreground text-center text-xl leading-relaxed font-medium"
+        >
+          This will be built <em class="italic">with</em> its first students, not
+          in isolation.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
