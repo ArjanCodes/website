@@ -57,7 +57,8 @@
       "Everything in COMPLETE, plus:",
       "Custom video by Arjan with in-depth code review, tips, and general feedback."
     ],
-    "payment_link": "https://buy.stripe.com/eVa9ABgAfdmx2Fq00a",
+    "unavailable": true,
+    "payment_link": "",
     "prices": [
       {
         "currency": "eur",

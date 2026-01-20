@@ -27,6 +27,7 @@ const prices = entry?.data || [];
               features={product.features}
               paymentLink={product.payment_link}
               highlight={product.highlight || false}
+              unavailable={product.unavailable || false}
             />
           </div>
         ))

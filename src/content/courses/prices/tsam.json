@@ -60,7 +60,8 @@
       "Everything in COMPLETE, plus:",
       "Custom video by Arjan with code and architecture review, tips, and feedback."
     ],
-    "payment_link": "https://buy.stripe.com/6oE6op5VB82dbbW6ov",
+    "unavailable": true,
+    "payment_link": "",
     "prices": [
       {
         "currency": "eur",
