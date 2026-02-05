@@ -3,9 +3,9 @@ import MainLayout from "@/layouts/MainLayout.astro";
 
 import { getCollection } from "astro:content";
 
-import BlogContainer from "@/components/blog/BlogContainer.astro";
 import BlogCategories from "@/components/blog/BlogCategories.astro";
-import CodeDiagnosisForm from "@/components/forms/CodeDiagnosisForm.astro";
+import BlogContainer from "@/components/blog/BlogContainer.astro";
+import DesignGuideForm from "@/components/forms/DesignGuideForm.astro";
 import { isAfter } from "date-fns";
 
 const posts = (await getCollection("blog"))
@@ -40,7 +40,7 @@ const title = "Blog";
       </BlogContainer>
     </div>
   </section>
-  <section id="diagnosis-form">
+  <section id="design-guide-form">
     <div
       class="container flex flex-col items-start justify-center px-4 py-10 md:px-8"
     >
@@ -49,13 +49,13 @@ const title = "Blog";
       >
         <div>
           <h2 class="text-left font-bold text-pretty">
-            Improve your code with my 3-part code diagnosis framework
+            Improve your software design skills
           </h2>
           <p class="text-muted-foreground mt-0 mb-6 text-left">
-            Watch my free 30 minutes code diagnosis workshop on how to quickly
-            detect problems in your code and review your code more effectively.
+            If you'd like to learn how to design software in 7 steps, enter your
+            email address below to get my free software design guide.
           </p>
-          <CodeDiagnosisForm />
+          <DesignGuideForm />
           <div class="text-muted-foreground mt-6 text-left text-sm">
             When you sign up, you'll get an email from me regularly with
             additional free content. You can unsubscribe at any time.

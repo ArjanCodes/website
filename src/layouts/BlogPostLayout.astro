@@ -1,18 +1,18 @@
 ---
-import type { CollectionEntry } from "astro:content";
-import { Image } from "astro:assets";
-import "@/styles/global.css";
-import Scripts from "@/components/Scripts.astro";
-import Header from "@/components/navigation/Header.astro";
-import Footer from "@/components/navigation/Footer.astro";
 import FormattedDate from "@/components/blog/FormattedDate.astro";
 import LatestBlogPosts from "@/components/blog/LatestBlogPosts.astro";
-import CodeDiagnosisForm from "@/components/forms/CodeDiagnosisForm.astro";
-import Youtube from "@/components/Youtube.astro";
-import LeadMagnetCard from "@/components/lead-magnets/LeadMagnetCard.astro";
-import Meta from "@/components/Meta.astro";
-import { ChevronLeft } from "@lucide/astro";
 import CookieBanner from "@/components/CookieBanner";
+import DesignGuideForm from "@/components/forms/DesignGuideForm.astro";
+import DesignGuideCard from "@/components/lead-magnets/DesignGuideCard.astro";
+import Meta from "@/components/Meta.astro";
+import Footer from "@/components/navigation/Footer.astro";
+import Header from "@/components/navigation/Header.astro";
+import Scripts from "@/components/Scripts.astro";
+import Youtube from "@/components/Youtube.astro";
+import "@/styles/global.css";
+import { ChevronLeft } from "@lucide/astro";
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
 import { ClientRouter } from "astro:transitions";
 
 type Props = { slug: string } & CollectionEntry<"blog">["data"];
@@ -130,11 +130,11 @@ const structuredData = {
           </article>
         </main>
         <aside class="hidden py-4 sm:py-8 xl:col-span-2 xl:block">
-          <LeadMagnetCard slug={slug} />
+          <DesignGuideCard slug={slug} />
         </aside>
       </div>
     </div>
-    <section id="diagnosis-form">
+    <section id="design-guide-form">
       <div
         class="container flex flex-col items-start justify-center px-4 md:px-8"
       >
@@ -143,14 +143,13 @@ const structuredData = {
         >
           <div>
             <h2 class="text-left font-bold text-pretty">
-              Improve your code with my 3-part code diagnosis framework
+              Improve your software design skills
             </h2>
             <p class="text-muted-foreground mt-0 mb-6 text-left">
-              Watch my free 30 minutes code diagnosis workshop on how to quickly
-              detect problems in your code and review your code more
-              effectively.
+              If you'd like to learn how to design software in 7 steps, enter
+              your email address below to get my free software design guide.
             </p>
-            <CodeDiagnosisForm />
+            <DesignGuideForm />
             <div class="text-muted-foreground mt-6 text-left text-sm">
               When you sign up, you'll get an email from me regularly with
               additional free content. You can unsubscribe at any time.
