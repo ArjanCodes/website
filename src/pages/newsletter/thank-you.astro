@@ -1,0 +1,102 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import { isAfter } from "date-fns";
+
+const title = "Friday Loop";
+const description = "Thank you for subscribing to the Friday Loop!";
+
+const latestPosts = (await getCollection("blog"))
+  .filter((post) => isAfter(new Date(), post.data.pubDate))
+  .sort(
+    (a, b) =>
+      new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
+  )
+  .slice(0, 3);
+---
+
+<MainLayout title={title} description={description}>
+  <section id="thank-you" class="flex grow flex-col">
+    <div
+      class="bg-background text-foreground flex flex-grow flex-col items-center justify-center p-6"
+    >
+      <div class="container flex max-w-5xl flex-col gap-12 py-12 lg:py-18">
+        <div class="flex flex-col items-center space-y-6 text-center">
+          <div class="max-w-2xl space-y-4">
+            <h1 class="text-4xl font-bold tracking-tight sm:text-6xl">
+              Success!
+            </h1>
+            <h2 class="text-muted-foreground text-xl font-medium sm:text-2xl">
+              You've successfully subscribed to <span
+                class="text-primary font-semibold">The Friday Loop</span
+              >.
+            </h2>
+          </div>
+        </div>
+
+        <div class="w-full space-y-8">
+          <div
+            class="before:bg-border after:bg-border flex items-center gap-4 before:h-px before:flex-1 after:h-px after:flex-1"
+          >
+            <p
+              class="text-muted-foreground text-center text-sm font-medium tracking-wider uppercase"
+            >
+              While you wait for your first newsletter
+            </p>
+          </div>
+
+          <ul class="mx-0 grid list-none gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {
+              latestPosts.map((post) => {
+                const { title, description, image, alt, tags = [] } = post.data;
+
+                const href = `/blog/${post.id}`;
+
+                return (
+                  <li class="group h-full">
+                    <div class="bg-card border-border flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                      <a href={href} class="block aspect-video overflow-hidden">
+                        <span class="sr-only">{alt}</span>
+                        <div class="bg-muted h-full w-full">
+                          <Image
+                            src={image}
+                            alt={alt || title}
+                            class="h-full w-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                          />
+                        </div>
+                      </a>
+                      <div class="flex grow flex-col justify-between space-y-4 p-6">
+                        <div class="space-y-3">
+                          <a href={href} class="block">
+                            <h3 class="text-foreground group-hover:text-primary text-xl leading-snug font-bold transition-colors">
+                              {title}
+                            </h3>
+                          </a>
+                          <p class="text-muted-foreground line-clamp-3 text-sm leading-relaxed">
+                            {description}
+                          </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 pt-2">
+                          {tags.slice(0, 3).map((tag) => (
+                            <a
+                              href={`/blog/tags/${tag.replace(/ /g, "-").replace(/&/g, "and")}/`}
+                              class="bg-secondary text-secondary-foreground hover:bg-secondary/80 rounded-full px-3 py-1 text-xs font-medium capitalize transition-colors"
+                            >
+                              {tag}
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
