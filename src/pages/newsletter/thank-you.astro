@@ -1,13 +1,8 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
+import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import { isAfter } from "date-fns";
-import { Image, getImage } from "astro:assets";
-import codeImage from "@/assets/images/home/code.webp";
-
-const image = await getImage({
-  src: codeImage,
-});
 
 const title = "Friday Loop";
 const description = "Thank you for subscribing to the Friday Loop!";
@@ -24,20 +19,33 @@ const latestPosts = (await getCollection("blog"))
 <MainLayout title={title} description={description}>
   <section id="thank-you" class="flex grow flex-col">
     <div
-      id="overlay"
-      class="bg-background/80 flex flex-grow flex-col items-center justify-center backdrop-brightness-30"
+      class="bg-background text-foreground flex flex-grow flex-col items-center justify-center p-6"
     >
-      <div class="container space-y-10 px-8 py-8">
-        <div class="mx-auto max-w-3xl space-y-4">
-          <h1 class="text-center text-3xl font-semibold">
-            Thank you for subscribing to the Friday Loop!
-          </h1>
+      <div class="container flex max-w-5xl flex-col gap-12 py-12 lg:py-18">
+        <div class="flex flex-col items-center space-y-6 text-center">
+          <div class="max-w-2xl space-y-4">
+            <h1 class="text-4xl font-bold tracking-tight sm:text-6xl">
+              Success!
+            </h1>
+            <h2 class="text-muted-foreground text-xl font-medium sm:text-2xl">
+              You've successfully subscribed to <span
+                class="text-primary font-semibold">The Friday Loop</span
+              >.
+            </h2>
+          </div>
         </div>
 
-        <div class="space-y-6">
-          <p class="text-foreground text-center text-xl">
-            Here are some articles you might like:
-          </p>
+        <div class="w-full space-y-8">
+          <div
+            class="before:bg-border after:bg-border flex items-center gap-4 before:h-px before:flex-1 after:h-px after:flex-1"
+          >
+            <p
+              class="text-muted-foreground text-center text-sm font-medium tracking-wider uppercase"
+            >
+              While you wait for your first newsletter
+            </p>
+          </div>
+
           <ul class="mx-0 grid list-none gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {
               latestPosts.map((post) => {
@@ -46,41 +54,40 @@ const latestPosts = (await getCollection("blog"))
                 const href = `/blog/${post.id}`;
 
                 return (
-                  <li class="group h-full backdrop-blur-lg transition">
-                    <div class="bg-card flex h-full flex-col overflow-hidden rounded-xl">
-                      <a href={href} class="block h-64 rounded-t-xl">
+                  <li class="group h-full">
+                    <div class="bg-card border-border flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                      <a href={href} class="block aspect-video overflow-hidden">
                         <span class="sr-only">{alt}</span>
-                        <div class="bg-background h-64">
+                        <div class="bg-muted h-full w-full">
                           <Image
                             src={image}
                             alt={alt || title}
-                            class="h-full w-full object-cover transition-transform duration-500 ease-in-out"
+                            class="h-full w-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
                           />
                         </div>
                       </a>
-                      <div class="bg-card flex grow flex-col justify-around space-y-4 overflow-hidden p-6">
-                        <a href={href} class="block">
-                          <h3 class="text-foreground font-bold">{title}</h3>
-                          <p class="text-muted-foreground mt-2 text-base text-ellipsis">
+                      <div class="flex grow flex-col justify-between space-y-4 p-6">
+                        <div class="space-y-3">
+                          <a href={href} class="block">
+                            <h3 class="text-foreground group-hover:text-primary text-xl leading-snug font-bold transition-colors">
+                              {title}
+                            </h3>
+                          </a>
+                          <p class="text-muted-foreground line-clamp-3 text-sm leading-relaxed">
                             {description}
                           </p>
-                        </a>
-                        <a
-                          href={href}
-                          class="text-foreground text-base font-semibold underline-offset-2 hover:underline"
-                        >
-                          Continue Reading...
-                        </a>
-                      </div>
-                      <div class="bg-card flex flex-wrap items-center gap-2 overflow-hidden rounded-b-xl p-6 pt-0">
-                        {tags.map((tag) => (
-                          <a
-                            href={`/blog/tags/${tag.replace(/ /g, "-").replace(/&/g, "and")}/`}
-                            class="bg-primary text-primary-foreground z-20 rounded-full px-3 py-1 text-center text-xs font-medium capitalize hover:brightness-110"
-                          >
-                            {tag}
-                          </a>
-                        ))}
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 pt-2">
+                          {tags.slice(0, 3).map((tag) => (
+                            <a
+                              href={`/blog/tags/${tag.replace(/ /g, "-").replace(/&/g, "and")}/`}
+                              class="bg-secondary text-secondary-foreground hover:bg-secondary/80 rounded-full px-3 py-1 text-xs font-medium capitalize transition-colors"
+                            >
+                              {tag}
+                            </a>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </li>
@@ -93,15 +100,3 @@ const latestPosts = (await getCollection("blog"))
     </div>
   </section>
 </MainLayout>
-
-<style
-  define:vars={{
-    image: `url('${image.src}')`,
-  }}
->
-  #thank-you {
-    background-image: var(--image);
-    background-size: cover;
-    background-position: center;
-  }
-</style>
