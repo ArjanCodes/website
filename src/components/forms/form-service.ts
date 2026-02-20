@@ -1,5 +1,5 @@
 const SUBSCRIBE_ENDPOINT =
-  "https://europe-west1-arjancodes-gcp.cloudfunctions.net/subscribe_to_form";
+  "https://europe-west1-arjancodes-gcp.cloudfunctions.net/gen2_subscribe_to_form";
 // const SUBSCRIBE_ENDPOINT = "http://localhost:8080";
 const REQUEST_TIMEOUT = 10000; // 10 seconds
 
