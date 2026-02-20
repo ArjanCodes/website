@@ -1,8 +1,8 @@
 ---
 import { getCollection } from "astro:content";
+import { isAfter } from "date-fns";
 import Brand from "./Brand.astro";
 import SocialMediaIcons from "./SocialMediaIcons.astro";
-import { isAfter } from "date-fns";
 
 const year = new Date().getFullYear();
 const posts = (await getCollection("blog"))
@@ -60,8 +60,7 @@ const footerSections: FooterSection[] = [
 
       {
         title: "Newsletter",
-        href: "https://thefridayloop.com",
-        external: true,
+        href: "/newsletter",
       },
       {
         title: "Culture",

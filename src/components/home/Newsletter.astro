@@ -1,5 +1,5 @@
 ---
-import NewsletterForm from "@/components/forms/NewsletterForm.astro";
+import KajabiNewsletterForm from "@/components/forms/KajabiNewsletterForm.astro";
 ---
 
 <section id="newsletter-form">
@@ -12,10 +12,8 @@ import NewsletterForm from "@/components/forms/NewsletterForm.astro";
     <div class="mb-8 sm:max-w-3xl">
       <ul class="my-0 ml-0 list-inside list-none space-y-4">
         <li>
-          <a
-            href="https://thefridayloop.com"
-            target="_blank"
-            class="text-primary font-semibold underline">The Friday Loop</a
+          <a href="/newsletter" class="text-primary font-semibold underline"
+            >The Friday Loop</a
           > is a weekly newsletter that I send out every Friday, with a recap of
           the most important and exciting Python and coding news as well as updates
           about the ArjanCodes channel.
@@ -27,7 +25,7 @@ import NewsletterForm from "@/components/forms/NewsletterForm.astro";
       </ul>
     </div>
     <div class="w-full max-w-3xl">
-      <NewsletterForm />
+      <KajabiNewsletterForm />
       <p
         class="text-muted-foreground mt-4 text-center text-sm leading-normal sm:text-base"
       >
