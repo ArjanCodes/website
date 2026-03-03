@@ -18,9 +18,11 @@ const image = await getImage({
       <h2 class="mb-4 text-center md:mb-10">Watch my latest video</h2>
       <div class="aspect-video w-full lg:w-2/3">
         <iframe
-          class="lazyload h-full w-full rounded-lg"
+          class="h-full w-full rounded-lg"
+          loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope;  "
-          data-src="https://latestvid.arjan.codes/embed"
+          src="https://latestvid.arjan.codes/embed"
+          referrerpolicy="strict-origin-when-cross-origin"
           allowfullscreen
           title="Latest Video"></iframe>
       </div>
