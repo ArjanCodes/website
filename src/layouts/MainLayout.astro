@@ -8,6 +8,7 @@ import Scripts from "@/components/Scripts.astro";
 import { SITE } from "@/site-meta";
 import CookieBanner from "@/components/CookieBanner";
 import { ClientRouter } from "astro:transitions";
+import PiDayBanner from "@/components/banner/PiDayBanner.astro";
 
 const { title, description, structuredData, noIndex } = Astro.props;
 
@@ -42,6 +43,7 @@ const titleTag = title
   </head>
 
   <body class="flex min-h-screen flex-col">
+    <PiDayBanner />
     <CookieBanner client:load />
     <Header />
     <main class="flex flex-auto flex-col">
