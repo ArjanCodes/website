@@ -1,52 +1,58 @@
 ---
-import Brand from "./Brand.astro";
-
 import { headerLinks } from "@/consts";
+import Button from "../Button.astro";
+import Brand from "./Brand.astro";
 import MobileNavbar from "./MobileNavbar.astro";
 import ModeToggle from "./ModeToggle.astro";
 
-const currentPath = Astro.url.pathname;
+const { pathname } = Astro.url;
 
+// Simplified active check
 const isActivePath = (path: string) => {
-  if (currentPath.startsWith("/blog")) {
-    return path.startsWith("/blog");
-  }
-  if (currentPath.startsWith("/courses")) {
-    return path.startsWith("/courses");
-  }
-  return currentPath === path;
+  if (path === "/") return pathname === "/";
+  return pathname.startsWith(path);
 };
 ---
 
 <header class="container w-full px-4 md:px-8">
-  <nav class="flex h-20 items-center sm:h-24">
+  <nav class="flex h-20 items-center justify-between sm:h-24">
     <Brand />
-    <div class="flex-1"></div>
-    <div
-      id="desktop-nav"
-      class="hidden gap-4 text-base md:flex md:items-center md:gap-6"
-    >
-      {
-        headerLinks.map(({ href, text, external }) => (
-          <a
-            href={href}
-            class:list={[
-              "text-lg underline-offset-6 hover:underline",
-              isActivePath(href) &&
-                "text-primary font-bold underline decoration-2",
-            ]}
-            {...(external ? { target: "_blank", rel: "noopener" } : {})}
-          >
-            {text}
-          </a>
-        ))
-      }
-    </div>
-    <div class="ml-0 flex items-center md:ml-6">
-      <ModeToggle />
-      <div class="block md:hidden">
-        <MobileNavbar />
+
+    <div class="hidden items-center gap-8 lg:flex">
+      <div class="flex items-center gap-6">
+        {
+          headerLinks.map(({ href, text, external }) => (
+            <a
+              href={href}
+              class:list={[
+                "hover:text-primary text-lg underline-offset-8 transition-colors hover:underline",
+                isActivePath(href)
+                  ? "text-primary font-bold underline decoration-2"
+                  : "text-foreground",
+              ]}
+              {...(external ? { target: "_blank", rel: "noopener" } : {})}
+            >
+              {text}
+            </a>
+          ))
+        }
       </div>
+    </div>
+
+    <div class="hidden items-center gap-4 border-l border-white/10 lg:flex">
+      <Button
+        variant="contained"
+        href="/designguide"
+        size="medium"
+        class="whitespace-nowrap"
+      >
+        Download the guide
+      </Button>
+      <ModeToggle />
+    </div>
+    <div class="flex items-center gap-4 lg:hidden">
+      <ModeToggle />
+      <MobileNavbar />
     </div>
   </nav>
 </header>

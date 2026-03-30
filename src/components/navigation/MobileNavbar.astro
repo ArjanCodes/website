@@ -2,6 +2,7 @@
 import { headerLinks } from "@/consts";
 import Brand from "./Brand.astro";
 import { AlignJustify, X } from "@lucide/astro";
+import Button from "../Button.astro";
 
 const currentPath = Astro.url.pathname;
 ---
@@ -60,6 +61,16 @@ const currentPath = Astro.url.pathname;
           </li>
         ))
       }
+      <li>
+        <Button
+          variant="contained"
+          href="/designguide"
+          size="large"
+          class="w-full text-xl whitespace-nowrap"
+        >
+          Download the guide
+        </Button>
+      </li>
     </ul>
   </nav>
 </div>
