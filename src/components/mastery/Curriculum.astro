@@ -1,0 +1,154 @@
+---
+import CurriculumAccordion from "./CurriculumAccordion";
+
+const curriculum = [
+  {
+    title: "Core Designer",
+    subtitle: "Design code that stays clear and stable",
+    intro:
+      "This is where most developers struggle: not because they can't write code, but because their code doesn't stay maintainable. In this phase, you'll learn how to recognize structural problems and refactor toward clarity and stability, including how to spot and correct issues introduced by AI-generated code.",
+    modules: [
+      {
+        title: "Seeing Structural Problems",
+        description: "Learn to see what's wrong before trying to fix it.",
+        topics: [
+          "Identify coupling and cohesion issues in real code",
+          "Apply SRP, DRY, KISS, and YAGNI in context (not as rules)",
+          "Understand the Law of Demeter and why it matters",
+          "Recognize when patterns like Strategy are emerging naturally",
+          "Detect common structural issues in AI-generated code",
+        ],
+      },
+      {
+        title: "Structuring for Stability",
+        description: "Turn messy code into designs that resist change.",
+        topics: [
+          "Design around reasons to change, not just responsibilities",
+          "Replace inheritance with composition where it matters",
+          "Use patterns like Strategy, Adapter, and Facade intentionally",
+          "Control dependency direction with Ports & Adapters",
+          "Guide AI toward better structure instead of patching bad outputs",
+        ],
+      },
+      {
+        title: "Protecting the Domain Core",
+        description: "Make invalid states impossible.",
+        topics: [
+          "Model domain invariants directly in your code",
+          "Use value objects and aggregates to protect integrity",
+          "Design repository boundaries that don't leak complexity",
+          "Apply fail-fast error handling at the right boundaries",
+        ],
+      },
+    ],
+  },
+  {
+    title: "System Designer",
+    subtitle: "Design systems that grow without collapsing",
+    intro:
+      "Once your code is well-structured, the next challenge is scale. This phase teaches you how to design systems that can evolve without breaking every time requirements change.",
+    modules: [
+      {
+        title: "Designing Safe Variation",
+        description: "Handle change without rewriting everything.",
+        topics: [
+          "Replace rigid structures with flexible composition",
+          "Use higher-order functions and functional strategies",
+          "Apply partial application for cleaner configuration",
+          "Build pipeline-style flows that are easy to extend",
+          "Use AI to generate variations safely within a controlled structure",
+        ],
+      },
+      {
+        title: "Enforcing Design with Types and Policies",
+        description: "Make your design enforce itself.",
+        topics: [
+          "Use type hints as real contracts, not documentation",
+          "Apply generics and protocols to encode design decisions",
+          "Compose behavior using decorators instead of inheritance",
+          "Centralize cross-cutting concerns with policies",
+        ],
+      },
+      {
+        title: "Designing Stable System Boundaries",
+        description: "Prevent external complexity from infecting your system.",
+        topics: [
+          "Apply Ports & Adapters at the system level",
+          "Use Publisher\u2013Subscriber to decouple components",
+          "Introduce Anti-Corruption Layers when integrating systems",
+          "Design async boundaries that contain failure",
+        ],
+      },
+    ],
+  },
+  {
+    title: "Master Designer",
+    subtitle: "Make the hard architectural trade-offs",
+    intro:
+      "At this level, there are no perfect solutions, only trade-offs. You'll learn how to make them deliberately, including when and how AI should (or should not) be used in your architecture.",
+    modules: [
+      {
+        title: "Advanced Python as Structural Leverage",
+        description: "Use the language itself to enforce better design.",
+        topics: [
+          "Context managers for lifecycle guarantees",
+          "Decorator vs Proxy trade-offs",
+          "Contain failure in async systems",
+          "Build generic, composable engines",
+        ],
+      },
+      {
+        title: "Evolving Systems Without Breaking Them",
+        description: "Change real systems safely.",
+        topics: [
+          "Diagnose and reduce change amplification",
+          "Apply the Strangler Pattern in practice",
+          "Use Branch by Abstraction for safe transitions",
+          "Prevent architectural drift over time",
+        ],
+      },
+      {
+        title: "Balancing Trade-Offs Under Pressure",
+        description: "This is what separates senior from master.",
+        topics: [
+          "When to choose abstraction vs clarity",
+          "How to balance domain integrity vs flexibility",
+          "Navigating performance vs architectural quality",
+          "Making intentional compromises (and knowing the cost)",
+          "Deciding when AI speeds you up and when it creates long-term risk",
+        ],
+      },
+    ],
+  },
+];
+---
+
+<section class="container mx-auto px-4 py-12 md:py-16" id="curriculum">
+  <div class="mx-auto max-w-4xl space-y-8">
+    <div class="space-y-4 text-center">
+      <h2 class="text-3xl font-bold tracking-tight md:text-4xl">
+        Software Design Mastery Curriculum
+      </h2>
+      <p
+        class="text-muted-foreground mx-auto max-w-2xl text-xl leading-relaxed"
+      >
+        This program teaches you how to <strong class="text-foreground"
+          >design software by balancing forces</strong
+        >, so your code doesn't just work… it <em>holds up over time</em>.
+        Whether you write it yourself or collaborate with AI.
+      </p>
+      <p
+        class="text-muted-foreground mx-auto max-w-2xl text-lg leading-relaxed"
+      >
+        You'll learn how to <strong class="text-foreground"
+          >use AI as a tool</strong
+        >, not a crutch. You stay in control of structure, decisions, and
+        long-term quality.
+      </p>
+    </div>
+
+    <div class="w-full">
+      <CurriculumAccordion client:load curriculum={curriculum} />
+    </div>
+  </div>
+</section>
