@@ -44,39 +44,41 @@ const curriculum = [
   },
   {
     title: "System Designer",
-    subtitle: "Design systems that grow without collapsing",
+    subtitle: "Design applications that stay maintainable as they grow",
     intro:
-      "Once your code is well-structured, the next challenge is scale. This phase teaches you how to design systems that can evolve without breaking every time requirements change.",
+      "Once your code is well-structured, the next challenge is keeping systems understandable and adaptable as complexity increases. This phase teaches you how to design Python applications that can evolve without turning into tightly coupled, fragile systems.",
     modules: [
       {
-        title: "Designing Safe Variation",
-        description: "Handle change without rewriting everything.",
+        title: "Writing Flexible and Composable Code",
+        description:
+          "Structure code so behavior can evolve without constant rewrites.",
         topics: [
-          "Replace rigid structures with flexible composition",
-          "Use higher-order functions and functional strategies",
-          "Apply partial application for cleaner configuration",
-          "Build pipeline-style flows that are easy to extend",
-          "Use AI to generate variations safely within a controlled structure",
+          "Decide when to use classes and when simple functions are enough",
+          "Inject behavior using strategies and higher-order functions",
+          "Use protocols and abstract base classes to design clean extension points",
+          "Build memory-efficient data pipelines with generators and streaming",
         ],
       },
       {
-        title: "Enforcing Design with Types and Policies",
-        description: "Make your design enforce itself.",
+        title: "Managing Complexity in Growing Applications",
+        description:
+          "Prevent complexity from spreading through your codebase.",
         topics: [
-          "Use type hints as real contracts, not documentation",
-          "Apply generics and protocols to encode design decisions",
-          "Compose behavior using decorators instead of inheritance",
-          "Centralize cross-cutting concerns with policies",
+          "Identify and reduce global coupling in applications",
+          "Manage shared state and understand state ownership",
+          "Design practical and maintainable error handling strategies",
+          "Organize modules and folders around responsibilities and boundaries",
         ],
       },
       {
-        title: "Designing Stable System Boundaries",
-        description: "Prevent external complexity from infecting your system.",
+        title: "Designing Systems That Scale",
+        description:
+          "Design applications that integrate cleanly with external systems and asynchronous workflows.",
         topics: [
-          "Apply Ports & Adapters at the system level",
-          "Use Publisher\u2013Subscriber to decouple components",
-          "Introduce Anti-Corruption Layers when integrating systems",
-          "Design async boundaries that contain failure",
+          "Apply Ports & Adapters to isolate infrastructure concerns",
+          "Keep concurrency and async execution out of domain logic",
+          "Use event-driven architecture to decouple workflows and components",
+          "Understand when to use libraries/packages vs building solutions yourself",
         ],
       },
     ],
