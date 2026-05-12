@@ -13,15 +13,11 @@
       "Lifetime access",
       "Certificate of Completion"
     ],
-    "payment_link": "https://buy.stripe.com/dR63cddo35U50xi006",
+    "payment_link": "https://academy.arjancodes.com/offers/ocfJmSiu",
     "prices": [
       {
         "currency": "eur",
         "amount": 409
-      },
-      {
-        "currency": "usd",
-        "amount": 465
       }
     ]
   },
@@ -39,15 +35,11 @@
       "BONUS lesson: my past architectural mistakes and how to avoid them"
     ],
     "highlight": true,
-    "payment_link": "https://buy.stripe.com/dR69AB97N4Q14Ny149",
+    "payment_link": "https://academy.arjancodes.com/offers/5t25xa7y",
     "prices": [
       {
         "currency": "eur",
         "amount": 545
-      },
-      {
-        "currency": "usd",
-        "amount": 619
       }
     ]
   },
@@ -66,10 +58,6 @@
       {
         "currency": "eur",
         "amount": 1089
-      },
-      {
-        "currency": "usd",
-        "amount": 1239
       }
     ]
   }
