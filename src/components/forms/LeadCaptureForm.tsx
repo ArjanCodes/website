@@ -7,6 +7,7 @@ import { useSpamDetection } from "./use-spam-shield";
 
 type Props = {
   formId: string;
+  instanceId: string;
   submitButtonLabel?: string;
   thankYouUrl: string;
   errorToastMessage?: string;
@@ -29,6 +30,7 @@ const FieldInfo = (props: FieldInfoProps) => {
 const LeadCaptureForm = (props: Props) => {
   const {
     formId,
+    instanceId,
     submitButtonLabel = "Submit",
     thankYouUrl,
     errorToastMessage = "Something went wrong. Please try again.",
@@ -84,7 +86,7 @@ const LeadCaptureForm = (props: Props) => {
 
   return (
     <form
-      id={`${formId}-form`}
+      id={`${instanceId}-form`}
       class="mb-2 flex flex-wrap items-start gap-1 md:flex-nowrap"
       onSubmit={(e) => {
         e.preventDefault();
@@ -107,11 +109,11 @@ const LeadCaptureForm = (props: Props) => {
         children={(field) => {
           return (
             <div class="w-full space-y-2">
-              <label for={field().name} class="sr-only">
+              <label for={`${instanceId}-${field().name}`} class="sr-only">
                 Email
               </label>
               <input
-                id={field().name}
+                id={`${instanceId}-${field().name}`}
                 name={field().name}
                 value={field().state.value}
                 onBlur={field().handleBlur}
@@ -146,11 +148,11 @@ const LeadCaptureForm = (props: Props) => {
         children={(field) => {
           return (
             <div>
-              <label for={field().name} class="sr-only">
+              <label for={`${instanceId}-${field().name}`} class="sr-only">
                 Website
               </label>
               <input
-                id={field().name}
+                id={`${instanceId}-${field().name}`}
                 name={field().name}
                 value={field().state.value}
                 onBlur={field().handleBlur}
@@ -177,7 +179,6 @@ const LeadCaptureForm = (props: Props) => {
             <button
               type="submit"
               class="bg-primary text-primary-foreground inline-flex w-full items-center justify-center rounded-md px-6 py-2.5 font-semibold whitespace-nowrap uppercase transition-colors hover:brightness-110 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 md:w-fit"
-              form={`${formId}-form`}
               disabled={state().isSubmitting || !state().canSubmit}
               aria-busy={state().isSubmitting}
             >
