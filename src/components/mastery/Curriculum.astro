@@ -87,41 +87,44 @@ const curriculum = [
     title: "Master Designer",
     subtitle: "Make the hard architectural trade-offs",
     intro:
-      "At this level, there are no perfect solutions, only trade-offs. You'll learn how to make them deliberately, including when and how AI should (or should not) be used in your architecture.",
+      "Great software architects don't memorize patterns. They develop judgment. In the Master Designer phase, you'll learn how to evaluate competing priorities, make intentional trade-offs, and design systems that remain successful as they evolve.",
+
     modules: [
       {
-        title: "Advanced Python as Structural Leverage",
-        description: "Use the language itself to enforce better design.",
+        title: "Managing Complexity Trade-Offs",
+        description:
+          "Learn how to balance flexibility, simplicity, and reuse when designing software.",
         topics: [
-          "Context managers for lifecycle guarantees",
-          "Decorator vs Proxy trade-offs",
-          "Contain failure in async systems",
-          "Build generic, composable engines",
+          "Build vs Buy",
+          "Abstraction vs Duplication",
+          "Configuration vs Convention",
+          "Generality vs Specificity",
         ],
       },
       {
-        title: "Evolving Systems Without Breaking Them",
-        description: "Change real systems safely.",
+        title: "Managing System Trade-Offs",
+        description:
+          "Design scalable systems while keeping operational complexity under control.",
         topics: [
-          "Diagnose and reduce change amplification",
-          "Apply the Strangler Pattern in practice",
-          "Use Branch by Abstraction for safe transitions",
-          "Prevent architectural drift over time",
+          "Synchronous vs Asynchronous Systems",
+          "Consistency vs Availability",
+          "Coupling vs Coordination",
+          "Performance vs Maintainability",
         ],
       },
       {
-        title: "Balancing Trade-Offs Under Pressure",
-        description: "This is what separates senior from master.",
+        title: "Managing Evolution Trade-Offs",
+        description:
+          "Make architectural decisions that allow software to evolve without losing quality.",
         topics: [
-          "When to choose abstraction vs clarity",
-          "How to balance domain integrity vs flexibility",
-          "Navigating performance vs architectural quality",
-          "Making intentional compromises (and knowing the cost)",
-          "Deciding when AI speeds you up and when it creates long-term risk",
+          "Stability vs Speed of Change",
+          "Isolation vs Integration",
+          "Correctness vs Delivery Speed",
+          "Short-Term Productivity vs Long-Term Maintainability",
         ],
       },
     ],
-  },
+  }
 ];
 ---
 
