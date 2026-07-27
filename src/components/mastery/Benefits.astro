@@ -1,0 +1,36 @@
+---
+import {
+  Compass,
+  Bot,
+  Blocks,
+  Award,
+  Users,
+  BookOpen,
+} from "@lucide/astro";
+
+const benefits = [
+  { icon: Compass, text: "Make confident design decisions" },
+  { icon: Bot, text: "Use AI without creating technical debt" },
+  { icon: Blocks, text: "Build software that's easy to change" },
+  { icon: Award, text: "Prepare for senior engineering roles" },
+  { icon: Users, text: "Join a community that challenges your thinking" },
+  { icon: BookOpen, text: "Keep learning with new content added regularly" },
+];
+---
+
+<section class="container mx-auto px-4 py-12 md:py-16">
+  <div class="mx-auto max-w-4xl">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        benefits.map(({ icon: Icon, text }) => (
+          <div class="border-border space-y-4 rounded-2xl border p-6">
+            <div class="bg-primary/10 text-primary inline-flex h-12 w-12 items-center justify-center rounded-lg">
+              <Icon class="size-6" />
+            </div>
+            <p class="text-lg font-semibold">{text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
