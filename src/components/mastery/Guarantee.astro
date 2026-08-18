@@ -1,30 +1,46 @@
 ---
-import { ShieldCheck } from "@lucide/astro";
+import moneybackImg from "@/assets/images/common/money-back.png";
+import { Image } from "astro:assets";
 ---
 
 <section>
   <div class="container mx-auto px-4 py-20 md:py-28">
-    <div
-      class="border-border mx-auto max-w-3xl rounded-3xl border px-8 py-12 text-center md:px-14 md:py-16"
+    <h2
+      class="text-center text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]"
     >
-      <div
-        class="bg-primary/10 text-primary mx-auto grid size-12 place-items-center rounded-2xl"
-      >
-        <ShieldCheck class="size-6" />
+      It's completely risk-free
+    </h2>
+    <div
+      class="mx-auto mt-10 flex max-w-4xl flex-col items-center gap-4 lg:flex-row"
+    >
+      <div class="w-48 shrink-0 md:w-56">
+        <Image
+          src={moneybackImg}
+          alt="Moneyback guarantee"
+          class="h-auto max-w-full"
+          loading="lazy"
+          format="webp"
+          widths={[200, 400, 600]}
+          sizes="(max-width: 768px) 200px, (max-width: 1024px) 400px, 600px"
+        />
       </div>
-      <h2
-        class="mt-6 text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]"
-      >
-        Risk-free for 30 days
-      </h2>
-      <p
-        class="text-muted-foreground mx-auto mt-6 max-w-xl text-lg leading-relaxed"
-      >
-        Work through the program and apply what you learn. If you don't find it
-        valuable within the first 30 days, email me and I'll refund you in full,
-        no questions asked. If it's not the right fit, I'd rather you put your
-        time and energy where it serves you best.
-      </p>
+      <div class="space-y-2 text-lg">
+        <p>
+          Software Design Mastery is built to change how you think about
+          software, not just what you can build. I've put everything I know
+          about teaching design into it.
+        </p>
+        <p>Your purchase comes with a 30-day, 100% money-back guarantee.</p>
+        <p>
+          Work through the program, apply what you learn, and if you don't find
+          it valuable within the first 30 days, send me an email. I'll refund
+          you, no questions asked.
+        </p>
+        <p>
+          If it's not the right fit, I'd rather you put your time and energy
+          where it serves you best.
+        </p>
+      </div>
     </div>
   </div>
 </section>
