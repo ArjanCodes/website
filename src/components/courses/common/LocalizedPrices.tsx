@@ -13,6 +13,7 @@ type Price = {
 
 type Props = {
   prices: Price[];
+  period?: string;
 };
 
 const CURRENCY_API_URL =
@@ -173,6 +174,11 @@ export default function LocalizedPrices(props: Props) {
       >
         <h5 class="text-center text-4xl font-bold">
           {formatPrice(prices().main, userData()?.locale || "en-US")}
+          {props.period && (
+            <span class="text-muted-foreground ml-1 text-lg font-normal">
+              {props.period}
+            </span>
+          )}
         </h5>
         {prices().estimated && (
           <h6 class="text-muted-foreground mt-1 text-center text-lg font-normal">

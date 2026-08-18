@@ -1,0 +1,78 @@
+---
+import Button from "@/components/Button.astro";
+import LocalizedPrices from "@/components/courses/common/LocalizedPrices";
+
+type Props = {
+  name: string;
+  description: string;
+  interval?: string;
+  prices: {
+    amount: number;
+    currency: string;
+  }[];
+  features: string[];
+  paymentLink: string;
+  highlight: boolean;
+};
+
+const {
+  name,
+  description,
+  interval,
+  prices,
+  features: initialFeatures,
+  paymentLink,
+  highlight,
+} = Astro.props;
+
+const firstFeature = initialFeatures[0]?.includes("Everything in")
+  ? initialFeatures[0]
+  : null;
+const features = firstFeature ? initialFeatures.slice(1) : initialFeatures;
+---
+
+<div
+  class={`relative flex h-full flex-col rounded-2xl border border-border bg-card p-6 sm:p-8 ${highlight ? "border-primary ring-1 ring-primary" : ""}`}
+>
+  {
+    highlight && (
+      <span class="bg-primary text-primary-foreground absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-xs font-semibold tracking-wider uppercase">
+        Most popular
+      </span>
+    )
+  }
+  <div class="space-y-2 text-center">
+    <h4 class="text-primary text-sm font-bold tracking-[0.18em] uppercase">
+      {name}
+    </h4>
+    <LocalizedPrices client:only="solid-js" prices={prices} period={interval} />
+    <p class="text-muted-foreground mx-auto max-w-[26ch] text-sm text-balance">
+      {description}
+    </p>
+  </div>
+  <div class="mt-6 mb-8 flex w-full flex-col space-y-2 font-semibold">
+    {
+      firstFeature ? (
+        <p class="text-left text-lg italic">{firstFeature}</p>
+      ) : null
+    }
+    <ul class="list-checkmark">
+      {
+        features.map((feature) => (
+          <li class="flex items-start gap-1">
+            <p class="font-normal text-pretty">{feature}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="mt-auto">
+    <Button
+      class="w-full"
+      href={paymentLink}
+      variant={highlight ? "contained" : "outlined"}
+    >
+      Get the course
+    </Button>
+  </div>
+</div>

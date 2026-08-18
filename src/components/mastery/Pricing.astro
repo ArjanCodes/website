@@ -1,0 +1,53 @@
+---
+import PricingCard from "@/components/mastery/PricingCard.astro";
+import { getEntry } from "astro:content";
+
+const entry = await getEntry("coursePrices", "mastery");
+
+if (!entry) {
+  throw new Error("No entry found for mastery");
+}
+
+const prices = entry?.data || [];
+---
+
+<section id="offers">
+  <div class="container mx-auto px-4 py-20 md:py-28">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2
+        class="text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]"
+      >
+        Choose your plan
+      </h2>
+      <p
+        class="text-muted-foreground mx-auto mt-4 text-lg leading-relaxed md:text-xl"
+      >
+        Start with the fundamentals or take the full program. Upgrade at any
+        time.
+      </p>
+    </div>
+    <div
+      class="mx-auto grid max-w-6xl items-stretch gap-6 pt-14 md:grid-cols-3"
+    >
+      {
+        prices.map((product) => (
+          <PricingCard
+            name={product.name}
+            description={product.description}
+            interval={product.interval}
+            prices={product.prices}
+            features={product.features}
+            paymentLink={product.payment_link}
+            highlight={product.highlight || false}
+          />
+        ))
+      }
+    </div>
+    <p class="text-muted-foreground mt-10 text-center text-sm">
+      Prices in EUR. Buying for your team? <a
+        href="/teams"
+        class="underline underline-offset-4">Team licences and invoicing</a
+      >.
+    </p>
+  </div>
+</section>

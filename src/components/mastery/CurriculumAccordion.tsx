@@ -18,9 +18,12 @@ type Props = {
 const CurriculumAccordion = (props: Props) => {
   const { curriculum } = props;
 
-  const items = curriculum.map((phase) => ({
+  const items = curriculum.map((phase, index) => ({
     title: (
       <span class="flex flex-col gap-1">
+        <span class="text-primary text-xs font-bold tracking-[0.18em] uppercase">
+          Level {String(index + 1).padStart(2, "0")}
+        </span>
         <span>{phase.title}</span>
         <span class="text-muted-foreground text-sm font-normal sm:text-base">
           {phase.subtitle}

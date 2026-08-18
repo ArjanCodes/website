@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets";
+import aboutArjan from "@/assets/images/common/about-arjan.webp";
+---
+
+<section class="container mx-auto px-4 py-20 md:py-28">
+  <div class="lg:grid lg:grid-cols-5 lg:items-center lg:gap-12 xl:gap-16">
+    <div class="col-span-3">
+      <h2
+        class="text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]"
+      >
+        Twenty-five years of teaching software design, in one program
+      </h2>
+      <div
+        class="text-muted-foreground mt-6 space-y-5 text-lg leading-relaxed md:text-xl"
+      >
+        <p>
+          I taught software design at university for <strong
+            class="text-foreground font-semibold">25 years</strong
+          >. My courses have been followed by <strong
+            class="text-foreground font-semibold">thousands of students</strong
+          >, and my YouTube content has helped <strong
+            class="text-foreground font-semibold">millions of developers</strong
+          > worldwide.
+        </p>
+        <p>
+          Over the years, I've learned what actually works when teaching
+          developers: in the classroom, online, and at scale. This program is
+          the result of all that experience. It's my definitive take on how
+          software design should be taught today.
+        </p>
+        <p>I wish I'd had access to this when I was learning.</p>
+      </div>
+      <blockquote class="border-border mt-10 border-l pl-6 not-italic">
+        <p class="text-foreground text-2xl font-medium">
+          There is nothing else on the market like it.
+        </p>
+        <footer class="text-muted-foreground mt-3 text-sm">
+          Arjan Egges, ArjanCodes
+        </footer>
+      </blockquote>
+    </div>
+    <div class="col-span-2 mt-10 lg:mt-0">
+      <Image class="rounded-2xl" src={aboutArjan} alt="Arjan Egges" />
+    </div>
+  </div>
+</section>

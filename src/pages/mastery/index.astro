@@ -1,32 +1,34 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
 import Hero from "@/components/mastery/Hero.astro";
-import Benefits from "@/components/mastery/Benefits.astro";
-import Why from "@/components/mastery/Why.astro";
 import Philosophy from "@/components/mastery/Philosophy.astro";
-import About from "@/components/mastery/About.astro";
-import Features from "@/components/mastery/Features.astro";
-import Differentiators from "@/components/mastery/Differentiators.astro";
-import Outcomes from "@/components/mastery/Outcomes.astro";
-import Community from "@/components/mastery/Community.astro";
+import WhyItExists from "@/components/mastery/WhyItExists.astro";
+import Approach from "@/components/mastery/Approach.astro";
 import Curriculum from "@/components/mastery/Curriculum.astro";
+import Outcomes from "@/components/mastery/Outcomes.astro";
+import Reviews from "@/components/Reviews.astro";
+import Pricing from "@/components/mastery/Pricing.astro";
+import Guarantee from "@/components/mastery/Guarantee.astro";
+import B2BOffer from "@/components/courses/tsdm/B2BOffer.astro";
+import FAQ from "@/components/mastery/FAQ.astro";
 import CTA from "@/components/mastery/CTA.astro";
 
-const title = "Design Mastery Waitlist";
+const title = "Software Design Mastery";
 const description =
-  "Learn the design fundamentals that turn working code into software that survives change, scale, and time. Join the waiting list for Software Design Mastery.";
+  "Learn the design fundamentals that turn working code into software that survives change, scale, and time. A complete program in software design by Arjan Egges.";
 ---
 
 <MainLayout title={title} description={description}>
   <Hero />
-  <Benefits />
-  <Why />
   <Philosophy />
-  <About />
-  <Features />
+  <WhyItExists />
+  <Approach />
   <Curriculum />
-  <Differentiators />
   <Outcomes />
-  <Community />
+  <Reviews />
+  <Pricing />
+  <Guarantee />
+  <B2BOffer href="/teams" />
+  <FAQ />
   <CTA />
 </MainLayout>

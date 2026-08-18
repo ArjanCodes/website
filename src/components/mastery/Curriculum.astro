@@ -61,8 +61,7 @@ const curriculum = [
       },
       {
         title: "Managing Complexity in Growing Applications",
-        description:
-          "Prevent complexity from spreading through your codebase.",
+        description: "Prevent complexity from spreading through your codebase.",
         topics: [
           "Identify and reduce global coupling in applications",
           "Manage shared state and understand state ownership",
@@ -124,53 +123,32 @@ const curriculum = [
         ],
       },
     ],
-  }
+  },
 ];
 ---
 
-<section class="container mx-auto px-4 py-12 md:py-16" id="curriculum">
-  <div class="mx-auto max-w-4xl space-y-8">
-    <div class="space-y-6">
-      <h2 class="text-3xl font-bold tracking-tight md:text-4xl">
-        Software Design Mastery Curriculum
-      </h2>
-      <p
-        class="text-muted-foreground max-w-3xl text-lg leading-relaxed md:text-xl"
-      >
-        This program teaches you how to design software by balancing forces, so
-        your code doesn't just work, it holds up over time. Whether you write it
-        yourself or collaborate with AI.
-      </p>
-      <p
-        class="text-muted-foreground max-w-3xl text-lg leading-relaxed md:text-xl"
-      >
-        The curriculum is structured as a progression through three levels of
-        design:
-      </p>
-      <ul class="space-y-3 text-base md:text-lg">
-        <li class="text-foreground flex items-start gap-4">
-          <span class="bg-primary mt-2.5 block h-1.5 w-1.5 shrink-0 rounded-full"></span>
-          <span><strong class="font-semibold">Core Designer</strong> — You learn to recognize structural problems and build code that is clear, resilient, and grounded in the domain.</span>
-        </li>
-        <li class="text-foreground flex items-start gap-4">
-          <span class="bg-primary mt-2.5 block h-1.5 w-1.5 shrink-0 rounded-full"></span>
-          <span><strong class="font-semibold">System Designer</strong> — You move beyond individual modules and learn to design systems that evolve safely, with stable boundaries and well-directed dependencies.</span>
-        </li>
-        <li class="text-foreground flex items-start gap-4">
-          <span class="bg-primary mt-2.5 block h-1.5 w-1.5 shrink-0 rounded-full"></span>
-          <span><strong class="font-semibold">Master Designer</strong> — You learn to make architectural decisions under real constraints, balancing trade-offs while keeping systems maintainable long-term.</span>
-        </li>
-      </ul>
-      <p
-        class="text-muted-foreground max-w-3xl text-lg leading-relaxed md:text-xl"
-      >
-        Throughout the program, you'll also learn how to use AI as a tool, while
-        you stay in control of structure, decisions, and long-term quality.
-      </p>
-    </div>
+<section class="container mx-auto px-4 py-20 md:py-28" id="curriculum">
+  <div class="mx-auto max-w-3xl">
+    <h2
+      class="text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]"
+    >
+      The curriculum
+    </h2>
+    <p
+      class="text-muted-foreground mt-6 max-w-2xl text-lg leading-relaxed md:text-xl"
+    >
+      This program teaches you how to design software by balancing forces, so
+      your code doesn't just work, it holds up over time. Whether you write it
+      yourself or collaborate with AI.
+    </p>
 
-    <div class="w-full">
+    <div class="mt-14 w-full">
       <CurriculumAccordion client:load curriculum={curriculum} />
     </div>
+
+    <p class="text-muted-foreground mt-10 text-lg leading-relaxed md:text-xl">
+      Throughout the program, you'll also learn how to use AI as a tool, while
+      you stay in control of structure, decisions, and long-term quality.
+    </p>
   </div>
 </section>

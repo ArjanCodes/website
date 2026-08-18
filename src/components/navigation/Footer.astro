@@ -14,8 +14,15 @@ const posts = (await getCollection("blog"))
   .filter((_, index) => index < 3);
 
 const courses = (await getCollection("courseCards"))
-  .filter((course) => course.data.series === "mindset")
-  .sort((a, b) => b.data.title.localeCompare(a.data.title));
+  .filter(
+    (course) =>
+      course.data.series === "featured" || course.data.series === "mindset",
+  )
+  .sort((a, b) => {
+    if (a.data.series === "featured") return -1;
+    if (b.data.series === "featured") return 1;
+    return b.data.title.localeCompare(a.data.title);
+  });
 
 type FooterSection = {
   heading: string;
@@ -36,7 +43,7 @@ const footerSections: FooterSection[] = [
       },
       ...courses.map((course) => ({
         title: course.data.title,
-        href: `/courses/${course.id}`,
+        href: course.data.href,
       })),
     ],
   },
