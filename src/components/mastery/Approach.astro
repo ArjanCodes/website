@@ -1,36 +1,29 @@
 ---
-import { Pickaxe, Scale, Bot, TrendingUp, Sprout } from "@lucide/astro";
-
 const rows = [
   {
-    icon: Pickaxe,
     title: "Deep fundamentals",
     body: "A guided path built to go deep, not wide. You learn why designs break, and how to prevent it.",
   },
   {
-    icon: Scale,
     title: "Trade-offs, not rules",
     body: "You work through real examples, not toy problems, and make the design calls yourself.",
   },
   {
-    icon: Bot,
     title: "AI without losing control",
     body: "Collaborate with AI on real systems without giving up control of your architecture.",
   },
   {
-    icon: TrendingUp,
     title: "Progress you can see",
     body: "Clear progress from beginner to intermediate to expert, so you always know where you are.",
   },
   {
-    icon: Sprout,
     title: "Built to grow with you",
     body: "Intuition that transfers across projects, teams and tools, not content you binge and forget.",
   },
 ];
 ---
 
-<section class="container mx-auto px-4 py-20 md:py-28">
+<section class="container mx-auto px-4 py-16 md:py-24">
   <div class="mx-auto max-w-3xl">
     <h2
       class="text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]"
@@ -44,22 +37,17 @@ const rows = [
       when to use them.
     </p>
 
-    <div class="mt-14">
+    <div class="mt-12">
       {
-        rows.map(({ icon: Icon, title, body }, index) => (
+        rows.map(({ title, body }, index) => (
           <div
             class:list={[
-              "border-border grid gap-x-6 gap-y-3 border-t py-8 md:grid-cols-[auto_1fr]",
+              "border-border border-t py-7",
               index === rows.length - 1 && "border-b",
             ]}
           >
-            <div class="bg-primary/10 text-primary grid size-11 place-items-center rounded-xl">
-              <Icon class="size-5" />
-            </div>
-            <div>
-              <h3 class="text-xl font-semibold">{title}</h3>
-              <p class="text-muted-foreground mt-2">{body}</p>
-            </div>
+            <h3 class="text-xl font-semibold">{title}</h3>
+            <p class="text-muted-foreground mt-2">{body}</p>
           </div>
         ))
       }

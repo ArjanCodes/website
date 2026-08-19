@@ -3,19 +3,16 @@ import { Image } from "astro:assets";
 import aboutArjan from "@/assets/images/common/about-arjan.webp";
 ---
 
-<section class="container mx-auto px-4 py-20 md:py-28">
+<section class="container mx-auto px-4 py-16 md:py-24">
   <div class="mx-auto max-w-3xl">
     <h2
       class="text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]"
     >
       Twenty-five years of teaching software design, in one program
     </h2>
-    <div class="mt-10 md:flex md:items-start md:gap-10">
-      <Image
-        class="w-48 shrink-0 rounded-2xl max-md:mb-8"
-        src={aboutArjan}
-        alt="Arjan Egges"
-      />
+    <div
+      class="mt-10 md:grid md:grid-cols-[1fr_15rem] md:items-start md:gap-12"
+    >
       <div class="text-muted-foreground space-y-5 text-lg leading-relaxed">
         <p>
           I taught software design at university for <strong
@@ -34,6 +31,11 @@ import aboutArjan from "@/assets/images/common/about-arjan.webp";
         </p>
         <p>I wish I'd had access to this when I was learning.</p>
       </div>
+      <Image
+        class="w-64 rounded-xl max-md:mt-8 md:w-full"
+        src={aboutArjan}
+        alt="Arjan Egges"
+      />
     </div>
   </div>
 </section>
