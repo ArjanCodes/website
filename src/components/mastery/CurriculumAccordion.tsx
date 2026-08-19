@@ -35,7 +35,7 @@ const CurriculumAccordion = (props: Props) => {
         <span class="text-muted-foreground block text-sm sm:text-base">
           {phase.intro}
         </span>
-        <span class="mt-8 block space-y-8">
+        <span class="mt-6 block space-y-6 sm:mt-8 sm:space-y-8">
           {phase.modules.map((module, index) => (
             <span class="block">
               <span class="flex items-baseline gap-3">

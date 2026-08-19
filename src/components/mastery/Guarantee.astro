@@ -4,16 +4,16 @@ import { Image } from "astro:assets";
 ---
 
 <section>
-  <div class="container mx-auto px-4 pt-8 pb-16 md:pt-10 md:pb-24">
+  <div class="container mx-auto px-4 pt-6 pb-12 md:pt-10 md:pb-24">
     <h2
       class="text-center text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]"
     >
       It's completely risk-free
     </h2>
     <div
-      class="mx-auto mt-10 flex max-w-4xl flex-col items-center gap-4 lg:flex-row"
+      class="mx-auto mt-8 flex max-w-4xl flex-col items-center gap-4 md:mt-10 lg:flex-row"
     >
-      <div class="w-48 shrink-0 md:w-56">
+      <div class="w-40 shrink-0 md:w-56">
         <Image
           src={moneybackImg}
           alt="Moneyback guarantee"
@@ -24,7 +24,7 @@ import { Image } from "astro:assets";
           sizes="(max-width: 768px) 200px, (max-width: 1024px) 400px, 600px"
         />
       </div>
-      <div class="space-y-2 text-lg">
+      <div class="space-y-2 text-base md:text-lg">
         <p>
           Software Design Mastery is built to change how you think about
           software, not just what you can build. I've put everything I know
