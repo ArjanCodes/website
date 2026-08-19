@@ -2,15 +2,12 @@
   {
     "id": "mastery-basic",
     "name": "Basic",
-    "description": "Everything you need to learn software design properly",
+    "description": "The complete learning pathway, from beginner to expert",
     "interval": "/ year",
     "features": [
-      "Full access to the Core Designer and System Designer levels",
-      "All video lessons, exercises and quizzes",
-      "Downloadable code and PDF guides",
-      "Progress tracking across the whole program",
-      "New content added regularly",
-      "Certificate of completion"
+      "The full learning pathway, all three levels",
+      "Video lessons, exercises, and quizzes",
+      "Access to the student community"
     ],
     "payment_link": "https://academy.arjancodes.com/offers/REPLACE-BASIC",
     "prices": [{ "currency": "eur", "amount": 349 }]
@@ -18,15 +15,12 @@
   {
     "id": "mastery-complete",
     "name": "Complete",
-    "description": "The full program, including the Master Designer level",
+    "description": "The pathway plus everything we publish around it",
     "interval": "/ year",
-    "highlight": true,
     "features": [
-      "Everything in BASIC, plus:",
-      "Full access to the Master Designer level",
-      "Worked case studies and design reviews",
-      "Community access with direct Q&A",
-      "Priority on new material"
+      "Everything in Basic, plus:",
+      "All additional content: mini-courses that go deeper on specific topics",
+      "Monthly live sessions with Arjan"
     ],
     "payment_link": "https://academy.arjancodes.com/offers/REPLACE-COMPLETE",
     "prices": [{ "currency": "eur", "amount": 549 }]
@@ -37,9 +31,9 @@
     "description": "The full program, paid once, yours for good",
     "interval": "one-time",
     "features": [
-      "Everything in COMPLETE, plus:",
+      "Everything in Complete, plus:",
       "Lifetime access, no renewal",
-      "All future levels and updates included"
+      "All future content and updates included"
     ],
     "payment_link": "https://academy.arjancodes.com/offers/REPLACE-LIFETIME",
     "prices": [{ "currency": "eur", "amount": 1299 }]
