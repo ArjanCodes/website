@@ -4,7 +4,6 @@ import LocalizedPrices from "@/components/courses/common/LocalizedPrices";
 
 type Props = {
   name: string;
-  description: string;
   interval?: string;
   prices: {
     amount: number;
@@ -17,7 +16,6 @@ type Props = {
 
 const {
   name,
-  description,
   interval,
   prices,
   features: initialFeatures,
@@ -29,26 +27,24 @@ const firstFeature = initialFeatures[0]?.includes("Everything in")
   ? initialFeatures[0]
   : null;
 const features = firstFeature ? initialFeatures.slice(1) : initialFeatures;
+
+const billingLabels: Record<string, string> = {
+  year: "Billed yearly",
+  month: "Billed monthly",
+  once: "One-time payment, no renewal",
+};
+const billing = interval ? billingLabels[interval] : undefined;
 ---
 
 <div
-  class={`relative flex h-full flex-col rounded-2xl border border-border bg-card p-6 sm:p-8 ${highlight ? "border-primary ring-1 ring-primary" : ""}`}
+  class="border-border bg-card flex h-full flex-col rounded-2xl border p-6 sm:p-8"
 >
-  {
-    highlight && (
-      <span class="bg-primary text-primary-foreground absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-xs font-semibold tracking-wider uppercase">
-        Most popular
-      </span>
-    )
-  }
   <div class="space-y-2 text-center">
     <h3 class="text-primary text-sm font-bold tracking-[0.18em] uppercase">
       {name}
     </h3>
-    <LocalizedPrices client:only="solid-js" prices={prices} period={interval} />
-    <p class="text-muted-foreground mx-auto max-w-[26ch] text-sm text-balance">
-      {description}
-    </p>
+    <LocalizedPrices client:only="solid-js" prices={prices} />
+    {billing && <p class="text-sm font-medium">{billing}</p>}
   </div>
   <div class="mt-6 mb-8 flex w-full flex-col space-y-2 font-semibold">
     {
@@ -67,7 +63,7 @@ const features = firstFeature ? initialFeatures.slice(1) : initialFeatures;
     </ul>
   </div>
   <div class="mt-auto">
-    <Button class="w-full" href={paymentLink} variant="contained">
+    <Button class="w-full" href={paymentLink} variant={highlight ? "contained" : "outlined"}>
       Join the program
     </Button>
   </div>

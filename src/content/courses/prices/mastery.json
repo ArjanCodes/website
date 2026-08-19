@@ -3,39 +3,55 @@
     "id": "mastery-basic",
     "name": "Basic",
     "description": "The complete learning pathway, from beginner to expert",
-    "interval": "/ year",
+    "interval": "year",
     "features": [
       "The full learning pathway, all three levels",
       "Video lessons, exercises, and quizzes",
       "Access to the student community"
     ],
     "payment_link": "https://academy.arjancodes.com/offers/REPLACE-BASIC",
-    "prices": [{ "currency": "eur", "amount": 349 }]
+    "prices": [
+      {
+        "currency": "eur",
+        "amount": 349
+      }
+    ]
   },
   {
     "id": "mastery-complete",
     "name": "Complete",
     "description": "The pathway plus everything we publish around it",
-    "interval": "/ year",
+    "interval": "year",
+    "highlight": true,
     "features": [
       "Everything in Basic, plus:",
       "All additional content: mini-courses that go deeper on specific topics",
       "Monthly live sessions with Arjan"
     ],
     "payment_link": "https://academy.arjancodes.com/offers/REPLACE-COMPLETE",
-    "prices": [{ "currency": "eur", "amount": 549 }]
+    "prices": [
+      {
+        "currency": "eur",
+        "amount": 549
+      }
+    ]
   },
   {
     "id": "mastery-lifetime",
-    "name": "Complete, lifetime",
-    "description": "The full program, paid once, yours for good",
-    "interval": "/ once",
+    "name": "Complete Lifetime",
+    "description": "All of Complete, paid once, yours for good",
+    "interval": "once",
     "features": [
       "Everything in Complete, plus:",
-      "Lifetime access, no renewal",
+      "Keep access forever",
       "All future content and updates included"
     ],
     "payment_link": "https://academy.arjancodes.com/offers/REPLACE-LIFETIME",
-    "prices": [{ "currency": "eur", "amount": 1299 }]
+    "prices": [
+      {
+        "currency": "eur",
+        "amount": 1299
+      }
+    ]
   }
 ]
