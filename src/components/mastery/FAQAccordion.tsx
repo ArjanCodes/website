@@ -19,8 +19,9 @@ const FAQAccordion = () => {
       content: (
         <div class="space-y-2 px-4 py-4">
           <p>
-            The program teaches design, not syntax. Examples are readable if
-            you're comfortable in any mainstream object-oriented language.
+            The course material is written in Python, but the program teaches
+            design, not syntax. The principles and trade-offs you learn apply to
+            any programming language.
           </p>
         </div>
       ),
@@ -30,9 +31,9 @@ const FAQAccordion = () => {
       content: (
         <div class="space-y-2 px-4 py-4">
           <p>
-            Basic covers the Core Designer and System Designer levels. Complete
-            adds the Master Designer level, worked case studies and community
-            access.
+            Basic gives you the full learning pathway, all three levels, plus
+            access to the student community. Complete adds all additional
+            content and monthly live sessions with Arjan.
           </p>
         </div>
       ),
@@ -44,17 +45,6 @@ const FAQAccordion = () => {
           <p>
             Basic and Complete are billed yearly. The lifetime option is a
             single payment with no renewal.
-          </p>
-        </div>
-      ),
-    },
-    {
-      title: "Can I upgrade later?",
-      content: (
-        <div class="space-y-2 px-4 py-4">
-          <p>
-            Yes. You'll find upgrade links inside the platform, and you pay the
-            difference between the plans.
           </p>
         </div>
       ),
@@ -79,7 +69,7 @@ const FAQAccordion = () => {
             <span class="text-foreground font-bold">
               <a href="/teams">Teams page</a>
             </span>{" "}
-            for licences and invoicing.
+            for team seats and invoicing.
           </p>
         </div>
       ),
