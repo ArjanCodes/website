@@ -29,7 +29,7 @@
     "id": "mastery-lifetime",
     "name": "Complete, lifetime",
     "description": "The full program, paid once, yours for good",
-    "interval": "one-time",
+    "interval": "/ once",
     "features": [
       "Everything in Complete, plus:",
       "Lifetime access, no renewal",

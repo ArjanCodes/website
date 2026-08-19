@@ -4,42 +4,40 @@ import Youtube from "@/components/Youtube.astro";
 ---
 
 <section class="from-background via-muted/30 to-background bg-gradient-to-b">
-  <div class="bg-transparent">
-    <div
-      class="mx-auto max-w-4xl px-4 pt-16 pb-12 text-center md:pt-28 md:pb-16"
+  <div
+    class="mx-auto max-w-4xl bg-transparent px-4 pt-16 pb-12 text-center md:pt-28 md:pb-16"
+  >
+    <h1
+      class="text-foreground text-5xl font-extrabold tracking-[-0.035em] text-balance md:text-7xl"
     >
-      <h1
-        class="text-foreground text-5xl font-extrabold tracking-[-0.035em] text-balance md:text-7xl"
-      >
-        Build software that
-        <span class="text-emerald-600 dark:text-emerald-400">lasts</span>
-      </h1>
-      <p
-        class="text-muted-foreground mx-auto mt-6 max-w-2xl text-lg leading-snug text-balance md:text-2xl"
-      >
-        Learn the design fundamentals that turn working code into software that
-        survives change, scale, and time.
-      </p>
-      <div class="mt-10 flex justify-center">
-        <Button href="#offers" variant="contained" class="max-sm:w-full">
-          Get the course
-        </Button>
-      </div>
-      <p class="text-muted-foreground mt-5 text-sm">
-        30-day money-back guarantee. Buying for your team? <a
-          href="/teams"
-          class="whitespace-nowrap underline underline-offset-2"
-          >Team seats and invoicing</a
-        >.
-      </p>
+      Build software that
+      <span class="text-primary">lasts</span>
+    </h1>
+    <p
+      class="text-muted-foreground mx-auto mt-6 max-w-2xl text-lg leading-snug text-balance md:text-2xl"
+    >
+      Learn the design fundamentals that turn working code into software that
+      survives change, scale, and time.
+    </p>
+    <div class="mt-10 flex justify-center">
+      <Button href="#offers" variant="contained" class="max-sm:w-full">
+        Join the program
+      </Button>
     </div>
+    <p class="text-muted-foreground mt-5 text-sm">
+      30-day money-back guarantee. Buying for your team? <a
+        href="/teams"
+        class="whitespace-nowrap underline underline-offset-2"
+        >Team seats and invoicing</a
+      >.
+    </p>
+  </div>
 
-    <div class="relative mx-auto mt-10 max-w-4xl px-4 pb-16 md:mt-12 md:pb-24">
-      <div
-        class="hero-video border-border overflow-hidden rounded-2xl border shadow-[0_24px_60px_-20px_rgba(2,6,23,0.35)]"
-      >
-        <Youtube id="H04A-M1xNl4" />
-      </div>
+  <div class="relative mx-auto mt-10 max-w-4xl px-4 pb-16 md:mt-12 md:pb-24">
+    <div
+      class="hero-video border-border overflow-hidden rounded-2xl border shadow-[0_24px_60px_-20px_rgba(2,6,23,0.35)] dark:shadow-[0_24px_60px_-16px_rgba(0,0,0,0.7)]"
+    >
+      <Youtube id="H04A-M1xNl4" />
     </div>
   </div>
 </section>

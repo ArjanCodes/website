@@ -42,9 +42,9 @@ const features = firstFeature ? initialFeatures.slice(1) : initialFeatures;
     )
   }
   <div class="space-y-2 text-center">
-    <h4 class="text-primary text-sm font-bold tracking-[0.18em] uppercase">
+    <h3 class="text-primary text-sm font-bold tracking-[0.18em] uppercase">
       {name}
-    </h4>
+    </h3>
     <LocalizedPrices client:only="solid-js" prices={prices} period={interval} />
     <p class="text-muted-foreground mx-auto max-w-[26ch] text-sm text-balance">
       {description}
@@ -68,7 +68,7 @@ const features = firstFeature ? initialFeatures.slice(1) : initialFeatures;
   </div>
   <div class="mt-auto">
     <Button class="w-full" href={paymentLink} variant="contained">
-      Get the course
+      Join the program
     </Button>
   </div>
 </div>

@@ -39,7 +39,7 @@ const CurriculumAccordion = (props: Props) => {
           {phase.modules.map((module, index) => (
             <span class="block">
               <span class="flex items-baseline gap-3">
-                <span class="font-mono text-xs text-emerald-600 dark:text-emerald-400">
+                <span class="text-primary font-mono text-xs">
                   0{index + 1}
                 </span>
                 <span class="text-foreground text-base font-semibold sm:text-lg">
@@ -52,7 +52,7 @@ const CurriculumAccordion = (props: Props) => {
               <span class="mt-3 grid gap-x-8 gap-y-1.5 sm:grid-cols-2">
                 {module.topics.map((topic) => (
                   <span class="text-muted-foreground flex items-start gap-2.5 text-sm sm:text-base">
-                    <span class="mt-2 size-1 shrink-0 rounded-full bg-emerald-600/60 dark:bg-emerald-400/60" />
+                    <span class="bg-primary/60 mt-2 size-1 shrink-0 rounded-full" />
                     <span>{topic}</span>
                   </span>
                 ))}
