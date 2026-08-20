@@ -1,5 +1,5 @@
 ---
-import CurriculumAccordion from "./CurriculumAccordion";
+import CurriculumModules from "./CurriculumModules";
 
 const curriculum = [
   {
@@ -142,8 +142,43 @@ const curriculum = [
       yourself or collaborate with AI.
     </p>
 
-    <div class="mt-10 w-full md:mt-14">
-      <CurriculumAccordion client:load curriculum={curriculum} />
+    <div class="mt-12 md:mt-16">
+      {
+        curriculum.map((phase, index) => (
+          <div class="md:grid md:grid-cols-[2rem_1fr] md:gap-x-6">
+            <div class="hidden md:flex md:flex-col md:items-center">
+              <span class="bg-primary mt-1.5 size-2.5 rounded-full" />
+              {index < curriculum.length - 1 && (
+                <span class="bg-border mt-3 w-px flex-1" />
+              )}
+            </div>
+            <div
+              class:list={[index < curriculum.length - 1 && "pb-14 md:pb-16"]}
+            >
+              <p class="text-primary text-xs font-bold tracking-[0.18em] uppercase">
+                Level 0{index + 1}
+              </p>
+              <h3 class="mt-2 text-2xl font-bold tracking-tight md:text-3xl">
+                {phase.title}
+              </h3>
+              <p class="text-muted-foreground mt-1 text-base md:text-lg">
+                {phase.subtitle}
+              </p>
+              <p class="text-muted-foreground mt-4 text-sm leading-relaxed md:text-base">
+                {phase.intro}
+              </p>
+              <div class="mt-6">
+                <CurriculumModules
+                  client:load
+                  modules={phase.modules}
+                  idPrefix={`level-${index + 1}`}
+                  defaultOpen={index === 0 ? 0 : undefined}
+                />
+              </div>
+            </div>
+          </div>
+        ))
+      }
     </div>
 
     <p class="text-muted-foreground mt-10 text-lg leading-relaxed md:text-xl">
