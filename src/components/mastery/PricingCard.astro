@@ -2,68 +2,110 @@
 import Button from "@/components/Button.astro";
 import LocalizedPrices from "@/components/courses/common/LocalizedPrices";
 
+type Feature = string | { text: string; items: string[] };
+
 type Props = {
   name: string;
+  description: string;
   interval?: string;
   prices: {
     amount: number;
     currency: string;
   }[];
-  features: string[];
+  features: Feature[];
   paymentLink: string;
   highlight: boolean;
+  discountPercent?: number;
 };
 
 const {
   name,
+  description,
   interval,
   prices,
   features: initialFeatures,
   paymentLink,
   highlight,
+  discountPercent,
 } = Astro.props;
 
-const firstFeature = initialFeatures[0]?.includes("Everything in")
-  ? initialFeatures[0]
-  : null;
+const firstFeature =
+  typeof initialFeatures[0] === "string" &&
+  initialFeatures[0].includes("Everything in")
+    ? initialFeatures[0]
+    : null;
 const features = firstFeature ? initialFeatures.slice(1) : initialFeatures;
 
 const billingLabels: Record<string, string> = {
   year: "Billed yearly",
   month: "Billed monthly",
-  once: "One-time payment, no renewal",
+  once: "One-time payment, lifetime access",
 };
 const billing = interval ? billingLabels[interval] : undefined;
 ---
 
 <div
-  class="border-border bg-card flex h-full flex-col rounded-2xl border p-6 sm:p-8"
+  class:list={[
+    "bg-card flex h-full flex-col rounded-2xl border p-6 sm:p-8",
+    highlight
+      ? "border-primary ring-primary relative ring-1"
+      : "border-border relative",
+  ]}
 >
-  <div class="space-y-2 text-center">
+  {
+    highlight && (
+      <span class="bg-primary text-primary-foreground absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-4 py-1 text-xs font-bold tracking-[0.15em] whitespace-nowrap uppercase">
+        Most popular
+      </span>
+    )
+  }
+  <div class="text-center">
     <h3 class="text-primary text-sm font-bold tracking-[0.18em] uppercase">
       {name}
     </h3>
-    <LocalizedPrices client:only="solid-js" prices={prices} />
-    {billing && <p class="text-sm font-medium">{billing}</p>}
+    <p class="text-muted-foreground mt-2 text-sm text-pretty">{description}</p>
+    <div class="mt-6 flex min-h-[3.75rem] flex-col justify-end">
+      <LocalizedPrices
+        client:only="solid-js"
+        prices={prices}
+        discountPercent={discountPercent}
+      />
+    </div>
+    {billing && <p class="text-muted-foreground mt-2 text-sm">{billing}</p>}
   </div>
-  <div class="mt-6 mb-8 flex w-full flex-col space-y-2 font-semibold">
-    {
-      firstFeature ? (
-        <p class="text-left text-lg italic">{firstFeature}</p>
-      ) : null
-    }
-    <ul class="list-checkmark">
+  <div class="border-border mt-6 border-t pt-6">
+    {firstFeature && <p class="font-semibold">{firstFeature}</p>}
+    <ul class:list={["list-checkmark", firstFeature && "mt-3"]}>
       {
-        features.map((feature) => (
-          <li class="flex items-start gap-1">
-            <p class="font-normal text-pretty">{feature}</p>
-          </li>
-        ))
+        features.map((feature) =>
+          typeof feature === "string" ? (
+            <li class="flex items-start gap-1">
+              <p class="text-pretty">{feature}</p>
+            </li>
+          ) : (
+            <li class="flex items-start gap-1">
+              <div class="w-full">
+                <p class="text-pretty">{feature.text}</p>
+                <div class="border-border mt-2 mb-1 flex flex-col gap-1.5 border-l pl-3">
+                  {feature.items.map((item) => (
+                    <div class="text-muted-foreground text-sm text-pretty">
+                      {item}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </li>
+          ),
+        )
       }
     </ul>
   </div>
-  <div class="mt-auto">
-    <Button class="w-full" href={paymentLink} variant={highlight ? "contained" : "outlined"}>
+  <div class="mt-auto pt-8">
+    <Button
+      class="w-full"
+      href={paymentLink}
+      variant={highlight ? "contained" : "outlined"}
+    >
       Join the program
     </Button>
   </div>

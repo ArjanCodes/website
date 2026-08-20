@@ -2,6 +2,8 @@
 import Button from "@/components/Button.astro";
 import LocalizedPrices from "./LocalizedPrices";
 
+type Feature = string | { text: string; items: string[] };
+
 type Props = {
   stripeProductId: string;
   name: string;
@@ -10,7 +12,7 @@ type Props = {
     currency: string;
   }[];
   description: string;
-  features: string[];
+  features: Feature[];
   paymentLink: string;
   highlight: boolean;
   unavailable?: boolean;
@@ -26,9 +28,11 @@ const {
   unavailable = false,
 } = Astro.props;
 
-const firstFeature = initialFeatures[0]?.includes("Everything in")
-  ? initialFeatures[0]
-  : null;
+const firstFeature =
+  typeof initialFeatures[0] === "string" &&
+  initialFeatures[0].includes("Everything in")
+    ? initialFeatures[0]
+    : null;
 const features = firstFeature ? initialFeatures.slice(1) : initialFeatures;
 ---
 
@@ -52,11 +56,28 @@ const features = firstFeature ? initialFeatures.slice(1) : initialFeatures;
 
       <ul class="list-checkmark">
         {
-          features.map((feature) => (
-            <li class="flex items-start gap-1">
-              <p class="font-normal text-pretty">{feature}</p>
-            </li>
-          ))
+          features.map((feature) =>
+            typeof feature === "string" ? (
+              <li class="flex items-start gap-1">
+                <p class="font-normal text-pretty">{feature}</p>
+              </li>
+            ) : (
+              <li class="flex flex-col items-start gap-1.5">
+                <p class="font-normal text-pretty">{feature.text}</p>
+                <div class="flex w-full flex-col gap-1 pl-1">
+                  {feature.items.map((item) => (
+                    <div class="text-muted-foreground flex items-start gap-2 text-sm font-normal">
+                      <span
+                        aria-hidden="true"
+                        class="mt-2 block size-1 shrink-0 rounded-full bg-current"
+                      />
+                      <span class="text-pretty">{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </li>
+            ),
+          )
         }
       </ul>
     </div>

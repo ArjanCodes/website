@@ -1,5 +1,6 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
+import PromoBanner from "@/components/mastery/PromoBanner.astro";
 import Hero from "@/components/mastery/Hero.astro";
 import Philosophy from "@/components/mastery/Philosophy.astro";
 import WhyItExists from "@/components/mastery/WhyItExists.astro";
@@ -19,6 +20,7 @@ const description =
 ---
 
 <MainLayout title={title} description={description}>
+  <PromoBanner />
   <Hero />
   <Philosophy />
   <WhyItExists />

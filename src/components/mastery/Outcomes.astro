@@ -17,21 +17,26 @@ const outcomes = [
       What you'll be able to do
     </h2>
     <p
-      class="text-muted-foreground mt-6 max-w-2xl text-lg leading-relaxed md:text-xl"
+      class="text-muted-foreground mt-6 text-lg leading-relaxed text-pretty md:text-xl"
     >
       This is not a collection of patterns or tips. It's a system for thinking
       about design.
     </p>
 
-    <ul class="mt-12 grid max-w-4xl gap-x-10 gap-y-6 md:grid-cols-2">
+    <div class="mt-12">
       {
-        outcomes.map((text) => (
-          <li class="flex items-start gap-3 text-lg">
-            <Check class="text-primary mt-1 size-5 shrink-0" />
-            <span>{text}</span>
-          </li>
+        outcomes.map((text, index) => (
+          <div
+            class:list={[
+              "border-border flex items-center gap-5 border-t py-5 md:py-7",
+              index === outcomes.length - 1 && "border-b",
+            ]}
+          >
+            <Check class="text-primary size-5 shrink-0" />
+            <span class="text-xl font-semibold text-pretty">{text}</span>
+          </div>
         ))
       }
-    </ul>
+    </div>
   </div>
 </section>

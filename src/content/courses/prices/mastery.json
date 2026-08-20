@@ -2,14 +2,15 @@
   {
     "id": "mastery-basic",
     "name": "Basic",
-    "description": "The complete learning pathway, from beginner to expert",
+    "description": "Master the complete software design pathway",
     "interval": "year",
     "features": [
-      "The full learning pathway, all three levels",
-      "Video lessons, exercises, and quizzes",
-      "Access to the student community"
+      "All 3 levels of Software Design Mastery",
+      "30+ lessons, exercises and quizzes",
+      "Student community",
+      "All updates to the core program"
     ],
-    "payment_link": "https://academy.arjancodes.com/offers/REPLACE-BASIC",
+    "payment_link": "https://academy.arjancodes.com/offers/SnC62XMe",
     "prices": [
       {
         "currency": "eur",
@@ -20,15 +21,24 @@
   {
     "id": "mastery-complete",
     "name": "Complete",
-    "description": "The pathway plus everything we publish around it",
+    "description": "Go beyond the core program",
     "interval": "year",
     "highlight": true,
     "features": [
       "Everything in Basic, plus:",
-      "All additional content: mini-courses that go deeper on specific topics",
-      "Monthly live sessions with Arjan"
+      {
+        "text": "Full Mastery Content Library, including:",
+        "items": [
+          "Pythonic Patterns course",
+          "Domain Modeling course",
+          "Advanced Python course",
+          "Design Wins series",
+          "Workshop & live-session archive"
+        ]
+      },
+      "New library content added over time"
     ],
-    "payment_link": "https://academy.arjancodes.com/offers/REPLACE-COMPLETE",
+    "payment_link": "https://academy.arjancodes.com/offers/J2dbLroF",
     "prices": [
       {
         "currency": "eur",
@@ -37,16 +47,18 @@
     ]
   },
   {
-    "id": "mastery-lifetime",
+    "id": "mastery-complete",
     "name": "Complete Lifetime",
-    "description": "All of Complete, paid once, yours for good",
+    "description": "Your permanent software design reference",
     "interval": "once",
     "features": [
       "Everything in Complete, plus:",
-      "Keep access forever",
-      "All future content and updates included"
+      "Lifetime access",
+      "All future Mastery updates",
+      "All future additions to the Content Library",
+      "No recurring payment"
     ],
-    "payment_link": "https://academy.arjancodes.com/offers/REPLACE-LIFETIME",
+    "payment_link": "https://academy.arjancodes.com/offers/J2dbLroF",
     "prices": [
       {
         "currency": "eur",
