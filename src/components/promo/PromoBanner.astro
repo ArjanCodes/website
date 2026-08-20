@@ -1,0 +1,75 @@
+---
+import PromoChip from "@/components/promo/PromoChip.astro";
+import PromoCountdown from "@/components/promo/PromoCountdown";
+import { activePromotion } from "@/lib/promotion";
+
+type Props = { mode?: "always" | "after-hero" };
+
+const { mode = "always" } = Astro.props;
+const promotion = activePromotion;
+const endsAt = promotion ? new Date(promotion.endsAt).getTime() : 0;
+---
+
+{
+  promotion && promotion.showBanner !== false && (
+    <div
+      class:list={[
+        "group top-0 z-50 border-b border-emerald-400/40 bg-slate-950 text-white",
+        mode === "after-hero"
+          ? "fixed inset-x-0 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] data-[revealed=false]:pointer-events-none data-[revealed=false]:-translate-y-full data-[revealed=false]:opacity-0"
+          : "sticky",
+      ]}
+      data-promo
+      data-promo-banner={mode}
+      data-revealed={mode === "after-hero" ? "false" : undefined}
+    >
+      <div class="container flex items-center justify-between gap-x-6 px-4 py-2.5 max-sm:justify-center md:px-8">
+        <p class="flex items-center gap-3 text-sm leading-tight font-medium max-sm:hidden md:text-base">
+          <PromoChip discountPercent={promotion.discountPercent} />
+          <span>
+            <b class="font-bold">Software Design Mastery</b> is live. Coupon{" "}
+            {promotion.couponCode} is applied automatically at checkout.
+          </span>
+        </p>
+        <div class="flex items-center gap-3 sm:gap-6">
+          <div class="rounded-full border border-emerald-400/60 px-3 py-1 max-sm:border-0 max-sm:px-0">
+            <PromoCountdown client:load endsAt={endsAt} />
+          </div>
+          <a
+            href="/mastery#offers"
+            class="text-sm font-bold whitespace-nowrap text-emerald-400 underline decoration-emerald-400/40 decoration-2 underline-offset-4 transition-colors hover:decoration-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 focus-visible:outline-none md:text-base"
+          >
+            <span class="max-sm:hidden">See offer</span>
+            <span class="sm:hidden">Get {promotion.discountPercent}% off</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  const reveal = () => {
+    const banner = document.querySelector<HTMLElement>(
+      '[data-promo-banner="after-hero"]',
+    );
+    const hero = document.querySelector("[data-promo-hero]");
+    if (!banner || !hero) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      banner.dataset.revealed = String(
+        !entry.isIntersecting && entry.boundingClientRect.top < 0,
+      );
+    });
+    observer.observe(hero);
+    document.addEventListener(
+      "astro:before-swap",
+      () => observer.disconnect(),
+      {
+        once: true,
+      },
+    );
+  };
+
+  document.addEventListener("astro:page-load", reveal);
+</script>

@@ -1,0 +1,28 @@
+---
+import PromoChip from "@/components/promo/PromoChip.astro";
+import PromoCountdown from "@/components/promo/PromoCountdown";
+import { activePromotion } from "@/lib/promotion";
+
+const promotion = activePromotion;
+const endsAt = promotion ? new Date(promotion.endsAt).getTime() : 0;
+---
+
+{
+  promotion && promotion.showBanner !== false && (
+    <div class="mb-8 flex justify-center" data-promo data-promo-hero>
+      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 rounded-full border border-emerald-400/60 bg-slate-950 px-4 py-2 text-white">
+        <PromoChip discountPercent={promotion.discountPercent} />
+        <span class="text-sm font-medium whitespace-nowrap">
+          Launch offer ends in
+        </span>
+        <PromoCountdown client:load endsAt={endsAt} />
+        <a
+          href="#offers"
+          class="text-sm font-bold whitespace-nowrap text-emerald-400 underline decoration-emerald-400/40 decoration-2 underline-offset-4 transition-colors hover:decoration-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 focus-visible:outline-none"
+        >
+          See offer
+        </a>
+      </div>
+    </div>
+  )
+}
