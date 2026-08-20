@@ -20,8 +20,8 @@ const FAQAccordion = () => {
         <span class="block space-y-2 px-4 py-4">
           <span class="block">
             The examples and exercises use Python, but the program teaches
-            design, not syntax. The principles and trade-offs you learn apply
-            to other programming languages as well.
+            design, not syntax. The principles and trade-offs you learn apply to
+            other programming languages as well.
           </span>
         </span>
       ),
@@ -35,9 +35,9 @@ const FAQAccordion = () => {
             still need to decide what to build, how to structure it, which
             trade-offs to make, and whether the generated code actually makes
             sense. Software Design Mastery teaches you how to make those
-            decisions and use AI without giving up control of your codebase.
-            AI is integrated throughout the program, so you'll see where it
-            can help and where you need to be especially careful.
+            decisions and use AI without giving up control of your codebase. AI
+            is integrated throughout the program, so you'll see where it can
+            help and where you need to be especially careful.
           </span>
         </span>
       ),
@@ -48,11 +48,11 @@ const FAQAccordion = () => {
         <span class="block space-y-2 px-4 py-4">
           <span class="block">
             Basic gives you the complete Software Design Mastery learning
-            pathway, including all three levels, exercises, quizzes, and
-            access to the student community. Complete includes everything in
-            Basic, plus the Mastery Content Library with additional courses,
-            deep dives, Design Wins, and workshop recordings. The library
-            will continue to grow with new material over time.
+            pathway, including all three levels, exercises, quizzes, and access
+            to the student community. Complete includes everything in Basic,
+            plus the Mastery Content Library with additional courses, deep
+            dives, Design Wins, and workshop recordings. The library will
+            continue to grow with new material over time.
           </span>
         </span>
       ),
@@ -62,11 +62,11 @@ const FAQAccordion = () => {
       content: (
         <span class="block space-y-2 px-4 py-4">
           <span class="block">
-            The library contains additional material for going deeper beyond
-            the core Mastery pathway. It currently includes courses on
-            Pythonic Design Patterns, Domain Modeling, and Advanced Python,
-            Design Wins, and recordings of previous workshops and live
-            sessions. New material will be added to the library over time.
+            The library contains additional material for going deeper beyond the
+            core Mastery pathway. It currently includes courses on Pythonic
+            Design Patterns, Domain Modeling, and Advanced Python, Design Wins,
+            and recordings of previous workshops and live sessions. New material
+            will be added to the library over time.
           </span>
         </span>
       ),
@@ -76,11 +76,11 @@ const FAQAccordion = () => {
       content: (
         <span class="block space-y-2 px-4 py-4">
           <span class="block">
-            Basic and Complete are subscriptions and automatically renew at
-            the end of your chosen billing period. Depending on the payment
-            option you choose, you can pay monthly or yearly. You can cancel
-            at any time to prevent the next renewal. Complete Lifetime is a
-            single payment with no renewal.
+            Basic and Complete are subscriptions and automatically renew at the
+            end of your chosen billing period. Depending on the payment option
+            you choose, you can pay monthly or yearly. You can cancel at any
+            time to prevent the next renewal. Complete Lifetime is a single
+            payment with no renewal.
           </span>
         </span>
       ),
@@ -90,11 +90,10 @@ const FAQAccordion = () => {
       content: (
         <span class="block space-y-2 px-4 py-4">
           <span class="block">
-            You'll keep access to everything included in your plan until the
-            end of your current billing period. After that, your access ends
-            and you won't be charged again. If you'd prefer permanent access
-            without a recurring subscription, you can choose Complete
-            Lifetime.
+            You'll keep access to everything included in your plan until the end
+            of your current billing period. After that, your access ends and you
+            won't be charged again. If you'd prefer permanent access without a
+            recurring subscription, you can choose Complete Lifetime.
           </span>
         </span>
       ),
@@ -106,10 +105,7 @@ const FAQAccordion = () => {
           <span class="block">
             Yes. We offer team packages with multiple seats and company
             invoicing. See the{" "}
-            <a
-              href="/teams"
-              class="underline underline-offset-2"
-            >
+            <a href="/teams" class="underline underline-offset-2">
               Teams page
             </a>{" "}
             for details.
@@ -122,10 +118,10 @@ const FAQAccordion = () => {
       content: (
         <span class="block space-y-2 px-4 py-4">
           <span class="block">
-            I occasionally organize live workshops, Q&As, and other sessions
-            for Mastery members. These are bonuses rather than a fixed part
-            of the program, so there is no guaranteed schedule. Recordings of
-            selected sessions may be added to the Mastery Content Library.
+            I occasionally organize live workshops, Q&As, and other sessions for
+            Mastery members. These are bonuses rather than a fixed part of the
+            program, so there is no guaranteed schedule. Recordings of selected
+            sessions may be added to the Mastery Content Library.
           </span>
         </span>
       ),
@@ -135,9 +131,10 @@ const FAQAccordion = () => {
       content: (
         <span class="block space-y-2 px-4 py-4">
           <span class="block">
-            Yes. You can try Software Design Mastery for 30 days, and if it's
-            not right for you, we'll give you a full refund. No questions
-            asked.
+            Yearly and lifetime plans come with a 30-day money-back guarantee.
+            If it's not right for you, we'll give you a full refund. No
+            questions asked. Monthly plans aren't covered by the guarantee, but
+            you can cancel at any time.
           </span>
         </span>
       ),

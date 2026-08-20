@@ -19,6 +19,25 @@
     ]
   },
   {
+    "id": "mastery-basic-monthly",
+    "name": "Basic",
+    "description": "Master the complete software design pathway",
+    "interval": "month",
+    "features": [
+      "All 3 levels of Software Design Mastery",
+      "30+ lessons, exercises and quizzes",
+      "Student community",
+      "All updates to the core program"
+    ],
+    "payment_link": "https://academy.arjancodes.com/offers/REPLACE-BASIC-MONTHLY",
+    "prices": [
+      {
+        "currency": "eur",
+        "amount": 39
+      }
+    ]
+  },
+  {
     "id": "mastery-complete",
     "name": "Complete",
     "description": "Go beyond the core program",
@@ -43,6 +62,34 @@
       {
         "currency": "eur",
         "amount": 549
+      }
+    ]
+  },
+  {
+    "id": "mastery-complete-monthly",
+    "name": "Complete",
+    "description": "Go beyond the core program",
+    "interval": "month",
+    "highlight": true,
+    "features": [
+      "Everything in Basic, plus:",
+      {
+        "text": "Full Mastery Content Library, including:",
+        "items": [
+          "Pythonic Patterns course",
+          "Domain Modeling course",
+          "Advanced Python course",
+          "Design Wins series",
+          "Workshop & live-session archive"
+        ]
+      },
+      "New library content added over time"
+    ],
+    "payment_link": "https://academy.arjancodes.com/offers/REPLACE-COMPLETE-MONTHLY",
+    "prices": [
+      {
+        "currency": "eur",
+        "amount": 59
       }
     ]
   },

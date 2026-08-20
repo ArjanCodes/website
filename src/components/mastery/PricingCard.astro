@@ -36,10 +36,13 @@ const firstFeature =
     : null;
 const features = firstFeature ? initialFeatures.slice(1) : initialFeatures;
 
-const billingLabels: Record<string, string> = {
-  year: "Billed yearly",
-  month: "Billed monthly",
-  once: "One-time payment, lifetime access",
+const billingLabels: Record<string, { period?: string; note: string }> = {
+  year: {
+    period: "/year",
+    note: "Billed yearly. 30-day money-back guarantee.",
+  },
+  month: { period: "/month", note: "Billed monthly. Cancel anytime." },
+  once: { note: "Pay once. 30-day money-back guarantee." },
 };
 const billing = interval ? billingLabels[interval] : undefined;
 ---
@@ -68,10 +71,15 @@ const billing = interval ? billingLabels[interval] : undefined;
       <LocalizedPrices
         client:only="solid-js"
         prices={prices}
+        period={billing?.period}
         discountPercent={discountPercent}
       />
     </div>
-    {billing && <p class="text-muted-foreground mt-2 text-sm">{billing}</p>}
+    {
+      billing && (
+        <p class="text-muted-foreground mt-2 text-sm">{billing.note}</p>
+      )
+    }
   </div>
   <div class="border-border mt-6 border-t pt-6">
     {firstFeature && <p class="font-semibold">{firstFeature}</p>}

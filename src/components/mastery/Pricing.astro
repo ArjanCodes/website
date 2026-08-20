@@ -13,8 +13,45 @@ if (!entry) {
   throw new Error("No entry found for mastery");
 }
 
-const prices = entry?.data || [];
+const prices = entry.data;
 const promotion = activePromotion;
+
+type Product = (typeof prices)[number];
+
+const slots = prices
+  .filter((product) => product.interval !== "month")
+  .map((yearly) => ({
+    yearly,
+    monthly: prices.find(
+      (product) => product.interval === "month" && product.name === yearly.name,
+    ),
+  }));
+
+const eurAmount = (product: Product) =>
+  product.prices.find((price) => price.currency === "eur")?.amount ?? 0;
+
+const yearlySavingsPercent = Math.min(
+  ...slots
+    .filter((slot) => slot.monthly)
+    .map(({ yearly, monthly }) =>
+      Math.round((1 - eurAmount(yearly) / (eurAmount(monthly!) * 12)) * 100),
+    ),
+);
+
+const paymentLinkFor = (product: Product) =>
+  promotion && promotionAppliesTo(promotion, product.id)
+    ? withCoupon(product.payment_link, promotion.couponCode)
+    : product.payment_link;
+
+const discountFor = (product: Product) =>
+  promotion && promotionAppliesTo(promotion, product.id)
+    ? promotion.discountPercent
+    : undefined;
+
+const toggleOptions = [
+  { interval: "month", label: "Monthly" },
+  { interval: "year", label: "Yearly" },
+] as const;
 ---
 
 <section id="offers">
@@ -30,34 +67,71 @@ const promotion = activePromotion;
       >
         Start with the pathway or get everything. Upgrade at any time.
       </p>
+      <div
+        class="bg-muted mt-8 inline-flex items-center rounded-full p-1"
+        role="group"
+        aria-label="Billing period"
+        data-billing-toggle
+      >
+        {
+          toggleOptions.map(({ interval, label }) => (
+            <button
+              type="button"
+              data-interval={interval}
+              aria-pressed={interval === "year"}
+              class="text-muted-foreground aria-pressed:bg-card aria-pressed:text-foreground inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-colors aria-pressed:shadow-sm"
+            >
+              {label}
+              {interval === "year" && yearlySavingsPercent > 0 && (
+                <span class="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-xs font-bold">
+                  Save {yearlySavingsPercent}%
+                </span>
+              )}
+            </button>
+          ))
+        }
+      </div>
     </div>
     <div
-      class="mx-auto grid max-w-6xl items-stretch gap-6 pt-10 md:grid-cols-3 md:pt-14"
+      class="group mx-auto grid max-w-6xl items-stretch gap-6 pt-10 md:grid-cols-3 md:pt-14"
+      data-billing="year"
     >
       {
-        prices.map((product) => {
-          const promo =
-            promotion && promotionAppliesTo(promotion, product.id)
-              ? promotion
-              : null;
-
-          return (
-            <PricingCard
-              name={product.name}
-              description={product.description}
-              interval={product.interval}
-              prices={product.prices}
-              features={product.features}
-              paymentLink={
-                promo
-                  ? withCoupon(product.payment_link, promo.couponCode)
-                  : product.payment_link
-              }
-              highlight={product.highlight || false}
-              discountPercent={promo?.discountPercent}
-            />
-          );
-        })
+        slots.map(({ yearly, monthly }) => (
+          <>
+            <div
+              class:list={[
+                "contents",
+                monthly && "group-data-[billing=month]:hidden",
+              ]}
+            >
+              <PricingCard
+                name={yearly.name}
+                description={yearly.description}
+                interval={yearly.interval}
+                prices={yearly.prices}
+                features={yearly.features}
+                paymentLink={paymentLinkFor(yearly)}
+                highlight={yearly.highlight}
+                discountPercent={discountFor(yearly)}
+              />
+            </div>
+            {monthly && (
+              <div class="contents group-data-[billing=year]:hidden">
+                <PricingCard
+                  name={monthly.name}
+                  description={monthly.description}
+                  interval={monthly.interval}
+                  prices={monthly.prices}
+                  features={monthly.features}
+                  paymentLink={paymentLinkFor(monthly)}
+                  highlight={monthly.highlight}
+                  discountPercent={discountFor(monthly)}
+                />
+              </div>
+            )}
+          </>
+        ))
       }
     </div>
     <p class="text-muted-foreground mt-10 text-center text-sm">
@@ -69,3 +143,20 @@ const promotion = activePromotion;
     </p>
   </div>
 </section>
+
+<script>
+  const toggle = document.querySelector<HTMLElement>("[data-billing-toggle]");
+  const grid = document.querySelector<HTMLElement>("[data-billing]");
+
+  if (toggle && grid) {
+    const buttons = toggle.querySelectorAll<HTMLButtonElement>("button");
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        grid.dataset.billing = button.dataset.interval;
+        buttons.forEach((b) =>
+          b.setAttribute("aria-pressed", String(b === button)),
+        );
+      });
+    });
+  }
+</script>
