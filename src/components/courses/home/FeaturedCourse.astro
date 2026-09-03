@@ -14,16 +14,19 @@ const Content = card ? (await render(card)).Content : undefined;
     <section>
       <div class="container px-4 py-8 md:px-8 lg:py-16">
         <div class="border-border bg-card overflow-hidden rounded-2xl border shadow-sm lg:grid lg:grid-cols-2 lg:items-center">
-          <Image
-            src={card.data.image}
-            alt={card.data.title + " course image"}
-            class="h-full w-full object-cover"
-            decoding="sync"
-            loading="eager"
-            format="webp"
-            widths={[640, 1280]}
-            sizes="(max-width: 1024px) 100vw, 640px"
-          />
+          <a href={card.data.href} class="h-full overflow-hidden">
+            <span class="sr-only">{card.data.title}</span>
+            <Image
+              src={card.data.image}
+              alt={card.data.title + " course image"}
+              class="h-full w-full object-cover transition-transform duration-500 ease-in-out hover:brightness-110"
+              decoding="sync"
+              loading="eager"
+              format="webp"
+              widths={[640, 1280]}
+              sizes="(max-width: 1024px) 100vw, 640px"
+            />
+          </a>
           <div class="p-8 lg:p-12">
             <span class="bg-primary/10 text-primary inline-block rounded-full px-3 py-1 text-xs font-semibold tracking-wider uppercase">
               New program
