@@ -196,7 +196,4 @@ suggestedCourses:
   - title: The Software Designer Mindset
     image: "@/assets/images/courses/tsdm/card.webp"
     href: /courses/tsdm
-  - title: Next-Level Python
-    image: "@/assets/images/courses/nlp/card.webp"
-    href: /courses/nlp
 ---
