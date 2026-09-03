@@ -15,7 +15,6 @@ type Props = {
   features: Feature[];
   paymentLink: string;
   highlight: boolean;
-  discountPercent?: number;
 };
 
 const {
@@ -26,7 +25,6 @@ const {
   features: initialFeatures,
   paymentLink,
   highlight,
-  discountPercent,
 } = Astro.props;
 
 const firstFeature =
@@ -65,11 +63,7 @@ const billing = interval ? billingLabels[interval] : undefined;
     </h3>
     <p class="text-muted-foreground mt-2 text-sm text-pretty">{description}</p>
     <div class="mt-6 flex min-h-[3.75rem] flex-col justify-end">
-      <LocalizedPrices
-        client:only="solid-js"
-        prices={prices}
-        discountPercent={discountPercent}
-      />
+      <LocalizedPrices client:only="solid-js" prices={prices} />
     </div>
     {billing && <p class="text-muted-foreground mt-2 text-sm">{billing}</p>}
   </div>

@@ -1,11 +1,6 @@
 ---
 import PricingCard from "@/components/mastery/PricingCard.astro";
 import { getEntry } from "astro:content";
-import {
-  activePromotion,
-  promotionAppliesTo,
-  withCoupon,
-} from "@/lib/promotion";
 
 const entry = await getEntry("coursePrices", "mastery");
 
@@ -14,7 +9,6 @@ if (!entry) {
 }
 
 const prices = entry?.data || [];
-const promotion = activePromotion;
 ---
 
 <section id="offers">
@@ -35,29 +29,17 @@ const promotion = activePromotion;
       class="mx-auto grid max-w-6xl items-stretch gap-6 pt-10 md:grid-cols-3 md:pt-14"
     >
       {
-        prices.map((product) => {
-          const promo =
-            promotion && promotionAppliesTo(promotion, product.id)
-              ? promotion
-              : null;
-
-          return (
-            <PricingCard
-              name={product.name}
-              description={product.description}
-              interval={product.interval}
-              prices={product.prices}
-              features={product.features}
-              paymentLink={
-                promo
-                  ? withCoupon(product.payment_link, promo.couponCode)
-                  : product.payment_link
-              }
-              highlight={product.highlight || false}
-              discountPercent={promo?.discountPercent}
-            />
-          );
-        })
+        prices.map((product) => (
+          <PricingCard
+            name={product.name}
+            description={product.description}
+            interval={product.interval}
+            prices={product.prices}
+            features={product.features}
+            paymentLink={product.payment_link}
+            highlight={product.highlight || false}
+          />
+        ))
       }
     </div>
     <p class="text-muted-foreground mt-10 text-center text-sm">
