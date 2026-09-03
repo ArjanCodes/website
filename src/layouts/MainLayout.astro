@@ -5,6 +5,7 @@ import Meta from "@/components/Meta.astro";
 import Footer from "@/components/navigation/Footer.astro";
 import Header from "@/components/navigation/Header.astro";
 import PromoBanner from "@/components/promo/PromoBanner.astro";
+import LaunchBanner from "@/components/banner/LaunchBanner.astro";
 import Scripts from "@/components/Scripts.astro";
 import { SITE } from "@/site-meta";
 import "@/styles/global.css";
@@ -46,6 +47,7 @@ const titleTag = title
   <body class="flex min-h-screen flex-col">
     <CookieBanner client:load />
     <Header />
+    <LaunchBanner />
     <PromoBanner mode={promo} />
     <main class="flex flex-auto flex-col">
       <slot />
