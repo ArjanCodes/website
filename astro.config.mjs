@@ -61,7 +61,5 @@ export default defineConfig({
     "/checklist/thank-you": "/not-available",
     "/diagnosis": "/not-available",
     "/diagnosis/thank-you": "/not-available",
-    "/courses/30ddc": "/courses",
-    "/courses/nlp": "/courses",
   },
 });
