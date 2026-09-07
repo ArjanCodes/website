@@ -1,40 +1,42 @@
-<section class="relative px-4 py-12 md:py-16">
-  <div class="relative mx-auto max-w-4xl">
-    <!-- Header -->
-    <div class="mb-10">
-      <h2 class="text-3xl font-bold tracking-tight md:text-4xl">
-        The <span class="text-primary">outcome</span>
-      </h2>
-      <p
-        class="text-muted-foreground mt-6 max-w-3xl text-lg leading-relaxed md:text-xl"
-      >
-        This is not a collection of patterns or tips. It's a system for thinking about design.
-      </p>
-      <p
-        class="text-muted-foreground mt-4 max-w-3xl text-lg leading-relaxed md:text-xl"
-      >
-        By the end of this program, you'll be able to:
-      </p>
-    </div>
+---
+import { Check } from "@lucide/astro";
 
-    <!-- Outcome list -->
-    <ul class="space-y-4 text-base md:text-lg">
-      <li class="text-foreground flex items-start gap-4">
-        <span class="bg-primary mt-2.5 block h-1.5 w-1.5 shrink-0 rounded-full"></span>
-        <span>Design code that remains clear as it grows</span>
-      </li>
-      <li class="text-foreground flex items-start gap-4">
-        <span class="bg-primary mt-2.5 block h-1.5 w-1.5 shrink-0 rounded-full"></span>
-        <span>Structure systems that evolve without constant rewrites</span>
-      </li>
-      <li class="text-foreground flex items-start gap-4">
-        <span class="bg-primary mt-2.5 block h-1.5 w-1.5 shrink-0 rounded-full"></span>
-        <span>Use AI effectively without sacrificing design quality</span>
-      </li>
-      <li class="text-foreground flex items-start gap-4">
-        <span class="bg-primary mt-2.5 block h-1.5 w-1.5 shrink-0 rounded-full"></span>
-        <span>Make architectural decisions with clarity and control</span>
-      </li>
-    </ul>
+const outcomes = [
+  "Design code that remains clear as it grows",
+  "Structure systems that evolve without constant rewrites",
+  "Use AI effectively without sacrificing design quality",
+  "Make architectural decisions with clarity and control",
+];
+---
+
+<section class="container mx-auto px-4 py-12 md:py-24">
+  <div class="mx-auto max-w-4xl">
+    <h2
+      class="text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]"
+    >
+      What you'll be able to do
+    </h2>
+    <p
+      class="text-muted-foreground mt-6 text-lg leading-relaxed text-pretty md:text-xl"
+    >
+      This is not a collection of patterns or tips. It's a system for thinking
+      about design.
+    </p>
+
+    <div class="mt-12">
+      {
+        outcomes.map((text, index) => (
+          <div
+            class:list={[
+              "border-border flex items-center gap-5 border-t py-5 md:py-7",
+              index === outcomes.length - 1 && "border-b",
+            ]}
+          >
+            <Check class="text-primary size-5 shrink-0" />
+            <span class="text-xl font-semibold text-pretty">{text}</span>
+          </div>
+        ))
+      }
+    </div>
   </div>
 </section>

@@ -56,10 +56,4 @@ export default defineConfig({
   experimental: {
     clientPrerender: true,
   },
-  redirects: {
-    "/checklist": "/not-available",
-    "/checklist/thank-you": "/not-available",
-    "/diagnosis": "/not-available",
-    "/diagnosis/thank-you": "/not-available",
-  },
 });

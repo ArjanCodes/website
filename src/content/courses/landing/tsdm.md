@@ -201,7 +201,4 @@ suggestedCourses:
   - title: The Architect Designer Mindset
     image: "@/assets/images/courses/tsam/card.webp"
     href: /courses/tsam
-  - title: Next-Level Python
-    image: "@/assets/images/courses/nlp/card.webp"
-    href: /courses/nlp
 ---

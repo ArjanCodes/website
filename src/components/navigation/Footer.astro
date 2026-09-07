@@ -13,9 +13,9 @@ const posts = (await getCollection("blog"))
   )
   .filter((_, index) => index < 3);
 
-const courses = (await getCollection("courseCards"))
-  .filter((course) => course.data.series === "mindset")
-  .sort((a, b) => b.data.title.localeCompare(a.data.title));
+const courses = (await getCollection("courseCards")).filter(
+  (course) => course.data.series === "featured",
+);
 
 type FooterSection = {
   heading: string;
@@ -26,18 +26,14 @@ const footerSections: FooterSection[] = [
   {
     heading: "Products",
     links: [
+      ...courses.map((course) => ({
+        title: course.data.title,
+        href: course.data.href,
+      })),
       {
         title: "Merchandise",
         href: "https://shop.arjancodes.com",
       },
-      {
-        title: "All courses",
-        href: "/courses",
-      },
-      ...courses.map((course) => ({
-        title: course.data.title,
-        href: `/courses/${course.id}`,
-      })),
     ],
   },
   {

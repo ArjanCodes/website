@@ -1,22 +1,68 @@
 ---
-import DesignMasteryForm from "@/components/forms/DesignMasteryForm.astro";
+import Button from "@/components/Button.astro";
+import Youtube from "@/components/Youtube.astro";
 ---
 
-<section class="container mx-auto px-4 py-16 text-center md:py-24">
-  <div class="mx-auto max-w-4xl space-y-8">
-    <h1 class="text-foreground text-5xl font-bold tracking-tight md:text-7xl">
-      Build software that <span class="text-primary">lasts</span>
+<section class="from-background via-muted/30 to-background bg-gradient-to-b">
+  <div
+    class="mx-auto max-w-4xl bg-transparent px-4 pt-16 pb-12 text-center md:pt-28 md:pb-16"
+  >
+    <h1
+      class="text-foreground text-5xl font-extrabold tracking-[-0.035em] text-balance md:text-7xl"
+    >
+      Build software that
+      <span class="text-primary">lasts</span>
     </h1>
     <p
-      class="text-muted-foreground mx-auto max-w-2xl text-xl leading-snug md:text-3xl"
+      class="text-muted-foreground mx-auto mt-6 max-w-2xl text-lg leading-snug text-balance md:text-2xl"
     >
-      Learn the design fundamentals that turn <em class="italic"
-        >working code</em
-      > into software that survives change, scale, and time.
+      Learn the design fundamentals that turn working code into software that
+      survives change, scale, and time.
     </p>
+    <div class="mt-10 flex justify-center">
+      <Button
+        href="#offers"
+        variant="contained"
+        class="px-10 py-4 text-lg max-sm:w-full"
+      >
+        Join the program
+      </Button>
+    </div>
+    <p class="text-muted-foreground mt-5 text-sm">
+      100% money-back guarantee. Cancel anytime. Buying for your team? <a
+        href="/teams"
+        class="whitespace-nowrap underline underline-offset-2"
+        >Team seats and invoicing</a
+      >.
+    </p>
+  </div>
 
-    <div class="mx-auto max-w-xl pt-4">
-      <DesignMasteryForm instanceId="mastery-hero" />
+  <div class="relative mx-auto mt-10 max-w-4xl px-4 pb-16 md:mt-12 md:pb-24">
+    <div
+      class="hero-video border-border overflow-hidden rounded-2xl border shadow-[0_24px_60px_-20px_rgba(2,6,23,0.35)] dark:shadow-[0_24px_60px_-16px_rgba(0,0,0,0.7)]"
+    >
+      <Youtube id="H04A-M1xNl4" />
     </div>
   </div>
 </section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-video {
+      animation: hero-video-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+  }
+
+  @keyframes hero-video-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem) scale(0.985);
+      filter: blur(2px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+</style>

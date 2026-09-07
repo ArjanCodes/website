@@ -19,7 +19,8 @@
         "currency": "eur",
         "amount": 409
       }
-    ]
+    ],
+    "unavailable": true
   },
   {
     "id": "prod_QxeHMzn4LJEaIl",
@@ -41,7 +42,8 @@
         "currency": "eur",
         "amount": 545
       }
-    ]
+    ],
+    "unavailable": true
   },
   {
     "id": "prod_QxeIUR4ma4JBHR",

@@ -90,8 +90,17 @@ const coursePrices = defineCollection({
         id: z.string(),
         name: z.string(),
         description: z.string(),
-        image: image(),
-        features: z.array(z.string()),
+        image: image().optional(),
+        interval: z.string().optional(),
+        features: z.array(
+          z.union([
+            z.string(),
+            z.object({
+              text: z.string(),
+              items: z.array(z.string()),
+            }),
+          ]),
+        ),
         highlight: z.boolean().default(false),
         payment_link: z.string(),
         unavailable: z.boolean().default(false),

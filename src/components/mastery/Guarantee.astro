@@ -1,0 +1,46 @@
+---
+import moneybackImg from "@/assets/images/common/money-back.png";
+import { Image } from "astro:assets";
+---
+
+<section>
+  <div class="container mx-auto px-4 pt-6 pb-12 md:pt-10 md:pb-24">
+    <h2
+      class="text-center text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]"
+    >
+      It's completely risk-free
+    </h2>
+    <div
+      class="mx-auto mt-8 flex max-w-6xl flex-col items-center gap-4 md:mt-10 lg:flex-row"
+    >
+      <div class="w-40 shrink-0 md:w-56">
+        <Image
+          src={moneybackImg}
+          alt="Moneyback guarantee"
+          class="h-auto max-w-full"
+          loading="lazy"
+          format="webp"
+          widths={[200, 400, 600]}
+          sizes="(max-width: 768px) 200px, (max-width: 1024px) 400px, 600px"
+        />
+      </div>
+      <div class="space-y-2 text-base md:text-lg">
+        <p>
+          Software Design Mastery is built to change how you think about
+          software, not just what you can build. I've put everything I know
+          about teaching design into it.
+        </p>
+        <p>Your purchase comes with a 30-day, 100% money-back guarantee.</p>
+        <p>
+          Work through the program, apply what you learn, and if you don't find
+          it valuable within the first 30 days, send me an email. I'll refund
+          you, no questions asked.
+        </p>
+        <p>
+          If it's not the right fit, I'd rather you put your time and energy
+          where it serves you best.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

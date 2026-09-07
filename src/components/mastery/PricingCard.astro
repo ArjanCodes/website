@@ -1,0 +1,106 @@
+---
+import Button from "@/components/Button.astro";
+import LocalizedPrices from "@/components/courses/common/LocalizedPrices";
+
+type Feature = string | { text: string; items: string[] };
+
+type Props = {
+  name: string;
+  description: string;
+  interval?: string;
+  prices: {
+    amount: number;
+    currency: string;
+  }[];
+  features: Feature[];
+  paymentLink: string;
+  highlight: boolean;
+};
+
+const {
+  name,
+  description,
+  interval,
+  prices,
+  features: initialFeatures,
+  paymentLink,
+  highlight,
+} = Astro.props;
+
+const firstFeature =
+  typeof initialFeatures[0] === "string" &&
+  initialFeatures[0].includes("Everything in")
+    ? initialFeatures[0]
+    : null;
+const features = firstFeature ? initialFeatures.slice(1) : initialFeatures;
+
+const billingLabels: Record<string, string> = {
+  year: "Billed yearly",
+  month: "Billed monthly",
+  once: "One-time payment, lifetime access",
+};
+const billing = interval ? billingLabels[interval] : undefined;
+---
+
+<div
+  class:list={[
+    "bg-card flex h-full flex-col rounded-2xl border p-6 sm:p-8",
+    highlight
+      ? "border-primary ring-primary relative ring-1"
+      : "border-border relative",
+  ]}
+>
+  {
+    highlight && (
+      <span class="bg-primary text-primary-foreground absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-4 py-1 text-xs font-bold tracking-[0.15em] whitespace-nowrap uppercase">
+        Most popular
+      </span>
+    )
+  }
+  <div class="text-center">
+    <h3 class="text-primary text-sm font-bold tracking-[0.18em] uppercase">
+      {name}
+    </h3>
+    <p class="text-muted-foreground mt-2 text-sm text-pretty">{description}</p>
+    <div class="mt-6 flex min-h-[3.75rem] flex-col justify-end">
+      <LocalizedPrices client:only="solid-js" prices={prices} />
+    </div>
+    {billing && <p class="text-muted-foreground mt-2 text-sm">{billing}</p>}
+  </div>
+  <div class="border-border mt-6 border-t pt-6">
+    {firstFeature && <p class="font-semibold">{firstFeature}</p>}
+    <ul class:list={["list-checkmark", firstFeature && "mt-3"]}>
+      {
+        features.map((feature) =>
+          typeof feature === "string" ? (
+            <li class="flex items-start gap-1">
+              <p class="text-pretty">{feature}</p>
+            </li>
+          ) : (
+            <li class="flex items-start gap-1">
+              <div class="w-full">
+                <p class="text-pretty">{feature.text}</p>
+                <div class="border-border mt-2 mb-1 flex flex-col gap-1.5 border-l pl-3">
+                  {feature.items.map((item) => (
+                    <div class="text-muted-foreground text-sm text-pretty">
+                      {item}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </li>
+          ),
+        )
+      }
+    </ul>
+  </div>
+  <div class="mt-auto pt-8">
+    <Button
+      class="w-full"
+      href={paymentLink}
+      variant={highlight ? "contained" : "outlined"}
+    >
+      Join the program
+    </Button>
+  </div>
+</div>

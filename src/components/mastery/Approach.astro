@@ -1,0 +1,56 @@
+---
+const rows = [
+  {
+    title: "Deep fundamentals",
+    body: "A guided path built to go deep, not wide. You learn why designs break, and how to prevent it.",
+  },
+  {
+    title: "Trade-offs, not rules",
+    body: "You work through real examples, not toy problems, and make the design calls yourself.",
+  },
+  {
+    title: "AI without losing control",
+    body: "Collaborate with AI on real systems without giving up control of your architecture.",
+  },
+  {
+    title: "Progress you can see",
+    body: "Clear progress from beginner to intermediate to expert, so you always know where you are.",
+  },
+  {
+    title: "Built to grow with you",
+    body: "Intuition that transfers across projects, teams and tools, not content you binge and forget.",
+  },
+];
+---
+
+<section class="container mx-auto px-4 py-12 md:py-24">
+  <div class="mx-auto max-w-4xl">
+    <h2
+      class="text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]"
+    >
+      This is not just another online course
+    </h2>
+    <p
+      class="text-muted-foreground mt-6 max-w-2xl text-lg leading-relaxed md:text-xl"
+    >
+      Most programs hand you patterns. This one builds the judgement to know
+      when to use them.
+    </p>
+
+    <div class="mt-12">
+      {
+        rows.map(({ title, body }, index) => (
+          <div
+            class:list={[
+              "border-border grid gap-x-10 gap-y-2 border-t py-5 md:grid-cols-[16rem_1fr] md:items-baseline md:py-7",
+              index === rows.length - 1 && "border-b",
+            ]}
+          >
+            <h3 class="text-xl font-semibold">{title}</h3>
+            <p class="text-muted-foreground mt-0">{body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
