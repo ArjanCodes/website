@@ -8,7 +8,34 @@ if (!entry) {
   throw new Error("No entry found for mastery");
 }
 
-const prices = entry?.data || [];
+const prices = entry.data;
+
+type Product = (typeof prices)[number];
+
+const slots = prices
+  .filter((product) => product.interval !== "month")
+  .map((yearly) => ({
+    yearly,
+    monthly: prices.find(
+      (product) => product.interval === "month" && product.name === yearly.name,
+    ),
+  }));
+
+const eurAmount = (product: Product) =>
+  product.prices.find((price) => price.currency === "eur")?.amount ?? 0;
+
+const yearlySavingsPercent = Math.min(
+  ...slots
+    .filter((slot) => slot.monthly)
+    .map(({ yearly, monthly }) =>
+      Math.round((1 - eurAmount(yearly) / (eurAmount(monthly!) * 12)) * 100),
+    ),
+);
+
+const toggleOptions = [
+  { interval: "month", label: "Monthly" },
+  { interval: "year", label: "Yearly" },
+] as const;
 ---
 
 <section id="offers">
@@ -24,20 +51,49 @@ const prices = entry?.data || [];
       >
         Start with the pathway or get everything. Upgrade at any time.
       </p>
+      <div
+        class="bg-muted relative mt-8 inline-flex items-center rounded-full p-1"
+        role="group"
+        aria-label="Billing period"
+        data-billing-toggle
+      >
+        <span
+          aria-hidden="true"
+          data-billing-thumb
+          class="bg-card absolute top-1 bottom-1 left-0 rounded-full shadow-sm transition-[transform,width] duration-[450ms] ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none"
+        ></span>
+        {
+          toggleOptions.map(({ interval, label }) => (
+            <button
+              type="button"
+              data-interval={interval}
+              aria-pressed={interval === "year"}
+              class="text-muted-foreground aria-pressed:text-foreground relative inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-colors duration-[450ms]"
+            >
+              {label}
+              {interval === "year" && yearlySavingsPercent > 0 && (
+                <span class="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-xs font-bold">
+                  Save {yearlySavingsPercent}%
+                </span>
+              )}
+            </button>
+          ))
+        }
+      </div>
     </div>
     <div
-      class="mx-auto grid max-w-6xl items-stretch gap-6 pt-10 md:grid-cols-3 md:pt-14"
+      class="group mx-auto grid max-w-6xl items-stretch gap-6 pt-10 md:grid-cols-3 md:pt-14"
+      data-billing="year"
     >
       {
-        prices.map((product) => (
+        slots.map(({ yearly, monthly }) => (
           <PricingCard
-            name={product.name}
-            description={product.description}
-            interval={product.interval}
-            prices={product.prices}
-            features={product.features}
-            paymentLink={product.payment_link}
-            highlight={product.highlight || false}
+            name={yearly.name}
+            description={yearly.description}
+            plans={monthly ? [yearly, monthly] : [yearly]}
+            features={yearly.features}
+            paymentLink={yearly.payment_link}
+            highlight={yearly.highlight}
           />
         ))
       }
@@ -51,3 +107,47 @@ const prices = entry?.data || [];
     </p>
   </div>
 </section>
+
+<script>
+  import {
+    dispatchBillingChange,
+    type BillingInterval,
+  } from "@/components/mastery/billing";
+
+  const toggle = document.querySelector<HTMLElement>("[data-billing-toggle]");
+  const thumb = toggle?.querySelector<HTMLElement>("[data-billing-thumb]");
+  const grid = document.querySelector<HTMLElement>("[data-billing]");
+
+  if (toggle && thumb && grid) {
+    const buttons = [...toggle.querySelectorAll<HTMLButtonElement>("button")];
+    const isPressed = (button: HTMLButtonElement) =>
+      button.getAttribute("aria-pressed") === "true";
+
+    const moveThumb = () => {
+      const active = buttons.find(isPressed);
+      if (!active) return;
+      thumb.style.width = `${active.offsetWidth}px`;
+      thumb.style.transform = `translateX(${active.offsetLeft}px)`;
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        if (isPressed(button)) return;
+        const interval = button.dataset.interval as BillingInterval;
+        grid.dataset.billing = interval;
+        buttons.forEach((b) =>
+          b.setAttribute("aria-pressed", String(b === button)),
+        );
+        moveThumb();
+        dispatchBillingChange(interval);
+      });
+    });
+
+    thumb.style.transition = "none";
+    moveThumb();
+    thumb.offsetWidth;
+    thumb.style.transition = "";
+
+    new ResizeObserver(moveThumb).observe(toggle);
+  }
+</script>
