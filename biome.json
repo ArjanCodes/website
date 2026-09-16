@@ -1,0 +1,39 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.5.14/schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    "includes": [
+      "**",
+      "!scripts/deployment",
+      "!src/content/blog",
+      "!src/assets"
+    ]
+  },
+  "formatter": { "enabled": true, "indentStyle": "space" },
+  "html": { "experimentalFullSupportEnabled": true },
+  "css": { "parser": { "tailwindDirectives": true } },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "a11y": { "useSemanticElements": "off" },
+      "complexity": { "noImportantStyles": "off" },
+      "style": { "noNonNullAssertion": "off" },
+      "suspicious": { "noDocumentCookie": "off" },
+      "nursery": {
+        "useSortedClasses": {
+          "level": "warn",
+          "fix": "safe",
+          "options": {
+            "attributes": ["class", "class:list"],
+            "functions": ["cva", "cn", "clsx"]
+          }
+        }
+      }
+    }
+  },
+  "assist": { "actions": { "source": { "organizeImports": "on" } } },
+  "overrides": [
+    { "includes": ["**/*.astro"], "formatter": { "enabled": false } }
+  ]
+}

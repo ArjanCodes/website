@@ -1,10 +1,10 @@
 ---
+import { getCollection } from "astro:content";
+import { isAfter } from "date-fns";
 import BlogCategories from "@/components/blog/BlogCategories.astro";
 import BlogContainer from "@/components/blog/BlogContainer.astro";
 import DesignGuideForm from "@/components/forms/DesignGuideForm.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
-import { getCollection } from "astro:content";
-import { isAfter } from "date-fns";
 
 type Props = {
   tag: string;
@@ -14,15 +14,13 @@ export async function getStaticPaths() {
   const posts = await getCollection("blog");
 
   // Get all tags from all posts and remove duplicates
-  return [...new Set(posts.map((post) => post.data.tags).flat())].map(
-    (tag) => ({
-      params: { tag: tag?.replace(/ /g, "-").replace(/&/g, "and") },
-      props: {
-        posts,
-        tag,
-      },
-    }),
-  );
+  return [...new Set(posts.flatMap((post) => post.data.tags))].map((tag) => ({
+    params: { tag: tag?.replace(/ /g, "-").replace(/&/g, "and") },
+    props: {
+      posts,
+      tag,
+    },
+  }));
 }
 
 // Get all posts with the tag
@@ -59,9 +57,7 @@ const title = tag.toString().charAt(0).toUpperCase() + tag.toString().slice(1);
 
 <MainLayout title={title}>
   <section id="blog-posts">
-    <div
-      class="container flex flex-col px-4 pt-4 pb-16 sm:px-6 lg:px-8 lg:pt-10 lg:pb-28"
-    >
+    <div class="container flex flex-col px-4 pt-4 pb-16 sm:px-6 lg:px-8 lg:pt-10 lg:pb-28">
       <BlogContainer searchList={searchList}>
         <div class="mx-auto flex w-full grow justify-center">
           <BlogCategories />
@@ -70,12 +66,8 @@ const title = tag.toString().charAt(0).toUpperCase() + tag.toString().slice(1);
     </div>
   </section>
   <section id="design-guide-form">
-    <div
-      class="container flex flex-col items-start justify-center px-4 md:px-8"
-    >
-      <div
-        class="border-muted-foreground/20 text-foreground mx-auto max-w-4xl rounded-xl border-1 p-8 text-center"
-      >
+    <div class="container flex flex-col items-start justify-center px-4 md:px-8">
+      <div class="border-muted-foreground/20 text-foreground mx-auto max-w-4xl rounded-xl border-1 p-8 text-center">
         <div>
           <h2 class="text-left font-bold text-pretty">
             Improve your software design skills

@@ -1,5 +1,5 @@
-import { createSignal, createEffect, mergeProps, untrack } from "solid-js";
 import type { ParentComponent } from "solid-js";
+import { createEffect, createSignal, mergeProps, untrack } from "solid-js";
 import { Dynamic } from "solid-js/web";
 
 type CollapseProps = {

@@ -10,14 +10,14 @@ const CookieBanner = () => {
     if (days) {
       const date = new Date();
       date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
-      expires = "; expires=" + date.toUTCString();
+      expires = `; expires=${date.toUTCString()}`;
     }
-    document.cookie = name + "=" + (value || "") + expires + "; path=/";
+    document.cookie = `${name}=${value || ""}${expires}; path=/`;
   };
 
   // Helper function to get a cookie
   const getCookie = (name: string) => {
-    const nameEQ = name + "=";
+    const nameEQ = `${name}=`;
     const ca = document.cookie.split(";");
     for (let i = 0; i < ca.length; i++) {
       let c = ca[i];
@@ -70,7 +70,7 @@ const CookieBanner = () => {
         transform: isVisible() ? "translateY(0)" : "translateY(100%)",
         transition: "opacity 300ms ease-in-out, transform 300ms ease-in-out",
       }}
-      class="border-muted-foreground/40 bg-card text-card-foreground fixed right-0 bottom-6 z-50 mx-auto w-full max-w-sm rounded-lg border p-5 shadow-2xl sm:right-6 sm:mx-0"
+      class="fixed right-0 bottom-6 z-50 mx-auto w-full max-w-sm rounded-lg border border-muted-foreground/40 bg-card p-5 text-card-foreground shadow-2xl sm:right-6 sm:mx-0"
     >
       <div class="flex flex-col gap-2">
         <div class="text-sm md:text-base">
@@ -79,14 +79,16 @@ const CookieBanner = () => {
         </div>
         <div class="mt-1 flex flex-col gap-3 sm:flex-row sm:justify-end">
           <button
+            type="button"
             onClick={handleLearnMore}
-            class="border-primary text-primary hover:bg-primary/5 rounded-md border px-4 py-2 text-sm font-medium transition-colors"
+            class="rounded-md border border-primary px-4 py-2 font-medium text-primary text-sm transition-colors hover:bg-primary/5"
           >
             Learn More
           </button>
           <button
+            type="button"
             onClick={handleAccept}
-            class="bg-primary text-primary-foreground rounded-md px-4 py-2 text-sm font-medium transition-colors hover:brightness-110"
+            class="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground text-sm transition-colors hover:brightness-110"
           >
             Close
           </button>

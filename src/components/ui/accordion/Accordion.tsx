@@ -1,4 +1,4 @@
-import { Index, createSignal, type JSX } from "solid-js";
+import { createSignal, Index, type JSX } from "solid-js";
 import { Collapse } from "@/components/ui/accordion/Collapse";
 
 type AccordionItem = {
@@ -44,9 +44,9 @@ const Accordion = (props: { items: AccordionItem[] }) => {
     <div class="flex w-full flex-col place-content-center items-center gap-4 sm:gap-7">
       <Index each={items()}>
         {(item, index) => (
-          <section class="bg-card text-foreground w-full rounded-md">
+          <section class="w-full rounded-md bg-card text-foreground">
             <button
-              class={`m-0 flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg p-4 text-left font-bold text-inherit ${item().isExpanded ? "shadow-none hover:rounded-none" : "shadow-md"} hover:bg-muted transition-all duration-300 ease-in-out sm:text-xl`}
+              class={`m-0 flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg p-4 text-left font-bold text-inherit ${item().isExpanded ? "shadow-none hover:rounded-none" : "shadow-md"} transition-all duration-300 ease-in-out hover:bg-muted sm:text-xl`}
               onClick={() => handleAccordion(index)}
               {...getToggleAriaAttrs(index, item().isExpanded)}
             >
@@ -55,6 +55,7 @@ const Accordion = (props: { items: AccordionItem[] }) => {
                 class={`ChevronButton ${item().isExpanded ? "rotate-180" : "rotate-0"}`}
               >
                 <svg
+                  aria-hidden="true"
                   xmlns="http://www.w3.org/2000/svg"
                   width="24"
                   height="24"
@@ -74,7 +75,7 @@ const Accordion = (props: { items: AccordionItem[] }) => {
               class={`overflow-hidden transition-all duration-300 ease-in-out ${item().isExpanded ? "shadow-md" : "shadow-none"}`}
               {...getCollapseAriaAttrs(index)}
             >
-              <p class="text-foreground block text-base sm:text-lg">
+              <p class="block text-base text-foreground sm:text-lg">
                 {item().content}
               </p>
             </Collapse>

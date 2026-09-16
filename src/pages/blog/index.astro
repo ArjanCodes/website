@@ -1,12 +1,11 @@
 ---
-import MainLayout from "@/layouts/MainLayout.astro";
-
 import { getCollection } from "astro:content";
+import { isAfter } from "date-fns";
 
 import BlogCategories from "@/components/blog/BlogCategories.astro";
 import BlogContainer from "@/components/blog/BlogContainer.astro";
 import DesignGuideForm from "@/components/forms/DesignGuideForm.astro";
-import { isAfter } from "date-fns";
+import MainLayout from "@/layouts/MainLayout.astro";
 
 const posts = (await getCollection("blog"))
   .filter((post) => isAfter(new Date(), post.data.pubDate))
@@ -30,9 +29,7 @@ const title = "Blog";
 
 <MainLayout title={title}>
   <section id="blog-posts">
-    <div
-      class="container flex flex-col px-4 pt-4 pb-16 sm:px-6 lg:px-8 lg:pt-10"
-    >
+    <div class="container flex flex-col px-4 pt-4 pb-16 sm:px-6 lg:px-8 lg:pt-10">
       <BlogContainer searchList={searchList}>
         <div class="mx-auto flex w-full grow justify-center">
           <BlogCategories />
@@ -41,12 +38,8 @@ const title = "Blog";
     </div>
   </section>
   <section id="design-guide-form">
-    <div
-      class="container flex flex-col items-start justify-center px-4 py-10 md:px-8"
-    >
-      <div
-        class="border-muted-foreground/20 text-foreground mx-auto max-w-4xl rounded-xl border p-8 text-center shadow-lg"
-      >
+    <div class="container flex flex-col items-start justify-center px-4 py-10 md:px-8">
+      <div class="border-muted-foreground/20 text-foreground mx-auto max-w-4xl rounded-xl border p-8 text-center shadow-lg">
         <div>
           <h2 class="text-left font-bold text-pretty">
             Improve your software design skills

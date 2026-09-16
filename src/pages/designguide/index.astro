@@ -1,19 +1,15 @@
 ---
 import { Image } from "astro:assets";
+import designguide from "@/assets/images/lm/design-guide/card.png";
 import DesignGuideForm from "@/components/forms/DesignGuideForm.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
-import designguide from "@/assets/images/lm/design-guide/card.png";
 
 const title = "Software Design Guide";
 ---
 
 <MainLayout title={title}>
-  <section
-    class="text-foreground dark: dark:text-foreground bg-background flex grow flex-col"
-  >
-    <div
-      class="container flex flex-grow flex-col items-center justify-center px-4 md:px-8"
-    >
+  <section class="text-foreground dark: dark:text-foreground bg-background flex grow flex-col">
+    <div class="container flex flex-grow flex-col items-center justify-center px-4 md:px-8">
       <div class="space-y-4 py-8 sm:space-y-8 sm:py-16">
         <div class="space-y-2 text-center">
           <h1 class="text-3xl font-semibold sm:text-5xl">
@@ -23,9 +19,7 @@ const title = "Software Design Guide";
             A FREE guide for designing great software that's easy to work on
           </h3>
         </div>
-        <div
-          class="flex w-full flex-col gap-4 rounded-md sm:gap-8 lg:flex-row lg:items-stretch lg:gap-12"
-        >
+        <div class="flex w-full flex-col gap-4 rounded-md sm:gap-8 lg:flex-row lg:items-stretch lg:gap-12">
           <div class="w-full lg:w-2/5">
             <Image
               src={designguide}
@@ -41,23 +35,21 @@ const title = "Software Design Guide";
             <div class="space-y-2 text-lg sm:space-y-4">
               <p>
                 Have you ever been stuck trying to find a way to write software
-                that can solve a complex problem, but that doesn't become a <b
-                  >huge mess of spaghetti code</b
-                >?
-              </p><p>
+                that can solve a complex problem, but that doesn't become a{" "}
+                <b>huge mess of spaghetti code</b>?
+              </p>
+              <p>
                 Do you often end up in a situation where you know what your
-                software should eventually do, but you have <b
-                  >no idea how or where to start</b
-                >?
+                software should eventually do, but you have{" "}
+                <b>no idea how or where to start</b>?
               </p>
               <p>
                 I've been there many times, just like you, and I've written this
-                7-step plan to help you <b>consistently design great software</b
-                >
-                that's easy to work on. Not only will this guide make sure you don't
-                forget anything important, but it's also going to <b
-                  >train your design thinking skills</b
-                >.
+                7-step plan to help you{" "}
+                <b>consistently design great software</b>
+                that's easy to work on. Not only will this guide make sure you
+                don't forget anything important, but it's also going to{" "}
+                <b>train your design thinking skills</b>.
               </p>
             </div>
             <div class="space-y-4">

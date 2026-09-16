@@ -4,20 +4,13 @@ import { getCollection } from "astro:content";
 // Get all tags from posts
 const blog = await getCollection("blog");
 
-const tagSet = new Set(
-  blog
-    .map((post) => post.data.tags)
-    .flat()
-    .filter(Boolean),
-);
+const tagSet = new Set(blog.flatMap((post) => post.data.tags).filter(Boolean));
 
 const currentPath = Astro.url.pathname;
 ---
 
 <div class="my-4 max-w-3xl overflow-x-auto pb-2 sm:my-8 md:overflow-x-hidden">
-  <div
-    class="flex items-center gap-4 whitespace-nowrap md:flex-wrap md:justify-center"
-  >
+  <div class="flex items-center gap-4 whitespace-nowrap md:flex-wrap md:justify-center">
     <a
       href={`/blog/`}
       class:list={[
@@ -29,22 +22,20 @@ const currentPath = Astro.url.pathname;
     >
       Show all
     </a>
-    {
-      [...tagSet].map((tag) => (
-        <a
-          href={`/blog/tags/${tag?.replace(/ /g, "-").replace(/&/g, "and")}/`}
-          class:list={[
-            "text-muted-foreground inline-block rounded-full px-3 py-1 text-sm font-medium capitalize",
-            "hover:bg-muted",
-            currentPath ===
-              `/blog/tags/${tag?.replace(/ /g, "-").replace(/&/g, "and")}/` &&
-              "bg-primary text-primary-foreground hover:bg-primary cursor-default",
-          ]}
-        >
-          {tag}
-        </a>
-      ))
-    }
+    {[...tagSet].map((tag) => (
+      <a
+        href={`/blog/tags/${tag?.replace(/ /g, "-").replace(/&/g, "and")}/`}
+        class:list={[
+          "inline-block rounded-full px-3 py-1 font-medium text-muted-foreground text-sm capitalize",
+          "hover:bg-muted",
+          currentPath ===
+            `/blog/tags/${tag?.replace(/ /g, "-").replace(/&/g, "and")}/` &&
+            "cursor-default bg-primary text-primary-foreground hover:bg-primary",
+        ]}
+      >
+        {tag}
+      </a>
+    ))}
   </div>
 </div>
 

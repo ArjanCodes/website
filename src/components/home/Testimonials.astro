@@ -28,33 +28,27 @@ const testimonials: Testimonial[] = [
 ---
 
 <section id="testimonials">
-  <div
-    class="container flex flex-col items-center px-4 py-12 md:px-8 md:py-18 lg:py-36"
-  >
+  <div class="container flex flex-col items-center px-4 py-12 md:px-8 md:py-18 lg:py-36">
     <h2 class="mb-4 text-center md:mb-10">
       What my students say about my courses
     </h2>
     <div class="flex flex-wrap justify-center gap-6">
-      {
-        testimonials.map((testimonial) => (
-          <div class="bg-card border-muted flex w-full flex-col rounded-xl border shadow-sm sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
-            <div class="flex-auto p-4 md:p-6">
-              <p class="md: text-foreground mt-3 text-base sm:mt-6">
-                <span class="italic">{testimonial.description}</span>
-              </p>
-            </div>
-
-            <div class="rounded-b-xl p-4 md:px-6">
-              <span class="text-foreground text-base font-semibold sm:text-lg">
-                {testimonial.name}
-              </span>
-              <div class="text-muted-foreground text-sm">
-                {testimonial.title}
-              </div>
-            </div>
+      {testimonials.map((testimonial) => (
+        <div class="flex w-full flex-col rounded-xl border border-muted bg-card shadow-sm sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+          <div class="flex-auto p-4 md:p-6">
+            <p class="md: mt-3 text-base text-foreground sm:mt-6">
+              <span class="italic">{testimonial.description}</span>
+            </p>
           </div>
-        ))
-      }
+
+          <div class="rounded-b-xl p-4 md:px-6">
+            <span class="font-semibold text-base text-foreground sm:text-lg">
+              {testimonial.name}
+            </span>
+            <div class="text-muted-foreground text-sm">{testimonial.title}</div>
+          </div>
+        </div>
+      ))}
     </div>
   </div>
 </section>

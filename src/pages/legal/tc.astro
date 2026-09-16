@@ -1,9 +1,7 @@
 ---
+import { type CollectionEntry, getEntry, render } from "astro:content";
 import LegalLayout from "@/layouts/LegalLayout.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
-import { render, type CollectionEntry } from "astro:content";
-
-import { getEntry } from "astro:content";
 
 const termsAndConditions = (await getEntry(
   "legal",
