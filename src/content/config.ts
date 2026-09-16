@@ -18,72 +18,12 @@ const blog = defineCollection({
     }),
 });
 
-const courseCards = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/courses/cards" }),
-  schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      image: image(),
-      series: z.string(),
-      href: z.string(),
-    }),
-});
-
 const legal = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/legal" }),
 });
 
-const courseLanding = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/courses/landing" }),
-  schema: ({ image }) =>
-    z.object({
-      pageData: z.object({
-        title: z.string(),
-        description: z.string(),
-        image: image(),
-        alt: z.string(),
-        primaryLink: z.string(),
-        secondaryLink: z.string().optional(),
-      }),
-      metadata: z.object({
-        title: z.string(),
-        description: z.string(),
-      }),
-      curriculum: z.array(
-        z.object({
-          title: z.string(),
-          package: z.array(z.string()).optional(),
-          description: z.string().optional(),
-          isNew: z.boolean().optional(),
-          sections: z
-            .array(
-              z.object({
-                title: z.string(),
-                content: z.string(),
-              }),
-            )
-            .optional(),
-        }),
-      ),
-      testimonials: z.array(
-        z.object({
-          name: z.string(),
-          title: z.string().optional(),
-          description: z.string(),
-        }),
-      ),
-      suggestedCourses: z.array(
-        z.object({
-          title: z.string(),
-          image: image(),
-          href: z.string(),
-        }),
-      ),
-    }),
-});
-
-const coursePrices = defineCollection({
-  loader: glob({ pattern: "**/*.json", base: "./src/content/courses/prices" }),
+const pricing = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "./src/content/pricing" }),
   schema: ({ image }) =>
     z.array(
       z.object({
@@ -116,8 +56,6 @@ const coursePrices = defineCollection({
 
 export const collections = {
   blog,
-  courseCards,
   legal,
-  courseLanding,
-  coursePrices,
+  pricing,
 };

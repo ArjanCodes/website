@@ -2,7 +2,7 @@
 import PricingCard from "@/components/mastery/PricingCard.astro";
 import { getEntry } from "astro:content";
 
-const entry = await getEntry("coursePrices", "mastery");
+const entry = await getEntry("pricing", "mastery");
 
 if (!entry) {
   throw new Error("No entry found for mastery");

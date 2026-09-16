@@ -1,6 +1,6 @@
 ---
-import AboutArjan from "@/components/courses/common/AboutArjan.astro";
 import Reviews from "@/components/Reviews.astro";
+import AboutArjan from "@/components/teams/AboutArjan.astro";
 import Hero from "@/components/teams/Hero.astro";
 import SalesCopy from "@/components/teams/SalesCopy.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
@@ -14,11 +14,10 @@ const metadata = {
 const pageData = {
   title: "Setup your development team for success",
   description:
-    "Upskilling your development team is one of the smartest investments you can make. The ArjanCodes Business Portal lets you buy courses in bulk, customize invoicing and payment, and integrate seamlessly with your own learning systems via our REST API."
+    "Upskilling your development team is one of the smartest investments you can make. The ArjanCodes Business Portal lets you buy courses in bulk, customize invoicing and payment, and integrate seamlessly with your own learning systems via our REST API.",
 };
 
 const { title, description } = pageData;
-
 ---
 
 <MainLayout title={metadata.title} description={metadata.description}>

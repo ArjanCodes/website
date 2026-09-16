@@ -13,10 +13,6 @@ const posts = (await getCollection("blog"))
   )
   .filter((_, index) => index < 3);
 
-const courses = (await getCollection("courseCards")).filter(
-  (course) => course.data.series === "featured",
-);
-
 type FooterSection = {
   heading: string;
   links: { title: string; href: string; external?: boolean }[];
@@ -26,10 +22,10 @@ const footerSections: FooterSection[] = [
   {
     heading: "Products",
     links: [
-      ...courses.map((course) => ({
-        title: course.data.title,
-        href: course.data.href,
-      })),
+      {
+        title: "Software Design Mastery",
+        href: "/mastery",
+      },
       {
         title: "Merchandise",
         href: "https://shop.arjancodes.com",
