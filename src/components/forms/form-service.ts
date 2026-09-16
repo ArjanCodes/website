@@ -31,8 +31,8 @@ export const subscribeToForm = async (
         "We're experiencing technical difficulties. Please try again later.";
     }
 
-    const error = new Error(errorMessage);
-    (error as any).statusCode = response.status;
-    throw error;
+    throw Object.assign(new Error(errorMessage), {
+      statusCode: response.status,
+    });
   }
 };

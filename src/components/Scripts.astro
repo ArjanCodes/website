@@ -1,5 +1,5 @@
 <script is:inline>
-  (function () {
+  (() => {
     const style = document.createElement("style");
     style.id = "theme-init-style";
     style.textContent = "body{visibility:hidden}";
@@ -13,7 +13,7 @@
 
     document.documentElement.classList.toggle("dark", theme === "dark");
 
-    window.addEventListener("DOMContentLoaded", function () {
+    window.addEventListener("DOMContentLoaded", () => {
       document.getElementById("theme-init-style").remove();
     });
   })();

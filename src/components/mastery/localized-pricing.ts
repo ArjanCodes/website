@@ -1,6 +1,6 @@
 import {
-  currencyLookup,
   currenciesWithDollarSign,
+  currencyLookup,
   euCountries,
   localeLookup,
 } from "@/consts";

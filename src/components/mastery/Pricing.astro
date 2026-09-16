@@ -1,6 +1,6 @@
 ---
-import PricingCard from "@/components/mastery/PricingCard.astro";
 import { getEntry } from "astro:content";
+import PricingCard from "@/components/mastery/PricingCard.astro";
 
 const entry = await getEntry("pricing", "mastery");
 
@@ -41,14 +41,10 @@ const toggleOptions = [
 <section id="offers">
   <div class="container mx-auto px-4 py-12 md:py-24">
     <div class="mx-auto max-w-2xl text-center">
-      <h2
-        class="text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]"
-      >
+      <h2 class="text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]">
         Choose your plan
       </h2>
-      <p
-        class="text-muted-foreground mx-auto mt-4 text-lg leading-relaxed md:text-xl"
-      >
+      <p class="text-muted-foreground mx-auto mt-4 text-lg leading-relaxed md:text-xl">
         Start with the pathway or get everything. Upgrade at any time.
       </p>
       <div
@@ -62,56 +58,52 @@ const toggleOptions = [
           data-billing-thumb
           class="bg-card absolute top-1 bottom-1 left-0 rounded-full shadow-sm transition-[transform,width] duration-[450ms] ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none"
         ></span>
-        {
-          toggleOptions.map(({ interval, label }) => (
-            <button
-              type="button"
-              data-interval={interval}
-              aria-pressed={interval === "year"}
-              class="text-muted-foreground aria-pressed:text-foreground relative inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-colors duration-[450ms]"
-            >
-              {label}
-              {interval === "year" && yearlySavingsPercent > 0 && (
-                <span class="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-xs font-bold">
-                  Save {yearlySavingsPercent}%
-                </span>
-              )}
-            </button>
-          ))
-        }
+        {toggleOptions.map(({ interval, label }) => (
+          <button
+            type="button"
+            data-interval={interval}
+            aria-pressed={interval === "year"}
+            class="relative inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 font-semibold text-muted-foreground text-sm transition-colors duration-[450ms] aria-pressed:text-foreground"
+          >
+            {label}
+            {interval === "year" && yearlySavingsPercent > 0 && (
+              <span class="rounded-full bg-primary/10 px-2 py-0.5 font-bold text-primary text-xs">
+                Save {yearlySavingsPercent}%
+              </span>
+            )}
+          </button>
+        ))}
       </div>
     </div>
     <div
       class="group mx-auto grid max-w-6xl items-stretch gap-6 pt-10 md:grid-cols-3 md:pt-14"
       data-billing="year"
     >
-      {
-        slots.map(({ yearly, monthly }) => (
-          <PricingCard
-            name={yearly.name}
-            description={yearly.description}
-            plans={monthly ? [yearly, monthly] : [yearly]}
-            features={yearly.features}
-            paymentLink={yearly.payment_link}
-            highlight={yearly.highlight}
-          />
-        ))
-      }
+      {slots.map(({ yearly, monthly }) => (
+        <PricingCard
+          name={yearly.name}
+          description={yearly.description}
+          plans={monthly ? [yearly, monthly] : [yearly]}
+          features={yearly.features}
+          paymentLink={yearly.payment_link}
+          highlight={yearly.highlight}
+        />
+      ))}
     </div>
     <p class="text-muted-foreground mt-10 text-center text-sm">
-      Prices in EUR. Buying for your team? <a
-        href="/teams"
-        class="whitespace-nowrap underline underline-offset-4"
-        >Team seats and invoicing</a
-      >.
+      Prices in EUR. Buying for your team?{" "}
+      <a href="/teams" class="whitespace-nowrap underline underline-offset-4">
+        Team seats and invoicing
+      </a>
+      .
     </p>
   </div>
 </section>
 
 <script>
   import {
-    dispatchBillingChange,
     type BillingInterval,
+    dispatchBillingChange,
   } from "@/components/mastery/billing";
 
   const toggle = document.querySelector<HTMLElement>("[data-billing-toggle]");
@@ -135,9 +127,9 @@ const toggleOptions = [
         if (isPressed(button)) return;
         const interval = button.dataset.interval as BillingInterval;
         grid.dataset.billing = interval;
-        buttons.forEach((b) =>
-          b.setAttribute("aria-pressed", String(b === button)),
-        );
+        buttons.forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === button));
+        });
         moveThumb();
         dispatchBillingChange(interval);
       });

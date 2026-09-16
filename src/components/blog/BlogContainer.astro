@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import Search from "./Search.astro";
 import BlogList from "./BlogList.astro";
+import Search from "./Search.astro";
 import SearchResults from "./SearchResults.astro";
 
 export type SearchItem = {
@@ -25,8 +25,7 @@ const { searchList } = Astro.props;
     id="search-data"
     type="application/json"
     set:html={JSON.stringify(searchList)}
-  />
-
+  ></script>
   <div class="my-1 sm:my-2">
     <Search />
     <slot />
@@ -44,6 +43,7 @@ const { searchList } = Astro.props;
     createSearchIndex,
     getSearchQueryFromUrl,
   } from "@/utils/search-utils.ts";
+
   document.addEventListener("astro:page-load", () => {
     // Get search data immediately
     const searchDataElement = document.getElementById("search-data");
@@ -82,8 +82,8 @@ const { searchList } = Astro.props;
       }
     }
     // Set up event listener for search events
-    document.addEventListener("blog:search", (e: any) => {
-      const { value } = e.detail;
+    document.addEventListener("blog:search", (e) => {
+      const { value } = (e as CustomEvent<{ value: string }>).detail;
       handleSearch(value);
     });
 

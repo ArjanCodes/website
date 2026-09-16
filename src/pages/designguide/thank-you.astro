@@ -1,7 +1,7 @@
 ---
-import MainLayout from "@/layouts/MainLayout.astro";
-import codeImage from "@/assets/images/home/code.webp";
 import { getImage } from "astro:assets";
+import codeImage from "@/assets/images/home/code.webp";
+import MainLayout from "@/layouts/MainLayout.astro";
 
 const image = await getImage({
   src: codeImage,
@@ -16,9 +16,7 @@ const title = "Thank you for subscribing to the Design Guide";
       id="overlay"
       class="bg-background/80 flex flex-grow flex-col items-center justify-center backdrop-brightness-30"
     >
-      <div
-        class="text-foreground container mx-4 rounded-md px-4 py-36 text-center md:px-8"
-      >
+      <div class="text-foreground container mx-4 rounded-md px-4 py-36 text-center md:px-8">
         <div class="space-y-8 sm:space-y-10">
           <div class="space-y-4">
             <h2 class="text-3xl sm:text-4xl">Thank you!</h2>

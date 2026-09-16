@@ -1,5 +1,5 @@
-import type { APIRoute, ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
+import type { APIRoute, ImageMetadata } from "astro";
 import icon from "@/assets/images/meta/favicon.png";
 
 interface Favicon {

@@ -1,7 +1,7 @@
 ---
 import { getImage } from "astro:assets";
-import { OG, SEO, SITE } from "@/site-meta";
 import faviconSrc from "@/assets/images/meta/favicon.svg";
+import { OG, SEO, SITE } from "@/site-meta";
 
 // Default properties for the Meta component. These values are used if props are not provided.
 // 'meta' sets a default description meta tag to describe the page content.
@@ -46,15 +46,13 @@ const appleTouchIcon = await getImage({
 });
 ---
 
-{
-  structuredData && (
-    <script
-      type="application/ld+json"
-      is:inline
-      set:html={JSON.stringify(structuredData)}
-    />
-  )
-}
+{structuredData && (
+  <script
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(structuredData)}
+  ></script>
+)}
 <meta charset="utf-8" />
 <meta content={description} name="description" />
 <meta name="keywords" content={SITE.keywords.join(", ")} />
@@ -99,7 +97,8 @@ const appleTouchIcon = await getImage({
   is:inline
   type="text/partytown"
   async
-  src="https://www.googletagmanager.com/gtag/js?id=G-0S7Q7NT5E5"></script>
+  src="https://www.googletagmanager.com/gtag/js?id=G-0S7Q7NT5E5"
+></script>
 <script is:inline type="text/partytown">
   window.dataLayer = window.dataLayer || [];
   function gtag() {

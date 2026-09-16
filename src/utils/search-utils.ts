@@ -25,8 +25,7 @@ export function updateSearchParams(query: string) {
   if (query.length > 0) {
     const searchParams = new URLSearchParams(window.location.search);
     searchParams.set("q", query);
-    const newRelativePathQuery =
-      window.location.pathname + "?" + searchParams.toString();
+    const newRelativePathQuery = `${window.location.pathname}?${searchParams.toString()}`;
     history.replaceState(history.state, "", newRelativePathQuery);
   } else {
     history.replaceState(history.state, "", window.location.pathname);

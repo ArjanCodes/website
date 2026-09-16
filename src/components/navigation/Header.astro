@@ -20,22 +20,20 @@ const isActivePath = (path: string) => {
 
     <div class="hidden items-center gap-8 lg:flex">
       <div class="flex items-center gap-6">
-        {
-          headerLinks.map(({ href, text, external }) => (
-            <a
-              href={href}
-              class:list={[
-                "hover:text-primary text-lg underline-offset-8 transition-colors hover:underline",
-                isActivePath(href)
-                  ? "text-primary font-bold underline decoration-2"
-                  : "text-foreground",
-              ]}
-              {...(external ? { target: "_blank", rel: "noopener" } : {})}
-            >
-              {text}
-            </a>
-          ))
-        }
+        {headerLinks.map(({ href, text, external }) => (
+          <a
+            href={href}
+            class:list={[
+              "text-lg underline-offset-8 transition-colors hover:text-primary hover:underline",
+              isActivePath(href)
+                ? "font-bold text-primary underline decoration-2"
+                : "text-foreground",
+            ]}
+            {...(external ? { target: "_blank", rel: "noopener" } : {})}
+          >
+            {text}
+          </a>
+        ))}
       </div>
     </div>
 

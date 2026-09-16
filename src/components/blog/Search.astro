@@ -23,9 +23,10 @@ import { SearchIcon } from "@lucide/astro";
 
 <script>
   import {
-    updateSearchParams,
     getSearchQueryFromUrl,
+    updateSearchParams,
   } from "@/utils/search-utils.ts";
+
   document.addEventListener("astro:page-load", () => {
     // Function to handle search input changes
     function handleSearchInput(value: string) {

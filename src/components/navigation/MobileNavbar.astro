@@ -1,13 +1,14 @@
 ---
-import { headerLinks } from "@/consts";
-import Brand from "./Brand.astro";
 import { AlignJustify, X } from "@lucide/astro";
+import { headerLinks } from "@/consts";
 import Button from "../Button.astro";
+import Brand from "./Brand.astro";
 
 const currentPath = Astro.url.pathname;
 ---
 
 <button
+  type="button"
   id="menu-button"
   class="hover:bg-foreground/10 rounded-md p-2"
   aria-label="Open menu"
@@ -21,6 +22,7 @@ const currentPath = Astro.url.pathname;
   <div class="border-muted flex items-center justify-between border-b p-4">
     <Brand />
     <button
+      type="button"
       id="close-button"
       class="hover:bg-muted-foreground/10 dark:hover:bg-foreground/10 rounded-md p-2"
       aria-label="Close menu"
@@ -44,23 +46,21 @@ const currentPath = Astro.url.pathname;
           Home
         </a>
       </li>
-      {
-        headerLinks.map(({ href, text, external }) => (
-          <li class="text-xl">
-            <a
-              href={href}
-              class:list={[
-                "text-2xl underline-offset-8 hover:underline",
-                href === currentPath && "border-primary text-primary underline",
-              ]}
-              {...(external ? { target: "_blank", rel: "noopener" } : {})}
-              data-mobile-link
-            >
-              {text}
-            </a>
-          </li>
-        ))
-      }
+      {headerLinks.map(({ href, text, external }) => (
+        <li class="text-xl">
+          <a
+            href={href}
+            class:list={[
+              "text-2xl underline-offset-8 hover:underline",
+              href === currentPath && "border-primary text-primary underline",
+            ]}
+            {...(external ? { target: "_blank", rel: "noopener" } : {})}
+            data-mobile-link
+          >
+            {text}
+          </a>
+        </li>
+      ))}
       <li>
         <Button
           variant="contained"
@@ -144,7 +144,7 @@ const currentPath = Astro.url.pathname;
     overlay.addEventListener("click", closeSheet);
 
     // Close on escape key
-    document.addEventListener("keydown", function (event) {
+    document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && sheet.classList.contains("active")) {
         closeSheet();
       }

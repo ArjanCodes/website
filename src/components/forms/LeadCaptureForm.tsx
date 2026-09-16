@@ -1,8 +1,8 @@
+import type { AnyFieldApi } from "@tanstack/solid-form";
+import { createForm } from "@tanstack/solid-form";
 import { onMount, Show } from "solid-js";
 import { showErrorToast } from "@/utils/toast";
-import { subscribeToForm, type SubscribePayload } from "./form-service";
-import { createForm } from "@tanstack/solid-form";
-import type { AnyFieldApi } from "@tanstack/solid-form";
+import { type SubscribePayload, subscribeToForm } from "./form-service";
 import { useSpamDetection } from "./use-spam-shield";
 
 type Props = {
@@ -19,10 +19,10 @@ interface FieldInfoProps {
 
 const FieldInfo = (props: FieldInfoProps) => {
   return (
-    <div class="text-destructive text-xs font-normal">
-      {props.field.state.meta.isTouched && !props.field.state.meta.isValid ? (
-        <>{props.field.state.meta.errors.join(",")}</>
-      ) : null}
+    <div class="font-normal text-destructive text-xs">
+      {props.field.state.meta.isTouched && !props.field.state.meta.isValid
+        ? props.field.state.meta.errors.join(",")
+        : null}
     </div>
   );
 };
@@ -66,11 +66,9 @@ const LeadCaptureForm = (props: Props) => {
         if (typeof window !== "undefined") {
           window.location.href = thankYouUrl;
         }
-      } catch (error: { message: string } | any) {
+      } catch (error) {
         showErrorToast(
-          error && typeof error === "object" && "message" in error
-            ? error.message
-            : errorToastMessage,
+          error instanceof Error ? error.message : errorToastMessage,
         );
       }
     },
@@ -122,7 +120,7 @@ const LeadCaptureForm = (props: Props) => {
                 required
                 autocomplete="email"
                 placeholder="Your email"
-                class="border-primary/55 bg-background text-foreground focus:ring-primary h-12 w-full rounded-md border px-4 text-base focus:ring-2 focus:outline-none"
+                class="h-12 w-full rounded-md border border-primary/55 bg-background px-4 text-base text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                 aria-label="Email address"
                 aria-required="true"
               />
@@ -178,7 +176,7 @@ const LeadCaptureForm = (props: Props) => {
           return (
             <button
               type="submit"
-              class="bg-primary text-primary-foreground inline-flex w-full items-center justify-center rounded-md px-6 py-2.5 font-semibold whitespace-nowrap uppercase transition-colors hover:brightness-110 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 md:w-fit"
+              class="inline-flex w-full items-center justify-center whitespace-nowrap rounded-md bg-primary px-6 py-2.5 font-semibold text-primary-foreground uppercase transition-colors hover:brightness-110 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 md:w-fit"
               disabled={state().isSubmitting || !state().canSubmit}
               aria-busy={state().isSubmitting}
             >
@@ -194,7 +192,7 @@ const LeadCaptureForm = (props: Props) => {
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   class="mr-2 size-5 animate-spin"
-                  aria-hidden={state().isSubmitting}
+                  aria-hidden="true"
                 >
                   <path d="M21 12a9 9 0 1 1-6.219-8.56" />
                 </svg>
