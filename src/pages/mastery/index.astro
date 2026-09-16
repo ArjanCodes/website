@@ -1,6 +1,5 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
-import PromoHeroPill from "@/components/promo/PromoHeroPill.astro";
 import Hero from "@/components/mastery/Hero.astro";
 import Philosophy from "@/components/mastery/Philosophy.astro";
 import WhyItExists from "@/components/mastery/WhyItExists.astro";
@@ -19,10 +18,8 @@ const description =
   "Learn the design fundamentals that turn working code into software that survives change, scale, and time. A complete program in software design by Arjan Egges.";
 ---
 
-<MainLayout title={title} description={description} promo="after-hero">
-  <Hero>
-    <PromoHeroPill slot="promo" />
-  </Hero>
+<MainLayout title={title} description={description}>
+  <Hero />
   <Philosophy />
   <WhyItExists />
   <Approach />

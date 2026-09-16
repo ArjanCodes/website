@@ -15,7 +15,6 @@ type Props = {
   features: Feature[];
   paymentLink: string;
   highlight: boolean;
-  discountPercent?: number;
 };
 
 const {
@@ -26,7 +25,6 @@ const {
   features: initialFeatures,
   paymentLink,
   highlight,
-  discountPercent,
 } = Astro.props;
 
 const firstFeature =
@@ -72,7 +70,6 @@ const billing = interval ? billingLabels[interval] : undefined;
         client:only="solid-js"
         prices={prices}
         period={billing?.period}
-        discountPercent={discountPercent}
       />
     </div>
     {

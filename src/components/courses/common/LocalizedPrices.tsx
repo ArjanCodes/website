@@ -5,7 +5,6 @@ import {
   localeLookup,
   currenciesWithDollarSign,
 } from "@/consts";
-import { applyDiscount } from "@/lib/pricing";
 
 type Price = {
   amount: number;
@@ -15,7 +14,6 @@ type Price = {
 type Props = {
   prices: Price[];
   period?: string;
-  discountPercent?: number;
 };
 
 const CURRENCY_API_URL =
@@ -129,11 +127,6 @@ export default function LocalizedPrices(props: Props) {
   const [userData] = createResource(getUserData);
   const [currencyRates] = createResource(getCurrencyRates);
 
-  const discounted = (price: Price): Price =>
-    props.discountPercent
-      ? { ...price, amount: applyDiscount(price.amount, props.discountPercent) }
-      : price;
-
   const [prices, setPrices] = createSignal<{ main: Price; estimated?: Price }>({
     main: props.prices[0],
   });
@@ -169,7 +162,7 @@ export default function LocalizedPrices(props: Props) {
   });
 
   return (
-    <div class="relative">
+    <div>
       <Show
         when={!userData.loading && !currencyRates.loading}
         fallback={
@@ -180,16 +173,8 @@ export default function LocalizedPrices(props: Props) {
           </div>
         }
       >
-        {props.discountPercent && (
-          <p class="text-muted-foreground absolute inset-x-0 bottom-full text-center text-sm leading-tight line-through">
-            {formatPrice(prices().main, userData()?.locale || "en-US")}
-          </p>
-        )}
         <h5 class="text-center text-4xl font-bold">
-          {formatPrice(
-            discounted(prices().main),
-            userData()?.locale || "en-US",
-          )}
+          {formatPrice(prices().main, userData()?.locale || "en-US")}
           {props.period && (
             <span class="text-muted-foreground ml-1 text-lg font-normal">
               {props.period}
@@ -198,11 +183,7 @@ export default function LocalizedPrices(props: Props) {
         </h5>
         {prices().estimated && (
           <h6 class="text-muted-foreground mt-1 text-center text-lg font-normal">
-            ~{" "}
-            {formatPrice(
-              discounted(prices().estimated!),
-              userData()?.locale || "en-US",
-            )}
+            ~ {formatPrice(prices().estimated!, userData()?.locale || "en-US")}
           </h6>
         )}
       </Show>

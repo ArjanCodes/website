@@ -1,0 +1,51 @@
+<div
+  class="border-y border-emerald-400/40 bg-[color-mix(in_oklab,var(--color-emerald-400)_8%,var(--color-slate-950))] text-white"
+  data-launch-banner
+>
+  <a
+    href="/mastery"
+    class="group/banner container block px-4 py-2.5 text-center text-sm leading-tight font-medium focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none focus-visible:ring-inset md:px-8 md:text-base"
+  >
+    <b class="font-bold">Software Design Mastery</b> is live. Check out the brand
+    new program{" "}
+    <span
+      class="font-bold text-emerald-400 underline decoration-emerald-400/40 decoration-2 underline-offset-4 transition-colors group-hover/banner:decoration-emerald-400"
+    >
+      here
+    </span>
+    .
+  </a>
+</div>
+
+<script>
+  import confetti from "canvas-confetti";
+
+  const updateBanner = () => {
+    const banner = document.querySelector("[data-launch-banner]");
+
+    if (!banner) return;
+
+    const startsAt = new Date("2026-09-07T08:00:00Z");
+    const endsAt = new Date("2026-09-13T22:00:00Z");
+    const now = new Date();
+
+    const isLive = now >= startsAt && now <= endsAt;
+
+    banner.classList.toggle("hidden", !isLive);
+
+    if (isLive && !sessionStorage.getItem("mastery-launch-confetti")) {
+      sessionStorage.setItem("mastery-launch-confetti", "true");
+
+      confetti({
+        particleCount: 200,
+        spread: 100,
+        origin: { y: 0.2 },
+        disableForReducedMotion: true,
+      });
+    }
+  };
+
+  updateBanner();
+
+  document.addEventListener("astro:page-load", updateBanner);
+</script>

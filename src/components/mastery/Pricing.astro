@@ -1,11 +1,6 @@
 ---
 import PricingCard from "@/components/mastery/PricingCard.astro";
 import { getEntry } from "astro:content";
-import {
-  activePromotion,
-  promotionAppliesTo,
-  withCoupon,
-} from "@/lib/promotion";
 
 const entry = await getEntry("coursePrices", "mastery");
 
@@ -14,7 +9,6 @@ if (!entry) {
 }
 
 const prices = entry.data;
-const promotion = activePromotion;
 
 type Product = (typeof prices)[number];
 
@@ -37,16 +31,6 @@ const yearlySavingsPercent = Math.min(
       Math.round((1 - eurAmount(yearly) / (eurAmount(monthly!) * 12)) * 100),
     ),
 );
-
-const paymentLinkFor = (product: Product) =>
-  promotion && promotionAppliesTo(promotion, product.id)
-    ? withCoupon(product.payment_link, promotion.couponCode)
-    : product.payment_link;
-
-const discountFor = (product: Product) =>
-  promotion && promotionAppliesTo(promotion, product.id)
-    ? promotion.discountPercent
-    : undefined;
 
 const toggleOptions = [
   { interval: "month", label: "Monthly" },
@@ -111,9 +95,8 @@ const toggleOptions = [
                 interval={yearly.interval}
                 prices={yearly.prices}
                 features={yearly.features}
-                paymentLink={paymentLinkFor(yearly)}
+                paymentLink={yearly.payment_link}
                 highlight={yearly.highlight}
-                discountPercent={discountFor(yearly)}
               />
             </div>
             {monthly && (
@@ -124,9 +107,8 @@ const toggleOptions = [
                   interval={monthly.interval}
                   prices={monthly.prices}
                   features={monthly.features}
-                  paymentLink={paymentLinkFor(monthly)}
+                  paymentLink={monthly.payment_link}
                   highlight={monthly.highlight}
-                  discountPercent={discountFor(monthly)}
                 />
               </div>
             )}
