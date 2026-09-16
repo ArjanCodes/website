@@ -22,8 +22,8 @@ const legal = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/legal" }),
 });
 
-const coursePrices = defineCollection({
-  loader: glob({ pattern: "**/*.json", base: "./src/content/courses/prices" }),
+const pricing = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "./src/content/pricing" }),
   schema: ({ image }) =>
     z.array(
       z.object({
@@ -57,5 +57,5 @@ const coursePrices = defineCollection({
 export const collections = {
   blog,
   legal,
-  coursePrices,
+  pricing,
 };

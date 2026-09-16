@@ -30,18 +30,7 @@ export default defineConfig({
     },
   },
   integrations: [
-    sitemap({
-      filter: (page) => {
-        if (page.includes("/tsdm-type-hints-345087")) return false;
-        if (page.includes("/tsdm-quick-win-small-classes-234876")) return false;
-        if (page.includes("/pythonic-patterns-985674")) return false;
-        if (page.includes("/tsdm-redundancy-982346")) return false;
-        if (page.includes("/checklist")) return false;
-        if (page.includes("/diagnosis")) return false;
-
-        return true;
-      },
-    }),
+    sitemap(),
     solid(),
     compressor({
       gzip: false,
