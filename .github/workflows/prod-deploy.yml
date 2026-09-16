@@ -42,8 +42,29 @@ jobs:
       - name: Create env file
         run: echo "${{secrets.ENV_FILE}}" | base64 --decode > .env
 
-      - name: Run deployment script
+      - name: Restore blog content
+        id: blog-cache
+        if: github.event_name != 'repository_dispatch'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            src/content/blog
+            src/assets/images/blog
+          key: blog-content-${{ github.run_id }}
+          restore-keys: blog-content-
+
+      - name: Pull blog content from MongoDB
+        if: steps.blog-cache.outputs.cache-matched-key == ''
         run: pnpm scripts
+
+      - name: Save blog content
+        if: steps.blog-cache.outputs.cache-matched-key == ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            src/content/blog
+            src/assets/images/blog
+          key: blog-content-${{ github.run_id }}
 
       - name: Build Astro
         run: pnpm build

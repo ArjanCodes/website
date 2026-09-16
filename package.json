@@ -35,7 +35,7 @@
     "fuse.js": "^7.5.0",
     "js-yaml": "^4.3.2",
     "lite-youtube-embed": "^0.3.4",
-    "mongodb": "^6.21.0",
+    "mongodb": "^7.6.0",
     "notion-to-md": "^3.1.9",
     "number-flow": "^0.6.2",
     "sharp": "^0.34.5",
