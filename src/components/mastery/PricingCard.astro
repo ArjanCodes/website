@@ -1,17 +1,18 @@
 ---
 import Button from "@/components/Button.astro";
-import LocalizedPrices from "@/components/courses/common/LocalizedPrices";
+import type { Price } from "@/components/courses/common/localized-pricing";
 
 type Feature = string | { text: string; items: string[] };
+
+export type Plan = {
+  interval?: string;
+  prices: Price[];
+};
 
 type Props = {
   name: string;
   description: string;
-  interval?: string;
-  prices: {
-    amount: number;
-    currency: string;
-  }[];
+  plans: Plan[];
   features: Feature[];
   paymentLink: string;
   highlight: boolean;
@@ -20,8 +21,7 @@ type Props = {
 const {
   name,
   description,
-  interval,
-  prices,
+  plans,
   features: initialFeatures,
   paymentLink,
   highlight,
@@ -33,21 +33,11 @@ const firstFeature =
     ? initialFeatures[0]
     : null;
 const features = firstFeature ? initialFeatures.slice(1) : initialFeatures;
-
-const billingLabels: Record<string, { period?: string; note: string }> = {
-  year: {
-    period: "/year",
-    note: "Billed yearly. 30-day money-back guarantee.",
-  },
-  month: { period: "/month", note: "Billed monthly. Cancel anytime." },
-  once: { note: "Pay once. 30-day money-back guarantee." },
-};
-const billing = interval ? billingLabels[interval] : undefined;
 ---
 
 <div
   class:list={[
-    "bg-card flex h-full flex-col rounded-2xl border p-6 sm:p-8",
+    "bg-card flex h-full flex-col rounded-2xl border p-6 sm:p-8 md:row-span-4 md:grid md:grid-rows-subgrid md:gap-y-0",
     highlight
       ? "border-primary ring-primary relative ring-1"
       : "border-border relative",
@@ -64,19 +54,30 @@ const billing = interval ? billingLabels[interval] : undefined;
     <h3 class="text-primary text-sm font-bold tracking-[0.18em] uppercase">
       {name}
     </h3>
-    <p class="text-muted-foreground mt-2 text-sm text-pretty">{description}</p>
-    <div class="mt-6 flex min-h-[3.75rem] flex-col justify-end">
-      <LocalizedPrices
-        client:only="solid-js"
-        prices={prices}
-        period={billing?.period}
-      />
+    <p class="text-muted-foreground mt-2 text-sm leading-5 text-pretty">
+      {description}
+    </p>
+  </div>
+  <div
+    class="mt-5 min-h-[4.25rem] text-center"
+    data-plan-price
+    data-plans={JSON.stringify(plans)}
+  >
+    <div data-skeleton>
+      <div class="bg-muted mx-auto h-10 w-1/2 animate-pulse rounded-lg"></div>
+      <div class="bg-muted mx-auto mt-2 h-5 w-1/3 animate-pulse rounded-lg">
+      </div>
     </div>
-    {
-      billing && (
-        <p class="text-muted-foreground mt-2 text-sm">{billing.note}</p>
-      )
-    }
+    <div class="hidden" data-price>
+      <div class="text-4xl leading-10 font-bold">
+        <number-flow></number-flow>
+      </div>
+      <div class="text-muted-foreground text-lg leading-6" data-estimated>
+        ~ <number-flow></number-flow>
+      </div>
+      <div class="text-muted-foreground mt-1 text-sm leading-5" data-billed>
+      </div>
+    </div>
   </div>
   <div class="border-border mt-6 border-t pt-6">
     {firstFeature && <p class="font-semibold">{firstFeature}</p>}
@@ -105,7 +106,7 @@ const billing = interval ? billingLabels[interval] : undefined;
       }
     </ul>
   </div>
-  <div class="mt-auto pt-8">
+  <div class="mt-auto pt-8 md:self-end">
     <Button
       class="w-full"
       href={paymentLink}
@@ -115,3 +116,72 @@ const billing = interval ? billingLabels[interval] : undefined;
     </Button>
   </div>
 </div>
+
+<script>
+  import NumberFlow from "number-flow";
+  import {
+    currencySymbolOverride,
+    fractionDigits,
+    getCurrencyRates,
+    getUserData,
+    localizePrices,
+    resolveCurrency,
+    resolveLocale,
+    type Price,
+  } from "@/components/courses/common/localized-pricing";
+  import { onBillingChange } from "@/components/mastery/billing";
+  import type { Plan } from "@/components/mastery/PricingCard.astro";
+
+  const [user, rates] = await Promise.all([getUserData(), getCurrencyRates()]);
+  const locale = resolveLocale(user.locale);
+  const billingNotes: Record<string, string> = {
+    year: "Billed once a year",
+    month: "Billed monthly, cancel anytime",
+    once: "One-time payment",
+  };
+  const flow = (el: NumberFlow, { amount, currency }: Price) => {
+    const override = currencySymbolOverride(currency);
+    el.locales = locale;
+    el.numberPrefix = override;
+    el.format = override
+      ? fractionDigits(amount)
+      : {
+          style: "currency",
+          currency: resolveCurrency(currency),
+          ...fractionDigits(amount),
+        };
+    el.update(amount);
+  };
+
+  document
+    .querySelectorAll<HTMLElement>("[data-plan-price]")
+    .forEach((block) => {
+      const plans: Plan[] = JSON.parse(block.dataset.plans!);
+      const skeleton = block.querySelector<HTMLElement>("[data-skeleton]")!;
+      const price = block.querySelector<HTMLElement>("[data-price]")!;
+      const mainFlow = price.querySelector("number-flow")!;
+      const billed = price.querySelector<HTMLElement>("[data-billed]")!;
+      const estimated = price.querySelector<HTMLElement>("[data-estimated]")!;
+      const estimatedFlow = estimated.querySelector("number-flow")!;
+
+      const render = (interval: string) => {
+        const plan =
+          plans.find((candidate) => candidate.interval === interval) ??
+          plans[0];
+        const localized = localizePrices(plan.prices, user, rates);
+
+        flow(mainFlow, localized.main);
+        billed.textContent = billingNotes[plan.interval ?? "once"];
+        estimated.classList.toggle("hidden", !localized.estimated);
+        if (localized.estimated) flow(estimatedFlow, localized.estimated);
+      };
+
+      render(
+        document.querySelector<HTMLElement>("[data-billing]")?.dataset
+          .billing ?? "year",
+      );
+      skeleton.remove();
+      price.classList.remove("hidden");
+      onBillingChange(render);
+    });
+</script>

@@ -60,7 +60,7 @@ const toggleOptions = [
         <span
           aria-hidden="true"
           data-billing-thumb
-          class="bg-card absolute top-1 bottom-1 left-0 rounded-full shadow-sm transition-[transform,width] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none"
+          class="bg-card absolute top-1 bottom-1 left-0 rounded-full shadow-sm transition-[transform,width] duration-[450ms] ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none"
         ></span>
         {
           toggleOptions.map(({ interval, label }) => (
@@ -68,7 +68,7 @@ const toggleOptions = [
               type="button"
               data-interval={interval}
               aria-pressed={interval === "year"}
-              class="text-muted-foreground aria-pressed:text-foreground relative inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-colors duration-300"
+              class="text-muted-foreground aria-pressed:text-foreground relative inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-colors duration-[450ms]"
             >
               {label}
               {interval === "year" && yearlySavingsPercent > 0 && (
@@ -87,37 +87,14 @@ const toggleOptions = [
     >
       {
         slots.map(({ yearly, monthly }) => (
-          <>
-            <div
-              class:list={[
-                "billing-slot contents",
-                monthly && "group-data-[billing=month]:hidden",
-              ]}
-            >
-              <PricingCard
-                name={yearly.name}
-                description={yearly.description}
-                interval={yearly.interval}
-                prices={yearly.prices}
-                features={yearly.features}
-                paymentLink={yearly.payment_link}
-                highlight={yearly.highlight}
-              />
-            </div>
-            {monthly && (
-              <div class="billing-slot contents group-data-[billing=year]:hidden">
-                <PricingCard
-                  name={monthly.name}
-                  description={monthly.description}
-                  interval={monthly.interval}
-                  prices={monthly.prices}
-                  features={monthly.features}
-                  paymentLink={monthly.payment_link}
-                  highlight={monthly.highlight}
-                />
-              </div>
-            )}
-          </>
+          <PricingCard
+            name={yearly.name}
+            description={yearly.description}
+            plans={monthly ? [yearly, monthly] : [yearly]}
+            features={yearly.features}
+            paymentLink={yearly.payment_link}
+            highlight={yearly.highlight}
+          />
         ))
       }
     </div>
@@ -131,22 +108,12 @@ const toggleOptions = [
   </div>
 </section>
 
-<style>
-  @keyframes card-in {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    [data-billing][data-switched] .billing-slot > :global(*) {
-      animation: card-in 350ms cubic-bezier(0.4, 0, 0.2, 1) both;
-    }
-  }
-</style>
-
 <script>
+  import {
+    dispatchBillingChange,
+    type BillingInterval,
+  } from "@/components/mastery/billing";
+
   const toggle = document.querySelector<HTMLElement>("[data-billing-toggle]");
   const thumb = toggle?.querySelector<HTMLElement>("[data-billing-thumb]");
   const grid = document.querySelector<HTMLElement>("[data-billing]");
@@ -166,12 +133,13 @@ const toggleOptions = [
     buttons.forEach((button) => {
       button.addEventListener("click", () => {
         if (isPressed(button)) return;
-        grid.dataset.billing = button.dataset.interval;
-        grid.dataset.switched = "";
+        const interval = button.dataset.interval as BillingInterval;
+        grid.dataset.billing = interval;
         buttons.forEach((b) =>
           b.setAttribute("aria-pressed", String(b === button)),
         );
         moveThumb();
+        dispatchBillingChange(interval);
       });
     });
 
