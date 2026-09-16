@@ -52,18 +52,23 @@ const toggleOptions = [
         Start with the pathway or get everything. Upgrade at any time.
       </p>
       <div
-        class="bg-muted mt-8 inline-flex items-center rounded-full p-1"
+        class="bg-muted relative mt-8 inline-flex items-center rounded-full p-1"
         role="group"
         aria-label="Billing period"
         data-billing-toggle
       >
+        <span
+          aria-hidden="true"
+          data-billing-thumb
+          class="bg-card absolute top-1 bottom-1 left-0 rounded-full shadow-sm transition-[transform,width] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none"
+        ></span>
         {
           toggleOptions.map(({ interval, label }) => (
             <button
               type="button"
               data-interval={interval}
               aria-pressed={interval === "year"}
-              class="text-muted-foreground aria-pressed:bg-card aria-pressed:text-foreground inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-colors aria-pressed:shadow-sm"
+              class="text-muted-foreground aria-pressed:text-foreground relative inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-colors duration-300"
             >
               {label}
               {interval === "year" && yearlySavingsPercent > 0 && (
@@ -85,7 +90,7 @@ const toggleOptions = [
           <>
             <div
               class:list={[
-                "contents",
+                "billing-slot contents",
                 monthly && "group-data-[billing=month]:hidden",
               ]}
             >
@@ -100,7 +105,7 @@ const toggleOptions = [
               />
             </div>
             {monthly && (
-              <div class="contents group-data-[billing=year]:hidden">
+              <div class="billing-slot contents group-data-[billing=year]:hidden">
                 <PricingCard
                   name={monthly.name}
                   description={monthly.description}
@@ -126,19 +131,55 @@ const toggleOptions = [
   </div>
 </section>
 
+<style>
+  @keyframes card-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-billing][data-switched] .billing-slot > :global(*) {
+      animation: card-in 350ms cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+  }
+</style>
+
 <script>
   const toggle = document.querySelector<HTMLElement>("[data-billing-toggle]");
+  const thumb = toggle?.querySelector<HTMLElement>("[data-billing-thumb]");
   const grid = document.querySelector<HTMLElement>("[data-billing]");
 
-  if (toggle && grid) {
-    const buttons = toggle.querySelectorAll<HTMLButtonElement>("button");
+  if (toggle && thumb && grid) {
+    const buttons = [...toggle.querySelectorAll<HTMLButtonElement>("button")];
+    const isPressed = (button: HTMLButtonElement) =>
+      button.getAttribute("aria-pressed") === "true";
+
+    const moveThumb = () => {
+      const active = buttons.find(isPressed);
+      if (!active) return;
+      thumb.style.width = `${active.offsetWidth}px`;
+      thumb.style.transform = `translateX(${active.offsetLeft}px)`;
+    };
+
     buttons.forEach((button) => {
       button.addEventListener("click", () => {
+        if (isPressed(button)) return;
         grid.dataset.billing = button.dataset.interval;
+        grid.dataset.switched = "";
         buttons.forEach((b) =>
           b.setAttribute("aria-pressed", String(b === button)),
         );
+        moveThumb();
       });
     });
+
+    thumb.style.transition = "none";
+    moveThumb();
+    thumb.offsetWidth;
+    thumb.style.transition = "";
+
+    new ResizeObserver(moveThumb).observe(toggle);
   }
 </script>
