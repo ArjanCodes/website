@@ -2,13 +2,12 @@ import { fileURLToPath } from "node:url";
 import type { PageObjectResponse } from "@notionhq/client";
 import { Client, isFullDatabase, isFullPage } from "@notionhq/client";
 import axios from "axios";
-import * as dotenv from "dotenv";
 import * as yaml from "js-yaml";
 import { MongoClient } from "mongodb";
 import { NotionToMarkdown } from "notion-to-md";
 import type { Image, Post } from "./types.ts";
 
-dotenv.config();
+process.loadEnvFile();
 
 const CONCURRENCY = 5;
 

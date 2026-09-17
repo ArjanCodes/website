@@ -1,5 +1,5 @@
 ---
-import { AlignJustify, X } from "@lucide/astro";
+import { Menu, X } from "@lucide/astro";
 import { headerLinks } from "@/consts";
 import Button from "../Button.astro";
 import Brand from "./Brand.astro";
@@ -14,7 +14,7 @@ const currentPath = Astro.url.pathname;
   aria-label="Open menu"
 >
   <span class="sr-only">Open menu</span>
-  <AlignJustify />
+  <Menu />
 </button>
 
 <div id="sheet-overlay" class="sheet-overlay"></div>
