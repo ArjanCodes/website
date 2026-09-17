@@ -3,10 +3,11 @@ import sitemap from "@astrojs/sitemap";
 import solid from "@astrojs/solid-js";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
-import compressor from "astro-compressor";
 
 export default defineConfig({
   site: "https://arjancodes.com",
+  compressHTML: true,
+  image: { dangerouslyProcessSVG: true },
   vite: { plugins: [tailwindcss()] },
   prefetch: {
     defaultStrategy: "viewport",
@@ -32,10 +33,6 @@ export default defineConfig({
   integrations: [
     sitemap(),
     solid(),
-    compressor({
-      gzip: false,
-      brotli: true,
-    }),
     partytown({
       config: {
         forward: ["dataLayer.push"],
