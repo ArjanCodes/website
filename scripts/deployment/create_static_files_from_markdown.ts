@@ -1,10 +1,9 @@
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
-import * as dotenv from "dotenv";
 import { MongoClient } from "mongodb";
 import type { Image, Post } from "./types.ts";
 
-dotenv.config();
+process.loadEnvFile();
 
 export const getMarkdownFromDatabase = async (): Promise<Post[]> => {
   const url = String(process.env.MONGO_DB_CONNECTION_STRING);
