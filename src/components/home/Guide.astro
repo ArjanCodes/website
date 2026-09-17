@@ -1,0 +1,48 @@
+---
+import { FileText } from "@lucide/astro";
+import DesignGuideForm from "@/components/forms/DesignGuideForm.astro";
+---
+
+<section id="guide">
+  <div class="container px-4 py-16 md:px-8 md:py-28">
+    <div
+      class="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[1.2fr_1fr] md:gap-16"
+      data-reveal
+    >
+      <div>
+        <p class="border-border bg-muted text-muted-foreground inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold md:text-sm">
+          <FileText class="size-3.5" />
+          Free PDF
+          <span aria-hidden="true" class="text-muted-foreground/50">
+            &bull;
+          </span>
+          7-step plan
+        </p>
+        <h2 class="mt-6 text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]">
+          <span class="text-muted-foreground block text-lg font-medium tracking-normal md:text-2xl">
+            Not ready for Mastery yet?
+          </span>
+          <span class="mt-2 block">
+            Start with my free Software Design Guide.
+          </span>
+        </h2>
+        <p class="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed text-pretty md:text-xl">
+          The guide covers the key principles I use to design maintainable
+          software. A practical introduction to the thinking I teach inside
+          Software Design Mastery.
+        </p>
+      </div>
+      <div>
+        <p class="text-foreground text-xl font-semibold">
+          Get the guide in your inbox
+        </p>
+        <div class="mt-4">
+          <DesignGuideForm instanceId="home-guide" stacked />
+        </div>
+        <p class="text-muted-foreground mt-3 text-sm">
+          Delivered right away. Unsubscribe at any time.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

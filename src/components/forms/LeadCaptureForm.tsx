@@ -11,6 +11,7 @@ type Props = {
   submitButtonLabel?: string;
   thankYouUrl: string;
   errorToastMessage?: string;
+  stacked?: boolean;
 };
 
 interface FieldInfoProps {
@@ -18,12 +19,14 @@ interface FieldInfoProps {
 }
 
 const FieldInfo = (props: FieldInfoProps) => {
+  const hasError = () =>
+    props.field.state.meta.isTouched && !props.field.state.meta.isValid;
   return (
-    <div class="font-normal text-destructive text-xs">
-      {props.field.state.meta.isTouched && !props.field.state.meta.isValid
-        ? props.field.state.meta.errors.join(",")
-        : null}
-    </div>
+    <Show when={hasError()}>
+      <div class="font-normal text-destructive text-xs">
+        {props.field.state.meta.errors.join(",")}
+      </div>
+    </Show>
   );
 };
 
@@ -34,6 +37,7 @@ const LeadCaptureForm = (props: Props) => {
     submitButtonLabel = "Submit",
     thankYouUrl,
     errorToastMessage = "Something went wrong. Please try again.",
+    stacked = false,
   } = props;
 
   const { calculateSpamScore } = useSpamDetection();
@@ -85,7 +89,11 @@ const LeadCaptureForm = (props: Props) => {
   return (
     <form
       id={`${instanceId}-form`}
-      class="mb-2 flex flex-wrap items-start gap-1 md:flex-nowrap"
+      class={
+        stacked
+          ? "flex flex-col gap-3"
+          : "mb-2 flex flex-wrap items-start gap-1 md:flex-nowrap"
+      }
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -145,7 +153,7 @@ const LeadCaptureForm = (props: Props) => {
         }}
         children={(field) => {
           return (
-            <div>
+            <div class="hidden">
               <label for={`${instanceId}-${field().name}`} class="sr-only">
                 Website
               </label>
@@ -176,7 +184,8 @@ const LeadCaptureForm = (props: Props) => {
           return (
             <button
               type="submit"
-              class="inline-flex w-full items-center justify-center whitespace-nowrap rounded-md bg-primary px-6 py-2.5 font-semibold text-primary-foreground uppercase transition-colors hover:brightness-110 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 md:w-fit"
+              class="inline-flex w-full items-center justify-center whitespace-nowrap rounded-md bg-primary px-6 py-2.5 font-semibold text-primary-foreground uppercase transition-colors hover:brightness-110 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+              classList={{ "md:w-fit": !stacked, "h-12": stacked }}
               disabled={state().isSubmitting || !state().canSubmit}
               aria-busy={state().isSubmitting}
             >
