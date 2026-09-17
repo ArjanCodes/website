@@ -1,31 +1,43 @@
 ---
+import { ArrowRight } from "@lucide/astro";
 import Button from "@/components/Button.astro";
+
+const body = [
+  "You can build things. And you're probably using AI to build faster than ever.",
+  "But as your projects grow, writing more code isn't enough. You need to understand how software should be structured, recognize when a design is becoming fragile, and make design decisions you can explain and defend.",
+];
 ---
 
 <section id="hero">
-  <div class="container flex flex-col items-center px-4 py-10 md:px-8 md:py-18 lg:py-36">
-    <div class="w-full max-w-3xl">
-      <h1>
-        Become a <span class="text-primary">better software developer</span>
+  <div class="container px-4 pt-12 pb-16 md:px-8 md:pt-24 md:pb-24">
+    <div class="mx-auto max-w-5xl">
+      <p class="text-primary text-sm font-bold tracking-[0.18em] uppercase">
+        Learn to think beyond the code
+      </p>
+      <h1 class="text-foreground mt-5 text-5xl font-extrabold tracking-[-0.04em] text-balance md:text-7xl lg:text-8xl">
+        Go from writing code to designing software with{" "}
+        <span class="text-primary">confidence</span>.
       </h1>
-      <p>
-        I help junior and intermediate developers grow into senior-level
-        thinkers, and I work with software teams to improve code quality,
-        architecture, and collaboration.
-      </p>
-
-      <p>
-        Whether you want to level up your own skills or get expert help for your
-        team, there's a path forward.
-      </p>
-
-      <div class="flex flex-wrap justify-center gap-2 pt-5 sm:flex-nowrap sm:justify-normal">
-        <Button variant="contained" class="w-full sm:w-fit" href="/mastery">
-          Explore Mastery
-        </Button>
-        <Button variant="outlined" class="w-full sm:w-fit" href="/teams">
-          Enroll your Team
-        </Button>
+      <div class="text-muted-foreground mt-12 max-w-2xl space-y-4 text-lg leading-snug text-pretty md:text-xl">
+        {body.map((text) => (
+          <p class="mt-0">{text}</p>
+        ))}
+        <p class="text-foreground mt-0 font-semibold">
+          I help developers build the judgment they need to think and work at a
+          senior level.
+        </p>
+        <div class="grid gap-3 pt-4 sm:w-fit">
+          <Button href="/mastery/" variant="contained">
+            Explore Software Design Mastery
+          </Button>
+          <a
+            href="/designguide/"
+            class="text-primary group inline-flex items-center justify-center gap-2 rounded-md px-8 py-3 font-semibold uppercase transition-colors hover:bg-primary/10"
+          >
+            Get my free Software Design Guide
+            <ArrowRight class="size-5 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+          </a>
+        </div>
       </div>
     </div>
   </div>

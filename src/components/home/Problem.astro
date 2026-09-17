@@ -1,0 +1,104 @@
+---
+const lede = [
+  "AI can help you generate features, fix errors, and build applications faster than ever.",
+  "That's incredibly powerful. But it also means you can now build software that's more complex than your ability to understand it.",
+];
+
+const beats = [
+  "At first, you may not notice the problem. Your application works. Features ship. AI fixes the errors.",
+  "Then the codebase grows.",
+  "Changes start breaking unexpected things.",
+  "You're hesitant to refactor because you don't know what depends on what.",
+  "AI gives you three solutions and you're not sure which one belongs in your system.",
+];
+
+const after = [
+  "And generating more code or fiddling with prompts won't get you through it.",
+  "You stay dependent on AI or more experienced developers to tell you how things should be structured. Larger codebases become increasingly difficult to reason about. And you don't develop the judgment that's expected from senior developers.",
+];
+---
+
+<section id="problem">
+  <div class="container px-4 py-12 md:px-8 md:py-24">
+    <div class="mx-auto max-w-5xl">
+      <h2 class="text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]">
+        There's a point where writing more code stops making you a better
+        developer.
+      </h2>
+      <div class="text-muted-foreground mt-6 max-w-2xl text-lg leading-relaxed md:text-xl">
+        {lede.map((text) => (
+          <p>{text}</p>
+        ))}
+      </div>
+
+      <ol class="my-0 ml-0 mt-12 list-none md:mt-16">
+        {beats.map((text, index) => (
+          <li
+            class="mt-0 grid grid-cols-[3rem_1fr] items-baseline gap-4 border-border border-t py-5 md:grid-cols-[5rem_1fr] md:py-7"
+            data-beat
+            style={`--i: ${index}`}
+          >
+            <span class="font-bold font-mono text-primary text-sm">
+              0{index + 1}
+            </span>
+            <p class="mt-0 text-pretty font-semibold text-foreground text-xl md:text-2xl">
+              {text}
+            </p>
+          </li>
+        ))}
+        <li
+          class="mt-0 grid gap-6 py-6 md:py-8"
+          data-beat
+          style={`--i: ${beats.length}`}
+        >
+          <span class="bg-primary h-1 w-full rounded-full"></span>
+          <span class="text-primary text-3xl font-extrabold tracking-tight md:text-5xl">
+            Eventually, you hit a ceiling.
+          </span>
+        </li>
+      </ol>
+
+      <div class="text-muted-foreground mt-8 max-w-2xl text-lg leading-relaxed md:text-xl">
+        {after.map((text) => (
+          <p>{text}</p>
+        ))}
+        <p class="text-foreground font-semibold">
+          That's the gap I want to help you close.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    [data-beat] {
+      opacity: 0;
+      transform: translateY(0.75rem);
+      transition:
+        opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: calc(var(--i) * 80ms);
+    }
+    [data-beat].is-visible {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  const beats = document.querySelectorAll<HTMLElement>("[data-beat]");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -10% 0px" },
+  );
+  for (const beat of beats) observer.observe(beat);
+</script>
