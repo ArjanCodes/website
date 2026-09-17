@@ -184,8 +184,8 @@ const LeadCaptureForm = (props: Props) => {
           return (
             <button
               type="submit"
-              class="inline-flex w-full items-center justify-center whitespace-nowrap rounded-md bg-primary px-6 py-2.5 font-semibold text-primary-foreground uppercase transition-colors hover:brightness-110 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
-              classList={{ "md:w-fit": !stacked, "h-12": stacked }}
+              class="inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-md bg-primary px-6 font-semibold text-primary-foreground uppercase transition-colors hover:brightness-110 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+              classList={{ "md:w-fit": !stacked }}
               disabled={state().isSubmitting || !state().canSubmit}
               aria-busy={state().isSubmitting}
             >

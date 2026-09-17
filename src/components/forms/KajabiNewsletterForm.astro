@@ -3,10 +3,9 @@ import LeadCaptureForm from "./LeadCaptureForm";
 
 interface Props {
   instanceId: string;
-  stacked?: boolean;
 }
 
-const { instanceId, stacked = false } = Astro.props;
+const { instanceId } = Astro.props;
 ---
 
 <LeadCaptureForm
@@ -15,5 +14,4 @@ const { instanceId, stacked = false } = Astro.props;
   instanceId={instanceId}
   submitButtonLabel="Subscribe"
   thankYouUrl="/newsletter/thank-you"
-  stacked={stacked}
 />
