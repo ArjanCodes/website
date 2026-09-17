@@ -29,9 +29,6 @@ pnpm-debug.log*
 !.yarn/sdks
 !.yarn/versions
 
-# scripts
-scripts/deployment/*.js
-
 
 # content 
 src/content/blog/*
