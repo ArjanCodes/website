@@ -1,24 +1,21 @@
----
-import { getImage } from "astro:assets";
-import codeImage from "@/assets/images/home/code.webp";
-
-const image = await getImage({
-  src: codeImage,
-});
----
-
-<section id="latest-vid">
-  <div
-    id="overlay"
-    class="bg-background/80 dark:bg-background/70 flex-grow backdrop-brightness-80 dark:backdrop-brightness-50"
-  >
-    <div class="container flex flex-col items-center px-4 py-12 md:px-8 md:py-18 lg:py-36">
-      <h2 class="mb-4 text-center md:mb-10">Watch my latest video</h2>
-      <div class="aspect-video w-full lg:w-2/3">
+<section
+  id="latest-vid"
+  class="from-background via-muted/30 to-background bg-gradient-to-b"
+>
+  <div class="container bg-transparent px-4 py-12 md:px-8 md:py-24">
+    <div class="mx-auto max-w-5xl" data-reveal>
+      <h2 class="text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]">
+        Watch my latest video
+      </h2>
+      <p class="text-muted-foreground mt-6 max-w-2xl text-lg leading-relaxed text-pretty md:text-xl">
+        I publish videos on software design, Python, and how to keep thinking
+        clearly about code when AI writes more of it.
+      </p>
+      <div class="mt-10 aspect-video w-full md:mt-14">
         <iframe
-          class="h-full w-full rounded-lg"
+          class="h-full w-full rounded-2xl"
           loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope;  "
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope;"
           src="https://latestvid.arjan.codes/embed"
           referrerpolicy="strict-origin-when-cross-origin"
           allowfullscreen
@@ -28,15 +25,3 @@ const image = await getImage({
     </div>
   </div>
 </section>
-
-<style
-  define:vars={{
-    image: `url('${image.src}')`,
-  }}
->
-  #latest-vid {
-    background-image: var(--image);
-    background-size: cover;
-    background-position: center;
-  }
-</style>
