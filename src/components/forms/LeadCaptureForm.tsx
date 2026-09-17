@@ -92,7 +92,7 @@ const LeadCaptureForm = (props: Props) => {
       class={
         stacked
           ? "flex flex-col gap-3"
-          : "mb-2 flex flex-wrap items-start gap-1 md:flex-nowrap"
+          : "flex flex-wrap items-start gap-2 md:flex-nowrap"
       }
       onSubmit={(e) => {
         e.preventDefault();
@@ -128,7 +128,7 @@ const LeadCaptureForm = (props: Props) => {
                 required
                 autocomplete="email"
                 placeholder="Your email"
-                class="h-12 w-full rounded-md border border-primary/55 bg-background px-4 text-base text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                class="h-12 w-full rounded-md border border-input bg-background px-4 text-base text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30"
                 aria-label="Email address"
                 aria-required="true"
               />
@@ -184,7 +184,7 @@ const LeadCaptureForm = (props: Props) => {
           return (
             <button
               type="submit"
-              class="inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-md bg-primary px-6 font-semibold text-primary-foreground uppercase transition-colors hover:brightness-110 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+              class="inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-6 font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50"
               classList={{ "md:w-fit": !stacked }}
               disabled={state().isSubmitting || !state().canSubmit}
               aria-busy={state().isSubmitting}
@@ -200,7 +200,7 @@ const LeadCaptureForm = (props: Props) => {
                   stroke-width="2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  class="mr-2 size-5 animate-spin"
+                  class="size-5 animate-spin"
                   aria-hidden="true"
                 >
                   <path d="M21 12a9 9 0 1 1-6.219-8.56" />

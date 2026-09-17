@@ -1,5 +1,6 @@
 ---
 import { ArrowRight } from "@lucide/astro";
+import Button from "@/components/Button.astro";
 ---
 
 <section
@@ -9,7 +10,7 @@ import { ArrowRight } from "@lucide/astro";
   <div class="container bg-transparent px-4 py-12 md:px-8 md:py-24">
     <div class="mx-auto max-w-5xl" data-reveal>
       <div class="grid gap-6 md:grid-cols-2 md:items-end md:gap-16">
-        <h2 class="text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]">
+        <h2 class="type-heading">
           <span class="text-muted-foreground block">New on YouTube.</span>
           Watch my latest video.
         </h2>
@@ -18,15 +19,16 @@ import { ArrowRight } from "@lucide/astro";
             I publish videos on software design, Python, and how to keep
             thinking clearly about code when AI writes more of it.
           </p>
-          <a
+          <Button
             href="https://www.youtube.com/@ArjanCodes"
             target="_blank"
             rel="noopener"
-            class="text-primary group mt-4 inline-flex items-center gap-2 font-semibold uppercase"
+            variant="ghost"
+            class="group mt-4 -ml-6"
           >
             Subscribe on YouTube
             <ArrowRight class="size-5 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
-          </a>
+          </Button>
         </div>
       </div>
       <div class="mt-10 aspect-video w-full md:mt-14">
