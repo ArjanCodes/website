@@ -2,6 +2,7 @@
 import About from "@/components/home/About.astro";
 import Hero from "@/components/home/Hero.astro";
 import LatestVideo from "@/components/home/LatestVideo.astro";
+import Mastery from "@/components/home/Mastery.astro";
 import Newsletter from "@/components/home/Newsletter.astro";
 import Problem from "@/components/home/Problem.astro";
 import Testimonials from "@/components/home/Testimonials.astro";
@@ -14,9 +15,16 @@ const title = "Home";
 <MainLayout title={title}>
   <Hero />
   <Problem />
+  <Mastery />
   <About />
   <Testimonials />
   <LatestVideo />
   <Newsletter />
   <Sponsor />
 </MainLayout>
+
+<script>
+  import { revealOnScroll } from "@/components/home/reveal";
+
+  document.addEventListener("astro:page-load", revealOnScroll);
+</script>
