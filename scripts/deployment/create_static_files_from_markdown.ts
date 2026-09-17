@@ -1,100 +1,61 @@
-import * as fs from "fs";
-import * as path from "path";
-import * as mongodb from "mongodb";
+import * as fs from "node:fs/promises";
+import * as path from "node:path";
 import * as dotenv from "dotenv";
+import { MongoClient } from "mongodb";
+import type { Image, Post } from "./types.ts";
 
 dotenv.config();
 
-type Image = {
-  tag: string;
-  encoding: string;
-};
-
-type Metadata = {
-  slug: string;
-  markdown: string;
-  images: Image[];
-};
-
-export const getMarkdownFromDatabase = async (): Promise<Metadata[]> => {
-  const MongoClient = mongodb.MongoClient;
-
+export const getMarkdownFromDatabase = async (): Promise<Post[]> => {
   const url = String(process.env.MONGO_DB_CONNECTION_STRING);
   const client = await MongoClient.connect(url, {});
 
-  const db = client.db("website-revamp");
-
   try {
-    const posts = (await db.collection("posts").find({}).toArray()) as unknown;
-    return posts as Metadata[];
-  } catch (err) {
-    console.log(err);
-    return [];
+    const db = client.db("website-revamp");
+    return await db.collection<Post>("posts").find({}).toArray();
   } finally {
     await client.close();
   }
 };
 
-const writeImageToFile = async (image: Image, filepath: string) => {
-  try {
-    const { encoding } = image;
-
-    const writer = fs.createWriteStream(filepath);
-
-    writer.write(Buffer.from(encoding, "base64"));
-    writer.end();
-
-    return new Promise((resolve, reject) => {
-      writer.on("finish", () => resolve("Success!"));
-      writer.on("error", reject);
-    });
-  } catch (err) {
-    console.log(err);
-  }
+const writeImageToFile = async (
+  image: Image,
+  filepath: string,
+): Promise<void> => {
+  await fs.writeFile(filepath, Buffer.from(image.encoding, "base64"));
 };
 
-export const createImageFiles = async (data: Metadata[]) => {
-  const imageDir = "./src/assets";
-  if (!fs.existsSync(imageDir)) {
-    fs.mkdirSync(imageDir);
-  }
+export const createImageFiles = async (data: Post[]): Promise<void> => {
+  const imageDir = "./src/assets/images/blog";
+  await fs.mkdir(imageDir, { recursive: true });
 
-  for (const [_key, value] of Object.entries(data)) {
-    const images = value.images || [];
-
-    for (const image of images) {
-      const fileName = image.tag.replace("@/assets/", "");
+  for (const post of data) {
+    for (const image of post.images) {
+      const fileName = image.tag.replace("@/assets/images/blog/", "");
       const filePath = path.join(imageDir, fileName);
 
-      console.log("Writing image file to " + filePath);
+      console.log(`Writing image file to ${filePath}`);
 
       await writeImageToFile(image, filePath);
     }
   }
 };
 
-export const createMdFiles = (data: Metadata[]) => {
-  // Create a directory to store the markdown files
+export const createMdFiles = async (data: Post[]): Promise<void> => {
   const blogDir = "./src/content/blog";
+  await fs.mkdir(blogDir, { recursive: true });
 
-  if (!fs.existsSync(blogDir)) {
-    fs.mkdirSync(blogDir);
-  }
+  for (const post of data) {
+    const filePath = path.join(blogDir, `${post.slug}.md`);
 
-  for (const [_key, value] of Object.entries(data)) {
-    const fileName = value.slug;
-    const filePath = path.join(blogDir, `${fileName}.md`);
-    const fileContent = value.markdown;
+    console.log(`Writing markdown file to ${filePath}`);
 
-    fs.writeFile(filePath, fileContent, (err) => {
-      if (err) throw err;
-      console.log(`Writing markdown file to ${filePath}`);
-    });
+    await fs.writeFile(filePath, post.markdown);
   }
 };
 
-export default async () => {
+export default async (): Promise<void> => {
   const data = await getMarkdownFromDatabase();
   await createImageFiles(data);
-  createMdFiles(data);
+  await createMdFiles(data);
 };

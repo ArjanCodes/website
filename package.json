@@ -2,6 +2,7 @@
   "name": "ac-website",
   "version": "0.0.1",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "astro sync && astro dev",
     "start": "astro sync && astro dev",
@@ -9,8 +10,8 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "scripts": "tsc scripts/deployment/index.ts && node scripts/deployment/index.js",
-    "generate-md": "node scripts/deployment/generate_md_from_notion.cjs",
+    "scripts": "node scripts/deployment/index.ts",
+    "generate-md": "node scripts/deployment/generate_md_from_notion.ts",
     "lint": "biome check . && prettier --check \"src/**/*.astro\""
   },
   "dependencies": {
@@ -21,7 +22,7 @@
     "@astrojs/tailwind": "^6.0.2",
     "@astrojs/ts-plugin": "1.10.11",
     "@lucide/astro": "^0.503.0",
-    "@notionhq/client": "^2.3.0",
+    "@notionhq/client": "^5.26.0",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.3",
     "@tanstack/solid-form": "^1.33.5",
