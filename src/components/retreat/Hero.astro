@@ -1,62 +1,88 @@
 ---
 import { Image } from "astro:assets";
+import canalAtDusk from "@/assets/images/retreat/canal-at-dusk.jpg";
+import domTower from "@/assets/images/retreat/dom-tower.jpg";
 import oudegracht from "@/assets/images/retreat/oudegracht.jpg";
 import Button from "@/components/Button.astro";
+
+const photos = [
+  {
+    src: oudegracht,
+    alt: "The Oudegracht canal in Utrecht with the Dom Tower behind it",
+    offset: true,
+  },
+  {
+    src: domTower,
+    alt: "The Dom Tower rising above the rooftops of Utrecht",
+    offset: false,
+  },
+  { src: canalAtDusk, alt: "A canal in Utrecht at dusk", offset: true },
+];
 ---
 
-<section class="relative isolate overflow-hidden">
-  <Image
-    src={oudegracht}
-    alt=""
-    class="hero-image absolute inset-0 -z-20 h-full w-full object-cover object-[50%_35%]"
-    loading="eager"
-    format="webp"
-    widths={[640, 1024, 1600, 2000]}
-    sizes="100vw"
-  />
-  <div class="from-background via-background/75 to-background absolute inset-0 -z-10 bg-transparent bg-gradient-to-b"></div>
-
-  <div class="mx-auto max-w-4xl bg-transparent px-4 pt-20 pb-28 text-center md:pt-36 md:pb-48">
-    <p class="text-primary text-sm font-semibold tracking-wider uppercase md:text-base">
+<section class="overflow-hidden">
+  <div class="container mx-auto px-4 pt-12 pb-12 md:pt-16 md:pb-20">
+    <h1 class="text-foreground text-center text-5xl font-extrabold tracking-[-0.04em] text-balance md:text-7xl">
       Software Design Retreat
-    </p>
-    <h1 class="text-foreground mt-4 text-4xl font-extrabold tracking-[-0.035em] text-balance md:text-6xl">
-      Become the developer who can make the hard design decisions with
-      <span class="text-primary">confidence</span>
     </h1>
-    <p class="text-muted-foreground mx-auto mt-6 max-w-2xl text-lg leading-snug text-balance md:text-2xl">
-      A two-day, in-person software design retreat in Utrecht for experienced
-      developers who want to take the next step in how they think about, design,
-      and shape software.
-    </p>
-    <div class="mt-10 flex justify-center">
-      <Button
-        href="#waitlist"
-        variant="contained"
-        class="px-10 py-4 text-lg max-sm:w-full"
-      >
-        Join the waitlist
-      </Button>
+
+    <div class="collage mx-auto mt-8 grid max-w-4xl grid-cols-3 gap-3 md:mt-14 md:gap-5">
+      {photos.map(({ src, alt, offset }) => (
+        <Image
+          src={src}
+          alt={alt}
+          class:list={[
+            "aspect-[4/5] w-full rounded-2xl object-cover md:aspect-[4/3]",
+            offset && "mt-6 md:mt-8",
+          ]}
+          loading="eager"
+          format="webp"
+          widths={[320, 640, 960]}
+          sizes="(max-width: 896px) 33vw, 288px"
+        />
+      ))}
     </div>
-    <p class="text-muted-foreground mt-5 text-sm">
-      Small group. Hosted by Arjan. Registration opens for the waitlist first.
-    </p>
+
+    <div class="mx-auto mt-10 max-w-3xl text-center md:mt-14">
+      <p class="text-foreground text-2xl font-bold tracking-tight text-balance md:text-4xl md:leading-[1.15]">
+        Two days in Utrecht to solve the design problems holding you back.
+      </p>
+      <p class="text-muted-foreground mx-auto mt-5 max-w-2xl text-lg leading-snug text-balance md:text-xl">
+        A small, in-person software design retreat for experienced developers
+        who want to bring real projects, work through difficult decisions, and
+        strengthen their design judgment.
+      </p>
+      <div class="mt-8 flex justify-center">
+        <Button
+          href="#waitlist"
+          variant="contained"
+          class="px-10 py-4 text-lg max-sm:w-full"
+        >
+          Join the waitlist
+        </Button>
+      </div>
+      <p class="text-muted-foreground mt-5 text-sm">
+        Small group. Hosted by Arjan. Registration opens for the waitlist first.
+      </p>
+    </div>
   </div>
 </section>
 
 <style>
   @media (prefers-reduced-motion: no-preference) {
-    .hero-image {
-      animation: hero-image-in 900ms ease-out both;
+    .collage {
+      animation: collage-in 900ms ease-out both;
     }
   }
 
-  @keyframes hero-image-in {
+  @keyframes collage-in {
     from {
       opacity: 0;
+      transform: translateY(0.75rem);
     }
     to {
       opacity: 1;
+      transform: none;
     }
   }
 </style>
