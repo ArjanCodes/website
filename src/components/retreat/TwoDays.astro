@@ -1,0 +1,52 @@
+---
+import { Image } from "astro:assets";
+import canalAtDusk from "@/assets/images/retreat/canal-at-dusk.jpg";
+---
+
+<section class="container mx-auto px-4 py-12 md:py-24">
+  <div class="mx-auto max-w-4xl">
+    <h2 class="text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]">
+      Two days to go deeper
+    </h2>
+    <div class="text-muted-foreground mt-8 space-y-5 text-lg leading-relaxed md:text-xl">
+      <p>
+        I'll be there throughout the retreat as your host and facilitator.
+        Because the group will be{" "}
+        <strong class="text-foreground font-semibold">
+          intentionally small,
+        </strong>{" "}
+        we'll have time to explore questions properly, follow interesting
+        discussions and give meaningful attention to the problems people bring
+        with them.
+      </p>
+      <p>
+        You'll also learn from the other experienced software professionals in
+        the room. Seeing how someone else approaches the same problem can expose
+        assumptions and possibilities you hadn't considered.
+      </p>
+      <p>
+        And the experience won't stop when the sessions finish. We'll have
+        dinner together, continue the conversations, and have time to actually
+        get to know each other.
+      </p>
+    </div>
+
+    <div class="border-border mt-12 overflow-hidden rounded-2xl border">
+      <Image
+        src={canalAtDusk}
+        alt="Canal houses along the Oudegracht in Utrecht at dusk, with the Dom Tower lit in the distance"
+        class="aspect-[16/9] w-full object-cover"
+        loading="lazy"
+        format="webp"
+        widths={[640, 1024, 1600, 2000]}
+        sizes="(max-width: 896px) 100vw, 896px"
+      />
+    </div>
+
+    <p class="text-muted-foreground mt-8 text-lg leading-relaxed md:text-xl">
+      I'm also working on some special elements around the retreat that I'll
+      reveal later. If you're traveling to Utrecht to spend two days together, I
+      want the whole experience to be something you'll remember.
+    </p>
+  </div>
+</section>
