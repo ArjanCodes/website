@@ -1,22 +1,22 @@
 ---
 import { Image } from "astro:assets";
-import canalAtDusk from "@/assets/images/retreat/canal-at-dusk.jpg";
-import domTower from "@/assets/images/retreat/dom-tower.jpg";
-import oudegracht from "@/assets/images/retreat/oudegracht.jpg";
+import domTower from "@/assets/images/retreat/dom-tower.jpeg";
+import janskerkhof from "@/assets/images/retreat/janskerkhof.jpeg";
+import cityCenter from "@/assets/images/retreat/utrecht-city-center.jpeg";
 import Button from "@/components/Button.astro";
 
 const photos = [
   {
-    src: oudegracht,
-    alt: "The Oudegracht canal in Utrecht with the Dom Tower behind it",
+    src: domTower,
+    alt: "The Dom Tower seen from a narrow street in Utrecht",
     offset: true,
   },
   {
-    src: domTower,
-    alt: "The Dom Tower rising above the rooftops of Utrecht",
+    src: cityCenter,
+    alt: "A shopping street in the center of Utrecht",
     offset: false,
   },
-  { src: canalAtDusk, alt: "A canal in Utrecht at dusk", offset: true },
+  { src: janskerkhof, alt: "Janskerkhof square in Utrecht", offset: true },
 ];
 ---
 
@@ -26,19 +26,19 @@ const photos = [
       Software Design Retreat
     </h1>
 
-    <div class="collage mx-auto mt-8 grid max-w-4xl grid-cols-3 gap-3 md:mt-14 md:gap-5">
+    <div class="collage mx-auto mt-8 grid max-w-3xl grid-cols-3 gap-3 md:mt-14 md:gap-5">
       {photos.map(({ src, alt, offset }) => (
         <Image
           src={src}
           alt={alt}
           class:list={[
-            "aspect-[4/5] w-full rounded-2xl object-cover md:aspect-[4/3]",
+            "aspect-[4/5] w-full rounded-2xl object-cover md:aspect-[3/4]",
             offset && "mt-6 md:mt-8",
           ]}
           loading="eager"
           format="webp"
           widths={[320, 640, 960]}
-          sizes="(max-width: 896px) 33vw, 288px"
+          sizes="(max-width: 768px) 33vw, 240px"
         />
       ))}
     </div>
