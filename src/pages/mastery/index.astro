@@ -1,4 +1,6 @@
 ---
+import { getImage } from "astro:assets";
+import { getEntry } from "astro:content";
 import Approach from "@/components/mastery/Approach.astro";
 import CTA from "@/components/mastery/CTA.astro";
 import Curriculum from "@/components/mastery/Curriculum.astro";
@@ -8,17 +10,35 @@ import Hero from "@/components/mastery/Hero.astro";
 import Outcomes from "@/components/mastery/Outcomes.astro";
 import Philosophy from "@/components/mastery/Philosophy.astro";
 import Pricing from "@/components/mastery/Pricing.astro";
+import { masteryStructuredData } from "@/components/mastery/structured-data";
 import TeamOffer from "@/components/mastery/TeamOffer.astro";
 import WhyItExists from "@/components/mastery/WhyItExists.astro";
 import Reviews from "@/components/Reviews.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
+import { OG } from "@/site-meta";
 
 const title = "Software Design Mastery";
 const description =
   "Learn the design fundamentals that turn working code into software that survives change, scale, and time. A complete program in software design by Arjan Egges.";
+
+const pricing = await getEntry("pricing", "mastery");
+if (!pricing) {
+  throw new Error("No entry found for mastery");
+}
+
+const ogImage = await getImage({ src: OG.image, width: 1200, height: 600 });
+const structuredData = masteryStructuredData({
+  description,
+  image: Astro.url.origin + ogImage.src,
+  plans: pricing.data,
+});
 ---
 
-<MainLayout title={title} description={description}>
+<MainLayout
+  title={title}
+  description={description}
+  structuredData={structuredData}
+>
   <Hero />
   <Philosophy />
   <WhyItExists />
