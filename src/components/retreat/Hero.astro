@@ -1,0 +1,88 @@
+---
+import { Image } from "astro:assets";
+import domTower from "@/assets/images/retreat/dom-tower.jpeg";
+import janskerkhof from "@/assets/images/retreat/janskerkhof.jpeg";
+import souvenirs from "@/assets/images/retreat/souvenirs.jpeg";
+import Button from "@/components/Button.astro";
+
+const photos = [
+  {
+    src: domTower,
+    alt: "The Dom Tower seen from a narrow street in Utrecht",
+    offset: true,
+  },
+  {
+    src: souvenirs,
+    alt: "A souvenir shop in Utrecht with the Dom Tower behind it",
+    offset: false,
+  },
+  { src: janskerkhof, alt: "Janskerkhof square in Utrecht", offset: true },
+];
+---
+
+<section class="overflow-hidden">
+  <div class="container mx-auto px-4 pt-12 pb-12 md:pt-16 md:pb-20">
+    <h1 class="text-foreground text-center text-5xl font-extrabold tracking-[-0.04em] text-balance md:text-7xl">
+      Software Design Retreat
+    </h1>
+
+    <div class="collage mx-auto mt-8 grid max-w-3xl grid-cols-3 gap-3 md:mt-14 md:gap-5">
+      {photos.map(({ src, alt, offset }) => (
+        <Image
+          src={src}
+          alt={alt}
+          class:list={[
+            "aspect-[4/5] w-full rounded-2xl object-cover md:aspect-[3/4]",
+            offset && "mt-6 md:mt-8",
+          ]}
+          loading="eager"
+          format="webp"
+          widths={[320, 640, 960]}
+          sizes="(max-width: 768px) 33vw, 240px"
+        />
+      ))}
+    </div>
+
+    <div class="mx-auto mt-10 max-w-3xl text-center md:mt-14">
+      <p class="text-foreground text-2xl font-bold tracking-tight text-balance md:text-4xl md:leading-[1.15]">
+        Two days in Utrecht to solve the design problems holding you back.
+      </p>
+      <p class="text-muted-foreground mx-auto mt-5 max-w-2xl text-lg leading-snug text-balance md:text-xl">
+        A small, in-person software design retreat for experienced developers
+        who want to bring real projects, work through difficult decisions, and
+        strengthen their design judgment.
+      </p>
+      <div class="mt-8 flex justify-center">
+        <Button
+          href="#waitlist"
+          variant="contained"
+          class="px-10 py-4 text-lg max-sm:w-full"
+        >
+          Join the waitlist
+        </Button>
+      </div>
+      <p class="text-muted-foreground mt-5 text-sm">
+        Small group. Hosted by Arjan. Registration opens for the waitlist first.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .collage {
+      animation: collage-in 900ms ease-out both;
+    }
+  }
+
+  @keyframes collage-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
