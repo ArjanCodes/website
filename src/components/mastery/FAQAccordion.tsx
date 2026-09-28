@@ -3,6 +3,7 @@ import Accordion from "@/components/ui/accordion/Accordion";
 const FAQAccordion = () => {
   const items = [
     {
+      id: "faq-audience",
       title: "Who is Software Design Mastery for?",
       content: (
         <span class="block space-y-2 px-4 py-4">
@@ -15,6 +16,7 @@ const FAQAccordion = () => {
       ),
     },
     {
+      id: "faq-programming-language",
       title: "Do I need to know a specific programming language?",
       content: (
         <span class="block space-y-2 px-4 py-4">
@@ -27,6 +29,7 @@ const FAQAccordion = () => {
       ),
     },
     {
+      id: "faq-ai",
       title: "Does software design still matter when AI can write code?",
       content: (
         <span class="block space-y-2 px-4 py-4">
@@ -43,6 +46,7 @@ const FAQAccordion = () => {
       ),
     },
     {
+      id: "faq-basic-vs-complete",
       title: "What's the difference between Basic and Complete?",
       content: (
         <span class="block space-y-2 px-4 py-4">
@@ -58,6 +62,7 @@ const FAQAccordion = () => {
       ),
     },
     {
+      id: "faq-content-library",
       title: "What's included in the Mastery Content Library?",
       content: (
         <span class="block space-y-2 px-4 py-4">
@@ -72,6 +77,7 @@ const FAQAccordion = () => {
       ),
     },
     {
+      id: "faq-subscription",
       title: "Is this a subscription?",
       content: (
         <span class="block space-y-2 px-4 py-4">
@@ -86,6 +92,33 @@ const FAQAccordion = () => {
       ),
     },
     {
+      id: "faq-parity-pricing",
+      title: "Do you offer parity pricing?",
+      content: (
+        <span class="block space-y-2 px-4 py-4">
+          <span class="block">
+            No, I don't offer purchasing power parity pricing. If you're looking
+            for a lower upfront cost, the monthly subscription lets you pay one
+            month at a time instead of paying for a full year or lifetime access.
+          </span>
+        </span>
+      ),
+    },
+    {
+      id: "faq-scholarships",
+      title: "Do you offer scholarships?",
+      content: (
+        <span class="block space-y-2 px-4 py-4">
+          <span class="block">
+            No, I don't offer scholarships. If the upfront cost is a barrier,
+            consider the monthly subscription. It gives you a lower-cost way to
+            get started, and you can cancel at any time.
+          </span>
+        </span>
+      ),
+    },
+    {
+      id: "faq-cancellation",
       title: "What happens if I cancel my subscription?",
       content: (
         <span class="block space-y-2 px-4 py-4">
@@ -99,6 +132,7 @@ const FAQAccordion = () => {
       ),
     },
     {
+      id: "faq-teams",
       title: "Can I get this for my whole team?",
       content: (
         <span class="block space-y-2 px-4 py-4">
@@ -114,6 +148,7 @@ const FAQAccordion = () => {
       ),
     },
     {
+      id: "faq-live-sessions",
       title: "Are there live sessions?",
       content: (
         <span class="block space-y-2 px-4 py-4">
@@ -127,6 +162,7 @@ const FAQAccordion = () => {
       ),
     },
     {
+      id: "faq-refund-policy",
       title: "Is there a refund policy?",
       content: (
         <span class="block space-y-2 px-4 py-4">
