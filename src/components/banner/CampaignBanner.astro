@@ -19,12 +19,13 @@ const units = [
 >
   <a
     href="/mastery"
-    class="group/banner container grid grid-cols-[auto_auto] items-center justify-between gap-x-3 gap-y-1.5 px-4 py-2 text-sm leading-tight focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none focus-visible:ring-inset md:flex md:justify-center md:gap-x-4 md:px-8"
+    class="group/banner container grid grid-cols-[auto_auto] items-center justify-between gap-x-2 gap-y-1.5 px-4 py-2 text-sm leading-tight focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none focus-visible:ring-inset md:flex md:justify-center md:gap-x-4 md:px-8"
     data-campaign-link
   >
-    <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 font-mono text-xs tabular-nums">
+    <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 font-mono text-xs whitespace-nowrap tabular-nums">
       <span class="size-1.5 shrink-0 animate-pulse rounded-full bg-emerald-400 motion-reduce:animate-none"></span>
-      <span>Offer ends in</span>
+      <span class="sm:hidden">Ends in</span>
+      <span class="hidden sm:inline">Offer ends in</span>
       <span class="inline-flex gap-1">
         {units.map(({ unit, suffix }) => (
           <span data-unit-group={unit}>
