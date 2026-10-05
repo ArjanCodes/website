@@ -35,16 +35,30 @@ The `content` folder contains all of the content for the site. This includes the
 
 ### Campaigns
 
-A sale is one JSON file in `src/content/campaigns/`. The file name is the campaign id. Fields:
+A campaign is one JSON file in `src/content/campaigns/`. The file name is the campaign id. One banner component covers every kind of campaign, from a plain launch announcement to a timed sale. Fields:
 
-- `start` and `end`: dates as `YYYY-MM-DD`. The end date is inclusive.
-- `banner`: one sentence of copy, shown verbatim in the countdown banner above the header.
+- `banner`: one sentence of copy, shown verbatim in the banner below the header.
+- `cta`: the button label, for example `See offers` or `See course`.
 - `href`: where the banner links to, for example `/mastery#offers`.
-- `salePrices`: a map from pricing id (see `src/content/pricing/`) to the sale amount in EUR.
+- `start` and `end` (optional): dates as `YYYY-MM-DD`. The end date is inclusive. Without a start the campaign is live from the next deploy; without an end it stays live until the file is deleted.
+- `countdown` (optional, default false): show a live countdown in the banner. Requires `end`.
+- `confetti` (optional, default false): fire confetti once per browser session.
+- `label` (optional): short name shown as a pill on discounted price cards, for example `Black Friday`.
+- `salePrices` (optional): a map from pricing id (see `src/content/pricing/`) to the sale amount in EUR. Price cards show the regular price struck through next to the sale price while the campaign is live.
 
-A campaign starts at 10:00 Amsterdam time on the start date and ends at midnight Pacific time at the end of the end date. Both moments are checked in the browser, so the banner and the sale prices on the price cards switch on and off without a rebuild.
+A launch announcement:
 
-The build fails when a sale price refers to an unknown pricing id, when a sale price is not lower than the regular EUR price, when a campaign ends before it starts, or when two campaigns overlap.
+```json
+{
+  "banner": "The Software Designer Mindset is out now.",
+  "cta": "See course",
+  "href": "/mindset"
+}
+```
+
+A campaign starts at 10:00 Amsterdam time on the start date and ends at midnight Pacific time at the end of the end date. Both moments are checked in the browser, so the banner and the sale prices switch on and off without a rebuild.
+
+The build fails when a sale price refers to an unknown pricing id, when a sale price is not lower than the regular EUR price, when a campaign ends before it starts, when a countdown has no end date, or when two campaigns overlap. A campaign without dates overlaps with every other campaign.
 
 Checkout prices live in Kajabi and must match the site. Lower the Kajabi prices before the campaign starts and restore them only after it has ended, never earlier.
 

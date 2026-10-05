@@ -7,7 +7,7 @@ type Feature = string | { text: string; items: string[] };
 export type Plan = {
   interval?: string;
   prices: Price[];
-  sale?: { amount: number; startsAt: string; endsAt: string };
+  sale?: { amount: number; label?: string; startsAt?: string; endsAt?: string };
 };
 
 type Props = {
@@ -74,7 +74,7 @@ const features = firstFeature ? initialFeatures.slice(1) : initialFeatures;
         ></s>
         <span
           class="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-xs font-bold"
-          data-savings
+          data-label
         ></span>
       </div>
       <div class="text-4xl leading-10 font-bold">
@@ -176,7 +176,7 @@ const features = firstFeature ? initialFeatures.slice(1) : initialFeatures;
       const estimatedFlow = estimated.querySelector("number-flow")!;
       const sale = price.querySelector<HTMLElement>("[data-sale]")!;
       const regular = sale.querySelector<HTMLElement>("[data-regular]")!;
-      const savings = sale.querySelector<HTMLElement>("[data-savings]")!;
+      const label = sale.querySelector<HTMLElement>("[data-label]")!;
 
       const render = (interval: string) => {
         const plan =
@@ -198,10 +198,9 @@ const features = firstFeature ? initialFeatures.slice(1) : initialFeatures;
         sale.classList.toggle("hidden", !onSale);
         sale.classList.toggle("flex", !!onSale);
         if (onSale) {
-          const regularEur =
-            plan.prices.find((p) => p.currency === "eur")?.amount ?? 0;
           regular.textContent = formatPrice(regularLocalized.main, locale);
-          savings.textContent = `Save ${Math.round((1 - onSale.amount / regularEur) * 100)}%`;
+          label.textContent = onSale.label ?? "";
+          label.classList.toggle("hidden", !onSale.label);
         }
 
         flow(mainFlow, localized.main);

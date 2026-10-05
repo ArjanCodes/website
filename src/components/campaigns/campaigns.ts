@@ -5,6 +5,9 @@ import type { Campaign } from "@/components/campaigns/active";
 export const CAMPAIGN_START = { timeZone: "Europe/Amsterdam", hour: 10 };
 export const CAMPAIGN_END = { timeZone: "America/Los_Angeles", hour: 0 };
 
+const ALWAYS = "0000-01-01T00:00:00.000Z";
+const FOREVER = "9999-12-31T00:00:00.000Z";
+
 const instant = (
   date: string,
   { timeZone, hour }: { timeZone: string; hour: number },
@@ -49,26 +52,40 @@ export const getCampaigns = async (): Promise<Campaign[]> => {
         }
       }
 
-      const campaign = {
+      if (data.countdown && !data.end) {
+        throw new Error(
+          `Campaign "${id}" shows a countdown but has no end date.`,
+        );
+      }
+
+      const campaign: Campaign = {
         id,
-        startsAt: instant(data.start, CAMPAIGN_START),
-        endsAt: instant(data.end, CAMPAIGN_END, 1),
+        startsAt: data.start && instant(data.start, CAMPAIGN_START),
+        endsAt: data.end && instant(data.end, CAMPAIGN_END, 1),
         banner: data.banner,
+        cta: data.cta,
         href: data.href,
+        label: data.label,
+        countdown: data.countdown,
+        confetti: data.confetti,
         salePrices: data.salePrices,
       };
 
-      if (campaign.endsAt <= campaign.startsAt) {
+      if (
+        campaign.startsAt &&
+        campaign.endsAt &&
+        campaign.endsAt <= campaign.startsAt
+      ) {
         throw new Error(`Campaign "${id}" must end after it starts.`);
       }
 
       return campaign;
     })
-    .sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+    .sort((a, b) => (a.startsAt ?? ALWAYS).localeCompare(b.startsAt ?? ALWAYS));
 
   campaigns.forEach((campaign, index) => {
     const next = campaigns[index + 1];
-    if (next && next.startsAt < campaign.endsAt) {
+    if (next && (next.startsAt ?? ALWAYS) < (campaign.endsAt ?? FOREVER)) {
       throw new Error(
         `Campaign "${campaign.id}" overlaps with campaign "${next.id}".`,
       );
@@ -76,5 +93,5 @@ export const getCampaigns = async (): Promise<Campaign[]> => {
   });
 
   const now = new Date().toISOString();
-  return campaigns.filter((campaign) => campaign.endsAt > now);
+  return campaigns.filter((campaign) => (campaign.endsAt ?? FOREVER) > now);
 };

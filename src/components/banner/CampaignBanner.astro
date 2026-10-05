@@ -13,20 +13,26 @@ const units = [
 ---
 
 <div
-  class="hidden border-y border-emerald-400/40 bg-[color-mix(in_oklab,var(--color-emerald-400)_8%,var(--color-slate-950))] text-white"
+  class="sticky top-0 z-30 hidden border-y border-emerald-400/40 bg-[color-mix(in_oklab,var(--color-emerald-400)_8%,var(--color-slate-950))] text-white"
   data-campaign-banner
   data-campaigns={JSON.stringify(campaigns)}
 >
   <a
-    href="/mastery"
-    class="group/banner container grid grid-cols-[auto_auto] items-center justify-between gap-x-2 gap-y-1.5 px-4 py-2 text-sm leading-tight focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none focus-visible:ring-inset md:flex md:justify-center md:gap-x-4 md:px-8"
+    href="/"
+    class="group/banner container flex flex-wrap items-center gap-x-2.5 gap-y-2.5 px-4 py-3 leading-tight focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none focus-visible:ring-inset md:flex-nowrap md:justify-center md:gap-x-5 md:px-8"
     data-campaign-link
   >
-    <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 font-mono text-xs whitespace-nowrap tabular-nums">
+    <span
+      class="basis-full font-medium text-white/90 md:basis-auto"
+      data-campaign-copy
+    ></span>
+    <span
+      class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 font-mono text-xs whitespace-nowrap tabular-nums sm:px-3.5 sm:text-sm"
+      data-countdown
+    >
       <span class="size-1.5 shrink-0 animate-pulse rounded-full bg-emerald-400 motion-reduce:animate-none"></span>
-      <span class="sm:hidden">Ends in</span>
-      <span class="hidden sm:inline">Offer ends in</span>
-      <span class="inline-flex gap-1">
+      <span class="text-white/70">Ends in</span>
+      <span class="inline-flex gap-1 font-semibold sm:gap-1.5">
         {units.map(({ unit, suffix }) => (
           <span data-unit-group={unit}>
             <number-flow data-unit={unit} />
@@ -35,13 +41,9 @@ const units = [
         ))}
       </span>
     </span>
-    <span
-      class="col-span-2 row-start-2 font-medium text-white/80 md:row-start-auto"
-      data-campaign-copy
-    ></span>
-    <span class="inline-flex items-center gap-1.5 justify-self-end rounded-full border border-white/40 px-3 py-1 text-xs font-semibold whitespace-nowrap transition-colors group-hover/banner:bg-white/10">
-      See prices
-      <ArrowRight class="size-3.5" aria-hidden="true" />
+    <span class="ml-auto md:ml-0 inline-flex items-center gap-1.5 rounded-full border border-white/40 px-3 py-1.5 text-xs font-semibold whitespace-nowrap sm:px-4 sm:text-sm transition-colors group-hover/banner:bg-white/10">
+      <span data-campaign-cta></span>
+      <ArrowRight class="size-4" aria-hidden="true" />
     </span>
   </a>
 </div>
@@ -75,16 +77,24 @@ const units = [
     banner.querySelector<HTMLAnchorElement>("[data-campaign-link]")!.href =
       campaign.href;
     banner.querySelector("[data-campaign-copy]")!.textContent = campaign.banner;
+    banner.querySelector("[data-campaign-cta]")!.textContent = campaign.cta;
 
-    const daysGroup = banner.querySelector('[data-unit-group="days"]')!;
+    const countdown = banner.querySelector<HTMLElement>("[data-countdown]")!;
+    countdown.hidden = !campaign.countdown;
+
+    const daysGroup = countdown.querySelector('[data-unit-group="days"]')!;
     const flows = units.map((unit) => {
-      const flow = banner.querySelector<NumberFlow>(`[data-unit="${unit}"]`)!;
+      const flow = countdown.querySelector<NumberFlow>(
+        `[data-unit="${unit}"]`,
+      )!;
       flow.format = { minimumIntegerDigits: 2 };
       return flow;
     });
-    const endsAt = new Date(campaign.endsAt).getTime();
+    const endsAt = campaign.endsAt ? new Date(campaign.endsAt).getTime() : null;
 
     const tick = () => {
+      if (endsAt === null) return;
+
       const remaining = endsAt - Date.now();
 
       if (remaining <= 0) {
@@ -92,6 +102,8 @@ const units = [
         banner.classList.add("hidden");
         return;
       }
+
+      if (!campaign.countdown) return;
 
       const seconds = Math.floor(remaining / 1000);
       const values = [
@@ -108,11 +120,11 @@ const units = [
     };
 
     tick();
-    timer = setInterval(tick, 1000);
+    if (endsAt !== null) timer = setInterval(tick, 1000);
 
     const confettiKey = `campaign-confetti-${campaign.id}`;
 
-    if (!sessionStorage.getItem(confettiKey)) {
+    if (campaign.confetti && !sessionStorage.getItem(confettiKey)) {
       sessionStorage.setItem(confettiKey, "true");
 
       confetti({

@@ -22,6 +22,7 @@ const withSale = (product: Product) => {
         ...product,
         sale: {
           amount: campaign.salePrices[product.id],
+          label: campaign.label,
           startsAt: campaign.startsAt,
           endsAt: campaign.endsAt,
         },
@@ -59,7 +60,7 @@ const toggleOptions = [
 ] as const;
 ---
 
-<section id="offers">
+<section id="offers" class="scroll-mt-28 md:scroll-mt-20">
   <div class="container mx-auto px-4 py-12 md:py-24">
     <div class="mx-auto max-w-2xl text-center">
       <h2 class="text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]">
