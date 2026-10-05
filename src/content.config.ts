@@ -55,8 +55,22 @@ const pricing = defineCollection({
     ),
 });
 
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+const campaigns = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "./src/content/campaigns" }),
+  schema: z.object({
+    start: isoDate,
+    end: isoDate,
+    banner: z.string(),
+    href: z.string(),
+    salePrices: z.record(z.string(), z.number()),
+  }),
+});
+
 export const collections = {
   blog,
   legal,
   pricing,
+  campaigns,
 };

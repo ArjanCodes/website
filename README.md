@@ -33,6 +33,21 @@ Inside of this Astro project, you'll see the following folders and files:
 
 The `content` folder contains all of the content for the site. This includes the markdown files for the blog posts. The config file in this folder is for defining collections of content. The `blog` collection is used for the blog posts. For more information on collections, see the [Astro documentation](https://docs.astro.build/en/guides/content-collections/). Dynamic routes are used to generate static paths for the blog posts. For more information on dynamic routes, see the [Astro documentation](https://docs.astro.build/reference/routing/#dynamic-routes).
 
+### Campaigns
+
+A sale is one JSON file in `src/content/campaigns/`. The file name is the campaign id. Fields:
+
+- `start` and `end`: dates as `YYYY-MM-DD`. The end date is inclusive.
+- `banner`: one sentence of copy, shown verbatim in the countdown banner above the header.
+- `href`: where the banner links to, for example `/mastery#offers`.
+- `salePrices`: a map from pricing id (see `src/content/pricing/`) to the sale amount in EUR.
+
+A campaign starts at 10:00 Amsterdam time on the start date and ends at midnight Pacific time at the end of the end date. Both moments are checked in the browser, so the banner and the sale prices on the price cards switch on and off without a rebuild.
+
+The build fails when a sale price refers to an unknown pricing id, when a sale price is not lower than the regular EUR price, when a campaign ends before it starts, or when two campaigns overlap.
+
+Checkout prices live in Kajabi and must match the site. Lower the Kajabi prices before the campaign starts and restore them only after it has ended, never earlier.
+
 ## 🧞 Commands
 
 All commands are run from the root of the project, from a terminal:

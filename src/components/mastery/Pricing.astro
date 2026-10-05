@@ -1,5 +1,6 @@
 ---
 import { getEntry } from "astro:content";
+import { getCampaigns } from "@/components/campaigns/campaigns";
 import PricingCard from "@/components/mastery/PricingCard.astro";
 
 const entry = await getEntry("pricing", "mastery");
@@ -12,14 +13,34 @@ const prices = entry.data;
 
 type Product = (typeof prices)[number];
 
+const campaigns = await getCampaigns();
+
+const withSale = (product: Product) => {
+  const campaign = campaigns.find((c) => product.id in c.salePrices);
+  return campaign
+    ? {
+        ...product,
+        sale: {
+          amount: campaign.salePrices[product.id],
+          startsAt: campaign.startsAt,
+          endsAt: campaign.endsAt,
+        },
+      }
+    : product;
+};
+
 const slots = prices
   .filter((product) => product.interval !== "month")
-  .map((yearly) => ({
-    yearly,
-    monthly: prices.find(
+  .map((yearly) => {
+    const monthly = prices.find(
       (product) => product.interval === "month" && product.name === yearly.name,
-    ),
-  }));
+    );
+    return {
+      yearly,
+      monthly,
+      plans: (monthly ? [yearly, monthly] : [yearly]).map(withSale),
+    };
+  });
 
 const eurAmount = (product: Product) =>
   product.prices.find((price) => price.currency === "eur")?.amount ?? 0;
@@ -79,11 +100,11 @@ const toggleOptions = [
       class="group mx-auto grid max-w-6xl items-stretch gap-6 pt-10 md:grid-cols-3 md:pt-14"
       data-billing="year"
     >
-      {slots.map(({ yearly, monthly }) => (
+      {slots.map(({ yearly, plans }) => (
         <PricingCard
           name={yearly.name}
           description={yearly.description}
-          plans={monthly ? [yearly, monthly] : [yearly]}
+          plans={plans}
           features={yearly.features}
           paymentLink={yearly.payment_link}
           highlight={yearly.highlight}
