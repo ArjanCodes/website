@@ -1,0 +1,150 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import { getCampaigns } from "@/components/campaigns/campaigns";
+
+const campaigns = await getCampaigns();
+
+const units = [
+  { unit: "days", suffix: "d" },
+  { unit: "hours", suffix: "h" },
+  { unit: "minutes", suffix: "m" },
+  { unit: "seconds", suffix: "s" },
+] as const;
+---
+
+<div
+  class="z-30 hidden md:sticky md:top-0 border-y border-emerald-400/40 bg-[color-mix(in_oklab,var(--color-emerald-400)_8%,var(--color-slate-950))] text-white"
+  data-campaign-banner
+  data-campaigns={JSON.stringify(campaigns)}
+>
+  <a
+    href="/"
+    class="group/banner container flex flex-col items-center gap-y-1.5 px-4 py-3 text-center leading-tight focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none focus-visible:ring-inset md:flex-row md:justify-center md:gap-x-5 md:px-8 md:text-left"
+    data-campaign-link
+  >
+    <span
+      class="font-semibold text-pretty text-white md:font-medium md:text-white/90"
+      data-campaign-copy
+    ></span>
+    <span class="flex items-center gap-x-2.5 text-xs md:contents">
+      <span
+        class="inline-flex items-center gap-2 font-mono whitespace-nowrap text-white/60 tabular-nums md:rounded-full md:bg-white/10 md:px-3.5 md:py-1.5 md:text-sm md:text-white/70"
+        data-countdown
+      >
+        <span class="hidden size-1.5 shrink-0 animate-pulse rounded-full bg-emerald-400 motion-reduce:animate-none md:block"></span>
+        <span>Ends in</span>
+        <span class="inline-flex gap-1.5 font-semibold text-white/80 md:text-white">
+          {units.map(({ unit, suffix }) => (
+            <span data-unit-group={unit}>
+              <number-flow data-unit={unit} />
+              {suffix}
+            </span>
+          ))}
+        </span>
+      </span>
+      <span
+        class="size-1 rounded-full bg-white/30 md:hidden"
+        data-separator
+      ></span>
+      <span class="inline-flex items-center gap-1 font-semibold whitespace-nowrap text-emerald-400 md:gap-1.5 md:rounded-full md:border md:border-white/40 md:px-4 md:py-1.5 md:text-sm md:text-white md:transition-colors md:group-hover/banner:bg-white/10">
+        <span data-campaign-cta></span>
+        <ArrowRight class="size-4" aria-hidden="true" />
+      </span>
+    </span>
+  </a>
+</div>
+
+<script>
+  import "number-flow";
+  import confetti from "canvas-confetti";
+  import type NumberFlow from "number-flow";
+  import { activeCampaign, type Campaign } from "@/components/campaigns/active";
+
+  const units = ["days", "hours", "minutes", "seconds"];
+
+  let timer: ReturnType<typeof setInterval> | undefined;
+
+  const updateBanner = () => {
+    clearInterval(timer);
+
+    const banner = document.querySelector<HTMLElement>(
+      "[data-campaign-banner]",
+    );
+
+    if (!banner) return;
+
+    const campaigns: Campaign[] = JSON.parse(banner.dataset.campaigns!);
+    const campaign = activeCampaign(campaigns, new Date());
+
+    banner.classList.toggle("hidden", !campaign);
+
+    if (!campaign) return;
+
+    banner.querySelector<HTMLAnchorElement>("[data-campaign-link]")!.href =
+      campaign.href;
+    banner.querySelector("[data-campaign-copy]")!.textContent = campaign.banner;
+    banner.querySelector("[data-campaign-cta]")!.textContent = campaign.cta;
+
+    const countdown = banner.querySelector<HTMLElement>("[data-countdown]")!;
+    const separator = banner.querySelector<HTMLElement>("[data-separator]")!;
+    countdown.hidden = !campaign.countdown;
+    separator.hidden = !campaign.countdown;
+
+    const daysGroup = countdown.querySelector('[data-unit-group="days"]')!;
+    const flows = units.map((unit) => {
+      const flow = countdown.querySelector<NumberFlow>(
+        `[data-unit="${unit}"]`,
+      )!;
+      flow.format = { minimumIntegerDigits: 2 };
+      return flow;
+    });
+    const endsAt = campaign.endsAt ? new Date(campaign.endsAt).getTime() : null;
+
+    const tick = () => {
+      if (endsAt === null) return;
+
+      const remaining = endsAt - Date.now();
+
+      if (remaining <= 0) {
+        clearInterval(timer);
+        banner.classList.add("hidden");
+        return;
+      }
+
+      if (!campaign.countdown) return;
+
+      const seconds = Math.floor(remaining / 1000);
+      const values = [
+        Math.floor(seconds / 86_400),
+        Math.floor(seconds / 3_600) % 24,
+        Math.floor(seconds / 60) % 60,
+        seconds % 60,
+      ];
+
+      daysGroup.classList.toggle("hidden", values[0] === 0);
+      flows.forEach((flow, index) => {
+        flow.update(values[index]);
+      });
+    };
+
+    tick();
+    if (endsAt !== null) timer = setInterval(tick, 1000);
+
+    const confettiKey = `campaign-confetti-${campaign.id}`;
+
+    if (campaign.confetti && !sessionStorage.getItem(confettiKey)) {
+      sessionStorage.setItem(confettiKey, "true");
+
+      confetti({
+        particleCount: 200,
+        spread: 100,
+        origin: { y: 0.2 },
+        disableForReducedMotion: true,
+      });
+    }
+  };
+
+  updateBanner();
+
+  document.addEventListener("astro:page-load", updateBanner);
+</script>

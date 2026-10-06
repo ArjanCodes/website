@@ -1,0 +1,14 @@
+{
+  "start": "2026-11-23",
+  "end": "2026-11-30",
+  "banner": "Black Friday - save up to 10% on Software Design Mastery Complete.",
+  "cta": "See offers",
+  "href": "/mastery#offers",
+  "label": "Black Friday",
+  "countdown": true,
+  "confetti": true,
+  "salePrices": {
+    "mastery-complete": 499,
+    "mastery-complete-lifetime": 1169
+  }
+}

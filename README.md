@@ -33,6 +33,35 @@ Inside of this Astro project, you'll see the following folders and files:
 
 The `content` folder contains all of the content for the site. This includes the markdown files for the blog posts. The config file in this folder is for defining collections of content. The `blog` collection is used for the blog posts. For more information on collections, see the [Astro documentation](https://docs.astro.build/en/guides/content-collections/). Dynamic routes are used to generate static paths for the blog posts. For more information on dynamic routes, see the [Astro documentation](https://docs.astro.build/reference/routing/#dynamic-routes).
 
+### Campaigns
+
+A campaign is one JSON file in `src/content/campaigns/`. The file name is the campaign id. One banner component covers every kind of campaign, from a plain launch announcement to a timed sale. Fields:
+
+- `banner`: one sentence of copy, shown verbatim in the banner below the header.
+- `cta`: the button label, for example `See offers` or `See course`.
+- `href`: where the banner links to, for example `/mastery#offers`.
+- `start` and `end` (optional): dates as `YYYY-MM-DD`. The end date is inclusive. Without a start the campaign is live from the next deploy; without an end it stays live until the file is deleted.
+- `countdown` (optional, default false): show a live countdown in the banner. Requires `end`.
+- `confetti` (optional, default false): fire confetti once per browser session.
+- `label` (optional): short name shown as a pill on discounted price cards, for example `Black Friday`.
+- `salePrices` (optional): a map from pricing id (see `src/content/pricing/`) to the sale amount in EUR. Price cards show the regular price struck through next to the sale price while the campaign is live.
+
+A launch announcement:
+
+```json
+{
+  "banner": "The Software Designer Mindset is out now.",
+  "cta": "See course",
+  "href": "/mindset"
+}
+```
+
+A campaign starts at 10:00 Amsterdam time on the start date and ends at midnight Pacific time at the end of the end date. Both moments are checked in the browser, so the banner and the sale prices switch on and off without a rebuild.
+
+The build fails when a sale price refers to an unknown pricing id, when a sale price is not lower than the regular EUR price, when a campaign ends before it starts, when a countdown has no end date, when two campaigns overlap, or when a campaign without dates is not the only campaign.
+
+Checkout prices live in Kajabi and must match the site. Lower the Kajabi prices before the campaign starts and restore them only after it has ended, never earlier.
+
 ## 🧞 Commands
 
 All commands are run from the root of the project, from a terminal:

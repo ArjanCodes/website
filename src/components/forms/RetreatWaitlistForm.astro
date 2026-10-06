@@ -1,0 +1,17 @@
+---
+import LeadCaptureForm from "./LeadCaptureForm";
+
+interface Props {
+  instanceId: string;
+}
+
+const { instanceId } = Astro.props;
+---
+
+<LeadCaptureForm
+  client:visible
+  formId="2149702928"
+  instanceId={instanceId}
+  submitButtonLabel="Join the waitlist"
+  thankYouUrl="/retreat/thank-you"
+/>

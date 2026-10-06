@@ -9,7 +9,6 @@ const { class: className } = Astro.props;
 ---
 
 <button
-  id="theme-toggle"
   type="button"
   class:list={[
     "hover:bg-muted-foreground/10 dark:hover:bg-foreground/10 rounded-md p-2",
@@ -35,9 +34,8 @@ const { class: className } = Astro.props;
   }
 
   function setupThemeToggle() {
-    const themeToggle = document.querySelector("[data-theme-toggle]");
-    if (themeToggle) {
-      themeToggle.addEventListener("click", () => {
+    for (const toggle of document.querySelectorAll("[data-theme-toggle]")) {
+      toggle.addEventListener("click", () => {
         const isDark = document.documentElement.classList.toggle("dark");
         localStorage.setItem("theme", isDark ? "dark" : "light");
       });

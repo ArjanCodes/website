@@ -36,3 +36,6 @@ src/content/blog/*
 
 src/assets/images/blog/*
 !src/assets/images/best-practices-for-class-design-in-object-oriented-programming.jpeg
+# Local Claude Code config
+CLAUDE.md
+.claude

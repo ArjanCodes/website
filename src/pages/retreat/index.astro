@@ -1,0 +1,22 @@
+---
+import BringYourProblems from "@/components/retreat/BringYourProblems.astro";
+import Hero from "@/components/retreat/Hero.astro";
+import Problem from "@/components/retreat/Problem.astro";
+import TwoDays from "@/components/retreat/TwoDays.astro";
+import Waitlist from "@/components/retreat/Waitlist.astro";
+import WhyNow from "@/components/retreat/WhyNow.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+
+const title = "Software Design Retreat";
+const description =
+  "A two-day, in-person software design retreat in Utrecht for experienced developers who want to make the hard design decisions with confidence. Hosted by Arjan Egges.";
+---
+
+<MainLayout title={title} description={description}>
+  <Hero />
+  <Problem />
+  <WhyNow />
+  <BringYourProblems />
+  <TwoDays />
+  <Waitlist />
+</MainLayout>

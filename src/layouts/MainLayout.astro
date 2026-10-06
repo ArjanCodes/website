@@ -1,5 +1,6 @@
 ---
 // Imports
+import CampaignBanner from "@/components/banner/CampaignBanner.astro";
 import CookieBanner from "@/components/CookieBanner";
 import Meta from "@/components/Meta.astro";
 import Footer from "@/components/navigation/Footer.astro";
@@ -44,6 +45,7 @@ const titleTag = title
   <body class="flex min-h-screen flex-col">
     <CookieBanner client:load />
     <Header />
+    <CampaignBanner />
     <main class="flex flex-auto flex-col">
       <slot />
     </main>

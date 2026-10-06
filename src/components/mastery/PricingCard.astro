@@ -7,6 +7,7 @@ type Feature = string | { text: string; items: string[] };
 export type Plan = {
   interval?: string;
   prices: Price[];
+  sale?: { amount: number; label?: string; startsAt?: string; endsAt?: string };
 };
 
 type Props = {
@@ -55,7 +56,7 @@ const features = firstFeature ? initialFeatures.slice(1) : initialFeatures;
     </p>
   </div>
   <div
-    class="mt-5 min-h-[4.25rem] text-center"
+    class="mt-5 min-h-[5.75rem] text-center"
     data-plan-price
     data-plans={JSON.stringify(plans)}
   >
@@ -64,6 +65,16 @@ const features = firstFeature ? initialFeatures.slice(1) : initialFeatures;
       <div class="bg-muted mx-auto mt-2 h-5 w-1/3 animate-pulse rounded-lg"></div>
     </div>
     <div class="hidden" data-price>
+      <div class="hidden items-center justify-center gap-2" data-sale>
+        <s
+          class="text-muted-foreground text-lg leading-7 line-through"
+          data-regular
+        ></s>
+        <span
+          class="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-xs font-bold"
+          data-label
+        ></span>
+      </div>
       <div class="text-4xl leading-10 font-bold">
         <number-flow></number-flow>
       </div>
@@ -115,9 +126,11 @@ const features = firstFeature ? initialFeatures.slice(1) : initialFeatures;
 <script>
   import "number-flow";
   import type NumberFlow from "number-flow";
+  import { isWithin } from "@/components/campaigns/active";
   import { onBillingChange } from "@/components/mastery/billing";
   import {
     currencySymbolOverride,
+    formatPrice,
     fractionDigits,
     getCurrencyRates,
     getUserData,
@@ -159,12 +172,34 @@ const features = firstFeature ? initialFeatures.slice(1) : initialFeatures;
       const billed = price.querySelector<HTMLElement>("[data-billed]")!;
       const estimated = price.querySelector<HTMLElement>("[data-estimated]")!;
       const estimatedFlow = estimated.querySelector("number-flow")!;
+      const sale = price.querySelector<HTMLElement>("[data-sale]")!;
+      const regular = sale.querySelector<HTMLElement>("[data-regular]")!;
+      const label = sale.querySelector<HTMLElement>("[data-label]")!;
 
       const render = (interval: string) => {
         const plan =
           plans.find((candidate) => candidate.interval === interval) ??
           plans[0];
-        const localized = localizePrices(plan.prices, user, rates);
+        const regularLocalized = localizePrices(plan.prices, user, rates);
+        const onSale =
+          plan.sale && isWithin(plan.sale, new Date()) ? plan.sale : undefined;
+        const localized = onSale
+          ? localizePrices(
+              plan.prices.map((p) =>
+                p.currency === "eur" ? { ...p, amount: onSale.amount } : p,
+              ),
+              user,
+              rates,
+            )
+          : regularLocalized;
+
+        sale.classList.toggle("hidden", !onSale);
+        sale.classList.toggle("flex", !!onSale);
+        if (onSale) {
+          regular.textContent = formatPrice(regularLocalized.main, locale);
+          label.textContent = onSale.label ?? "";
+          label.classList.toggle("hidden", !onSale.label);
+        }
 
         flow(mainFlow, localized.main);
         billed.textContent = billingNotes[plan.interval ?? "once"];
