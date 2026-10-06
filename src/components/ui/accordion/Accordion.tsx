@@ -1,4 +1,11 @@
-import { createSignal, Index, type JSX, onCleanup, onMount, Show } from "solid-js";
+import {
+  createSignal,
+  Index,
+  type JSX,
+  onCleanup,
+  onMount,
+  Show,
+} from "solid-js";
 import { Collapse } from "@/components/ui/accordion/Collapse";
 
 type AccordionItem = {
@@ -39,7 +46,9 @@ const Accordion = (props: { items: AccordionItem[] }) => {
 
     openLinkedQuestion();
     window.addEventListener("hashchange", openLinkedQuestion);
-    onCleanup(() => window.removeEventListener("hashchange", openLinkedQuestion));
+    onCleanup(() =>
+      window.removeEventListener("hashchange", openLinkedQuestion),
+    );
   });
 
   onCleanup(() => clearTimeout(copyTimer));
@@ -57,7 +66,9 @@ const Accordion = (props: { items: AccordionItem[] }) => {
         setCopyStatus("");
       }, 2000);
     } catch {
-      setCopyStatus("Couldn't copy automatically. Copy the link from the dialog.");
+      setCopyStatus(
+        "Couldn't copy automatically. Copy the link from the dialog.",
+      );
       window.prompt("Copy this question's link:", url.href);
     }
   }
@@ -147,7 +158,9 @@ const Accordion = (props: { items: AccordionItem[] }) => {
                       class="cursor-pointer rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"
                       aria-label={`Copy link to: ${item().title}`}
                       title={
-                        copiedId() === id() ? "Link copied!" : "Copy link to question"
+                        copiedId() === id()
+                          ? "Link copied!"
+                          : "Copy link to question"
                       }
                       onClick={() => copyLink(id())}
                     >
