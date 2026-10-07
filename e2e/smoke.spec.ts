@@ -30,7 +30,6 @@ for (const path of paths) {
     page.on("pageerror", (error) => errors.push(error.message));
 
     const response = await page.goto(path);
-    await page.waitForLoadState("networkidle");
 
     expect(response?.status()).toBe(path === missingPath ? 404 : 200);
     await expect(page.locator("main, body").first()).toBeVisible();

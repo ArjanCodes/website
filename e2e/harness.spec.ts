@@ -9,7 +9,6 @@ const fetchJson = (page: Page, url: string) =>
 
 test("the cookie banner is hidden by default", async ({ page }) => {
   await page.goto("/");
-  await page.waitForLoadState("networkidle");
   await expect(cookieBanner(page)).toHaveCSS("opacity", "0");
 });
 
