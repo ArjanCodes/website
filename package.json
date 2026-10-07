@@ -13,7 +13,7 @@
     "scripts": "node scripts/deployment/index.ts",
     "generate-md": "node scripts/deployment/generate_md_from_notion.ts",
     "lint": "biome check . && prettier --check \"src/**/*.astro\"",
-    "test:e2e": "CAMPAIGNS_DIR=e2e/content/campaigns astro build && playwright test"
+    "test:e2e": "CAMPAIGNS_DIR=e2e/content/campaigns BLOG_DIR=e2e/content/blog astro build && playwright test"
   },
   "dependencies": {
     "@astrojs/check": "0.9.10",
