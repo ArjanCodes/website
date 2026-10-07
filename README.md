@@ -60,6 +60,8 @@ A campaign starts at 10:00 Amsterdam time on the start date and ends at midnight
 
 The build fails when a sale price refers to an unknown pricing id, when a sale price is not lower than the regular EUR price, when a campaign ends before it starts, when a countdown has no end date, when two campaigns overlap, or when a campaign without dates is not the only campaign.
 
+The test build sets `CAMPAIGNS_DIR` to `e2e/content/campaigns` and `BLOG_DIR` to `e2e/content/blog`, so the Playwright specs use a fixture campaign and three fixture blog posts that do not change. The test build needs no database. A normal build does not set them and reads `src/content/campaigns/` and `src/content/blog/`.
+
 Checkout prices live in Kajabi and must match the site. Lower the Kajabi prices before the campaign starts and restore them only after it has ended, never earlier.
 
 ## 🧞 Commands
@@ -74,6 +76,16 @@ All commands are run from the root of the project, from a terminal:
 | `pnpm preview`             | Preview your build locally, before deploying     |
 | `pnpm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `pnpm run astro -- --help` | Get help using the Astro CLI                     |
+
+## Tests
+
+The end-to-end tests use Playwright and live in `e2e/`. Install the browsers once:
+
+```sh
+pnpm exec playwright install chromium firefox webkit
+```
+
+Run one or more specs with `pnpm test:e2e e2e/smoke.spec.ts`. The script builds the site and runs the specs against the production build in four browsers: Chromium, Firefox, WebKit, and an iPhone viewport. The shared fixture in `e2e/fixtures.ts` blocks external requests and mocks the location and currency rate lookups. Always pass a spec path. The whole suite runs in CI only.
 
 ## 🚀 Deployment
 

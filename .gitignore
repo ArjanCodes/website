@@ -39,3 +39,8 @@ src/assets/images/blog/*
 # Local Claude Code config
 CLAUDE.md
 .claude
+
+# playwright
+test-results/
+playwright-report/
+playwright/.cache/

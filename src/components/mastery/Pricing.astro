@@ -126,11 +126,13 @@ const toggleOptions = [
     dispatchBillingChange,
   } from "@/components/mastery/billing";
 
-  const toggle = document.querySelector<HTMLElement>("[data-billing-toggle]");
-  const thumb = toggle?.querySelector<HTMLElement>("[data-billing-thumb]");
-  const grid = document.querySelector<HTMLElement>("[data-billing]");
+  document.addEventListener("astro:page-load", () => {
+    const toggle = document.querySelector<HTMLElement>("[data-billing-toggle]");
+    const thumb = toggle?.querySelector<HTMLElement>("[data-billing-thumb]");
+    const grid = document.querySelector<HTMLElement>("[data-billing]");
 
-  if (toggle && thumb && grid) {
+    if (!toggle || !thumb || !grid) return;
+
     const buttons = [...toggle.querySelectorAll<HTMLButtonElement>("button")];
     const isPressed = (button: HTMLButtonElement) =>
       button.getAttribute("aria-pressed") === "true";
@@ -161,5 +163,5 @@ const toggleOptions = [
     thumb.style.transition = "";
 
     new ResizeObserver(moveThumb).observe(toggle);
-  }
+  });
 </script>

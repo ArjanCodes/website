@@ -56,14 +56,12 @@ export const formatPrice = (price: Price, locale: string) => {
   return formatter.format(price.amount).replace(symbol, override);
 };
 
-const fetchWithFallback = async (url: string, fallbackUrl: string) => {
-  try {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error("Primary API failed. Trying fallback...");
-    return response.json();
-  } catch {
-    return fetch(fallbackUrl).then((response) => response.json());
-  }
+const fetchRates = async (url: string): Promise<CurrencyRates> => {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Currency API failed: ${response.status}`);
+  const { eur: rates } = await response.json();
+  if (!rates) throw new Error("Currency API returned no EUR rates");
+  return rates;
 };
 
 export const getCurrencyRates = async (): Promise<CurrencyRates> => {
@@ -71,18 +69,21 @@ export const getCurrencyRates = async (): Promise<CurrencyRates> => {
   const storedData = localStorage.getItem("currencyRates");
   if (storedData) {
     const { timestamp, rates } = JSON.parse(storedData);
-    if (now - timestamp < 24 * 60 * 60 * 1000) return rates;
+    if (rates && now - timestamp < 24 * 60 * 60 * 1000) return rates;
   }
 
-  const { eur: rates } = await fetchWithFallback(
-    CURRENCY_API_URL,
-    FALLBACK_CURRENCY_API_URL,
-  );
-  localStorage.setItem(
-    "currencyRates",
-    JSON.stringify({ timestamp: now, rates }),
-  );
-  return rates;
+  try {
+    const rates = await fetchRates(CURRENCY_API_URL).catch(() =>
+      fetchRates(FALLBACK_CURRENCY_API_URL),
+    );
+    localStorage.setItem(
+      "currencyRates",
+      JSON.stringify({ timestamp: now, rates }),
+    );
+    return rates;
+  } catch {
+    return {};
+  }
 };
 
 export const getUserData = async (): Promise<UserData> => {

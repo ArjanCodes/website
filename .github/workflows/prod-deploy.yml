@@ -11,11 +11,19 @@ on:
       - "astro.config.mjs"
       - "tailwind.config.js"
       - ".github/workflows/prod-deploy.yml"
+      - ".github/workflows/e2e.yml"
+      - "e2e/**"
+      - "playwright.config.ts"
   repository_dispatch:
     types: [trigger_build]
 
 jobs:
+  test:
+    name: End-to-end tests
+    uses: ./.github/workflows/e2e.yml
+
   publish:
+    needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: read

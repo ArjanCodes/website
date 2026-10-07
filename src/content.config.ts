@@ -3,7 +3,10 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 const blog = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
+  loader: glob({
+    pattern: "**/*.md",
+    base: process.env.BLOG_DIR ?? "./src/content/blog",
+  }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
@@ -58,7 +61,10 @@ const pricing = defineCollection({
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 const campaigns = defineCollection({
-  loader: glob({ pattern: "**/*.json", base: "./src/content/campaigns" }),
+  loader: glob({
+    pattern: "**/*.json",
+    base: process.env.CAMPAIGNS_DIR ?? "./src/content/campaigns",
+  }),
   schema: z.object({
     start: isoDate.optional(),
     end: isoDate.optional(),

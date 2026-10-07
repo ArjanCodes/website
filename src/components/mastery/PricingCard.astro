@@ -162,57 +162,61 @@ const features = firstFeature ? initialFeatures.slice(1) : initialFeatures;
     el.update(amount);
   };
 
-  document
-    .querySelectorAll<HTMLElement>("[data-plan-price]")
-    .forEach((block) => {
-      const plans: Plan[] = JSON.parse(block.dataset.plans!);
-      const skeleton = block.querySelector<HTMLElement>("[data-skeleton]")!;
-      const price = block.querySelector<HTMLElement>("[data-price]")!;
-      const mainFlow = price.querySelector("number-flow")!;
-      const billed = price.querySelector<HTMLElement>("[data-billed]")!;
-      const estimated = price.querySelector<HTMLElement>("[data-estimated]")!;
-      const estimatedFlow = estimated.querySelector("number-flow")!;
-      const sale = price.querySelector<HTMLElement>("[data-sale]")!;
-      const regular = sale.querySelector<HTMLElement>("[data-regular]")!;
-      const label = sale.querySelector<HTMLElement>("[data-label]")!;
+  const renderCard = (block: HTMLElement, interval: string) => {
+    const plans: Plan[] = JSON.parse(block.dataset.plans!);
+    const price = block.querySelector<HTMLElement>("[data-price]")!;
+    const mainFlow = price.querySelector("number-flow")!;
+    const billed = price.querySelector<HTMLElement>("[data-billed]")!;
+    const estimated = price.querySelector<HTMLElement>("[data-estimated]")!;
+    const estimatedFlow = estimated.querySelector("number-flow")!;
+    const sale = price.querySelector<HTMLElement>("[data-sale]")!;
+    const regular = sale.querySelector<HTMLElement>("[data-regular]")!;
+    const label = sale.querySelector<HTMLElement>("[data-label]")!;
 
-      const render = (interval: string) => {
-        const plan =
-          plans.find((candidate) => candidate.interval === interval) ??
-          plans[0];
-        const regularLocalized = localizePrices(plan.prices, user, rates);
-        const onSale =
-          plan.sale && isWithin(plan.sale, new Date()) ? plan.sale : undefined;
-        const localized = onSale
-          ? localizePrices(
-              plan.prices.map((p) =>
-                p.currency === "eur" ? { ...p, amount: onSale.amount } : p,
-              ),
-              user,
-              rates,
-            )
-          : regularLocalized;
+    const plan =
+      plans.find((candidate) => candidate.interval === interval) ?? plans[0];
+    const regularLocalized = localizePrices(plan.prices, user, rates);
+    const onSale =
+      plan.sale && isWithin(plan.sale, new Date()) ? plan.sale : undefined;
+    const localized = onSale
+      ? localizePrices(
+          plan.prices.map((p) =>
+            p.currency === "eur" ? { ...p, amount: onSale.amount } : p,
+          ),
+          user,
+          rates,
+        )
+      : regularLocalized;
 
-        sale.classList.toggle("hidden", !onSale);
-        sale.classList.toggle("flex", !!onSale);
-        if (onSale) {
-          regular.textContent = formatPrice(regularLocalized.main, locale);
-          label.textContent = onSale.label ?? "";
-          label.classList.toggle("hidden", !onSale.label);
-        }
+    sale.classList.toggle("hidden", !onSale);
+    sale.classList.toggle("flex", !!onSale);
+    if (onSale) {
+      regular.textContent = formatPrice(regularLocalized.main, locale);
+      label.textContent = onSale.label ?? "";
+      label.classList.toggle("hidden", !onSale.label);
+    }
 
-        flow(mainFlow, localized.main);
-        billed.textContent = billingNotes[plan.interval ?? "once"];
-        estimated.classList.toggle("hidden", !localized.estimated);
-        if (localized.estimated) flow(estimatedFlow, localized.estimated);
-      };
+    flow(mainFlow, localized.main);
+    billed.textContent = billingNotes[plan.interval ?? "once"];
+    estimated.classList.toggle("hidden", !localized.estimated);
+    if (localized.estimated) flow(estimatedFlow, localized.estimated);
 
-      render(
-        document.querySelector<HTMLElement>("[data-billing]")?.dataset
-          .billing ?? "year",
-      );
-      skeleton.remove();
-      price.classList.remove("hidden");
-      onBillingChange(render);
-    });
+    block.querySelector("[data-skeleton]")?.remove();
+    price.classList.remove("hidden");
+  };
+
+  const renderCards = (
+    interval = document.querySelector<HTMLElement>("[data-billing]")?.dataset
+      .billing ?? "year",
+  ) => {
+    document
+      .querySelectorAll<HTMLElement>("[data-plan-price]")
+      .forEach((block) => {
+        renderCard(block, interval);
+      });
+  };
+
+  renderCards();
+  onBillingChange(renderCards);
+  document.addEventListener("astro:page-load", () => renderCards());
 </script>
