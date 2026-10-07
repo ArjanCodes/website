@@ -75,6 +75,16 @@ All commands are run from the root of the project, from a terminal:
 | `pnpm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `pnpm run astro -- --help` | Get help using the Astro CLI                     |
 
+## Tests
+
+The end-to-end tests use Playwright and live in `e2e/`. Install the browsers once:
+
+```sh
+pnpm exec playwright install chromium firefox webkit
+```
+
+Run one or more specs with `pnpm test:e2e e2e/smoke.spec.ts`. The script builds the site and runs the specs against the production build in four browsers: Chromium, Firefox, WebKit, and an iPhone viewport. The shared fixture in `e2e/fixtures.ts` blocks external requests and mocks the location and currency rate lookups. Always pass a spec path. The whole suite runs in CI only.
+
 ## 🚀 Deployment
 
 The site is deployed to [Cloudflare Pages](https://pages.cloudflare.com/) using the [Cloudflare Pages GitHub Action](https://github.com/marketplace/actions/cloudflare-pages-github-action). The site is deployed to the `main` branch and is automatically deployed when a new commit is pushed to the `main` branch. The build process includes running `pnpm build` and then deploying the contents of the `dist` folder to Cloudflare Pages.
