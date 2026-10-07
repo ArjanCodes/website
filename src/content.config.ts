@@ -58,7 +58,10 @@ const pricing = defineCollection({
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 const campaigns = defineCollection({
-  loader: glob({ pattern: "**/*.json", base: "./src/content/campaigns" }),
+  loader: glob({
+    pattern: "**/*.json",
+    base: process.env.CAMPAIGNS_DIR ?? "./src/content/campaigns",
+  }),
   schema: z.object({
     start: isoDate.optional(),
     end: isoDate.optional(),

@@ -1,0 +1,14 @@
+{
+  "start": "2031-03-10",
+  "end": "2031-03-17",
+  "banner": "Playwright sale: save on Software Design Mastery.",
+  "cta": "See offers",
+  "href": "/mastery#offers",
+  "label": "Playwright sale",
+  "countdown": true,
+  "confetti": true,
+  "salePrices": {
+    "mastery-basic": 383,
+    "mastery-complete": 439
+  }
+}
