@@ -8,7 +8,7 @@ const paths = [
   "/about",
   "/culture",
   "/blog",
-  "/blog/best-practices-for-class-design-in-object-oriented-programming",
+  "/blog/walrus-operator-tricks",
   "/designguide",
   "/designguide/thank-you",
   "/legal/privacy",
