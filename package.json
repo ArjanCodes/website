@@ -12,7 +12,8 @@
     "astro": "astro",
     "scripts": "node scripts/deployment/index.ts",
     "generate-md": "node scripts/deployment/generate_md_from_notion.ts",
-    "lint": "biome check . && prettier --check \"src/**/*.astro\""
+    "lint": "biome check . && prettier --check \"src/**/*.astro\"",
+    "test:e2e": "astro build && playwright test"
   },
   "dependencies": {
     "@astrojs/check": "0.9.10",
@@ -45,6 +46,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.14",
+    "@playwright/test": "^1.63.0",
     "@types/canvas-confetti": "^1.9.0",
     "@types/node": "^22.20.3",
     "@types/toastify-js": "^1.12.4",
