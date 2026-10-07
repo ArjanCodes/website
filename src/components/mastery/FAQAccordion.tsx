@@ -8,9 +8,20 @@ const FAQAccordion = () => {
       content: (
         <span class="block space-y-2 px-4 py-4">
           <span class="block">
-            Developers who can already write code and want to get deliberate
-            about how they structure it. If you've shipped software and felt a
-            system get harder to change over time, this program is aimed at you.
+            Software Design Mastery is for developers who can already make
+            software work and want to understand <strong>why</strong> good
+            software is structured the way it is.
+          </span>
+          <span class="block">
+            That includes junior and intermediate developers who want to grow
+            toward senior-level thinking, as well as developers who use AI
+            heavily and have realized they can now build systems that are more
+            complex than they fully understand.
+          </span>
+          <span class="block">
+            You should be comfortable reading and writing code. The program
+            builds from there, so you can get started with little or no
+            architecture experience.
           </span>
         </span>
       ),
@@ -21,9 +32,9 @@ const FAQAccordion = () => {
       content: (
         <span class="block space-y-2 px-4 py-4">
           <span class="block">
-            The examples and exercises use Python, but the program teaches
-            design, not syntax. The principles and trade-offs you learn apply to
-            other programming languages as well.
+            The examples and exercises use Python to explore software design.
+            The principles and trade-offs you learn apply to other programming
+            languages as well.
           </span>
         </span>
       ),
@@ -34,13 +45,25 @@ const FAQAccordion = () => {
       content: (
         <span class="block space-y-2 px-4 py-4">
           <span class="block">
-            More than ever. AI makes it much faster to produce code, but you
-            still need to decide what to build, how to structure it, which
-            trade-offs to make, and whether the generated code actually makes
-            sense. Software Design Mastery teaches you how to make those
-            decisions and use AI without giving up control of your codebase. AI
-            is integrated throughout the program, so you'll see where it can
-            help and where you need to be especially careful.
+            <strong>
+              AI makes software design judgment even more valuable.
+            </strong>
+          </span>
+          <span class="block">
+            AI can produce code extremely quickly. Evaluating that code takes
+            judgment, which you develop through practice and experience.
+          </span>
+          <span class="block">
+            You still need to decide where responsibilities belong, which
+            abstractions make sense, how components should interact, what
+            trade-offs are acceptable, and whether the generated code actually
+            fits your system.
+          </span>
+          <span class="block">
+            Software Design Mastery teaches you how to make those decisions and
+            use AI without giving up control of your codebase. AI is integrated
+            throughout the program, so you'll see where it can help and where
+            you need to be especially careful.
           </span>
         </span>
       ),
@@ -168,10 +191,11 @@ const FAQAccordion = () => {
       content: (
         <span class="block space-y-2 px-4 py-4">
           <span class="block">
-            Yearly and lifetime plans come with a 30-day money-back guarantee.
-            If it's not right for you, we'll give you a full refund. No
-            questions asked. Monthly plans aren't covered by the guarantee, but
-            you can cancel at any time.
+            Monthly plans come with a 7-day money-back guarantee. Yearly and
+            lifetime plans come with a 30-day money-back guarantee. If it's not
+            right for you, request a refund within your plan's guarantee period
+            and we'll give you a full refund. No questions asked. You can also
+            cancel your subscription at any time to prevent the next renewal.
           </span>
         </span>
       ),

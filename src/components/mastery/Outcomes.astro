@@ -1,36 +1,71 @@
 ---
-import { Check } from "@lucide/astro";
-
 const outcomes = [
-  "Design code that remains clear as it grows",
-  "Structure systems that evolve without constant rewrites",
-  "Use AI effectively without sacrificing design quality",
-  "Make architectural decisions with clarity and control",
+  {
+    before: "“It works, so I guess it’s fine.”",
+    after: "“I can evaluate whether this design will hold up.”",
+  },
+  {
+    before: "Letting AI decide the structure",
+    after: "Giving AI clear architectural constraints",
+  },
+  {
+    before: "Copying patterns from tutorials",
+    after: "Choosing patterns because they fit the problem",
+  },
+  {
+    before: "Being nervous about refactoring",
+    after: "Understanding what can safely change",
+  },
+  {
+    before: "Looking for the “correct” architecture",
+    after: "Comparing trade-offs intentionally",
+  },
+  {
+    before: "Explaining what the code does",
+    after: "Explaining why it is designed that way",
+  },
 ];
 ---
 
 <section class="container mx-auto px-4 py-12 md:py-24">
   <div class="mx-auto max-w-4xl">
     <h2 class="text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]">
-      What you'll be able to do
+      From making code work to understanding its design
     </h2>
-    <p class="text-muted-foreground mt-6 text-lg leading-relaxed text-pretty md:text-xl">
-      This is not a collection of patterns or tips. It's a system for thinking
-      about design.
-    </p>
-
-    <div class="mt-12">
-      {outcomes.map((text, index) => (
+    <div class="border-border mt-10 overflow-hidden rounded-2xl border">
+      <div class="hidden grid-cols-2 md:grid">
+        <h3 class="bg-muted/30 px-6 py-5 text-xl font-semibold">
+          Before Mastery
+        </h3>
+        <h3 class="bg-primary/10 px-6 py-5 text-xl font-semibold text-primary">
+          After Mastery
+        </h3>
+      </div>
+      {outcomes.map(({ before, after }, index) => (
         <div
           class:list={[
-            "flex items-center gap-5 border-border border-t py-5 md:py-7",
-            index === outcomes.length - 1 && "border-b",
+            "grid md:grid-cols-2",
+            index > 0 && "border-border border-t",
           ]}
         >
-          <Check class="size-5 shrink-0 text-primary" />
-          <span class="text-pretty font-semibold text-xl">{text}</span>
+          <div class="bg-muted/30 px-6 py-5">
+            <span class="text-muted-foreground mb-2 block text-xs font-bold uppercase tracking-wider md:hidden">
+              Before Mastery
+            </span>
+            <p class="text-muted-foreground text-lg">{before}</p>
+          </div>
+          <div class="bg-primary/5 px-6 py-5">
+            <span class="text-primary mb-2 block text-xs font-bold uppercase tracking-wider md:hidden">
+              After Mastery
+            </span>
+            <p class="text-lg font-semibold">{after}</p>
+          </div>
         </div>
       ))}
     </div>
+    <p class="mt-8 text-lg font-semibold leading-relaxed md:text-xl">
+      You'll learn to reason through design decisions for yourself, with the
+      confidence to adapt principles to the problem in front of you.
+    </p>
   </div>
 </section>

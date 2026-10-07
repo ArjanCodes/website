@@ -2,7 +2,7 @@
   {
     "id": "mastery-basic",
     "name": "Basic",
-    "description": "Master the complete software design pathway",
+    "description": "Build the core design judgment every developer needs.",
     "interval": "year",
     "features": [
       "All 3 levels of Software Design Mastery",
@@ -21,7 +21,7 @@
   {
     "id": "mastery-basic-monthly",
     "name": "Basic",
-    "description": "Master the complete software design pathway",
+    "description": "Build the core design judgment every developer needs.",
     "interval": "month",
     "features": [
       "All 3 levels of Software Design Mastery",
@@ -40,7 +40,7 @@
   {
     "id": "mastery-complete",
     "name": "Complete",
-    "description": "Go beyond the core program",
+    "description": "Go deeper with additional courses, case studies and workshops.",
     "interval": "year",
     "highlight": true,
     "features": [
@@ -68,7 +68,7 @@
   {
     "id": "mastery-complete-monthly",
     "name": "Complete",
-    "description": "Go beyond the core program",
+    "description": "Go deeper with additional courses, case studies and workshops.",
     "interval": "month",
     "highlight": true,
     "features": [
@@ -96,7 +96,7 @@
   {
     "id": "mastery-complete-lifetime",
     "name": "Complete Lifetime",
-    "description": "Your permanent software design reference",
+    "description": "Make Mastery your permanent software design reference.",
     "interval": "once",
     "features": [
       "Everything in Complete, plus:",
