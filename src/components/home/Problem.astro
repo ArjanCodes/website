@@ -31,32 +31,27 @@ const after = [
         ))}
       </div>
 
-      <ol class="my-0 ml-0 mt-12 list-none md:mt-16">
+      <div class="mt-12 md:mt-16">
         {beats.map((text, index) => (
-          <li
-            class="mt-0 grid grid-cols-[3rem_1fr] items-baseline gap-4 border-border border-t py-5 md:grid-cols-[5rem_1fr] md:py-7"
+          <p
+            class="my-0 text-pretty border-border border-t py-5 font-semibold text-foreground text-xl md:py-7 md:text-2xl"
             data-reveal
             style={`--i: ${index}`}
           >
-            <span class="font-bold font-mono text-primary text-sm">
-              0{index + 1}
-            </span>
-            <p class="mt-0 text-pretty font-semibold text-foreground text-xl md:text-2xl">
-              {text}
-            </p>
-          </li>
+            {text}
+          </p>
         ))}
-        <li
-          class="mt-0 grid gap-6 py-6 md:py-8"
+        <div
+          class="grid gap-6 py-6 md:py-8"
           data-reveal
           style={`--i: ${beats.length}`}
         >
           <span class="bg-primary h-1 w-full rounded-full"></span>
-          <span class="text-primary text-3xl font-extrabold tracking-tight md:text-5xl">
+          <p class="text-primary my-0 text-3xl font-extrabold tracking-tight md:text-5xl">
             Eventually, you hit a ceiling.
-          </span>
-        </li>
-      </ol>
+          </p>
+        </div>
+      </div>
 
       <div class="type-lead mt-8 max-w-2xl">
         {after.map((text) => (
