@@ -1,8 +1,13 @@
 ---
+import Newsletter from "@/components/home/Newsletter.astro";
 import Reviews from "@/components/Reviews.astro";
 import AboutArjan from "@/components/teams/AboutArjan.astro";
+import CostOfInexperience from "@/components/teams/CostOfInexperience.astro";
+import CTA from "@/components/teams/CTA.astro";
+import FutureProof from "@/components/teams/FutureProof.astro";
 import Hero from "@/components/teams/Hero.astro";
-import SalesCopy from "@/components/teams/SalesCopy.astro";
+import SkillsGap from "@/components/teams/SkillsGap.astro";
+import Solution from "@/components/teams/Solution.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
 
 const metadata = {
@@ -10,19 +15,18 @@ const metadata = {
   description:
     "Buy developer courses in bulk, manage invoicing, and integrate with your own learning systems — all in one place with the ArjanCodes Business Portal.",
 };
-
-const pageData = {
-  title: "Setup your development team for success",
-  description:
-    "Upskilling your development team is one of the smartest investments you can make. The ArjanCodes Business Portal lets you buy courses in bulk, customize invoicing and payment, and integrate seamlessly with your own learning systems via our REST API.",
-};
-
-const { title, description } = pageData;
 ---
 
 <MainLayout title={metadata.title} description={metadata.description}>
-  <Hero title={title} description={description} />
-  <SalesCopy />
+  <Hero />
+  <SkillsGap />
+  <CostOfInexperience />
+  <Solution />
+  <FutureProof />
   <AboutArjan />
-  <Reviews />
+  <div class="py-4 md:py-8">
+    <Reviews />
+  </div>
+  <CTA />
+  <Newsletter />
 </MainLayout>

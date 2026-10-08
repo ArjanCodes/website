@@ -1,0 +1,25 @@
+---
+import Button from "@/components/Button.astro";
+---
+
+<section class="from-background via-muted/15 to-background bg-gradient-to-t">
+  <div class="mx-auto max-w-4xl bg-transparent px-4 py-12 text-center md:py-24">
+    <h2 class="text-foreground text-3xl font-bold tracking-tight text-balance md:text-5xl">
+      Take control of
+      <span class="text-primary">your team's learning today.</span>
+    </h2>
+    <p class="text-muted-foreground [&_strong]:text-foreground mx-auto mt-6 max-w-xl text-lg [&_strong]:font-semibold">
+      <strong>Register your business on the ArjanCodes Business Portal</strong>
+      and empower your developers to create better software—faster.
+    </p>
+    <div class="mt-10 flex justify-center">
+      <Button
+        href="https://business.arjancodes.com/auth/signup"
+        variant="contained"
+        target="_blank"
+      >
+        Enroll your team
+      </Button>
+    </div>
+  </div>
+</section>

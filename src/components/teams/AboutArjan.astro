@@ -3,42 +3,38 @@ import { Image } from "astro:assets";
 import aboutArjan from "@/assets/images/common/about-arjan.webp";
 ---
 
-<section id="hero-1">
-  <div class="container flex flex-col items-center px-4 py-8 md:px-8 lg:py-16">
-    <div class="space-y-12 lg:grid lg:grid-cols-5 lg:items-center lg:gap-12 xl:gap-24">
-      <div class="col-span-3 mt-5 justify-self-end">
-        <div class="space-y-6">
-          <div class="space-y-4 md:space-y-6">
-            <h2>I'm Arjan</h2>
-            <p class="text-lg sm:text-xl">
-              <span class="text-primary font-semibold">
-                A software developer and educator
-              </span>{" "}
-              with a passion for building beautiful, efficient, and reliable
-              software. I've been passionate about programming and computer
-              science since I was a kid.
-            </p>
-            <p class="text-lg sm:text-xl">
-              I've completed a Master's and PhD in Computer Science and I have
-              more than{" "}
-              <span class="font-bold">
-                20 years of teaching experience. I've launched several startups
-                and designed and built complex software products from scratch.
-              </span>
-            </p>
-            <p class="text-lg sm:text-xl">
-              Now,{" "}
-              <span class="text-primary font-semibold">
-                I combine all my experiences to create YouTube videos
-              </span>{" "}
-              on my channel,{" "}
-              <span class="text-primary underline">ArjanCodes</span>.
-            </p>
-          </div>
-        </div>
+<section class="container mx-auto px-4 py-12 md:py-24">
+  <div class="mx-auto max-w-4xl">
+    <h2 class="type-heading">I'm Arjan</h2>
+    <div class="mt-10 md:grid md:grid-cols-[1fr_24rem] md:items-stretch md:gap-12">
+      <div class="text-muted-foreground space-y-5 text-lg leading-relaxed">
+        <p>
+          <span class="text-primary font-semibold">
+            A software developer and educator
+          </span>{" "}
+          with a passion for building beautiful, efficient, and reliable
+          software. I've been passionate about programming and computer science
+          since I was a kid.
+        </p>
+        <p>
+          I've completed a Master's and PhD in Computer Science and I have more
+          than{" "}
+          <span class="text-foreground font-semibold">
+            20 years of teaching experience. I've launched several startups and
+            designed and built complex software products from scratch.
+          </span>
+        </p>
+        {/* prettier-ignore */}
+        <p>
+          Now, <span class="text-foreground font-semibold">I combine all my experiences to create YouTube videos</span> on my channel, <a class="text-foreground font-semibold underline underline-offset-4" href="https://www.youtube.com/@ArjanCodes" target="_blank" rel="noopener">ArjanCodes</a>.
+        </p>
       </div>
-      <div class="col-span-2">
-        <Image class="rounded-xl" src={aboutArjan} alt="Arjan" />
+      <div class="relative max-md:mt-8 max-md:aspect-[4/3]">
+        <Image
+          class="h-full w-full rounded-xl object-cover object-[48%_30%] md:absolute md:inset-0"
+          src={aboutArjan}
+          alt="Arjan"
+        />
       </div>
     </div>
   </div>

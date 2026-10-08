@@ -1,0 +1,40 @@
+---
+const objections = [
+  "I have deadlines, so I don't have time to write software tests.",
+  "I just need my code to work. I'll clean it up later.",
+  "We'll improve the software after the project is done and we have more time.",
+];
+---
+
+<section class="container mx-auto px-4 py-12 md:py-24">
+  <div class="mx-auto max-w-4xl">
+    <h2 class="text-foreground type-heading">The Cost of Inexperience</h2>
+    <p class="type-lead mt-6 max-w-2xl">
+      Here are a few things I often hear from software developers who lack the
+      right knowledge:
+    </p>
+
+    <div class="mt-12">
+      {objections.map((quote, index) => (
+        <p
+          class:list={[
+            "mt-0 text-pretty border-border border-t py-5 font-semibold text-foreground text-lg italic md:py-7 md:text-xl",
+            index === objections.length - 1 && "border-b",
+          ]}
+        >
+          "{quote}"
+        </p>
+      ))}
+    </div>
+
+    <div class="type-lead mt-10 space-y-5">
+      <p>(Spoiler alert: that extra time never comes!)</p>
+      <p>
+        Without the right mindset, code quality deteriorates fast. Debugging
+        becomes a nightmare. Cloud costs spiral out of control. Security
+        vulnerabilities creep in. And before you know it, you're dealing with an
+        unmaintainable mess that slows your business down.
+      </p>
+    </div>
+  </div>
+</section>
