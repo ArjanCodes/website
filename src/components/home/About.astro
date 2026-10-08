@@ -13,10 +13,7 @@ const credentials = [
 <section id="about">
   <div class="container px-4 py-12 md:px-8 md:py-24">
     <div class="mx-auto max-w-5xl">
-      <div
-        class="grid items-center gap-10 md:grid-cols-[1fr_1.15fr] md:gap-16"
-        data-reveal
-      >
+      <div class="grid items-center gap-10 md:grid-cols-[1fr_1.15fr] md:gap-16">
         <Image
           src={arjan}
           alt="Arjan"
@@ -52,10 +49,7 @@ const credentials = [
           </div>
         </div>
       </div>
-      <dl
-        class="mt-12 grid grid-cols-2 gap-x-8 gap-y-8 md:mt-16 md:grid-cols-4"
-        data-reveal
-      >
+      <dl class="mt-12 grid grid-cols-2 gap-x-8 gap-y-8 md:mt-16 md:grid-cols-4">
         {credentials.map(({ value, label }) => (
           <div class="flex flex-col-reverse border-border border-t pt-5">
             <dt class="mt-1 text-muted-foreground text-sm">{label}</dt>

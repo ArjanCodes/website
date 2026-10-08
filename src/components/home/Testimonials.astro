@@ -29,12 +29,8 @@ const testimonials = [
     <div class="mx-auto max-w-5xl">
       <h2 class="type-heading">What my students say</h2>
       <div class="mt-12 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-8">
-        {testimonials.map(({ quote, name, title }, index) => (
-          <figure
-            class="flex flex-col border-primary border-t-2 pt-6"
-            data-reveal
-            style={`--i: ${index}`}
-          >
+        {testimonials.map(({ quote, name, title }) => (
+          <figure class="flex flex-col border-primary border-t-2 pt-6">
             <blockquote class="my-0 text-pretty border-0 pl-0 font-medium text-foreground text-lg not-italic">
               {quote}
             </blockquote>
