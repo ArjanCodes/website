@@ -1,19 +1,71 @@
 ---
-import { Image } from "astro:assets";
-import code from "@/assets/images/about/code.webp";
+const code = [
+  { line: 9997, text: "'**********************" },
+  { line: 9998, text: "'**  DATA-GEGEVENS  **" },
+  { line: 9999, text: "'**********************" },
+  { line: 10000, data: "2,4,6,8,0" },
+  { line: 10010, data: "6,8,0" },
+  { line: 10020, data: "1,3,5,6,7,0" },
+  { line: 10030, data: "3,8,0" },
+  { line: 10040, data: "2,4,6,0" },
+  { line: 10050, data: "2,4,6,7,0" },
+  { line: 10060, data: "3,5,0" },
+  { line: 10070, data: "1,5,7,-1" },
+];
+
+const timeline = [
+  {
+    title: "Computer Science",
+    body: "My passion for coding led me to study Computer Science at the university, where I delved deeper into the world of programming and eventually earned a PhD in Computer Graphics.",
+  },
+  {
+    title: "10 years of teaching",
+    body: "I then spent 10 years teaching computer science at the university level, developing effective ways to present information so that my students could easily understand it.",
+  },
+  {
+    title: "A software company",
+    body: "After a while, I realized that I wanted to do something more with my skills and knowledge. I took a bold step and resigned from my university job to start a software company with a friend. We developed several products from scratch that served thousands of users.",
+  },
+  {
+    title: "My own methodologies",
+    body: "I learned valuable lessons from creating these platforms, and I started developing my own methodologies for designing software that scales and creating flexible architectures that allow for quick adaptation.",
+  },
+];
 ---
 
 <section id="hero-2">
   <div class="container px-4 pb-12 md:px-8 md:pb-24">
     <div class="mx-auto max-w-5xl">
       <div class="grid gap-10 md:grid-cols-2 md:items-start md:gap-16">
-        <Image
-          class="w-full rounded-md md:order-last"
-          src={code}
-          alt="Childhood code of Arjan"
-          widths={[300, 600, 700]}
-          sizes="(max-width: 768px) 300px, (max-width: 1280px) 600px, 700px"
-        />
+        <figure class="min-w-0 md:order-last">
+          <div class="border-border bg-muted/40 overflow-hidden rounded-md border">
+            <div class="border-border text-muted-foreground flex items-center justify-between border-b px-4 py-2.5 font-mono text-xs tracking-[0.18em] uppercase">
+              <span>Commodore 16 Basic</span>
+              <span class="text-primary">ready.</span>
+            </div>
+            <pre class="text-primary overflow-x-auto px-6 py-5 font-mono text-sm leading-7 whitespace-nowrap">
+              {
+                code.map(({ line, text, data }) => (
+                  <span class="block">
+                    <span class="text-muted-foreground">{line}</span>
+                    {data ? (
+                      <>
+                        <span class="text-foreground">DATA</span>
+                        <span>{data}</span>
+                      </>
+                    ) : (
+                      <span class="whitespace-pre">{text}</span>
+                    )}
+                  </span>
+                ))
+              }
+            </pre>
+          </div>
+          <figcaption class="type-caption mt-3">
+            A data block from one of my first programs, written on the Commodore
+            16.
+          </figcaption>
+        </figure>
         <div class="type-lead space-y-4">
           <p class="mt-0">
             I've{" "}
@@ -39,37 +91,23 @@ import code from "@/assets/images/about/code.webp";
         </div>
       </div>
 
-      <div class="type-lead mt-12 max-w-2xl space-y-4 md:mt-16">
-        <p class="mt-0">
-          My passion for coding led me to study Computer Science at the
-          university, where{" "}
-          <span class="text-foreground font-semibold">
-            I delved deeper into the world of programming
-          </span>{" "}
-          and eventually earned a PhD in Computer Graphics. I then spent{" "}
-          <span class="text-foreground font-semibold">
-            10 years teaching computer science
-          </span>{" "}
-          at the university level, developing effective ways to present
-          information so that my students could easily understand it. 🎓
-        </p>
-        <p class="mt-0">
-          After a while,{" "}
-          <span class="text-foreground font-semibold">
-            I realized that I wanted to do something more
-          </span>{" "}
-          with my skills and knowledge. I took a bold step and{" "}
-          <span class="text-foreground font-semibold">
-            resigned from my university job to start a software company
-          </span>{" "}
-          with a friend. We developed several products from scratch that served
-          thousands of users. I learned valuable lessons from creating these
-          platforms, and I started developing my own methodologies for{" "}
-          <span class="text-foreground font-semibold">
-            designing software that scales and creating flexible architectures
-            that allow for quick adaptation.
-          </span>
-        </p>
+      <h2 class="type-heading mt-16 md:mt-24">
+        From the university to my own company.
+      </h2>
+      <div class="mt-10 md:mt-12">
+        {timeline.map(({ title, body }, index) => (
+          <div
+            class:list={[
+              "grid gap-x-10 gap-y-2 border-border border-t py-5 md:grid-cols-[16rem_1fr] md:items-baseline md:py-7",
+              index === timeline.length - 1 && "border-b",
+            ]}
+          >
+            <h3 class="font-semibold text-xl">{title}</h3>
+            <p class="mt-0 text-lg text-muted-foreground leading-relaxed">
+              {body}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </div>
