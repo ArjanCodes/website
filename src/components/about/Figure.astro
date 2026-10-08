@@ -1,0 +1,18 @@
+---
+interface Props {
+  label: string;
+  caption: string;
+}
+
+const { label, caption } = Astro.props;
+---
+
+<figure class="mt-2 flex flex-col gap-2.5 md:mt-4">
+  <div class="border-primary/40 bg-foreground/[0.02] hover:border-primary/80 overflow-hidden rounded-md border transition-colors">
+    <slot />
+  </div>
+  <figcaption class="type-caption flex flex-wrap justify-between gap-x-4 gap-y-1">
+    <span class="text-primary shrink-0 font-medium">{label}</span>
+    <span>{caption}</span>
+  </figcaption>
+</figure>

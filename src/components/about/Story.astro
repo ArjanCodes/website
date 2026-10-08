@@ -1,0 +1,126 @@
+---
+import Beat from "@/components/about/Beat.astro";
+import Figure from "@/components/about/Figure.astro";
+import Youtube from "@/components/Youtube.astro";
+
+const code = [
+  { line: 9997, comment: "'**********************" },
+  { line: 9998, comment: "'**  DATA-GEGEVENS  **" },
+  { line: 9999, comment: "'**********************" },
+  { line: 10000, data: "2,4,6,8,0" },
+  { line: 10010, data: "6,8,0" },
+  { line: 10020, data: "1,3,5,6,7,0" },
+  { line: 10030, data: "3,8,0" },
+  { line: 10040, data: "2,4,6,0" },
+  { line: 10050, data: "2,4,6,7,0" },
+  { line: 10060, data: "3,5,0" },
+  { line: 10070, data: "1,5,7,-1" },
+];
+---
+
+<section id="story">
+  <div class="container px-4 pt-16 pb-12 md:px-8 md:pt-32 md:pb-24">
+    <div class="mx-auto flex max-w-2xl flex-col gap-20 md:gap-28">
+      <Beat
+        year="1977"
+        lead="I was born in a small village in the north of The Netherlands."
+      >
+        <p class="type-lead mt-0">
+          From a young age I was fascinated by technology, especially
+          electronics. I was always tinkering and inventing things that nearly
+          electrocuted me, or my little sister.
+        </p>
+      </Beat>
+
+      <Beat
+        year="1986"
+        lead="At nine, I convinced my parents to buy me a Commodore 16."
+      >
+        <p class="type-lead mt-0">
+          This sparked my love for coding. I spent my days and weekends playing
+          games and writing code in Basic.
+        </p>
+      </Beat>
+
+      <Beat
+        year="1987"
+        lead="At ten, I was already keeping data away from logic."
+      >
+        <p class="type-lead mt-0">
+          I was fascinated by how I could make my programs run faster, and how I
+          could organize code so it was easy to change. Finding beautiful
+          solutions is still why I love writing code.
+        </p>
+        <Figure
+          label="BASIC, 1987"
+          caption="The data sits in its own block, away from the program logic."
+        >
+          <pre class="text-foreground overflow-x-auto px-5 py-5 font-mono text-sm leading-6 whitespace-nowrap">
+            {
+              
+              code.map(({ line, comment, data }) => (
+                <span class:list={["block", comment && "text-muted-foreground"]}>
+                  <span class="inline-block w-[6ch] text-muted-foreground">
+                    {line}
+                  </span>
+                  {comment ? (
+                    <span class="whitespace-pre">{comment}</span>
+                  ) : (
+                    <span>DATA {data}</span>
+                  )}
+                </span>
+              ))
+            }
+          </pre>
+        </Figure>
+      </Beat>
+
+      <Beat
+        year="University"
+        lead="I studied Computer Science and earned a PhD in Computer Graphics."
+      >
+        <p class="type-lead mt-0">
+          Then I spent ten years teaching at the university, developing
+          effective ways to present information so that students could easily
+          understand it.
+        </p>
+      </Beat>
+
+      <Beat
+        year="Founder"
+        lead="I resigned to start a software company with a friend."
+      >
+        <p class="type-lead mt-0">
+          We built several products from scratch that served thousands of users.
+          That is where I developed my own methodology for designing software
+          that scales, with architectures that adapt quickly.
+        </p>
+      </Beat>
+
+      <Beat year="2020" lead="When COVID hit, I started ArjanCodes on YouTube.">
+        <p class="type-lead mt-0">
+          Hundreds of educational videos, free for anyone. Since then I have
+          helped thousands of developers become better at what they do.
+        </p>
+        <Figure
+          label="YouTube"
+          caption="One of the hundreds of videos on the channel."
+        >
+          <div class="aspect-video w-full">
+            <Youtube id="yatgY4NpZXE" />
+          </div>
+        </Figure>
+      </Beat>
+
+      <Beat
+        year="Now"
+        lead="I teach through courses, a community, and the companies I work with."
+      >
+        {/* prettier-ignore */}
+        <p class="type-lead mt-0">
+          The <a class="text-foreground underline underline-offset-4" href="https://discord.arjan.codes" target="_blank" rel="noopener">Discord server</a> grew around the channel. I combined teaching and coding into <a class="text-foreground underline underline-offset-4" href="/mastery">online courses</a> for developers, and I help <a class="text-foreground underline underline-offset-4" href="/teams">businesses</a> improve their teams and processes.
+        </p>
+      </Beat>
+    </div>
+  </div>
+</section>
