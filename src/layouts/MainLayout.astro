@@ -10,20 +10,13 @@ import { SITE } from "@/site-meta";
 import "@/styles/global.css";
 import { ClientRouter } from "astro:transitions";
 
-const {
-  title,
-  description,
-  structuredData,
-  noIndex,
-  footerNewsletter = true,
-} = Astro.props;
+const { title, description, structuredData, noIndex } = Astro.props;
 
 interface Props {
   title?: string;
   description?: string;
   structuredData?: object;
   noIndex?: boolean;
-  footerNewsletter?: boolean;
 }
 
 // SEO optimized title length
@@ -56,6 +49,6 @@ const titleTag = title
     <main class="flex flex-auto flex-col">
       <slot />
     </main>
-    <Footer newsletter={footerNewsletter} />
+    <Footer />
   </body>
 </html>
