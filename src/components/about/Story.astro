@@ -1,6 +1,5 @@
 ---
 import Beat from "@/components/about/Beat.astro";
-import Figure from "@/components/about/Figure.astro";
 import Youtube from "@/components/Youtube.astro";
 
 const code = [
@@ -20,7 +19,7 @@ const code = [
 
 <section id="story">
   <div class="container px-4 pt-16 pb-12 md:px-8 md:pt-32 md:pb-24">
-    <div class="mx-auto flex max-w-2xl flex-col gap-20 md:gap-28">
+    <div class="mx-auto flex max-w-3xl flex-col gap-20 md:gap-28">
       <Beat
         year="1977"
         lead="I was born in a small village in the north of The Netherlands."
@@ -51,28 +50,30 @@ const code = [
           could organize code so it was easy to change. Finding beautiful
           solutions is still why I love writing code.
         </p>
-        <Figure
-          label="BASIC, 1987"
-          caption="The data sits in its own block, away from the program logic."
-        >
-          <pre class="text-foreground overflow-x-auto px-5 py-5 font-mono text-sm leading-6 whitespace-nowrap">
-            {
-              
-              code.map(({ line, comment, data }) => (
-                <span class:list={["block", comment && "text-muted-foreground"]}>
-                  <span class="inline-block w-[6ch] text-muted-foreground">
-                    {line}
+        <figure class="mt-2 md:mt-4">
+          <div class="border-border bg-muted/40 overflow-hidden rounded-md border">
+            <pre class="text-foreground overflow-x-auto px-5 py-5 font-mono text-sm leading-6 whitespace-nowrap">
+              {
+                code.map(({ line, comment, data }) => (
+                  <span class:list={["block", comment && "text-muted-foreground"]}>
+                    <span class="inline-block w-[6ch] text-muted-foreground">
+                      {line}
+                    </span>
+                    {comment ? (
+                      <span class="whitespace-pre">{comment}</span>
+                    ) : (
+                      <span>DATA {data}</span>
+                    )}
                   </span>
-                  {comment ? (
-                    <span class="whitespace-pre">{comment}</span>
-                  ) : (
-                    <span>DATA {data}</span>
-                  )}
-                </span>
-              ))
-            }
-          </pre>
-        </Figure>
+                ))
+              }
+            </pre>
+          </div>
+          <figcaption class="type-caption mt-3">
+            A data block from one of my first programs, written on the Commodore
+            16.
+          </figcaption>
+        </figure>
       </Beat>
 
       <Beat
@@ -102,14 +103,9 @@ const code = [
           Hundreds of educational videos, free for anyone. Since then I have
           helped thousands of developers become better at what they do.
         </p>
-        <Figure
-          label="YouTube"
-          caption="One of the hundreds of videos on the channel."
-        >
-          <div class="aspect-video w-full">
-            <Youtube id="yatgY4NpZXE" />
-          </div>
-        </Figure>
+        <div class="mt-2 aspect-video w-full overflow-hidden rounded-md md:mt-4">
+          <Youtube id="yatgY4NpZXE" />
+        </div>
       </Beat>
 
       <Beat

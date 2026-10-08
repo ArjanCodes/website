@@ -4,26 +4,27 @@ import aboutArjan from "@/assets/images/about/arjan.png";
 ---
 
 <section id="hero">
-  <div class="container px-4 pt-6 md:px-8 md:pt-8">
-    <div class="border-border bg-background relative flex flex-col overflow-hidden rounded-xl border md:min-h-[32rem] md:justify-end lg:min-h-[40rem]">
-      <div class="aspect-4/3 md:absolute md:inset-y-0 md:right-0 md:left-[30%] md:aspect-auto">
-        <Image
-          class="size-full object-cover"
-          src={aboutArjan}
-          alt="Arjan"
-          loading="eager"
-          decoding="sync"
-          priority={true}
-          widths={[600, 900, 1280]}
-          sizes="(max-width: 768px) 100vw, 1140px"
-        />
-      </div>
-      <div class="from-background via-background/70 absolute inset-0 hidden bg-gradient-to-r from-30% via-50% to-transparent to-80% md:block"></div>
-      <div class="relative max-w-3xl p-6 md:p-12 lg:p-16">
+  <div class="relative flex flex-col md:min-h-[32rem] md:justify-center lg:min-h-[40rem]">
+    <div class="aspect-4/3 md:absolute md:inset-0 md:aspect-auto">
+      <Image
+        class="size-full object-cover object-[62%_20%] md:object-[72%_30%]"
+        src={aboutArjan}
+        alt="Arjan"
+        loading="eager"
+        decoding="sync"
+        priority={true}
+        widths={[600, 900, 1280]}
+        sizes="100vw"
+      />
+    </div>
+    <div class="from-background via-background/80 absolute inset-0 hidden bg-gradient-to-r from-20% via-45% to-transparent to-75% md:block"></div>
+    <div class="from-background absolute inset-0 hidden bg-gradient-to-t to-transparent to-45% md:block"></div>
+    <div class="relative container px-4 pt-7 pb-2 md:px-8 md:py-16">
+      <div class="max-w-3xl">
         <h1 class="text-foreground text-4xl font-extrabold tracking-[-0.035em] text-balance sm:text-5xl md:text-6xl lg:text-7xl">
           Hi there, I'm Arjan.
         </h1>
-        <p class="text-foreground mt-5 text-xl font-semibold text-pretty md:text-2xl">
+        <p class="text-foreground mt-5 max-w-xl text-xl font-semibold text-pretty md:text-2xl">
           A <span class="text-primary">software developer and educator</span>{" "}
           with a passion for building beautiful, efficient, and reliable
           software.
