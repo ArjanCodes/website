@@ -4,6 +4,7 @@ import { getEntry } from "astro:content";
 import Approach from "@/components/mastery/Approach.astro";
 import CTA from "@/components/mastery/CTA.astro";
 import Curriculum from "@/components/mastery/Curriculum.astro";
+import DesignGap from "@/components/mastery/DesignGap.astro";
 import FAQ from "@/components/mastery/FAQ.astro";
 import Guarantee from "@/components/mastery/Guarantee.astro";
 import Hero from "@/components/mastery/Hero.astro";
@@ -12,6 +13,7 @@ import Philosophy from "@/components/mastery/Philosophy.astro";
 import Pricing from "@/components/mastery/Pricing.astro";
 import { masteryStructuredData } from "@/components/mastery/structured-data";
 import TeamOffer from "@/components/mastery/TeamOffer.astro";
+import Transformation from "@/components/mastery/Transformation.astro";
 import WhyItExists from "@/components/mastery/WhyItExists.astro";
 import Reviews from "@/components/Reviews.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
@@ -19,7 +21,7 @@ import { OG } from "@/site-meta";
 
 const title = "Software Design Mastery";
 const description =
-  "Learn the design fundamentals that turn working code into software that survives change, scale, and time. A complete program in software design by Arjan Egges.";
+  "Go from making code work to thinking like a senior developer. Develop the judgment to understand, change, and defend your software design with Arjan Egges.";
 
 const pricing = await getEntry("pricing", "mastery");
 if (!pricing) {
@@ -41,8 +43,10 @@ const structuredData = masteryStructuredData({
 >
   <Hero />
   <Philosophy />
-  <WhyItExists />
+  <DesignGap />
+  <Transformation />
   <Approach />
+  <WhyItExists />
   <Curriculum />
   <Outcomes />
   <div class="py-4 md:py-8">

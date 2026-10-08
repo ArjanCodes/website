@@ -4,16 +4,16 @@ import CurriculumModules from "./CurriculumModules";
 const curriculum = [
   {
     title: "Core Designer",
-    subtitle: "Design code that stays clear and stable",
+    subtitle: "Learn to see what experienced developers see.",
     intro:
-      "This is where most developers struggle: not because they can't write code, but because their code doesn't stay maintainable. In this phase, you'll learn how to recognize structural problems and refactor toward clarity and stability, including how to spot and correct issues introduced by AI-generated code.",
+      "You already know how to write code. Now you'll learn to recognize the structural problems that make software difficult to maintain — and how to fix them deliberately.",
     modules: [
       {
         title: "Seeing Structural Problems",
         description: "Learn to see what's wrong before trying to fix it.",
         topics: [
           "Identify coupling and cohesion issues in real code",
-          "Apply SRP, DRY, KISS, and YAGNI in context (not as rules)",
+          "Apply SRP, DRY, KISS, and YAGNI with an understanding of their trade-offs",
           "Understand the Law of Demeter and why it matters",
           "Recognize when patterns like Strategy are emerging naturally",
           "Detect common structural issues in AI-generated code",
@@ -23,11 +23,11 @@ const curriculum = [
         title: "Structuring for Stability",
         description: "Turn messy code into designs that resist change.",
         topics: [
-          "Design around reasons to change, not just responsibilities",
+          "Design responsibilities and boundaries around reasons to change",
           "Replace inheritance with composition where it matters",
           "Use patterns like Strategy, Adapter, and Facade intentionally",
           "Control dependency direction with Ports & Adapters",
-          "Guide AI toward better structure instead of patching bad outputs",
+          "Guide AI toward a structure that fits your system",
         ],
       },
       {
@@ -44,9 +44,9 @@ const curriculum = [
   },
   {
     title: "System Designer",
-    subtitle: "Design applications that stay maintainable as they grow",
+    subtitle: "Learn to think beyond the code in front of you.",
     intro:
-      "Once your code is well-structured, the next challenge is keeping systems understandable and adaptable as complexity increases. This phase teaches you how to design Python applications that can evolve without turning into tightly coupled, fragile systems.",
+      "Move from individual functions and classes to entire applications. Learn how dependencies, state, boundaries and infrastructure shape the long-term health of a system.",
     modules: [
       {
         title: "Writing Flexible and Composable Code",
@@ -84,9 +84,9 @@ const curriculum = [
   },
   {
     title: "Master Designer",
-    subtitle: "Make the hard architectural trade-offs",
+    subtitle: "Develop engineering judgment.",
     intro:
-      "Great software architects don't memorize patterns. They develop judgment. In the Master Designer phase, you'll learn how to evaluate competing priorities, make intentional trade-offs, and design systems that remain successful as they evolve.",
+      "Senior engineers know that architecture is rarely about finding one correct answer. You'll learn to compare alternatives, reason about competing forces, and make decisions you can explain and defend.",
 
     modules: [
       {
@@ -131,9 +131,13 @@ const curriculum = [
   <div class="mx-auto max-w-4xl">
     <h2 class="type-heading">The curriculum</h2>
     <p class="type-lead mt-6 max-w-2xl">
-      This program teaches you how to design software by balancing forces, so
-      your code doesn't just work, it holds up over time. Whether you write it
-      yourself or collaborate with AI.
+      Learn to balance competing needs and design software that holds up over
+      time. You'll apply the same judgment whether you write the code yourself
+      or collaborate with AI.
+    </p>
+
+    <p class="text-primary mt-8 text-lg font-semibold text-balance md:text-xl">
+      See problems → Design systems → Make judgments
     </p>
 
     <div class="mt-12 md:mt-16">
@@ -150,7 +154,7 @@ const curriculum = [
             <h3 class="mt-2 font-bold text-2xl tracking-tight md:text-3xl">
               {phase.title}
             </h3>
-            <p class="mt-1 text-base text-muted-foreground md:text-lg">
+            <p class="mt-1 font-semibold text-base text-foreground md:text-lg">
               {phase.subtitle}
             </p>
             <p class="mt-4 text-muted-foreground text-sm leading-relaxed md:text-base">

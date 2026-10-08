@@ -4,7 +4,6 @@ import { SITE } from "@/site-meta";
 type Plan = CollectionEntry<"pricing">["data"][number];
 
 const MASTERY_URL = `${SITE.url}/mastery`;
-const GUARANTEE_DAYS = 30;
 const GOOGLE_REVIEWS = { ratingValue: 5, reviewCount: 30 };
 
 const intervalLabel: Record<string, string> = {
@@ -13,22 +12,14 @@ const intervalLabel: Record<string, string> = {
   once: "lifetime",
 };
 
-const returnPolicy = (interval: Plan["interval"]) =>
-  interval === "month"
-    ? {
-        "@type": "MerchantReturnPolicy",
-        applicableCountry: "NL",
-        returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
-      }
-    : {
-        "@type": "MerchantReturnPolicy",
-        applicableCountry: "NL",
-        returnPolicyCategory:
-          "https://schema.org/MerchantReturnFiniteReturnWindow",
-        merchantReturnDays: GUARANTEE_DAYS,
-        returnFees: "https://schema.org/FreeReturn",
-        refundType: "https://schema.org/FullRefund",
-      };
+const returnPolicy = (interval: Plan["interval"]) => ({
+  "@type": "MerchantReturnPolicy",
+  applicableCountry: "NL",
+  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+  merchantReturnDays: interval === "month" ? 7 : 30,
+  returnFees: "https://schema.org/FreeReturn",
+  refundType: "https://schema.org/FullRefund",
+});
 
 const offer = (plan: Plan) =>
   plan.prices.map((price) => ({
