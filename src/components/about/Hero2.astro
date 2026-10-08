@@ -3,75 +3,74 @@ import { Image } from "astro:assets";
 import code from "@/assets/images/about/code.webp";
 ---
 
-<section id="hero-2" class="dark:text-foreground md:pt-10">
-  <div class="container flex flex-col items-center gap-8 px-4 md:gap-14 md:px-8">
-    <div class="grid gap-4 md:grid-cols-2 md:items-start md:gap-12 xl:gap-24">
-      <div class="order-last">
+<section id="hero-2">
+  <div class="container px-4 pb-12 md:px-8 md:pb-24">
+    <div class="mx-auto max-w-5xl">
+      <div class="grid gap-10 md:grid-cols-2 md:items-start md:gap-16">
         <Image
-          class="rounded-xl"
+          class="w-full rounded-md md:order-last"
           src={code}
           alt="Childhood code of Arjan"
           widths={[300, 600, 700]}
           sizes="(max-width: 768px) 300px, (max-width: 1280px) 600px, 700px"
         />
-      </div>
-
-      <div>
-        <div class="max-w-xl space-y-6">
-          <p>
+        <div class="type-lead space-y-4">
+          <p class="mt-0">
             I've{" "}
-            <span class="font-semibold">
+            <span class="text-foreground font-semibold">
               always been fascinated by how I could make my programs run more
               efficiently
             </span>{" "}
             or how I could organize my code so it was easy to change.
           </p>
-          <p>
+          <p class="mt-0">
             Understanding this and coming up with beautiful solutions is why{" "}
-            <span class="font-semibold">
+            <span class="text-foreground font-semibold">
               I find writing code so attractive.
             </span>
           </p>
-          <p>
+          <p class="mt-0">
             As you can see,{" "}
-            <span class="font-semibold">
+            <span class="text-foreground font-semibold">
               I was already thinking about separating data from business logic
               when I was only 10 years old!
             </span>
           </p>
         </div>
       </div>
-    </div>
 
-    <div>
-      <p>
-        My passion for coding led me to study Computer Science at the
-        university, where{" "}
-        <span class="font-semibold">
-          I delved deeper into the world of programming
-        </span>{" "}
-        and eventually earned a PhD in Computer Graphics. I then spent{" "}
-        <span class="font-semibold">10 years teaching computer science</span> at
-        the university level, developing effective ways to present information
-        so that my students could easily understand it. 🎓
-      </p>
-      <p>
-        After a while,{" "}
-        <span class="font-semibold">
-          I realized that I wanted to do something more
-        </span>{" "}
-        with my skills and knowledge. I took a bold step and{" "}
-        <span class="text-foreground font-semibold">
-          resigned from my university job to start a software company
-        </span>{" "}
-        with a friend. We developed several products from scratch that served
-        thousands of users. I learned valuable lessons from creating these
-        platforms, and I started developing my own methodologies for{" "}
-        <span class="font-semibold">
-          designing software that scales and creating flexible architectures
-          that allow for quick adaptation.
-        </span>
-      </p>
+      <div class="type-lead mt-12 max-w-2xl space-y-4 md:mt-16">
+        <p class="mt-0">
+          My passion for coding led me to study Computer Science at the
+          university, where{" "}
+          <span class="text-foreground font-semibold">
+            I delved deeper into the world of programming
+          </span>{" "}
+          and eventually earned a PhD in Computer Graphics. I then spent{" "}
+          <span class="text-foreground font-semibold">
+            10 years teaching computer science
+          </span>{" "}
+          at the university level, developing effective ways to present
+          information so that my students could easily understand it. 🎓
+        </p>
+        <p class="mt-0">
+          After a while,{" "}
+          <span class="text-foreground font-semibold">
+            I realized that I wanted to do something more
+          </span>{" "}
+          with my skills and knowledge. I took a bold step and{" "}
+          <span class="text-foreground font-semibold">
+            resigned from my university job to start a software company
+          </span>{" "}
+          with a friend. We developed several products from scratch that served
+          thousands of users. I learned valuable lessons from creating these
+          platforms, and I started developing my own methodologies for{" "}
+          <span class="text-foreground font-semibold">
+            designing software that scales and creating flexible architectures
+            that allow for quick adaptation.
+          </span>
+        </p>
+      </div>
     </div>
   </div>
 </section>

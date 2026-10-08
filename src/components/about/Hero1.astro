@@ -3,56 +3,49 @@ import { Image } from "astro:assets";
 import aboutArjan from "@/assets/images/about/arjan.png";
 ---
 
-<section id="hero" class="dark: dark:text-foreground">
-  <div class="container px-4 md:px-8 lg:py-10">
-    <div class="md:grid md:grid-cols-2 md:items-end md:gap-12 xl:gap-24">
+<section id="hero">
+  <div class="container px-4 py-12 md:px-8 md:py-24">
+    <div class="mx-auto grid max-w-5xl gap-10 md:grid-cols-2 md:items-center md:gap-16">
+      <Image
+        class="w-full rounded-md"
+        src={aboutArjan}
+        alt="Arjan"
+        loading="eager"
+        decoding="sync"
+        priority={true}
+        widths={[300, 600, 700]}
+        sizes="(max-width: 768px) 300px, (max-width: 1280px) 600px, 700px"
+      />
       <div>
-        <Image
-          class="rounded-xl"
-          src={aboutArjan}
-          alt="Arjan"
-          loading="eager"
-          decoding="sync"
-          priority={true}
-          widths={[300, 600, 700]}
-          sizes="(max-width: 768px) 300px, (max-width: 1280px) 600px, 700px"
-        />
-      </div>
-      <div class="mt-5 justify-self-end sm:mt-10 lg:mt-0">
-        <div class="space-y-6">
-          <div class="space-y-4 md:space-y-6">
-            <h1>Hi there! ✋🏼</h1>
-            <p class="text-xl font-semibold sm:text-2xl">
-              I'm Arjan,{" "}
-              <span class="text-primary">
-                a software developer and educator
-              </span>{" "}
-              with a passion for building beautiful, efficient, and reliable
-              software.
-            </p>
-          </div>
-
-          <div class="space-y-4 sm:space-y-6">
-            <p>
-              I was born in a small village in the northern part of The
-              Netherlands in 1977.{" "}
-              <span class="font-semibold">
-                From a young age, I was fascinated by technology
-              </span>
-              , especially computers. I was always tinkering with electronics
-              and “inventing” things that nearly electrocuted me (or my little
-              sister).{" "}
-              <span class="font-semibold">
-                When I was 9 years old, I convinced my parents to buy me my
-                first computer
-              </span>
-              , a Commodore 16. 😌
-            </p>
-            <p>
-              This sparked my love for coding, and I spent my days and weekends
-              playing games and writing code in Basic.
-            </p>
-          </div>
+        <h1 class="text-foreground text-4xl font-extrabold tracking-[-0.035em] text-balance sm:text-5xl md:text-6xl">
+          Hi there! ✋🏼
+        </h1>
+        <p class="mt-6 text-xl font-semibold text-pretty md:text-2xl">
+          I'm Arjan,{" "}
+          <span class="text-primary">a software developer and educator</span>{" "}
+          with a passion for building beautiful, efficient, and reliable
+          software.
+        </p>
+        <div class="type-lead mt-6 space-y-4">
+          <p class="mt-0">
+            I was born in a small village in the northern part of The
+            Netherlands in 1977.{" "}
+            <span class="text-foreground font-semibold">
+              From a young age, I was fascinated by technology,
+            </span>{" "}
+            especially computers. I was always tinkering with electronics and
+            “inventing” things that nearly electrocuted me (or my little
+            sister).{" "}
+            <span class="text-foreground font-semibold">
+              When I was 9 years old, I convinced my parents to buy me my first
+              computer,
+            </span>{" "}
+            a Commodore 16. 😌
+          </p>
+          <p class="mt-0">
+            This sparked my love for coding, and I spent my days and weekends
+            playing games and writing code in Basic.
+          </p>
         </div>
       </div>
     </div>

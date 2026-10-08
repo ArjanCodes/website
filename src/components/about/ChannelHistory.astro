@@ -2,87 +2,55 @@
 import Youtube from "@/components/Youtube.astro";
 ---
 
-<section id="hero-1" class="dark: dark:text-foreground">
-  <div class="container px-4 py-8 md:px-8">
-    <div class="flex flex-col gap-4">
-      <h2>
+<section id="channel-history">
+  <div class="container px-4 py-12 md:px-8 md:py-24">
+    <div class="mx-auto max-w-5xl">
+      <h2 class="type-heading">
         When COVID hit, I decided to share my knowledge and experience with
         others.
       </h2>
-      <p>
-        <span class="font-semibold">I launched</span>
-        <a
-          class="text-foreground font-semibold underline"
-          href="https://www.youtube.com/@ArjanCodes"
-        >
-          ArjanCodes
-        </a>{" "}
-        on YouTube, where{" "}
-        <span class="font-semibold">
-          I've posted hundreds of educational videos
-        </span>{" "}
-        that are accessible to anyone. I've{" "}
-        <span class="font-semibold">
-          helped thousands of software developers
-        </span>{" "}
-        become better at what they do and I've helped businesses optimise their
-        software development teams and processes to produce{" "}
-        <span class="font-semibold">
-          great software products that customers love
-        </span>
-        .
-      </p>
-      <div class="aspect-video w-full self-center lg:w-2/3">
+      <div class="type-lead mt-6 max-w-2xl space-y-4">
+        <p class="mt-0">
+          <span class="text-foreground font-semibold">I launched</span>{" "}
+          <a
+            class="text-foreground font-semibold underline underline-offset-4"
+            href="https://www.youtube.com/@ArjanCodes"
+          >
+            ArjanCodes
+          </a>{" "}
+          on YouTube, where{" "}
+          <span class="text-foreground font-semibold">
+            I've posted hundreds of educational videos
+          </span>{" "}
+          that are accessible to anyone. I've{" "}
+          <span class="text-foreground font-semibold">
+            helped thousands of software developers
+          </span>{" "}
+          become better at what they do and I've helped businesses optimise
+          their software development teams and processes to produce{" "}
+          <span class="text-foreground font-semibold">
+            great software products that customers love.
+          </span>
+        </p>
+      </div>
+      <div class="mt-12 aspect-video w-full overflow-hidden rounded-md md:mt-16">
         <Youtube id="yatgY4NpZXE" />
       </div>
-      <p>
-        A great byproduct of{" "}
-        <a
-          class="text-foreground font-semibold underline"
-          href="https://www.youtube.com/@ArjanCodes"
-          target="_blank"
-        >
-          my YouTube channel
-        </a>{" "}
-        is the ever-growing community around it,{" "}
-        <a
-          class="text-foreground font-semibold underline"
-          href="https://discord.arjan.codes"
-          target="_blank"
-        >
-          like my Discord server
-        </a>
-        . I love witnessing the interactions of a ton of experienced software
-        developers that help each other out and exchange ideas. I always pay
-        attention to the{" "}
-        <span class="font-semibold">needs and challenges of my community</span>.
-        👀
-      </p>
-      <p>
-        I've combined my two passions - teaching and coding - to create{" "}
-        <a
-          class="text-primary font-semibold underline"
-          href="/mastery"
-          target="_blank"
-        >
-          online courses
-        </a>{" "}
-        for software developers and{" "}
-        <a
-          class="text-primary font-semibold underline"
-          href="/teams"
-          target="_blank"
-        >
-          businesses
-        </a>
-        .
-      </p>
-      <p>
-        I want to help as many developers as possible build{" "}
-        <span class="font-semibold">quality software that doesn't crash</span>,
-        that customers rave about, and that's{" "}
-        <span class="font-semibold">easy to develop and maintain</span>.
-      </p>
+      <div class="type-lead mt-12 max-w-2xl space-y-4 md:mt-16">
+        {/* prettier-ignore */}
+        <p class="mt-0">
+          A great byproduct of <a class="text-foreground font-semibold underline underline-offset-4" href="https://www.youtube.com/@ArjanCodes" target="_blank">my YouTube channel</a> is the ever-growing community around it, <a class="text-foreground font-semibold underline underline-offset-4" href="https://discord.arjan.codes" target="_blank">like my Discord server</a>. I love witnessing the interactions of a ton of experienced software developers that help each other out and exchange ideas. I always pay attention to the <span class="text-foreground font-semibold">needs and challenges of my community.</span> 👀
+        </p>
+        {/* prettier-ignore */}
+        <p class="mt-0">
+          I've combined my two passions - teaching and coding - to create <a class="text-foreground font-semibold underline underline-offset-4" href="/mastery">online courses</a> for software developers and <a class="text-foreground font-semibold underline underline-offset-4" href="/teams">businesses</a>.
+        </p>
+        <p class="text-foreground mt-0 font-semibold">
+          I want to help as many developers as possible build quality software
+          that doesn't crash, that customers rave about, and that's easy to
+          develop and maintain.
+        </p>
+      </div>
     </div>
   </div>
 </section>
