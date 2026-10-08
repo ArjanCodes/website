@@ -4,27 +4,27 @@ import aboutArjan from "@/assets/images/about/arjan.png";
 ---
 
 <section id="hero">
-  <div class="relative flex flex-col md:min-h-[32rem] md:justify-center lg:min-h-[40rem]">
-    <div class="aspect-4/3 md:absolute md:inset-y-0 md:right-0 md:left-[22%] md:aspect-auto">
+  <div class="relative flex flex-col lg:min-h-[32rem] lg:justify-center xl:min-h-[40rem]">
+    <div class="aspect-4/3 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[30%] lg:aspect-auto">
       <Image
-        class="size-full object-cover object-[62%_20%] md:object-[100%_30%]"
+        class="size-full object-cover object-[62%_20%] lg:object-[50%_30%]"
         src={aboutArjan}
         alt="Arjan"
         loading="eager"
         decoding="sync"
         priority={true}
         widths={[600, 900, 1280]}
-        sizes="100vw"
+        sizes="(max-width: 1024px) 100vw, 70vw"
       />
     </div>
-    <div class="from-background via-background/80 absolute inset-0 hidden bg-gradient-to-r from-22% via-40% to-transparent to-58% md:block"></div>
-    <div class="from-background absolute inset-0 hidden bg-gradient-to-t to-transparent to-28% md:block"></div>
-    <div class="relative container px-4 pt-7 pb-2 md:px-8 md:py-16">
-      <div class="max-w-3xl">
-        <h1 class="text-foreground text-4xl font-extrabold tracking-[-0.035em] text-balance sm:text-5xl md:text-6xl lg:text-7xl">
+    <div class="from-background via-background/80 absolute inset-0 hidden bg-gradient-to-r from-26% via-42% to-transparent to-58% lg:block"></div>
+    <div class="from-background absolute inset-0 hidden bg-gradient-to-t to-transparent to-28% lg:block"></div>
+    <div class="relative container px-4 pt-7 pb-2 md:px-8 lg:py-16">
+      <div class="max-w-lg xl:max-w-3xl">
+        <h1 class="text-foreground text-4xl font-extrabold tracking-[-0.035em] text-balance sm:text-5xl md:text-6xl xl:text-7xl">
           Hi there, I'm Arjan.
         </h1>
-        <p class="text-foreground mt-5 max-w-xl text-xl font-semibold text-pretty md:text-2xl">
+        <p class="text-foreground mt-5 max-w-lg text-xl font-semibold text-pretty md:text-2xl xl:max-w-xl">
           A <span class="text-primary">software developer and educator</span>{" "}
           with a passion for building beautiful, efficient, and reliable
           software.
