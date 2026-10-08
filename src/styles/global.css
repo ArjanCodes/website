@@ -181,7 +181,7 @@
 }
 
 @utility type-eyebrow {
-  @apply text-primary font-mono text-xs font-bold tracking-[0.18em] uppercase;
+  @apply text-primary text-sm font-semibold tracking-wide uppercase;
 }
 
 @utility type-caption {

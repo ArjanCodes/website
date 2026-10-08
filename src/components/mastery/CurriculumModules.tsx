@@ -36,7 +36,7 @@ const CurriculumModules = (props: Props) => {
                 class="flex w-full cursor-pointer items-center gap-3 px-4 py-4 text-left transition-colors duration-200 hover:bg-muted/50 sm:gap-4 sm:px-6"
                 onClick={() => toggle(index)}
               >
-                <span class="font-mono text-primary text-xs sm:text-sm">
+                <span class="font-semibold text-primary text-xs tabular-nums sm:text-sm">
                   0{index + 1}
                 </span>
                 <span class="flex-1 font-semibold text-base text-foreground sm:text-lg">

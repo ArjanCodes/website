@@ -9,30 +9,32 @@ const body = [
 ---
 
 <section id="hero">
-  <div class="container px-4 pt-12 pb-16 md:px-8 md:pt-24 md:pb-24">
-    <div class="mx-auto max-w-5xl">
-      <h1 class="type-display text-foreground">
-        Go from writing code to designing software with{" "}
-        <span class="text-primary">confidence</span>.
-      </h1>
-      <div class="text-muted-foreground mt-12 max-w-2xl space-y-4 text-lg leading-snug text-pretty md:text-xl">
-        {body.map((text) => (
-          <p class="mt-0">{text}</p>
-        ))}
-        <p class="text-foreground mt-0 font-semibold">
-          I help developers build the judgment they need to think and work at a
-          senior level.
-        </p>
-        <div class="grid gap-3 pt-4 sm:w-fit">
-          <Button href="/mastery/" variant="contained">
-            Explore Software Design Mastery
-          </Button>
-          <Button href="/designguide/" variant="ghost" class="group">
-            Get my free Software Design Guide
-            <ArrowRight class="size-5 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
-          </Button>
-        </div>
-      </div>
+  <div class="container px-4 pt-10 pb-16 md:px-8 md:pt-16 md:pb-20">
+    <h1 class="type-display text-foreground">
+      Go from writing code to designing software with{" "}
+      <span class="text-primary">confidence</span>.
+    </h1>
+    <div class="text-muted-foreground mt-8 max-w-2xl space-y-3 text-lg leading-snug text-pretty md:text-xl">
+      {body.map((text) => (
+        <p class="mt-0">{text}</p>
+      ))}
+      <p class="text-foreground mt-0 font-semibold">
+        I help developers build the judgment they need to think and work at a
+        senior level.
+      </p>
+    </div>
+    <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <Button href="/mastery/" variant="contained">
+        Explore Software Design Mastery
+      </Button>
+      <Button
+        href="/designguide/"
+        variant="ghost"
+        class="group max-sm:px-3 max-sm:text-sm"
+      >
+        Get my free Software Design Guide
+        <ArrowRight class="size-5 shrink-0 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+      </Button>
     </div>
   </div>
 </section>

@@ -20,39 +20,37 @@ const after = [
 
 <section id="problem">
   <div class="container px-4 py-12 md:px-8 md:py-24">
-    <div class="mx-auto max-w-5xl">
-      <h2 class="type-heading">
-        There's a point where writing more code stops making you a better
-        developer.
-      </h2>
-      <div class="type-lead mt-6 max-w-2xl">
-        {lede.map((text) => (
-          <p>{text}</p>
-        ))}
-      </div>
+    <h2 class="type-heading">
+      There's a point where writing more code stops making you a better
+      developer.
+    </h2>
+    <div class="type-lead mt-6 max-w-2xl">
+      {lede.map((text) => (
+        <p>{text}</p>
+      ))}
+    </div>
 
-      <div class="mt-12 md:mt-16">
-        {beats.map((text) => (
-          <p class="my-0 text-pretty border-border border-t py-5 font-semibold text-foreground text-xl md:py-7 md:text-2xl">
-            {text}
-          </p>
-        ))}
-        <div class="grid gap-6 py-6 md:py-8">
-          <span class="bg-primary h-1 w-full rounded-full"></span>
-          <p class="text-primary my-0 text-3xl font-extrabold tracking-tight md:text-5xl">
-            Eventually, you hit a ceiling.
-          </p>
-        </div>
-      </div>
-
-      <div class="type-lead mt-8 max-w-2xl">
-        {after.map((text) => (
-          <p>{text}</p>
-        ))}
-        <p class="text-foreground font-semibold">
-          That's the gap I want to help you close.
+    <div class="mt-12 md:mt-16">
+      {beats.map((text) => (
+        <p class="my-0 text-pretty border-border border-t py-5 font-semibold text-foreground text-xl md:py-7 md:text-2xl">
+          {text}
+        </p>
+      ))}
+      <div class="grid gap-6 py-6 md:py-8">
+        <span class="bg-primary h-1 w-full rounded-full"></span>
+        <p class="text-primary my-0 text-3xl font-extrabold tracking-tight md:text-5xl">
+          Eventually, you hit a ceiling.
         </p>
       </div>
+    </div>
+
+    <div class="type-lead mt-8 max-w-2xl">
+      {after.map((text) => (
+        <p>{text}</p>
+      ))}
+      <p class="text-foreground font-semibold">
+        That's the gap I want to help you close.
+      </p>
     </div>
   </div>
 </section>
