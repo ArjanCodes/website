@@ -11,21 +11,22 @@ type Props = {
   submitButtonLabel?: string;
   thankYouUrl: string;
   errorToastMessage?: string;
-  stacked?: boolean;
 };
 
 interface FieldInfoProps {
   field: AnyFieldApi;
+  id: string;
 }
 
+const hasFieldError = (field: AnyFieldApi) =>
+  field.state.meta.isTouched && !field.state.meta.isValid;
+
 const FieldInfo = (props: FieldInfoProps) => {
-  const hasError = () =>
-    props.field.state.meta.isTouched && !props.field.state.meta.isValid;
   return (
-    <Show when={hasError()}>
-      <div class="font-normal text-destructive text-xs">
+    <Show when={hasFieldError(props.field)}>
+      <p id={props.id} class="mt-1.5 text-destructive text-xs">
         {props.field.state.meta.errors.join(",")}
-      </div>
+      </p>
     </Show>
   );
 };
@@ -37,7 +38,6 @@ const LeadCaptureForm = (props: Props) => {
     submitButtonLabel = "Submit",
     thankYouUrl,
     errorToastMessage = "Something went wrong. Please try again.",
-    stacked = false,
   } = props;
 
   const { calculateSpamScore } = useSpamDetection();
@@ -58,7 +58,6 @@ const LeadCaptureForm = (props: Props) => {
         return;
       }
 
-      // Do something with form data
       const payload: SubscribePayload = {
         form_id: formId,
         email: value.email,
@@ -86,14 +85,13 @@ const LeadCaptureForm = (props: Props) => {
     }
   });
 
+  const emailId = `${instanceId}-email`;
+  const errorId = `${instanceId}-email-error`;
+
   return (
     <form
       id={`${instanceId}-form`}
-      class={
-        stacked
-          ? "flex flex-col gap-3"
-          : "flex flex-wrap items-start gap-2 md:flex-nowrap"
-      }
+      class="w-full"
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -112,14 +110,14 @@ const LeadCaptureForm = (props: Props) => {
             return undefined;
           },
         }}
-        children={(field) => {
-          return (
-            <div class="w-full space-y-2">
-              <label for={`${instanceId}-${field().name}`} class="sr-only">
-                Email
+        children={(field) => (
+          <>
+            <div class="flex h-14 items-center rounded-lg border border-input bg-background p-1.5 pl-4 transition-[border-color,box-shadow] duration-150 focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/30 has-[input[aria-invalid=true]]:border-destructive motion-reduce:transition-none">
+              <label for={emailId} class="sr-only">
+                Email address
               </label>
               <input
-                id={`${instanceId}-${field().name}`}
+                id={emailId}
                 name={field().name}
                 value={field().state.value}
                 onBlur={field().handleBlur}
@@ -128,88 +126,75 @@ const LeadCaptureForm = (props: Props) => {
                 required
                 autocomplete="email"
                 placeholder="Your email"
-                class="h-12 w-full rounded-md border border-input bg-background px-4 text-base text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30"
-                aria-label="Email address"
                 aria-required="true"
+                aria-invalid={hasFieldError(field()) ? "true" : undefined}
+                aria-describedby={hasFieldError(field()) ? errorId : undefined}
+                class="h-full min-w-0 flex-1 bg-transparent text-base text-foreground placeholder:text-muted-foreground/70 focus-visible:outline-none"
               />
-              <FieldInfo field={field()} />
-            </div>
-          );
-        }}
-      />
-      <form.Field
-        name="website"
-        validators={{
-          onBlur: ({ value }) => {
-            if (value && value.trim().length > 0) {
-              return "Invalid submission";
-            }
-          },
-          onChange: ({ value }) => {
-            if (value && value.trim().length > 0) {
-              return "Invalid submission";
-            }
-          },
-        }}
-        children={(field) => {
-          return (
-            <div class="hidden">
-              <label for={`${instanceId}-${field().name}`} class="sr-only">
-                Website
-              </label>
-              <input
-                id={`${instanceId}-${field().name}`}
-                name={field().name}
-                value={field().state.value}
-                onBlur={field().handleBlur}
-                onInput={(e) => field().handleChange(e.target.value)}
-                type="text"
-                autocomplete="off"
-                placeholder="Your website"
-                class="hidden"
-                aria-hidden="true"
-                tabIndex={-1}
+              <form.Field
+                name="website"
+                validators={{
+                  onBlur: ({ value }) => {
+                    if (value && value.trim().length > 0) {
+                      return "Invalid submission";
+                    }
+                  },
+                  onChange: ({ value }) => {
+                    if (value && value.trim().length > 0) {
+                      return "Invalid submission";
+                    }
+                  },
+                }}
+                children={(honeypot) => (
+                  <input
+                    id={`${instanceId}-${honeypot().name}`}
+                    name={honeypot().name}
+                    value={honeypot().state.value}
+                    onBlur={honeypot().handleBlur}
+                    onInput={(e) => honeypot().handleChange(e.target.value)}
+                    type="text"
+                    autocomplete="off"
+                    aria-hidden="true"
+                    tabIndex={-1}
+                    class="hidden"
+                  />
+                )}
               />
-              <FieldInfo field={field()} />
+              <form.Subscribe
+                selector={(state) => ({
+                  canSubmit: state.canSubmit,
+                  isSubmitting: state.isSubmitting,
+                })}
+                children={(state) => (
+                  <button
+                    type="submit"
+                    class="inline-flex h-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-5 font-semibold text-primary-foreground text-sm uppercase tracking-wide transition-[transform,background-color] duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.97] disabled:cursor-wait disabled:opacity-80 motion-reduce:transition-none motion-reduce:active:scale-100"
+                    disabled={state().isSubmitting || !state().canSubmit}
+                    aria-busy={state().isSubmitting}
+                  >
+                    <Show when={state().isSubmitting}>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="size-4 animate-spin motion-reduce:animate-none"
+                        aria-hidden="true"
+                      >
+                        <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+                      </svg>
+                    </Show>
+                    {submitButtonLabel}
+                  </button>
+                )}
+              />
             </div>
-          );
-        }}
-      />
-      <form.Subscribe
-        selector={(state) => ({
-          canSubmit: state.canSubmit,
-          isSubmitting: state.isSubmitting,
-        })}
-        children={(state) => {
-          return (
-            <button
-              type="submit"
-              class="inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-6 font-semibold text-primary-foreground uppercase tracking-wide transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50"
-              classList={{ "md:w-fit": !stacked }}
-              disabled={state().isSubmitting || !state().canSubmit}
-              aria-busy={state().isSubmitting}
-            >
-              <Show when={state().isSubmitting}>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="size-5 animate-spin"
-                  aria-hidden="true"
-                >
-                  <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-                </svg>
-              </Show>
-              {submitButtonLabel}
-            </button>
-          );
-        }}
+            <FieldInfo field={field()} id={errorId} />
+          </>
+        )}
       />
     </form>
   );

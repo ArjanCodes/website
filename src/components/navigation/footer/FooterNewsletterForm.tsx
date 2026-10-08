@@ -112,7 +112,7 @@ const FooterNewsletterForm = () => {
               type="submit"
               disabled={status() === "pending"}
               aria-busy={status() === "pending"}
-              class="inline-flex h-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-3 font-semibold text-primary-foreground text-xs transition-[transform,background-color] duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.97] disabled:cursor-wait disabled:opacity-80 motion-reduce:transition-none motion-reduce:active:scale-100"
+              class="inline-flex h-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-3 font-semibold text-primary-foreground text-xs uppercase tracking-wide transition-[transform,background-color] duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.97] disabled:cursor-wait disabled:opacity-80 motion-reduce:transition-none motion-reduce:active:scale-100"
             >
               <Show when={status() === "pending"}>
                 <svg
