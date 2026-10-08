@@ -28,15 +28,23 @@ const testimonials = [
   <div class="container bg-transparent px-4 py-12 md:px-8 md:py-24">
     <div class="mx-auto max-w-5xl">
       <h2 class="type-heading">What my students say</h2>
-      <div class="mt-12 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-8">
+      <div class="mt-12 grid gap-6 md:mt-16 md:grid-cols-3">
         {testimonials.map(({ quote, name, title }) => (
-          <figure class="flex flex-col border-primary border-t-2 pt-6">
-            <blockquote class="my-0 text-pretty border-0 pl-0 font-medium text-foreground text-lg not-italic">
+          <figure class="flex flex-col rounded-2xl border border-border bg-card p-6 sm:p-8">
+            <blockquote class="my-0 flex-1 text-pretty border-0 pl-0 font-normal text-card-foreground text-lg not-italic">
               {quote}
             </blockquote>
-            <figcaption class="mt-6 pt-2">
-              <span class="font-semibold text-foreground">{name}</span>
-              <span class="block text-muted-foreground text-sm">{title}</span>
+            <figcaption class="mt-8 flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/15 font-semibold text-primary"
+              >
+                {name.charAt(0)}
+              </span>
+              <span class="flex flex-col">
+                <span class="font-semibold text-foreground">{name}</span>
+                <span class="text-muted-foreground text-sm">{title}</span>
+              </span>
             </figcaption>
           </figure>
         ))}

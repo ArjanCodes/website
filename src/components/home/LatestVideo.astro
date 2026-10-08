@@ -9,30 +9,28 @@ import Button from "@/components/Button.astro";
 >
   <div class="container bg-transparent px-4 py-12 md:px-8 md:py-24">
     <div class="mx-auto max-w-5xl">
-      <div class="grid gap-6 md:grid-cols-2 md:items-end md:gap-16">
-        <div>
+      <div class="grid gap-4 md:grid-cols-[1fr_auto] md:items-end md:gap-16">
+        <div class="max-w-xl">
           <h2 class="type-heading">Watch my latest video.</h2>
-        </div>
-        <div>
-          <p class="text-muted-foreground text-lg leading-relaxed text-pretty">
+          <p class="text-muted-foreground mt-4 text-lg leading-relaxed text-pretty">
             I publish videos on software design, Python, and how to keep
             thinking clearly about code when AI writes more of it.
           </p>
-          <Button
-            href="https://www.youtube.com/@ArjanCodes"
-            target="_blank"
-            rel="noopener"
-            variant="ghost"
-            class="group mt-4 -ml-6"
-          >
-            Subscribe on YouTube
-            <ArrowRight class="size-5 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
-          </Button>
         </div>
+        <Button
+          href="https://www.youtube.com/@ArjanCodes"
+          target="_blank"
+          rel="noopener"
+          variant="ghost"
+          class="group -ml-6 md:-mr-6 md:ml-0"
+        >
+          Subscribe on YouTube
+          <ArrowRight class="size-5 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+        </Button>
       </div>
-      <div class="mt-10 aspect-video w-full md:mt-14">
+      <div class="border-border bg-card mt-10 aspect-video w-full overflow-hidden rounded-2xl border md:mt-14">
         <iframe
-          class="h-full w-full rounded-md"
+          class="h-full w-full"
           loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope;"
           src="https://latestvid.arjan.codes/embed"
