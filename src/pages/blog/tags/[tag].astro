@@ -1,68 +1,30 @@
 ---
-import { getCollection } from "astro:content";
-import { isAfter } from "date-fns";
-import BlogCategories from "@/components/blog/BlogCategories.astro";
-import BlogContainer from "@/components/blog/BlogContainer.astro";
-import DesignGuideForm from "@/components/forms/DesignGuideForm.astro";
-import MainLayout from "@/layouts/MainLayout.astro";
-
-type Props = {
-  tag: string;
-};
+import BlogIndex from "@/components/blog/BlogIndex.astro";
+import { getPublishedPosts, topicOf } from "@/components/blog/posts";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog");
+  const posts = await getPublishedPosts();
+  const tags = new Set(posts.flatMap((post) => post.data.tags ?? []));
 
-  // Get all tags from all posts and remove duplicates
-  return [...new Set(posts.flatMap((post) => post.data.tags))].map((tag) => ({
-    params: { tag: tag?.replace(/ /g, "-").replace(/&/g, "and") },
-    props: {
-      posts,
-      tag,
-    },
-  }));
+  return [...tags].map((tag) => {
+    const topic = topicOf(tag);
+    const tagged = posts.filter((post) => post.data.tags?.includes(tag));
+
+    return {
+      params: { tag: topic.slug },
+      props: { topic, posts: tagged },
+    };
+  });
 }
 
-// Get all posts with the tag
-const allPostsWithTag = (await getCollection("blog"))
-  .filter((post) => {
-    return (
-      (post?.data?.tags || []).includes(Astro.props.tag) &&
-      isAfter(new Date(), post.data.pubDate)
-    );
-  })
-  .sort(
-    (a, b) =>
-      new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
-  );
+type Props = Awaited<ReturnType<typeof getStaticPaths>>[number]["props"];
 
-const searchList = allPostsWithTag.map(({ data, id }) => {
-  return {
-    title: data.title,
-    description: data.description,
-    data,
-    slug: id,
-  };
-});
-
-if (!allPostsWithTag) {
-  return Astro.redirect("/404");
-}
-
-const { tag } = Astro.props;
-
-// Make title capitalized
-const title = tag.toString().charAt(0).toUpperCase() + tag.toString().slice(1);
+const { topic, posts } = Astro.props;
 ---
 
-<MainLayout title={title}>
-  <section id="blog-posts">
-    <div class="container flex flex-col px-4 pt-4 pb-16 sm:px-6 lg:px-8 lg:pt-10 lg:pb-28">
-      <BlogContainer searchList={searchList}>
-        <div class="mx-auto flex w-full grow justify-center">
-          <BlogCategories />
-        </div>
-      </BlogContainer>
-    </div>
-  </section>
-</MainLayout>
+<BlogIndex
+  title={topic.label}
+  headline={topic.label}
+  activeSlug={topic.slug}
+  posts={posts}
+/>

@@ -1,0 +1,46 @@
+---
+import { format } from "date-fns";
+import type { Post } from "./posts";
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+
+const years = [
+  ...Map.groupBy(posts, (post) => post.data.pubDate.getFullYear()).entries(),
+];
+---
+
+{years.map(([year, yearPosts]) => (
+  <section aria-labelledby={`year-${year}`} class="mt-8 first:mt-0">
+    <h3 id={`year-${year}`} class="type-eyebrow font-mono">
+      {year}
+    </h3>
+    <ul class="mx-0 my-0 mt-2 list-none divide-y divide-border">
+      {yearPosts.map((post) => (
+        <li class="mt-0">
+          <a
+            href={post.href}
+            class="-mx-3 grid grid-cols-[4rem_1fr] items-baseline gap-4 rounded-md px-3 py-3 no-underline transition-colors hover:bg-muted/60 motion-reduce:transition-none sm:grid-cols-[4rem_1fr_6rem_4rem]"
+          >
+            <time
+              datetime={post.data.pubDate.toISOString()}
+              class="type-caption font-mono"
+            >
+              {format(post.data.pubDate, "MMM dd")}
+            </time>
+            <span class="font-medium">{post.data.title}</span>
+            <span class="type-caption hidden font-mono sm:inline">
+              {post.topics[0]?.label}
+            </span>
+            <span class="type-caption hidden text-right font-mono sm:inline">
+              {post.readingTime} min
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+))}

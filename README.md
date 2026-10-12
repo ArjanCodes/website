@@ -60,7 +60,7 @@ A campaign starts at 10:00 Amsterdam time on the start date and ends at midnight
 
 The build fails when a sale price refers to an unknown pricing id, when a sale price is not lower than the regular EUR price, when a campaign ends before it starts, when a countdown has no end date, when two campaigns overlap, or when a campaign without dates is not the only campaign.
 
-The test build sets `CAMPAIGNS_DIR` to `e2e/content/campaigns` and `BLOG_DIR` to `e2e/content/blog`, so the Playwright specs use a fixture campaign and three fixture blog posts that do not change. The test build needs no database. A normal build does not set them and reads `src/content/campaigns/` and `src/content/blog/`.
+The test build sets `CAMPAIGNS_DIR` to `e2e/content/campaigns` and `BLOG_DIR` to `e2e/content/blog`, so the Playwright specs use a fixture campaign and four fixture blog posts that do not change. The test build needs no database. A normal build does not set them and reads `src/content/campaigns/` and `src/content/blog/`.
 
 Checkout prices live in Kajabi and must match the site. Lower the Kajabi prices before the campaign starts and restore them only after it has ended, never earlier.
 

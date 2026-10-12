@@ -1,81 +1,27 @@
 ---
-import { Image } from "astro:assets";
-import { getCollection } from "astro:content";
-import { isAfter } from "date-fns";
+import ArticleCard from "./ArticleCard.astro";
+import { getPublishedPosts } from "./posts";
 
-type Props = {
+interface Props {
   slug: string;
-};
+}
 
 const { slug } = Astro.props;
 
-const latestPosts = (await getCollection("blog"))
-  .filter((post) => isAfter(new Date(), post.data.pubDate))
+const latestPosts = (await getPublishedPosts())
   .filter((post) => post.id !== slug)
-  .sort(
-    (a, b) =>
-      new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
-  )
   .slice(0, 3);
 ---
 
-<section id="latest-blog-posts">
-  <div class="container w-full px-4 py-10 sm:py-20 md:px-8">
-    {latestPosts.length ? <h2 class="text-center">Recent posts</h2> : null}
-    <ul class="mx-0 grid list-none gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {latestPosts.map((post) => {
-        const { title, description, image, alt, tags = [] } = post.data;
-
-        const href = `/blog/${post.id}`;
-
-        return (
-          <li class="group backdrop-blur-lg transition">
-            <div class="flex h-full flex-col overflow-hidden rounded-xl bg-card">
-              <a href={href} class="block h-64 rounded-t-xl">
-                <span class="sr-only">{alt}</span>
-                <div class="h-64">
-                  <Image
-                    src={image}
-                    alt={alt || title}
-                    class="h-full w-full object-cover transition-transform duration-500 ease-in-out"
-                    loading="lazy"
-                    widths={[240, 720, image.width]}
-                    sizes={`(max-width: 768px) 240px,(max-width: 1280) 720px, ${image.width}px`}
-                  />
-                </div>
-              </a>
-              <div class="flex flex-1 flex-col justify-between overflow-hidden bg-card p-6">
-                <div>
-                  <a href={href} class="block">
-                    <h3 class="font-bold text-foreground">{title}</h3>
-                    <p class="mt-2 text-ellipsis text-base text-muted-foreground">
-                      {description}
-                    </p>
-                  </a>
-                </div>
-                <div class="mt-4 flex flex-col gap-4">
-                  <a
-                    href={href}
-                    class="my-2 font-semibold text-base text-foreground underline-offset-2 hover:underline"
-                  >
-                    Continue Reading...
-                  </a>
-                  <div class="flex flex-wrap items-center gap-2">
-                    {tags.map((tag) => (
-                      <a
-                        href={`/blog/tags/${tag.replace(/ /g, "-").replace(/&/g, "and")}/`}
-                        class="z-20 rounded-full bg-primary px-3 py-1 text-center font-medium text-primary-foreground text-xs capitalize hover:brightness-110"
-                      >
-                        {tag}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
-  </div>
-</section>
+{latestPosts.length > 0 && (
+  <section id="latest-blog-posts">
+    <div class="container w-full px-4 py-10 sm:py-20 md:px-8">
+      <h2 class="text-center">Recent posts</h2>
+      <div class="mx-auto mt-6 max-w-4xl divide-y divide-border">
+        {latestPosts.map((post) => (
+          <ArticleCard post={post} />
+        ))}
+      </div>
+    </div>
+  </section>
+)}

@@ -32,7 +32,6 @@
     "canvas-confetti": "^1.9.4",
     "class-variance-authority": "^0.7.1",
     "date-fns": "^4.4.0",
-    "fuse.js": "^7.5.0",
     "js-yaml": "^5.4.2",
     "lite-youtube-embed": "^0.3.4",
     "mongodb": "^7.6.0",

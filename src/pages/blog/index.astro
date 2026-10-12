@@ -1,40 +1,14 @@
 ---
-import { getCollection } from "astro:content";
-import { isAfter } from "date-fns";
+import BlogIndex from "@/components/blog/BlogIndex.astro";
+import { getPublishedPosts } from "@/components/blog/posts";
 
-import BlogCategories from "@/components/blog/BlogCategories.astro";
-import BlogContainer from "@/components/blog/BlogContainer.astro";
-import DesignGuideForm from "@/components/forms/DesignGuideForm.astro";
-import MainLayout from "@/layouts/MainLayout.astro";
-
-const posts = (await getCollection("blog"))
-  .filter((post) => isAfter(new Date(), post.data.pubDate))
-  .sort(
-    (a, b) =>
-      new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
-  );
-
-const searchList = posts.map(({ data, id }) => {
-  return {
-    title: data.title,
-    description: data.description,
-    data,
-    slug: id,
-    tags: data.tags || [],
-  };
-});
-
-const title = "Blog";
+const posts = await getPublishedPosts();
 ---
 
-<MainLayout title={title}>
-  <section id="blog-posts">
-    <div class="container flex flex-col px-4 pt-4 pb-16 sm:px-6 lg:px-8 lg:pt-10">
-      <BlogContainer searchList={searchList}>
-        <div class="mx-auto flex w-full grow justify-center">
-          <BlogCategories />
-        </div>
-      </BlogContainer>
-    </div>
-  </section>
-</MainLayout>
+<BlogIndex
+  title="Blog"
+  headline="Articles on Python and software design"
+  activeSlug="all"
+  intro="Practical guides on clean code, architecture, testing, and the tools around them."
+  posts={posts}
+/>
