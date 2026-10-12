@@ -18,14 +18,12 @@ import Button from "@/components/Button.astro";
       </p>
       <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <Button href="/mastery/" variant="contained">
-          Explore Software Design Mastery
+          <span class="sm:hidden">Explore Mastery</span>
+          <span class="max-sm:hidden">Explore Software Design Mastery</span>
         </Button>
-        <Button
-          href="/designguide/"
-          variant="ghost"
-          class="group max-sm:px-3 max-sm:text-sm"
-        >
-          Get my free Software Design Guide
+        <Button href="/designguide/" variant="ghost" class="group max-sm:px-3">
+          <span class="sm:hidden">Get the free design guide</span>
+          <span class="max-sm:hidden">Get my free Software Design Guide</span>
           <ArrowRight class="size-5 shrink-0 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
         </Button>
       </div>
