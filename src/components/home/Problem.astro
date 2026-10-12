@@ -1,56 +1,21 @@
 ---
-const lede = [
-  "AI can help you generate features, fix errors, and build applications faster than ever.",
-  "That's incredibly powerful. But it also means you can now build software that's more complex than your ability to understand it.",
-];
-
-const beats = [
-  "At first, you may not notice the problem. Your application works. Features ship. AI fixes the errors.",
-  "Then the codebase grows.",
-  "Changes start breaking unexpected things.",
-  "You're hesitant to refactor because you don't know what depends on what.",
-  "AI gives you three solutions and you're not sure which one belongs in your system.",
-];
-
-const after = [
-  "And generating more code or fiddling with prompts won't get you through it.",
-  "You stay dependent on AI or more experienced developers to tell you how things should be structured. Larger codebases become increasingly difficult to reason about. And you don't develop the judgment that's expected from senior developers.",
+const body = [
+  "As your projects grow, the challenge shifts from writing code to making good decisions about how that code fits together.",
+  "Changes have unexpected consequences. Refactoring becomes harder. AI can suggest solutions, but you still need to judge which one actually fits your system.",
 ];
 ---
 
 <section id="problem">
   <div class="container px-4 py-12 md:px-8 md:py-24">
     <div class="mx-auto max-w-5xl">
-      <h2 class="type-heading">
-        There's a point where writing more code stops making you a better
-        developer.
-      </h2>
+      <h2 class="type-heading">Working code is only the beginning.</h2>
       <div class="type-lead mt-6 max-w-2xl">
-        {lede.map((text) => (
-          <p>{text}</p>
-        ))}
-      </div>
-
-      <div class="mt-12 md:mt-16">
-        {beats.map((text) => (
-          <p class="my-0 text-pretty border-border border-t py-5 font-semibold text-foreground text-xl md:py-7 md:text-2xl">
-            {text}
-          </p>
-        ))}
-        <div class="grid gap-6 py-6 md:py-8">
-          <span class="bg-primary h-1 w-full rounded-full"></span>
-          <p class="text-primary my-0 text-3xl font-extrabold tracking-tight md:text-5xl">
-            Eventually, you hit a ceiling.
-          </p>
-        </div>
-      </div>
-
-      <div class="type-lead mt-8 max-w-2xl">
-        {after.map((text) => (
+        {body.map((text) => (
           <p>{text}</p>
         ))}
         <p class="text-foreground font-semibold">
-          That's the gap I want to help you close.
+          That requires a different set of skills: understanding structure,
+          dependencies, boundaries, and trade-offs.
         </p>
       </div>
     </div>

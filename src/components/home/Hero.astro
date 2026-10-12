@@ -1,11 +1,6 @@
 ---
 import { ArrowRight } from "@lucide/astro";
 import Button from "@/components/Button.astro";
-
-const body = [
-  "You can build things. And you're probably using AI to build faster than ever.",
-  "But as your projects grow, writing more code isn't enough. You need to understand how software should be structured, recognize when a design is becoming fragile, and make design decisions you can explain and defend.",
-];
 ---
 
 <section id="hero">
@@ -15,15 +10,12 @@ const body = [
         Go from writing code to designing software with{" "}
         <span class="text-primary">confidence</span>.
       </h1>
-      <div class="text-muted-foreground mt-8 max-w-2xl space-y-3 text-lg leading-snug text-pretty md:text-xl">
-        {body.map((text) => (
-          <p class="mt-0">{text}</p>
-        ))}
-        <p class="text-foreground mt-0 font-semibold">
-          I help developers build the judgment they need to think and work at a
-          senior level.
-        </p>
-      </div>
+      <p class="text-muted-foreground mt-8 max-w-2xl text-lg leading-snug text-pretty md:text-xl">
+        AI can help you write code faster than ever. But becoming a more senior
+        developer means learning to make the decisions behind the code. Learn to
+        structure software, make better design decisions, and develop your
+        engineering judgment.
+      </p>
       <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <Button href="/mastery/" variant="contained">
           Explore Software Design Mastery
