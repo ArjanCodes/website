@@ -75,7 +75,7 @@ const CookieBanner = () => {
           onClick={accept}
           class="shrink-0 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground text-sm transition-colors hover:brightness-110"
         >
-          OK
+          Close
         </button>
       </div>
     </div>
