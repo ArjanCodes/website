@@ -19,6 +19,7 @@ const returnPolicy = (interval: Plan["interval"]) => ({
   merchantReturnDays: interval === "month" ? 7 : 30,
   returnFees: "https://schema.org/FreeReturn",
   refundType: "https://schema.org/FullRefund",
+  returnMethod: "https://schema.org/KeepProduct",
 });
 
 const offer = (plan: Plan) =>
