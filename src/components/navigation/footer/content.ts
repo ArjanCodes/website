@@ -12,7 +12,6 @@ export const linkGroups: { heading: string; links: FooterLink[] }[] = [
     heading: "Company",
     links: [
       { title: "About", href: "/about" },
-      { title: "Culture", href: "/culture" },
       { title: "Merchandise", href: "https://shop.arjancodes.com" },
     ],
   },
