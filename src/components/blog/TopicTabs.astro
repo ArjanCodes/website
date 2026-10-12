@@ -1,0 +1,52 @@
+---
+import { topics } from "./posts";
+
+interface Props {
+  activeSlug?: string;
+}
+
+const { activeSlug } = Astro.props;
+
+const tabs = [
+  { label: "All", href: "/blog/", active: activeSlug === "all" },
+  ...topics.map((topic) => ({
+    label: topic.label,
+    href: `/blog/tags/${topic.slug}/`,
+    active: topic.slug === activeSlug,
+  })),
+];
+---
+
+<nav
+  aria-label="Topics"
+  transition:name="topic-tabs"
+  class="bg-background/80 border-border sticky top-0 z-30 mt-8 -mx-4 border-b px-4 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 [@media(prefers-reduced-transparency:reduce)]:bg-background [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none"
+>
+  <ul class="scrollbar-none mx-0 my-0 -mb-px flex list-none gap-6 overflow-x-auto whitespace-nowrap">
+    {tabs.map(({ label, href, active }) => (
+      <li class="mt-0">
+        <a
+          href={href}
+          aria-current={active ? "page" : undefined}
+          class:list={[
+            "block border-b-2 py-3 text-sm no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 motion-reduce:transition-none",
+            active
+              ? "border-primary font-semibold text-foreground"
+              : "border-transparent text-muted-foreground hover:text-foreground",
+          ]}
+        >
+          {label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+</style>

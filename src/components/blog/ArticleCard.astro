@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import { format } from "date-fns";
+import type { Post } from "./posts";
+
+interface Props {
+  post: Post;
+  eager?: boolean;
+}
+
+const { post, eager = false } = Astro.props;
+const { title, description, image, alt, pubDate } = post.data;
+---
+
+<a
+  href={post.href}
+  class="group grid gap-5 rounded-xl py-6 no-underline sm:grid-cols-[2fr_3fr] sm:gap-8 sm:py-8 lg:gap-10"
+>
+  <div class="bg-card aspect-[4/3] overflow-hidden rounded-xl">
+    <Image
+      src={image}
+      alt={alt || title}
+      class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={eager ? "high" : "auto"}
+      widths={[400, 640, 960]}
+      sizes="(max-width: 640px) 100vw, 40vw"
+    />
+  </div>
+  <div class="flex flex-col justify-center gap-3">
+    <p class="type-caption font-mono">
+      <time datetime={pubDate.toISOString()}>
+        {format(pubDate, "MMM d, yyyy")}
+      </time>
+      <span aria-hidden="true"> · </span>
+      {post.readingTime} min read
+    </p>
+    <h3 class="type-subheading group-hover:text-primary transition-colors motion-reduce:transition-none">
+      {title}
+    </h3>
+    <p class="text-muted-foreground text-base leading-relaxed">{description}</p>
+    {post.topic && <p class="type-caption font-mono">{post.topic.label}</p>}
+  </div>
+</a>
