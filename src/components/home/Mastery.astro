@@ -1,0 +1,76 @@
+---
+import Button from "@/components/Button.astro";
+
+const stages = [
+  {
+    title: "Core Designer",
+    promise: "Learn to see what experienced developers see.",
+    topics:
+      "Responsibilities, coupling, boundaries, abstractions and domain modeling.",
+  },
+  {
+    title: "System Designer",
+    promise: "Learn to think beyond individual pieces of code.",
+    topics:
+      "Structure applications, manage dependencies and state, isolate infrastructure and design for change.",
+  },
+  {
+    title: "Master Designer",
+    promise: "Develop engineering judgment.",
+    topics:
+      "Compare alternatives, reason about trade-offs and confidently explain architectural decisions.",
+  },
+];
+---
+
+<section
+  id="mastery"
+  class="from-background via-muted/30 to-background bg-gradient-to-b"
+>
+  <div class="container bg-transparent px-4 py-12 md:px-8 md:py-24">
+    <div class="mx-auto max-w-5xl">
+      <h2 class="type-heading">Software Design Mastery</h2>
+      <div class="type-lead mt-6 max-w-2xl">
+        <p>
+          Software Design Mastery teaches you those skills and helps you develop
+          the engineering judgment to use them confidently.
+        </p>
+        <p>
+          You'll learn to spot design problems, structure maintainable software,
+          reason about trade-offs, and evaluate AI-generated code instead of
+          simply accepting it.
+        </p>
+      </div>
+
+      <ol class="my-0 ml-0 mt-12 grid list-none gap-10 md:mt-16 md:grid-cols-3 md:gap-0">
+        {stages.map((stage, index) => (
+          <li class="mt-0 grid grid-cols-[1.5rem_1fr] gap-x-4 md:block md:pr-10">
+            <div class="flex flex-col items-center md:-mr-7 md:flex-row">
+              <span class="mt-1.5 size-2.5 shrink-0 rounded-full bg-primary md:mt-0" />
+              {index < stages.length - 1 && (
+                <span class="mt-3 w-px flex-1 bg-border md:mt-0 md:ml-3 md:h-px md:w-auto" />
+              )}
+            </div>
+            <div class="md:mt-6">
+              <h3 class="font-bold text-2xl tracking-tight md:text-3xl">
+                {stage.title}
+              </h3>
+              <p class="mt-3 text-pretty font-semibold text-foreground text-lg">
+                {stage.promise}
+              </p>
+              <p class="mt-2 text-pretty text-base text-muted-foreground">
+                {stage.topics}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="mt-12 md:mt-16">
+        <Button href="/mastery/" variant="contained" class="max-sm:w-full">
+          Explore Software Design Mastery
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>

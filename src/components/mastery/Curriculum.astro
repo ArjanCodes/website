@@ -129,10 +129,8 @@ const curriculum = [
 
 <section class="container mx-auto px-4 py-12 md:py-24" id="curriculum">
   <div class="mx-auto max-w-4xl">
-    <h2 class="text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]">
-      The curriculum
-    </h2>
-    <p class="text-muted-foreground mt-6 max-w-2xl text-lg leading-relaxed md:text-xl">
+    <h2 class="type-heading">The curriculum</h2>
+    <p class="type-lead mt-6 max-w-2xl">
       Learn to balance competing needs and design software that holds up over
       time. You'll apply the same judgment whether you write the code yourself
       or collaborate with AI.
@@ -152,13 +150,11 @@ const curriculum = [
             )}
           </div>
           <div class:list={[index < curriculum.length - 1 && "pb-14 md:pb-16"]}>
-            <p class="font-bold text-primary text-xs uppercase tracking-[0.18em]">
-              Level 0{index + 1}
-            </p>
+            <p class="type-eyebrow">Level 0{index + 1}</p>
             <h3 class="mt-2 font-bold text-2xl tracking-tight md:text-3xl">
               {phase.title}
             </h3>
-            <p class="mt-1 text-base font-semibold text-foreground md:text-lg">
+            <p class="mt-1 font-semibold text-base text-foreground md:text-lg">
               {phase.subtitle}
             </p>
             <p class="mt-4 text-muted-foreground text-sm leading-relaxed md:text-base">
@@ -177,7 +173,7 @@ const curriculum = [
       ))}
     </div>
 
-    <p class="text-muted-foreground mt-10 text-lg leading-relaxed md:text-xl">
+    <p class="type-lead mt-10">
       Throughout the program, you'll also learn how to use AI as a tool, while
       you stay in control of structure, decisions, and long-term quality.
     </p>

@@ -2,28 +2,19 @@
 import { cva, type VariantProps } from "class-variance-authority";
 
 const baseStyles = cva(
-  "inline-flex items-center justify-center rounded-md font-semibold uppercase transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-semibold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        contained: [
-          "bg-primary",
-          "text-primary-foreground",
-          "hover:brightness-110",
-        ],
-        outlined: [
-          "border-2",
-          "font-bold",
-          "border-primary",
-          "text-primary",
-          "hover:bg-primary/10",
-        ],
-        text: ["text-primary", "underline", "underline-offset-2"],
+        contained: "bg-primary text-primary-foreground hover:bg-primary/90",
+        outlined:
+          "border border-input bg-background text-foreground hover:bg-muted",
+        ghost: "text-primary hover:bg-primary/10",
       },
       size: {
-        small: ["py-1", "px-2"],
-        medium: ["py-2", "px-6"],
-        large: ["py-3", "px-8"],
+        small: "h-9 px-3 text-sm",
+        medium: "h-10 px-5 text-sm",
+        large: "h-12 px-6 text-base",
       },
     },
   },
@@ -48,7 +39,7 @@ const Element = href ? "a" : "button";
 
 <Element
   {...rest}
-  class={`${baseStyles({ variant, size })} text-center ${_class}`}
+  class={`${baseStyles({ variant, size })} ${_class ?? ""}`}
   href={href}
 >
   <slot />

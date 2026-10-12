@@ -1,24 +1,38 @@
 ---
-import { getImage } from "astro:assets";
-import codeImage from "@/assets/images/home/code.webp";
-
-const image = await getImage({
-  src: codeImage,
-});
+import { ArrowRight } from "@lucide/astro";
+import Button from "@/components/Button.astro";
 ---
 
-<section id="latest-vid">
-  <div
-    id="overlay"
-    class="bg-background/80 dark:bg-background/70 flex-grow backdrop-brightness-80 dark:backdrop-brightness-50"
-  >
-    <div class="container flex flex-col items-center px-4 py-12 md:px-8 md:py-18 lg:py-36">
-      <h2 class="mb-4 text-center md:mb-10">Watch my latest video</h2>
-      <div class="aspect-video w-full lg:w-2/3">
+<section
+  id="latest-vid"
+  class="from-background via-muted/30 to-background bg-gradient-to-b"
+>
+  <div class="container bg-transparent px-4 py-12 md:px-8 md:py-24">
+    <div class="mx-auto max-w-5xl">
+      <div class="grid gap-4 md:grid-cols-[1fr_auto] md:items-end md:gap-16">
+        <div class="max-w-xl">
+          <h2 class="type-heading">Watch my latest video.</h2>
+          <p class="text-muted-foreground mt-4 text-lg leading-relaxed text-pretty">
+            I publish videos on software design, Python, and how to keep
+            thinking clearly about code when AI writes more of it.
+          </p>
+        </div>
+        <Button
+          href="https://www.youtube.com/@ArjanCodes"
+          target="_blank"
+          rel="noopener"
+          variant="ghost"
+          class="group -ml-6 md:-mr-6 md:ml-0"
+        >
+          Subscribe on YouTube
+          <ArrowRight class="size-5 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+        </Button>
+      </div>
+      <div class="mt-10 aspect-video w-full overflow-hidden rounded-2xl md:mt-14">
         <iframe
-          class="h-full w-full rounded-lg"
+          class="h-full w-full"
           loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope;  "
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope;"
           src="https://latestvid.arjan.codes/embed"
           referrerpolicy="strict-origin-when-cross-origin"
           allowfullscreen
@@ -28,15 +42,3 @@ const image = await getImage({
     </div>
   </div>
 </section>
-
-<style
-  define:vars={{
-    image: `url('${image.src}')`,
-  }}
->
-  #latest-vid {
-    background-image: var(--image);
-    background-size: cover;
-    background-position: center;
-  }
-</style>

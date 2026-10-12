@@ -3,57 +3,32 @@ import { Image } from "astro:assets";
 import aboutArjan from "@/assets/images/about/arjan.png";
 ---
 
-<section id="hero" class="dark: dark:text-foreground">
-  <div class="container px-4 md:px-8 lg:py-10">
-    <div class="md:grid md:grid-cols-2 md:items-end md:gap-12 xl:gap-24">
-      <div>
-        <Image
-          class="rounded-xl"
-          src={aboutArjan}
-          alt="Arjan"
-          loading="eager"
-          decoding="sync"
-          priority={true}
-          widths={[300, 600, 700]}
-          sizes="(max-width: 768px) 300px, (max-width: 1280px) 600px, 700px"
-        />
-      </div>
-      <div class="mt-5 justify-self-end sm:mt-10 lg:mt-0">
-        <div class="space-y-6">
-          <div class="space-y-4 md:space-y-6">
-            <h1>Hi there! ✋🏼</h1>
-            <p class="text-xl font-semibold sm:text-2xl">
-              I'm Arjan,{" "}
-              <span class="text-primary">
-                a software developer and educator
-              </span>{" "}
-              with a passion for building beautiful, efficient, and reliable
-              software.
-            </p>
-          </div>
-
-          <div class="space-y-4 sm:space-y-6">
-            <p>
-              I was born in a small village in the northern part of The
-              Netherlands in 1977.{" "}
-              <span class="font-semibold">
-                From a young age, I was fascinated by technology
-              </span>
-              , especially computers. I was always tinkering with electronics
-              and “inventing” things that nearly electrocuted me (or my little
-              sister).{" "}
-              <span class="font-semibold">
-                When I was 9 years old, I convinced my parents to buy me my
-                first computer
-              </span>
-              , a Commodore 16. 😌
-            </p>
-            <p>
-              This sparked my love for coding, and I spent my days and weekends
-              playing games and writing code in Basic.
-            </p>
-          </div>
-        </div>
+<section id="hero">
+  <div class="relative flex flex-col lg:min-h-[32rem] lg:justify-center xl:min-h-[40rem]">
+    <div class="aspect-4/3 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[30%] lg:aspect-auto">
+      <Image
+        class="size-full object-cover object-[62%_20%] lg:object-[50%_30%]"
+        src={aboutArjan}
+        alt="Arjan"
+        loading="eager"
+        decoding="sync"
+        priority={true}
+        widths={[600, 900, 1280]}
+        sizes="(max-width: 1024px) 100vw, 70vw"
+      />
+    </div>
+    <div class="from-background via-background/80 absolute inset-0 hidden bg-gradient-to-r from-26% via-42% to-transparent to-58% lg:block"></div>
+    <div class="from-background absolute inset-0 hidden bg-gradient-to-t to-transparent to-28% lg:block"></div>
+    <div class="relative container px-4 pt-7 pb-2 md:px-8 lg:py-16">
+      <div class="max-w-lg xl:max-w-3xl">
+        <h1 class="text-foreground text-4xl font-extrabold tracking-[-0.035em] text-balance sm:text-5xl md:text-6xl xl:text-7xl">
+          Hi there, I'm Arjan.
+        </h1>
+        <p class="text-foreground mt-5 max-w-lg text-xl font-semibold text-pretty md:text-2xl xl:max-w-xl">
+          A <span class="text-primary">software developer and educator</span>{" "}
+          with a passion for building beautiful, efficient, and reliable
+          software.
+        </p>
       </div>
     </div>
   </div>

@@ -5,9 +5,7 @@ export const url = "https://arjancodes.pages.dev";
 
 export const headerLinks = [
   { href: "/about/", text: "About" },
-  { href: "/mastery/", text: "Mastery" },
-  { href: "/blog/", text: "Blog" },
-  { href: "https://shop.arjancodes.com/", text: "Shop" },
+  { href: "/teams/", text: "For Teams" },
   {
     href: "https://academy.arjancodes.com/login",
     text: "Login",

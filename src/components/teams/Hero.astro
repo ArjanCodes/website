@@ -1,40 +1,37 @@
 ---
 import Button from "@/components/Button.astro";
 import Youtube from "@/components/Youtube.astro";
-
-type Props = {
-  title: string;
-  description: string;
-};
-
-const { title, description } = Astro.props;
 ---
 
-<section id="hero" class="text-foreground py-8 sm:py-16">
-  <div class="container px-4 md:px-8 lg:py-10">
-    <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
-      <div class="order-2 space-y-4 lg:order-1 lg:space-y-10">
-        <div class="space-y-4 lg:space-y-6">
-          <div>
-            <h1>{title}</h1>
-            <p>{description}</p>
-          </div>
-          <div class="flex w-full flex-wrap gap-2 sm:flex-nowrap">
-            <Button
-              href="https://business.arjancodes.com/auth/signup"
-              variant="contained"
-              target="_blank"
-              class="mt-2 w-full sm:w-fit"
-            >
-              Enroll your team
-            </Button>
-          </div>
-        </div>
-      </div>
+<section class="from-background via-muted/30 to-background bg-gradient-to-b">
+  <div class="mx-auto max-w-4xl bg-transparent px-4 pt-16 pb-12 text-center md:pt-28 md:pb-16">
+    <h1 class="text-foreground text-4xl font-extrabold tracking-[-0.035em] text-balance sm:text-5xl md:text-6xl">
+      Setup your development team
+      <span class="text-primary">for success.</span>
+    </h1>
+    <div class="text-muted-foreground mx-auto mt-6 max-w-2xl space-y-5 text-lg leading-relaxed md:text-xl">
+      <p>
+        Upskilling your development team is one of the smartest investments you
+        can make. The ArjanCodes Business Portal lets you buy courses in bulk,
+        customize invoicing and payment, and integrate seamlessly with your own
+        learning systems via our REST API.
+      </p>
+    </div>
+    <div class="mt-10 flex justify-center">
+      <Button
+        href="https://business.arjancodes.com/auth/signup"
+        variant="contained"
+        target="_blank"
+        class="px-10 py-4 text-lg max-sm:w-full"
+      >
+        Enroll your team
+      </Button>
+    </div>
+  </div>
 
-      <div class="order-1 lg:order-2">
-        <Youtube id="DgGx5jfbm88" />
-      </div>
+  <div class="relative mx-auto mt-10 max-w-4xl px-4 pb-16 md:mt-12 md:pb-24">
+    <div class="border-border overflow-hidden rounded-2xl border shadow-[0_24px_60px_-20px_rgba(2,6,23,0.35)] dark:shadow-[0_24px_60px_-16px_rgba(0,0,0,0.7)]">
+      <Youtube id="DgGx5jfbm88" />
     </div>
   </div>
 </section>

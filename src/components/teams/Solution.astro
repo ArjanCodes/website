@@ -1,0 +1,52 @@
+---
+const features = [
+  {
+    title: "Order courses in bulk",
+    text: "Get your entire team trained with just a few clicks. Plus, enjoy bulk discounts.",
+  },
+  {
+    title: "Easily assign course seats",
+    text: "No back-and-forth emails. Assign courses to your team instantly through the portal.",
+  },
+  {
+    title: "Streamlined invoicing",
+    text: "Add company details and purchase order numbers to keep billing compliant with your finance department.",
+  },
+  {
+    title: "Flexible payment options",
+    text: "Pay the way that works best for your company: credit card, Apple Pay, Google Pay, iDeal, bank transfer, and more.",
+  },
+  {
+    title: "Seamless API integration",
+    text: "Automate course assignments through our REST API, so learning fits naturally into your existing tools.",
+  },
+];
+---
+
+<section class="container mx-auto px-4 py-12 md:py-24">
+  <div class="mx-auto max-w-4xl">
+    <h2 class="text-foreground type-heading">
+      The Solution: Training That Fits Your Team's Workflow
+    </h2>
+    <p class="type-lead [&_strong]:text-foreground mt-6 max-w-2xl [&_strong]:font-semibold">
+      This is where the <strong>ArjanCodes Business Portal</strong> comes in.
+      We've made it easier than ever for businesses to provide structured,
+      high-quality training for their teams—without the usual administrative
+      headaches.
+    </p>
+
+    <div class="mt-12">
+      {features.map(({ title, text }, index) => (
+        <div
+          class:list={[
+            "grid gap-x-10 gap-y-2 border-border border-t py-5 md:grid-cols-[16rem_1fr] md:items-baseline md:py-7",
+            index === features.length - 1 && "border-b",
+          ]}
+        >
+          <h3 class="font-semibold text-xl">{title}</h3>
+          <p class="mt-0 text-muted-foreground">{text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

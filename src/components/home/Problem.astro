@@ -1,0 +1,23 @@
+---
+const body = [
+  "As your projects grow, the challenge shifts from writing code to making good decisions about how that code fits together.",
+  "Changes have unexpected consequences. Refactoring becomes harder. AI can suggest solutions, but you still need to judge which one actually fits your system.",
+];
+---
+
+<section id="problem">
+  <div class="container px-4 py-12 md:px-8 md:py-24">
+    <div class="mx-auto max-w-5xl">
+      <h2 class="type-heading">Working code is only the beginning.</h2>
+      <div class="type-lead mt-6 max-w-2xl">
+        {body.map((text) => (
+          <p>{text}</p>
+        ))}
+        <p class="text-foreground font-semibold">
+          That requires a different set of skills: understanding structure,
+          dependencies, boundaries, and trade-offs.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

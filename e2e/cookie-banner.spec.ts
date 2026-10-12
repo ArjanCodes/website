@@ -38,4 +38,17 @@ test.describe("the cookie banner", () => {
     await page.clock.runFor(1000);
     await expect(cookieBanner(page)).toHaveCSS("opacity", "0");
   });
+
+  test("closes itself once the visitor scrolls", async ({ page, context }) => {
+    await page.goto("/");
+    await expect(cookieBanner(page)).toHaveCSS("opacity", "1");
+
+    await page.evaluate(() => window.scrollTo(0, 400));
+    await expect(cookieBanner(page)).toHaveCSS("opacity", "0");
+
+    const cookies = await context.cookies();
+    expect(cookies).toContainEqual(
+      expect.objectContaining({ name: "cookiebanner-accepted", value: "true" }),
+    );
+  });
 });
