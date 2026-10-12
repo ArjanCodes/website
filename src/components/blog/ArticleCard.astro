@@ -39,6 +39,14 @@ const { title, description, image, alt, pubDate } = post.data;
       {title}
     </h3>
     <p class="text-muted-foreground text-base leading-relaxed">{description}</p>
-    {post.topic && <p class="type-caption font-mono">{post.topic.label}</p>}
+    {post.topics.length > 0 && (
+      <ul class="mx-0 my-0 flex list-none flex-wrap gap-2">
+        {post.topics.map((topic) => (
+          <li class="mt-0 rounded-full bg-primary/10 px-2.5 py-0.5 font-medium text-primary text-xs">
+            {topic.label}
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
 </a>

@@ -11,7 +11,7 @@ const tabs = [
   { label: "All", href: "/blog/", active: activeSlug === "all" },
   ...topics.map((topic) => ({
     label: topic.label,
-    href: `/blog/tags/${topic.slug}/`,
+    href: topic.href,
     active: topic.slug === activeSlug,
   })),
 ];

@@ -1,35 +1,28 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import { isAfter } from "date-fns";
 
-export type Topic = {
-  label: string;
-  slug: string;
-  tags: string[];
+const labels: Record<string, string> = {
+  python: "Python",
+  "software design": "Design",
+  "systems & architecture": "Architecture",
+  "software testing": "Testing",
+  security: "Security",
+  "software development": "Development",
+  programming: "Programming",
+  "development processes": "Process",
+  "personal development": "Career",
 };
 
-export const topics: Topic[] = [
-  {
-    label: "Design",
-    slug: "software-design",
-    tags: ["software design", "systems & architecture"],
-  },
-  { label: "Testing", slug: "software-testing", tags: ["software testing"] },
-  { label: "Security", slug: "security", tags: ["security"] },
-  {
-    label: "Process",
-    slug: "development-processes",
-    tags: ["development processes", "personal development"],
-  },
-  {
-    label: "Python",
-    slug: "python",
-    tags: ["python", "programming", "software development"],
-  },
-];
+export type Topic = {
+  tag: string;
+  label: string;
+  slug: string;
+  href: string;
+};
 
 export type Post = CollectionEntry<"blog"> & {
   href: string;
-  topic?: Topic;
+  topics: Topic[];
   readingTime: number;
 };
 
@@ -38,10 +31,17 @@ const wordsPerMinute = 200;
 export const tagSlug = (tag: string) =>
   tag.replace(/ /g, "-").replace(/&/g, "and");
 
-export const tagHref = (tag: string) => `/blog/tags/${tagSlug(tag)}/`;
+const capitalize = (text: string) =>
+  text.charAt(0).toUpperCase() + text.slice(1);
 
-export const topicOf = (tags: string[] = []) =>
-  topics.find((topic) => topic.tags.some((tag) => tags.includes(tag)));
+export const topicOf = (tag: string): Topic => ({
+  tag,
+  label: labels[tag] ?? capitalize(tag),
+  slug: tagSlug(tag),
+  href: `/blog/tags/${tagSlug(tag)}/`,
+});
+
+export const topics = Object.keys(labels).map(topicOf);
 
 export const readingTime = (body = "") =>
   Math.max(1, Math.round(body.trim().split(/\s+/).length / wordsPerMinute));
@@ -53,6 +53,6 @@ export const getPublishedPosts = async (): Promise<Post[]> =>
     .map((post) => ({
       ...post,
       href: `/blog/${post.id}`,
-      topic: topicOf(post.data.tags),
+      topics: (post.data.tags ?? []).map(topicOf),
       readingTime: readingTime(post.body),
     }));

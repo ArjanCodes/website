@@ -39,6 +39,7 @@ test.describe("the blog index", () => {
     await page.goto("/blog");
 
     await expect(activeTab(page)).toHaveText("All");
+    await expect(tabs(page).getByRole("link").nth(1)).toHaveText("Python");
     await expectPosts(page, Object.values(posts));
     await expect(page.locator("main").getByRole("textbox")).toHaveCount(0);
   });
@@ -89,7 +90,7 @@ test.describe("the blog index", () => {
     await tabs(page).getByRole("link", { name: "Python" }).click();
 
     await expect(activeTab(page)).toHaveText("Python");
-    await expectPosts(page, [posts.walrus, posts.injection]);
+    await expectPosts(page, [posts.walrus, posts.injection, posts.pytest]);
   });
 
   test("keeps a tag page for a tag without a tab", async ({ page }) => {

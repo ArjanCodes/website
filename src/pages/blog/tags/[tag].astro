@@ -1,34 +1,30 @@
 ---
 import BlogIndex from "@/components/blog/BlogIndex.astro";
-import { getPublishedPosts, tagSlug, topics } from "@/components/blog/posts";
+import { getPublishedPosts, topicOf } from "@/components/blog/posts";
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
   const tags = new Set(posts.flatMap((post) => post.data.tags ?? []));
 
   return [...tags].map((tag) => {
-    const slug = tagSlug(tag);
-    const topic = topics.find((topic) => topic.slug === slug);
-    const tagged = topic
-      ? posts.filter((post) => post.topic === topic)
-      : posts.filter((post) => post.data.tags?.includes(tag));
-    const headline = topic?.label ?? tag.charAt(0).toUpperCase() + tag.slice(1);
+    const topic = topicOf(tag);
+    const tagged = posts.filter((post) => post.data.tags?.includes(tag));
 
     return {
-      params: { tag: slug },
-      props: { headline, activeSlug: topic?.slug, posts: tagged },
+      params: { tag: topic.slug },
+      props: { topic, posts: tagged },
     };
   });
 }
 
 type Props = Awaited<ReturnType<typeof getStaticPaths>>[number]["props"];
 
-const { headline, activeSlug, posts } = Astro.props;
+const { topic, posts } = Astro.props;
 ---
 
 <BlogIndex
-  title={headline}
-  headline={headline}
-  activeSlug={activeSlug}
+  title={topic.label}
+  headline={topic.label}
+  activeSlug={topic.slug}
   posts={posts}
 />
