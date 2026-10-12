@@ -1,98 +1,82 @@
-import { createSignal, onMount } from "solid-js";
+import { createSignal, onCleanup, onMount } from "solid-js";
+
+const cookieName = "cookiebanner-accepted";
+const scrollThreshold = 80;
+
+const setCookie = (name: string, value: string, days: number) => {
+  const date = new Date();
+  date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
+  document.cookie = `${name}=${value}; expires=${date.toUTCString()}; path=/`;
+};
+
+const hasCookie = (name: string) =>
+  document.cookie
+    .split(";")
+    .some((cookie) => cookie.trim().startsWith(`${name}=`));
 
 const CookieBanner = () => {
   const [isVisible, setIsVisible] = createSignal(false);
   const [isInitialized, setIsInitialized] = createSignal(false);
+  let scrollOrigin = 0;
 
-  // Helper function to set a cookie
-  const setCookie = (name: string, value: string, days: number) => {
-    let expires = "";
-    if (days) {
-      const date = new Date();
-      date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
-      expires = `; expires=${date.toUTCString()}`;
-    }
-    document.cookie = `${name}=${value || ""}${expires}; path=/`;
-  };
-
-  // Helper function to get a cookie
-  const getCookie = (name: string) => {
-    const nameEQ = `${name}=`;
-    const ca = document.cookie.split(";");
-    for (let i = 0; i < ca.length; i++) {
-      let c = ca[i];
-      while (c.charAt(0) === " ") c = c.substring(1, c.length);
-      if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
-    }
-    return null;
-  };
-
-  // Handle accept button click
-  const handleAccept = () => {
-    setCookie("cookiebanner-accepted", "true", 365); // Set cookie for 1 year
+  const accept = () => {
+    setCookie(cookieName, "true", 365);
     setIsVisible(false);
+    window.removeEventListener("scroll", onScroll);
   };
 
-  // Handle learn more button click
-  const handleLearnMore = () => {
-    window.open("/legal/privacy", "_blank");
+  const onScroll = () => {
+    if (Math.abs(window.scrollY - scrollOrigin) > scrollThreshold) accept();
   };
 
-  // Check cookie status and show banner if needed
   const checkCookieStatus = () => {
-    if (!getCookie("cookiebanner-accepted")) {
-      // Small delay to ensure DOM is ready
+    if (!hasCookie(cookieName)) {
       setTimeout(() => {
+        scrollOrigin = window.scrollY;
         setIsVisible(true);
+        window.addEventListener("scroll", onScroll, { passive: true });
       }, 100);
     }
     setIsInitialized(true);
   };
 
-  // Initialize on mount
   onMount(() => {
     checkCookieStatus();
-
-    // Handle Astro view transitions if needed
     document.addEventListener("astro:after-swap", checkCookieStatus);
-
-    // Cleanup
-    return () => {
+    onCleanup(() => {
       document.removeEventListener("astro:after-swap", checkCookieStatus);
-    };
+      window.removeEventListener("scroll", onScroll);
+    });
   });
 
   return (
     <div
       style={{
-        display: isInitialized() ? "block" : "none", // Prevent initial flicker
+        display: isInitialized() ? "block" : "none",
         opacity: isVisible() ? 1 : 0,
         transform: isVisible() ? "translateY(0)" : "translateY(100%)",
         transition: "opacity 300ms ease-in-out, transform 300ms ease-in-out",
+        "pointer-events": isVisible() ? "auto" : "none",
       }}
-      class="fixed right-0 bottom-6 z-50 mx-auto w-full max-w-sm rounded-lg border border-muted-foreground/40 bg-card p-5 text-card-foreground shadow-2xl sm:right-6 sm:mx-0"
+      class="fixed inset-x-4 bottom-4 z-50 rounded-lg border border-muted-foreground/40 bg-card px-4 py-3 text-card-foreground shadow-2xl sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-w-md"
     >
-      <div class="flex flex-col gap-2">
-        <div class="text-sm md:text-base">
-          We use cookies to enhance your experience. By continuing to visit this
-          site you agree to our use of cookies.
-        </div>
-        <div class="mt-1 flex flex-col gap-3 sm:flex-row sm:justify-end">
-          <button
-            type="button"
-            onClick={handleLearnMore}
-            class="rounded-md border border-primary px-4 py-2 font-medium text-primary text-sm transition-colors hover:bg-primary/5"
+      <div class="flex items-center gap-4">
+        <p class="m-0 text-pretty text-sm leading-snug">
+          We use cookies to improve your experience.{" "}
+          <a
+            href="/legal/privacy"
+            class="whitespace-nowrap underline underline-offset-2 hover:text-primary"
           >
-            Learn More
-          </button>
-          <button
-            type="button"
-            onClick={handleAccept}
-            class="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground text-sm transition-colors hover:brightness-110"
-          >
-            Close
-          </button>
-        </div>
+            Privacy policy
+          </a>
+        </p>
+        <button
+          type="button"
+          onClick={accept}
+          class="shrink-0 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground text-sm transition-colors hover:brightness-110"
+        >
+          OK
+        </button>
       </div>
     </div>
   );
