@@ -1,0 +1,71 @@
+---
+import { Image } from "astro:assets";
+import designWins from "@/assets/images/sdm_content/content_design_wins.png";
+import domainModeling from "@/assets/images/sdm_content/content_domain_modeling.png";
+import nextLevelPython from "@/assets/images/sdm_content/content_next_level_python.png";
+import pythonicPatterns from "@/assets/images/sdm_content/content_pythonic_patterns.png";
+
+const content = [
+  {
+    title: "Pythonic Patterns",
+    description: "Explore design patterns and how to apply them in Python.",
+    image: pythonicPatterns,
+  },
+  {
+    title: "Domain Modeling",
+    description:
+      "Learn to model your domain with clear concepts and boundaries.",
+    image: domainModeling,
+  },
+  {
+    title: "Next-Level Python",
+    description: "Deepen your Python skills with more advanced techniques.",
+    image: nextLevelPython,
+  },
+  {
+    title: "Design Wins",
+    description:
+      "See software design decisions in action through practical examples.",
+    image: designWins,
+  },
+];
+---
+
+<section class="container mx-auto px-4 py-12 md:py-24">
+  <div class="mx-auto max-w-4xl">
+    <p class="mb-3 text-sm font-bold uppercase tracking-wider text-primary">
+      Included in Complete and Complete Lifetime
+    </p>
+    <h2 class="type-heading">Go deeper with the Mastery Content Library</h2>
+    <p class="text-muted-foreground mt-6 text-lg leading-relaxed md:text-xl">
+      Build on the core pathway with additional courses and practical design
+      examples. Revisit the topics you need as new challenges come up in your
+      projects.
+    </p>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2">
+      {content.map(({ title, description, image }) => (
+        <article class="overflow-hidden rounded-xl border border-border bg-card">
+          <Image
+            src={image}
+            alt=""
+            class="aspect-video h-auto w-full"
+            format="webp"
+            widths={[480, 880]}
+            sizes="(min-width: 640px) 440px, calc(100vw - 32px)"
+            loading="lazy"
+          />
+          <div class="p-5">
+            <h3 class="text-xl font-semibold">{title}</h3>
+            <p class="mt-2 text-muted-foreground">{description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <p class="text-muted-foreground mt-6 text-base leading-relaxed">
+      You'll also get workshop and live-session recordings, with new material
+      added to the library over time.
+    </p>
+  </div>
+</section>

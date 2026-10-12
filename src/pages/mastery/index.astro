@@ -2,6 +2,7 @@
 import { getImage } from "astro:assets";
 import { getEntry } from "astro:content";
 import Approach from "@/components/mastery/Approach.astro";
+import ContentLibrary from "@/components/mastery/ContentLibrary.astro";
 import CTA from "@/components/mastery/CTA.astro";
 import Curriculum from "@/components/mastery/Curriculum.astro";
 import DesignGap from "@/components/mastery/DesignGap.astro";
@@ -48,6 +49,7 @@ const structuredData = masteryStructuredData({
   <Approach />
   <WhyItExists />
   <Curriculum />
+  <ContentLibrary />
   <Outcomes />
   <div class="py-4 md:py-8">
     <Reviews />
