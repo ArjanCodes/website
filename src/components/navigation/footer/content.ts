@@ -2,22 +2,26 @@ type FooterLink = { title: string; href: string };
 
 export const linkGroups: { heading: string; links: FooterLink[] }[] = [
   {
-    heading: "Learn",
+    heading: "Products",
     links: [
       { title: "Software Design Mastery", href: "/mastery" },
-      { title: "Blog", href: "/blog" },
+      { title: "Software Design Retreat", href: "/retreat" },
+      { title: "For Teams", href: "/teams" },
     ],
   },
   {
-    heading: "Company",
+    heading: "Free resources",
     links: [
-      { title: "About", href: "/about" },
-      { title: "Merchandise", href: "https://shop.arjancodes.com" },
+      { title: "Software Design Guide", href: "/designguide" },
+      { title: "Blog", href: "/blog" },
+      { title: "YouTube channel", href: "https://www.youtube.com/arjancodes" },
     ],
   },
 ];
 
 export const legalLinks: FooterLink[] = [
+  { title: "About", href: "/about" },
+  { title: "Merchandise", href: "https://shop.arjancodes.com" },
   { title: "Privacy Policy", href: "/legal/privacy" },
   { title: "Terms and Conditions", href: "/legal/tc" },
 ];
