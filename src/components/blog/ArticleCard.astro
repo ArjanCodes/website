@@ -6,15 +6,21 @@ import type { Post } from "./posts";
 interface Props {
   post: Post;
   eager?: boolean;
+  stacked?: boolean;
 }
 
-const { post, eager = false } = Astro.props;
+const { post, eager = false, stacked = false } = Astro.props;
 const { title, description, image, alt, pubDate } = post.data;
 ---
 
 <a
   href={post.href}
-  class="group grid gap-5 rounded-xl py-6 no-underline sm:grid-cols-[2fr_3fr] sm:gap-8 sm:py-8 lg:gap-10"
+  class:list={[
+    "group grid rounded-xl no-underline",
+    stacked
+      ? "gap-5"
+      : "gap-5 py-6 sm:grid-cols-[2fr_3fr] sm:gap-8 sm:py-8 lg:gap-10",
+  ]}
 >
   <div class="bg-card aspect-[4/3] overflow-hidden rounded-xl">
     <Image
@@ -24,10 +30,19 @@ const { title, description, image, alt, pubDate } = post.data;
       loading={eager ? "eager" : "lazy"}
       fetchpriority={eager ? "high" : "auto"}
       widths={[400, 640, 960]}
-      sizes="(max-width: 640px) 100vw, 40vw"
+      sizes={
+        stacked
+          ? "(max-width: 640px) 100vw, 33vw"
+          : "(max-width: 640px) 100vw, 40vw"
+      }
     />
   </div>
-  <div class="flex flex-col justify-center gap-3">
+  <div
+    class:list={[
+      "flex flex-col gap-3",
+      stacked ? "justify-start" : "justify-center",
+    ]}
+  >
     <p class="type-caption font-mono">
       <time datetime={pubDate.toISOString()}>
         {format(pubDate, "MMM d, yyyy")}
@@ -35,7 +50,14 @@ const { title, description, image, alt, pubDate } = post.data;
       <span aria-hidden="true"> · </span>
       {post.readingTime} min read
     </p>
-    <h3 class="type-subheading group-hover:text-primary transition-colors motion-reduce:transition-none">
+    <h3
+      class:list={[
+        "group-hover:text-primary transition-colors motion-reduce:transition-none",
+        stacked
+          ? "text-xl font-bold tracking-tight text-balance"
+          : "type-subheading",
+      ]}
+    >
       {title}
     </h3>
     <p class="text-muted-foreground text-base leading-relaxed">{description}</p>

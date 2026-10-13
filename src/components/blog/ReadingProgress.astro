@@ -1,0 +1,23 @@
+<div
+  id="reading-progress"
+  aria-hidden="true"
+  class="bg-primary pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 origin-left"
+  style="transform: scaleX(0)"
+></div>
+
+<script>
+  const update = () => {
+    const bar = document.getElementById("reading-progress");
+    if (!bar) return;
+    const scrollable =
+      document.documentElement.scrollHeight - window.innerHeight;
+    const progress =
+      scrollable > 0
+        ? Math.min(1, Math.max(0, window.scrollY / scrollable))
+        : 0;
+    bar.style.transform = `scaleX(${progress})`;
+  };
+
+  window.addEventListener("scroll", update, { passive: true });
+  document.addEventListener("astro:page-load", update);
+</script>
