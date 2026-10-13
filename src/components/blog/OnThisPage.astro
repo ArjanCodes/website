@@ -1,0 +1,75 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const entries = Astro.props.headings.filter(
+  ({ depth }) => depth === 2 || depth === 3,
+);
+---
+
+{entries.length > 0 && (
+  <aside class="hidden lg:block">
+    <nav aria-labelledby="on-this-page-heading" class="sticky top-8">
+      <p id="on-this-page-heading" class="type-eyebrow font-mono">
+        On this page
+      </p>
+      <ul id="on-this-page" class="mt-3 ml-0 list-none border-border border-l">
+        {entries.map(({ depth, slug, text }) => (
+          <li class="mt-0">
+            <a
+              href={`#${slug}`}
+              class:list={[
+                "-ml-px block border-transparent border-l-2 py-1 text-muted-foreground text-sm transition-colors hover:text-foreground aria-[current=true]:border-primary aria-[current=true]:font-medium aria-[current=true]:text-foreground motion-reduce:transition-none",
+                depth === 3 ? "pl-8" : "pl-4",
+              ]}
+            >
+              {text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </aside>
+)}
+
+<script>
+  let observer: IntersectionObserver | undefined;
+
+  const track = () => {
+    const links = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>("#on-this-page a"),
+    );
+    const sections = links.flatMap((link) => {
+      const heading = document.getElementById(
+        decodeURIComponent(link.hash.slice(1)),
+      );
+      return heading ? [{ link, heading }] : [];
+    });
+    if (sections.length === 0) return;
+
+    const mark = () => {
+      const line = window.innerHeight * 0.3;
+      const active = sections.findLast(
+        ({ heading }) => heading.getBoundingClientRect().top <= line,
+      );
+      for (const { link } of sections) {
+        if (link === active?.link) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      }
+    };
+
+    observer = new IntersectionObserver(mark, {
+      rootMargin: "0px 0px -70% 0px",
+    });
+    for (const { heading } of sections) observer.observe(heading);
+  };
+
+  document.addEventListener("astro:page-load", track);
+  document.addEventListener("astro:before-swap", () => {
+    observer?.disconnect();
+    observer = undefined;
+  });
+</script>

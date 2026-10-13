@@ -14,14 +14,26 @@ const latestPosts = (await getPublishedPosts())
 ---
 
 {latestPosts.length > 0 && (
-  <section id="latest-blog-posts">
-    <div class="container w-full px-4 py-10 sm:py-20 md:px-8">
-      <h2 class="text-center">Recent posts</h2>
-      <div class="mx-auto mt-6 max-w-4xl divide-y divide-border">
-        {latestPosts.map((post) => (
-          <ArticleCard post={post} />
-        ))}
-      </div>
+  <section
+    id="keep-reading"
+    aria-labelledby="keep-reading-heading"
+    class="mt-20"
+  >
+    <div class="flex items-baseline justify-between">
+      <h2 id="keep-reading-heading" class="type-subheading">
+        Keep reading
+      </h2>
+      <a
+        href="/blog/"
+        class="type-caption font-mono underline-offset-4 hover:text-foreground hover:underline"
+      >
+        All articles
+      </a>
+    </div>
+    <div class="mt-6 grid gap-8 sm:grid-cols-3">
+      {latestPosts.map((post) => (
+        <ArticleCard post={post} stacked />
+      ))}
     </div>
   </section>
 )}

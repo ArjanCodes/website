@@ -2,7 +2,6 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @custom-variant dark (&:is(.dark *));
-@config "../../tailwind.config.mjs";
 
 :root,
 .light {
@@ -211,22 +210,66 @@
   }
 }
 
-@utility prose {
-  @apply text-foreground bg-background;
+@layer utilities {
+  .prose {
+    --tw-prose-body: var(--color-foreground);
+    --tw-prose-headings: var(--color-foreground);
+    --tw-prose-lead: var(--color-muted-foreground);
+    --tw-prose-links: var(--color-foreground);
+    --tw-prose-bold: var(--color-foreground);
+    --tw-prose-counters: var(--color-muted-foreground);
+    --tw-prose-bullets: var(--color-muted-foreground);
+    --tw-prose-hr: var(--color-border);
+    --tw-prose-quotes: var(--color-foreground);
+    --tw-prose-quote-borders: var(--color-border);
+    --tw-prose-captions: var(--color-muted-foreground);
+    --tw-prose-code: var(--color-foreground);
+    --tw-prose-th-borders: var(--color-border);
+    --tw-prose-td-borders: var(--color-border);
+    @apply text-foreground bg-background;
+    max-width: 52rem;
+    line-height: 1.65;
 
-  code {
-    @apply rounded-sm bg-gray-200 px-1 py-0.5 font-mono leading-8 text-gray-600 dark:bg-gray-700 dark:text-gray-300;
-  }
-  code::after,
-  code::before {
-    content: "";
-  }
+    &.prose-lg {
+      line-height: 1.65;
+    }
 
-  pre code {
-    @apply bg-transparent px-0 py-0 dark:bg-transparent;
-  }
+    p {
+      line-height: inherit;
+    }
 
-  a:not(#tags a) {
-    @apply text-foreground underline-offset-4;
+    ul {
+      @apply ml-0;
+    }
+
+    h2 {
+      @apply mt-14 mb-4 text-3xl font-bold tracking-tight first:mt-0;
+    }
+
+    h3 {
+      @apply mt-10 mb-3 text-xl font-semibold tracking-tight;
+    }
+
+    code {
+      @apply bg-muted text-foreground rounded-sm px-1.5 py-0.5 font-mono text-[0.9em];
+    }
+    code::after,
+    code::before {
+      content: "";
+    }
+
+    pre code {
+      @apply bg-transparent px-0 py-0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    a {
+      @apply text-foreground underline-offset-4;
+    }
+
+    img {
+      @apply rounded-xl;
+    }
   }
 }
