@@ -1,0 +1,24 @@
+---
+import { CalendarDays, MapPin } from "@lucide/astro";
+import { retreatEvent } from "@/components/retreat/event";
+
+type Props = { class?: string };
+
+const { class: className } = Astro.props;
+---
+
+<p
+  class:list={[
+    "text-foreground flex flex-wrap items-center gap-x-6 gap-y-2 text-base font-medium md:text-lg",
+    className,
+  ]}
+>
+  <span class="inline-flex items-center gap-2">
+    <CalendarDays class="text-muted-foreground size-5" aria-hidden="true" />
+    <time datetime={retreatEvent.startDate}>{retreatEvent.dates}</time>
+  </span>
+  <span class="inline-flex items-center gap-2">
+    <MapPin class="text-muted-foreground size-5" aria-hidden="true" />
+    {retreatEvent.location}
+  </span>
+</p>
