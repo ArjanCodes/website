@@ -1,26 +1,34 @@
 ---
 import RetreatWaitlistForm from "@/components/forms/RetreatWaitlistForm.astro";
+import { retreatEvent } from "@/components/retreat/event";
 ---
 
 <section
   id="waitlist"
   class="from-background via-muted/15 to-background scroll-mt-20 bg-gradient-to-t"
 >
-  <div class="mx-auto max-w-4xl bg-transparent px-4 py-12 text-center md:py-24">
-    <h2 class="text-foreground text-3xl font-bold tracking-tight text-balance md:text-5xl">
+  <div class="mx-auto max-w-4xl px-4 py-12 md:py-24">
+    <h2 class="text-foreground text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1]">
       So, would you like to join me in
       <span class="text-primary">Utrecht</span>?
     </h2>
-    <p class="text-muted-foreground mx-auto mt-6 max-w-xl text-lg">
-      If you recognize yourself in the problems I've described, join the
-      waitlist. You'll be the first to hear more and get access to registration
-      once the plans are finalized.
-    </p>
-    <div class="mx-auto mt-10 max-w-lg text-left">
-      <RetreatWaitlistForm instanceId="retreat-waitlist" />
+    <div class="text-muted-foreground mt-8 max-w-2xl space-y-5 text-lg leading-relaxed md:text-xl">
+      <p>
+        Join me on
+        <time datetime={retreatEvent.startDate}>{retreatEvent.dates}</time>, for
+        two days of hands-on software design, interesting discussions, and
+        learning alongside other experienced developers.
+      </p>
+      <p>
+        If this sounds like something you'd enjoy, join the waitlist to be the
+        first to hear more and get access to registration.
+      </p>
     </div>
-    <p class="text-muted-foreground mt-4 text-sm">
-      No commitment. You can unsubscribe at any time.
-    </p>
+    <div class="mt-10 max-w-lg">
+      <RetreatWaitlistForm instanceId="retreat-waitlist" />
+      <p class="text-muted-foreground mt-4 text-sm">
+        No commitment. You can unsubscribe at any time.
+      </p>
+    </div>
   </div>
 </section>
