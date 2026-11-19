@@ -146,11 +146,9 @@ Should you have any questions, complaints, or comments after reading these Gener
 
 _ArjanCodes Services B.V._
 
-_Attn. Data Protection Office_
+_Bemuurde Weerd Oostzijde 38_
 
-_Wolvenplein 25_
-
-_3512 CK Utrecht_
+_3514 AR Utrecht_
 
 _The Netherlands_
 

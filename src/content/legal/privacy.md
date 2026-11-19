@@ -70,9 +70,9 @@ _ArjanCodes Services B.V._
 
 _Attn. Data Protection Office_
 
-_Wolvenplein 25_
+_Bemuurde Weerd Oostzijde 38_
 
-_3512 CK Utrecht_
+_3514 AR Utrecht_
 
 _The Netherlands_
 
