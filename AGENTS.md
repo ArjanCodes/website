@@ -25,7 +25,7 @@ The marketing site for arjancodes.com. Static Astro 7 site with Tailwind CSS 4 a
 
 - Blog posts are not in git. Only one sample post is committed. A local build shows just that post unless you run `pnpm scripts`, which needs `MONGO_DB_CONNECTION_STRING` in `.env`. `pnpm generate-md` also needs `NOTION_API_KEY` and `NOTION_DATABASE_ID`.
 - The e2e build needs no database or `.env`. It uses the fixture content only.
-- Campaign start and end times are checked in the browser, not at build time. A campaign starts at 10:00 Amsterdam time and ends at midnight Pacific time on its end date.
+- Campaign start and end times are checked in the browser, not at build time. A campaign starts at 09:00 Amsterdam time and ends at midnight Pacific time on its end date.
 - Checkout prices live in Kajabi. Site sale prices must match them. Code changes cannot update Kajabi.
 - Biome sorts Tailwind classes in `class`, `class:list`, `cva`, `cn`, and `clsx`. Biome does not format `.astro` files; Prettier does.
 - `pnpm-workspace.yaml` sets a minimum release age for packages. A very new package version needs an entry in `minimumReleaseAgeExclude`.

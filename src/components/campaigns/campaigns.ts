@@ -2,7 +2,7 @@ import { getCollection } from "astro:content";
 import { TZDate } from "@date-fns/tz";
 import type { Campaign } from "@/components/campaigns/active";
 
-export const CAMPAIGN_START = { timeZone: "Europe/Amsterdam", hour: 10 };
+export const CAMPAIGN_START = { timeZone: "Europe/Amsterdam", hour: 9 };
 export const CAMPAIGN_END = { timeZone: "America/Los_Angeles", hour: 0 };
 
 const instant = (
