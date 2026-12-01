@@ -84,7 +84,7 @@ git worktree; nobody edits the main checkout directly.
 
 - Before adding a dependency, check `package.json` and what's already in
   the repo:
-  - UI pieces: `src/components/ui/` (cards, accordion, `LinkOrText`) and
+  - UI pieces: `src/components/ui/` (accordion) and
     `src/components/Button.astro`.
   - Icons: `@lucide/astro` in Astro files.
   - Variants: `class-variance-authority`.
