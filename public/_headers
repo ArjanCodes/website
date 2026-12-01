@@ -1,0 +1,13 @@
+# Security headers for every page, read by Cloudflare Pages.
+# Permissions-Policy only turns off features the site never uses; the YouTube
+# embeds still need autoplay, fullscreen, encrypted-media, accelerometer,
+# gyroscope and picture-in-picture, so those are left alone.
+# A full Content-Security-Policy is a separate change: Partytown, Google Tag
+# Manager, YouTube and the lead forms load from other domains.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=(), browsing-topics=()
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
