@@ -201,14 +201,16 @@ Bugs, features and chores are tracked as issues on `ArjanCodes/astro-website`.
 
 ## How it ships
 
-- `dev-deploy.yml`: on every pull request to `main`, runs the e2e suite in
-  Chromium and, in parallel, deploys a preview to the Cloudflare Pages
-  `develop` branch. Look at the preview for visible changes.
-- `prod-deploy.yml`: on a push to `main` that touches the site, tests or
-  build config, runs the e2e suite, then deploys to production.
-- `e2e.yml`: the shared Playwright job both deploy workflows call.
-- Both deploys pull blog content from MongoDB, with a GitHub Actions cache
-  in between. A `repository_dispatch` event of type `trigger_build`
-  rebuilds both and always pulls fresh content.
+- One workflow, `deploy.yml`, runs only when a PR or a push to `main`
+  touches the site, tests, scripts or build config (its `paths` list).
+  Docs-only changes (README, `.claude/`, `AGENTS.md`) run no CI at all.
+  Add a path there when a new file affects the build.
+- It runs the e2e suite in Chromium, then deploys: a PR to the Cloudflare
+  Pages `develop` branch (look at the preview for visible changes), a push
+  to `main` to production. A newer push to a PR cancels its older run.
+- Deploys pull blog content from MongoDB, with a GitHub Actions cache in
+  between. A `repository_dispatch` event of type `trigger_build` rebuilds
+  production only, with fresh content and without the e2e suite (it uses
+  fixture content, so new posts can't change its result).
 - Never deploy by hand, and never run the deploy scripts against
   production data.
