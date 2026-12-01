@@ -206,6 +206,11 @@ Bugs, features and chores are tracked as issues on `ArjanCodes/astro-website`.
   are in the `file-pr` skill; its template is the PR description.
 - Never merge a PR the user hasn't approved. After opening it, hand it
   back for review; CI passing is not approval.
+- When the user asks you to create the PR ("create the PR") after looking
+  at the work, that request is the approval: open it, watch CI and merge
+  it as soon as every check is green, without asking again. A PR you open
+  on your own, as part of a larger task the user hasn't seen, still goes
+  back for review.
 - Once the user approves (in the chat or with a GitHub review), merge it
   yourself without asking again, as soon as every check is green.
   Squash-merge. GitHub's auto-merge isn't available here (private repo,
