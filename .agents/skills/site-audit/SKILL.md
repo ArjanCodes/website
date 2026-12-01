@@ -62,7 +62,7 @@ at:
 
 Local scores run against `astro preview`, without Cloudflare's compression
 and CDN. For real-world numbers, run Lighthouse on the Cloudflare Pages
-`develop` preview of the PR or on https://arjancodes.com.
+`develop` preview of the PR or on https://www.arjancodes.com.
 
 ### 2. Accessibility: axe and by hand
 
@@ -134,15 +134,16 @@ Cloudflare Pages sends the headers in `public/_headers`; `astro preview`
 doesn't, so check the live site or a PR preview:
 
 ```sh
-curl -sI https://arjancodes.com/
+curl -sI https://www.arjancodes.com/
 ```
 
 Look for `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`,
 `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options` and a
-`Content-Security-Policy`. http:// and www should redirect to one https://
-host. https://securityheaders.com gives a quick grade. Adding headers or a
-CSP is a change of its own: Partytown, Google Tag Manager, YouTube embeds
-and the lead forms all load from other domains, so it needs testing on a
+`Content-Security-Policy`. http:// and arjancodes.com should redirect to
+https://www.arjancodes.com (a Cloudflare Redirect Rule).
+https://securityheaders.com gives a quick grade. Adding headers or a CSP is a
+change of its own: Partytown, Google Tag Manager, YouTube embeds and the lead
+forms all load from other domains, so it needs testing on a
 preview.
 
 ## Gotchas
