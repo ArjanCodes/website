@@ -201,11 +201,14 @@ Bugs, features and chores are tracked as issues on `ArjanCodes/astro-website`.
   `fix: …`, `docs: …`, `test: …`, `ci: …`, `chore: …`).
 - Pushing, opening and describing a PR, watching its CI and stacking PRs
   are in the `file-pr` skill; its template is the PR description.
-- Merge your own PRs as soon as CI passes, without asking first.
+- Never merge a PR the user hasn't approved. After opening it, hand it
+  back for review; CI passing is not approval.
+- Once the user approves (in the chat or with a GitHub review), merge it
+  yourself without asking again, as soon as every check is green.
   Squash-merge. GitHub's auto-merge isn't available here (private repo,
-  no branch protection), so watch the PR and merge it yourself once every
-  check is green; never merge on red or pending checks. A PR that runs no
-  CI (Markdown only, see "How it ships") can be merged once it's open.
+  no branch protection), so the agent does the merge; never merge on red
+  or pending checks. A PR that runs no CI (Markdown only, see "How it
+  ships") can be merged once it's approved.
 - After merging, clean up its worktree and branch and pull `main` in the
   main checkout (see "Work in a worktree") **before** settling/organizing
   the thread.
