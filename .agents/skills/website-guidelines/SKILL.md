@@ -185,11 +185,12 @@ Bugs, features and chores are tracked as issues on `ArjanCodes/astro-website`.
   `documentation`.
 - **Keep issues short:** what and why in a few lines, then "Done when"
   with what has to be true. For a bug: the steps, what happens, what
-  should happen.
+  should happen. Writing, splitting and linking issues: the `file-issue`
+  skill, whose template has this shape.
 - **Found something you won't fix now?** Open an issue for it instead of
   leaving it only in a PR description, and mention its number in the PR.
-- **PRs close their issue:** put `Closes #N` in the PR description (one
-  line per issue) so merging closes it.
+- **PRs close their issue:** the `file-pr` template starts with
+  `Closes #N` (one line per issue) so merging closes it.
 
 ## PRs and merging
 
@@ -198,13 +199,13 @@ Bugs, features and chores are tracked as issues on `ArjanCodes/astro-website`.
   and a dependency update are two PRs.
 - Commit messages and PR titles use Conventional Commits (`feat: …`,
   `fix: …`, `docs: …`, `test: …`, `ci: …`, `chore: …`).
-- In the PR description, say what changed and why, how you checked it, and
-  anything someone still has to confirm (Kajabi prices especially).
+- Pushing, opening and describing a PR, watching its CI and stacking PRs
+  are in the `file-pr` skill; its template is the PR description.
 - Merge your own PRs as soon as CI passes, without asking first.
   Squash-merge. GitHub's auto-merge isn't available here (private repo,
-  no branch protection), so watch the PR until it merges and merge it
-  yourself once every check is green. On a red check, fix and push
-  again; never merge on red or pending checks.
+  no branch protection), so watch the PR and merge it yourself once every
+  check is green; never merge on red or pending checks. A PR that runs no
+  CI (Markdown only, see "How it ships") can be merged once it's open.
 - After merging, clean up its worktree and branch and pull `main` in the
   main checkout (see "Work in a worktree") **before** settling/organizing
   the thread.
