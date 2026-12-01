@@ -35,7 +35,7 @@
     "number-flow": "^0.6.2",
     "sharp": "^0.35.4",
     "sharp-ico": "^0.1.5",
-    "solid-js": "^1.9.15",
+    "solid-js": "^1.9.20",
     "tailwindcss": "^4.3.3",
     "toastify-js": "^1.12.0"
   },
