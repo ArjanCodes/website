@@ -53,7 +53,7 @@ A launch announcement:
 
 A campaign starts at 09:00 Amsterdam time on the start date and ends at midnight Pacific time at the end of the end date. Both moments are checked in the browser, so the banner and the sale prices switch on and off without a rebuild.
 
-The build fails when a sale price refers to an unknown pricing id, when a sale price is not lower than the regular EUR price, when a campaign ends before it starts, when a countdown has no end date, when two campaigns overlap, or when a campaign without dates is not the only campaign.
+The build fails when a sale price refers to an unknown pricing id, when a sale price is not lower than the regular EUR price, when a campaign ends before it starts, when a countdown has no end date, when two campaigns overlap, or when a campaign without dates is not the only campaign. These checks and the start and end times live in `src/components/campaigns/schedule.ts`, with unit tests next to it.
 
 The test build sets `CAMPAIGNS_DIR` to `e2e/content/campaigns`, so the Playwright specs use a fixture campaign that does not change. A normal build does not set it and reads `src/content/campaigns/`.
 
@@ -73,6 +73,8 @@ All commands are run from the root of the project, from a terminal:
 | `pnpm run astro -- --help` | Get help using the Astro CLI                     |
 
 ## Tests
+
+Unit tests use Node's built-in test runner and live next to the code as `*.test.ts`. Run them all with `pnpm test`; they need no build.
 
 The end-to-end tests use Playwright and live in `e2e/`. Install the browsers once:
 

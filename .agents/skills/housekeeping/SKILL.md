@@ -93,14 +93,15 @@ something to show: "nothing to tidy" is a fine answer.
 
 ## Checks
 
-CI runs lint, the type check, the e2e suite and the build on every PR that
-touches the site (see "How it ships" in website-guidelines); run them
+CI runs lint, the type check, the unit tests, the e2e suite and the build
+on every PR that touches the site (see "How it ships" in website-guidelines); run them
 locally first.
 
 - `pnpm lint`: Biome, then Prettier on `.astro` files. `pnpm format`
   fixes most of what it finds.
 - `pnpm build`: runs `astro check` (TypeScript diagnostics) before the
   build.
+- `pnpm test`: the unit tests.
 - `pnpm test:e2e e2e/<name>.spec.ts` for the specs that cover what you
   changed (always pass a path: locally it runs four browser projects).
 
