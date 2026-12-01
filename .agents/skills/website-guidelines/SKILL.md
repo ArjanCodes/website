@@ -107,9 +107,6 @@ git worktree; nobody edits the main checkout directly.
 - Some packages are pinned to an exact version (`astro`,
   `@astrojs/solid-js`, `@astrojs/check`, `@biomejs/biome`). Keep them
   exact when updating.
-- Biome stays on 2.5 for now: 2.6's Tailwind class sorter doesn't know
-  the theme tokens and reorders classes across the site, and it formats
-  the skills' Markdown frontmatter (#127).
 - `dependencies` holds what Astro needs to build the pages and what ships
   to the browser; type checking, linting, tests and the content scripts in
   `scripts/` go in `devDependencies`.
@@ -158,8 +155,12 @@ git worktree; nobody edits the main checkout directly.
 
 ## Gotchas
 
-- Biome sorts Tailwind classes in `class`, `class:list`, `cva`, `cn` and
-  `clsx`. Biome doesn't format `.astro` files; Prettier does.
+- Biome sorts Tailwind classes in `class`, `class:list` and `cva()`,
+  in Tailwind's official order. It reads the theme tokens from
+  `tailwind.stylesheet` in `biome.json` (`src/styles/global.css`); without
+  that it treats them as unknown classes and moves them to the front.
+  Biome doesn't format `.astro` files (Prettier does) or Markdown (it adds
+  a blank line inside the skills' frontmatter).
 - Dark mode is the `dark` class on `<html>`, set by `Scripts.astro` and
   `ModeToggle.astro` from the saved choice or the OS setting. Use
   Tailwind's `dark:` variant (`@custom-variant dark` in

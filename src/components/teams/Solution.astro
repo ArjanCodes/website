@@ -28,7 +28,7 @@ const features = [
     <h2 class="text-foreground type-heading">
       The Solution: Training That Fits Your Team's Workflow
     </h2>
-    <p class="type-lead [&_strong]:text-foreground mt-6 max-w-2xl [&_strong]:font-semibold">
+    <p class="mt-6 max-w-2xl type-lead [&_strong]:font-semibold [&_strong]:text-foreground">
       This is where the <strong>ArjanCodes Business Portal</strong> comes in.
       We've made it easier than ever for businesses to provide structured,
       high-quality training for their teams—without the usual administrative
@@ -39,11 +39,11 @@ const features = [
       {features.map(({ title, text }, index) => (
         <div
           class:list={[
-            "grid gap-x-10 gap-y-2 border-border border-t py-5 md:grid-cols-[16rem_1fr] md:items-baseline md:py-7",
+            "grid gap-x-10 gap-y-2 border-t border-border py-5 md:grid-cols-[16rem_1fr] md:items-baseline md:py-7",
             index === features.length - 1 && "border-b",
           ]}
         >
-          <h3 class="font-semibold text-xl">{title}</h3>
+          <h3 class="text-xl font-semibold">{title}</h3>
           <p class="mt-0 text-muted-foreground">{text}</p>
         </div>
       ))}

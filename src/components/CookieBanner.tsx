@@ -61,7 +61,7 @@ const CookieBanner = () => {
       class="fixed inset-x-4 bottom-4 z-50 rounded-lg border border-muted-foreground/40 bg-card px-4 py-3 text-card-foreground shadow-2xl sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-w-md"
     >
       <div class="flex items-center gap-4">
-        <p class="m-0 text-pretty text-sm leading-snug">
+        <p class="m-0 text-sm leading-snug text-pretty">
           We use cookies to improve your experience.{" "}
           <a
             href="/legal/privacy"
@@ -73,7 +73,7 @@ const CookieBanner = () => {
         <button
           type="button"
           onClick={accept}
-          class="shrink-0 rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground text-sm uppercase tracking-wide transition-colors hover:brightness-110"
+          class="shrink-0 rounded-md bg-primary px-4 py-2 text-sm font-semibold tracking-wide text-primary-foreground uppercase transition-colors hover:brightness-110"
         >
           Close
         </button>

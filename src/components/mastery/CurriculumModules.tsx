@@ -36,10 +36,10 @@ const CurriculumModules = (props: Props) => {
                 class="flex w-full cursor-pointer items-center gap-3 px-4 py-4 text-left transition-colors duration-200 hover:bg-muted/50 sm:gap-4 sm:px-6"
                 onClick={() => toggle(index)}
               >
-                <span class="font-semibold text-primary text-xs tabular-nums sm:text-sm">
+                <span class="text-xs font-semibold text-primary tabular-nums sm:text-sm">
                   0{index + 1}
                 </span>
-                <span class="flex-1 font-semibold text-base text-foreground sm:text-lg">
+                <span class="flex-1 text-base font-semibold text-foreground sm:text-lg">
                   {module().title}
                 </span>
                 <svg
@@ -65,13 +65,13 @@ const CurriculumModules = (props: Props) => {
                 aria-labelledby={buttonId}
               >
                 <div class="px-4 pb-5 sm:px-6 sm:pb-6">
-                  <p class="mb-3 border-border border-t pt-4 text-muted-foreground text-sm sm:text-base">
+                  <p class="mb-3 border-t border-border pt-4 text-sm text-muted-foreground sm:text-base">
                     {module().description}
                   </p>
                   <ul class="space-y-2.5">
                     <Index each={module().topics}>
                       {(topic) => (
-                        <li class="flex items-start gap-2.5 text-muted-foreground text-sm sm:text-base">
+                        <li class="flex items-start gap-2.5 text-sm text-muted-foreground sm:text-base">
                           <span
                             aria-hidden="true"
                             class="mt-2 size-1 shrink-0 rounded-full bg-primary/60"

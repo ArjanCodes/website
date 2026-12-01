@@ -8,10 +8,10 @@ const { year, lead } = Astro.props;
 ---
 
 <article class="flex flex-col gap-3 md:gap-4">
-  <p class="text-muted-foreground mt-0 text-sm font-medium tabular-nums">
+  <p class="mt-0 text-sm font-medium text-muted-foreground tabular-nums">
     {year}
   </p>
-  <h2 class="text-foreground text-2xl font-semibold tracking-[-0.022em] text-balance md:text-[2.125rem] md:leading-[1.22]">
+  <h2 class="text-2xl font-semibold tracking-[-0.022em] text-balance text-foreground md:text-[2.125rem] md:leading-[1.22]">
     {lead}
   </h2>
   <slot />
