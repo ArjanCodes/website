@@ -104,8 +104,11 @@ git worktree; nobody edits the main checkout directly.
   together in one PR with `pnpm add <pkg>@^<version>` (or `-D` for dev
   dependencies) so `package.json` moves too.
 - Some packages are pinned to an exact version (`astro`,
-  `@astrojs/solid-js`, `@astrojs/check`, `@astrojs/ts-plugin`,
-  `@biomejs/biome`). Keep them exact when updating.
+  `@astrojs/solid-js`, `@astrojs/check`, `@biomejs/biome`). Keep them
+  exact when updating.
+- `dependencies` holds what Astro needs to build the pages and what ships
+  to the browser; type checking, linting, tests and the content scripts in
+  `scripts/` go in `devDependencies`.
 - `pnpm-workspace.yaml` sets a minimum release age. A version newer than
   that fails to install until it's added to `minimumReleaseAgeExclude`;
   remove the entry again once the version is old enough.
@@ -162,7 +165,8 @@ git worktree; nobody edits the main checkout directly.
   usually belongs there too, with what it needs in `forward` in
   `astro.config.mjs`.
 - `pnpm` may not be on the shell's `PATH`; `npx -y pnpm@10 <command>`
-  works then.
+  works then. In zsh, a `P="npx -y pnpm@10"; $P …` variable doesn't
+  split into words: use a function (`p(){ npx -y pnpm@10 "$@"; }`).
 - Before a `git checkout <file>` or `git restore` to undo a failed
   experiment, check `git diff` for other changes in that file: it throws
   them away too.
