@@ -188,8 +188,8 @@ Bugs, features and chores are tracked as issues on `ArjanCodes/astro-website`.
   should happen.
 - **Found something you won't fix now?** Open an issue for it instead of
   leaving it only in a PR description, and mention its number in the PR.
-- **PRs close their issue:** put `Closes #N` in the PR description (one
-  line per issue) so merging closes it.
+- **PRs close their issue:** the `file-pr` template starts with
+  `Closes #N` (one line per issue) so merging closes it.
 
 ## PRs and merging
 
@@ -198,8 +198,8 @@ Bugs, features and chores are tracked as issues on `ArjanCodes/astro-website`.
   and a dependency update are two PRs.
 - Commit messages and PR titles use Conventional Commits (`feat: …`,
   `fix: …`, `docs: …`, `test: …`, `ci: …`, `chore: …`).
-- In the PR description, say what changed and why, how you checked it, and
-  anything someone still has to confirm (Kajabi prices especially).
+- Pushing, opening and describing a PR, watching its CI and stacking PRs
+  are in the `file-pr` skill; its template is the PR description.
 - Auto-merge is off: merge by hand once CI passes. Squash-merge.
 - After merging, clean up its worktree and branch and pull `main` in the
   main checkout (see "Work in a worktree") **before** settling/organizing

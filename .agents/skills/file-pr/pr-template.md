@@ -6,10 +6,10 @@ Closes #<issue>
 
 ## Evidence
 
-- **Checks:** <typecheck, lint, unit, integration: pass, or the exact failure>
+- **Checks:** <`pnpm lint`, `astro check`, the e2e specs you ran: pass, or the exact failure>
 - **Proof:** <what you ran and saw: the reproduction before and after, or the flow you drove>
 - **Recording:** <`![flow](./flow.webm)` per changed flow. Omit without a UI change.>
-- **Open items:** <review findings not fixed, one line each, or "none">
+- **Open items:** <review findings not fixed, and anything someone still has to confirm (Kajabi prices especially), one line each, or "none">
 
 ## Risk
 
