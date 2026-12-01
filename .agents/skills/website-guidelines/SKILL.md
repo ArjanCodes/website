@@ -200,7 +200,11 @@ Bugs, features and chores are tracked as issues on `ArjanCodes/astro-website`.
   `fix: …`, `docs: …`, `test: …`, `ci: …`, `chore: …`).
 - In the PR description, say what changed and why, how you checked it, and
   anything someone still has to confirm (Kajabi prices especially).
-- Auto-merge is off: merge by hand once CI passes. Squash-merge.
+- Merge your own PRs as soon as CI passes, without asking first.
+  Squash-merge. GitHub's auto-merge isn't available here (private repo,
+  no branch protection), so watch the PR until it merges and merge it
+  yourself once every check is green. On a red check, fix and push
+  again; never merge on red or pending checks.
 - After merging, clean up its worktree and branch and pull `main` in the
   main checkout (see "Work in a worktree") **before** settling/organizing
   the thread.
