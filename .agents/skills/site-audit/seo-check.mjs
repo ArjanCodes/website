@@ -1,5 +1,5 @@
 // Checks the built pages in dist/ for the SEO and sharing tags every page
-// needs. Run after `pnpm build`: node .claude/skills/site-audit/seo-check.mjs
+// needs. Run after `pnpm build`: node .agents/skills/site-audit/seo-check.mjs
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 

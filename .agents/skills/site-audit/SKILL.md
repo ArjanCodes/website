@@ -98,7 +98,7 @@ Tools catch about a third of the problems, so also check by hand:
 ### 3. SEO and sharing
 
 ```sh
-node .claude/skills/site-audit/seo-check.mjs
+node .agents/skills/site-audit/seo-check.mjs
 ```
 
 It checks every built page for a title, a description of 50–160
