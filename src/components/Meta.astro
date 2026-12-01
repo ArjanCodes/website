@@ -3,34 +3,22 @@ import { getImage } from "astro:assets";
 import faviconSrc from "@/assets/images/meta/favicon.svg";
 import { OG, SEO, SITE } from "@/site-meta";
 
-// Default properties for the Meta component. These values are used if props are not provided.
-// 'meta' sets a default description meta tag to describe the page content.
-// 'structuredData' defines default structured data in JSON-LD format to enhance search engine understanding of the page (for SEO purposes).
-const defaultProps = {
-  description: SITE.description,
-  structuredData: SEO.structuredData,
-};
+interface Props {
+  description?: string;
+  structuredData?: object;
+}
 
-// Extract props with default values assigned from defaultProps. Values can be overridden when the component is used.
-// For example:
-// <MainLayout title="Custom Title" meta="Custom description." />
-const {
-  description = defaultProps.description,
-  structuredData = defaultProps.structuredData,
-} = Astro.props;
+const { description = SITE.description, structuredData = SEO.structuredData } =
+  Astro.props;
 
-// Define the metadata for your website and individual pages
-const URL = Astro.site;
-const author = SITE.author;
 const canonical = Astro.url.href;
-const ogTitle = OG.title;
-const ogDescription = OG.description;
 const socialImageRes = await getImage({
   src: OG.image,
   width: 1200,
   height: 600,
+  format: "jpg",
 });
-const socialImage = Astro.url.origin + socialImageRes.src; // Get the full URL of the image (https://stackoverflow.com/a/9858694)
+const socialImage = Astro.url.origin + socialImageRes.src;
 
 // Generate and optimize the favicon images
 const faviconSvg = await getImage({
@@ -46,18 +34,9 @@ const appleTouchIcon = await getImage({
 });
 ---
 
-{structuredData && (
-  <script
-    type="application/ld+json"
-    is:inline
-    set:html={JSON.stringify(structuredData)}
-  ></script>
-)}
-<meta charset="utf-8" />
 <meta content={description} name="description" />
-<meta name="keywords" content={SITE.keywords.join(", ")} />
-<meta name="web_author" content={author} />
-<meta name="publisher" content={author} />
+<meta name="web_author" content={SITE.author} />
+<meta name="publisher" content={SITE.author} />
 <meta
   name="viewport"
   content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0"
@@ -68,20 +47,28 @@ const appleTouchIcon = await getImage({
 <meta property="og:locale" content={OG.locale} />
 <meta property="og:url" content={canonical} />
 <meta property="og:type" content="website" />
-<meta property="og:title" content={ogTitle} />
+<meta property="og:title" content={OG.title} />
 <meta property="og:site_name" content={SITE.title} />
-<meta property="og:description" content={ogDescription} />
+<meta property="og:description" content={OG.description} />
 <meta property="og:image" content={socialImage} />
 <meta content="1200" property="og:image:width" />
 <meta content="600" property="og:image:height" />
-<meta content="image/png" property="og:image:type" />
+<meta content="image/jpeg" property="og:image:type" />
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta property="twitter:domain" content={URL} />
+<meta property="twitter:domain" content={Astro.site} />
 <meta property="twitter:url" content={canonical} />
-<meta name="twitter:title" content={ogTitle} />
-<meta name="twitter:description" content={ogDescription} />
+<meta name="twitter:title" content={OG.title} />
+<meta name="twitter:description" content={OG.description} />
 <meta name="twitter:image" content={socialImage} />
+
+{structuredData && (
+  <script
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(structuredData)}
+  ></script>
+)}
 
 <link rel="manifest" href="/manifest.json" />
 <link rel="sitemap" href="/sitemap-index.xml" />

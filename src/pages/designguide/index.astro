@@ -10,25 +10,25 @@ const description =
 ---
 
 <MainLayout title={title} description={description}>
-  <section class="text-foreground dark: dark:text-foreground bg-background flex grow flex-col">
+  <section class="flex grow flex-col">
     <div class="container flex flex-grow flex-col items-center justify-center px-4 md:px-8">
       <div class="space-y-4 py-8 sm:space-y-8 sm:py-16">
         <div class="space-y-2 text-center">
           <h1 class="text-3xl font-semibold sm:text-5xl">
             The Software Design Guide
           </h1>
-          <h3 class="text-lg font-normal sm:text-2xl">
+          <p class="text-lg sm:text-2xl">
             A FREE guide for designing great software that's easy to work on
-          </h3>
+          </p>
         </div>
         <div class="flex w-full flex-col gap-4 rounded-md sm:gap-8 lg:flex-row lg:items-stretch lg:gap-12">
           <div class="w-full lg:w-2/5">
             <Image
               src={designguide}
               alt="Software Design Guide"
-              quality="max"
-              loading="eager"
-              decoding="sync"
+              priority
+              widths={[480, 720, 1080]}
+              sizes="(min-width: 1024px) 40vw, 100vw"
               class="aspect-video h-[250px] overflow-hidden rounded-md object-cover sm:h-auto lg:aspect-square"
               format="webp"
             />

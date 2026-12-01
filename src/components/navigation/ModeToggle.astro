@@ -22,28 +22,13 @@ const { class: className } = Astro.props;
 </button>
 
 <script>
-  function initTheme() {
-    const storedTheme = localStorage.getItem("theme");
-    const systemPrefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)",
-    ).matches;
-    const initialTheme = storedTheme || (systemPrefersDark ? "dark" : "light");
-
-    document.documentElement.classList.toggle("dark", initialTheme === "dark");
-    localStorage.setItem("theme", initialTheme);
-  }
-
-  function setupThemeToggle() {
+  // Scripts.astro sets the theme on load; this only saves the visitor's choice.
+  document.addEventListener("astro:page-load", () => {
     for (const toggle of document.querySelectorAll("[data-theme-toggle]")) {
       toggle.addEventListener("click", () => {
         const isDark = document.documentElement.classList.toggle("dark");
         localStorage.setItem("theme", isDark ? "dark" : "light");
       });
     }
-  }
-
-  document.addEventListener("astro:page-load", () => {
-    initTheme();
-    setupThemeToggle();
   });
 </script>

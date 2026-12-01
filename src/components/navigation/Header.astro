@@ -7,7 +7,6 @@ import ModeToggle from "./ModeToggle.astro";
 
 const { pathname } = Astro.url;
 
-// Simplified active check
 const isActivePath = (path: string) => {
   if (path === "/") return pathname === "/";
   return pathname.startsWith(path);
@@ -37,7 +36,7 @@ const isActivePath = (path: string) => {
       </div>
     </div>
 
-    <div class="hidden items-center gap-4 border-l border-white/10 lg:flex">
+    <div class="hidden items-center gap-4 lg:flex">
       <Button
         variant="contained"
         href="/mastery/"

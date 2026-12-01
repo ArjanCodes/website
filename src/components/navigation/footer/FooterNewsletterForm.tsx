@@ -1,10 +1,12 @@
 import { createSignal, onMount, Show } from "solid-js";
-import { subscribeToForm } from "@/components/forms/form-service";
+import {
+  EMAIL_REGEX,
+  GENERIC_ERROR,
+  NEWSLETTER_FORM_ID,
+  subscribeToForm,
+} from "@/components/forms/form-service";
 import { useSpamDetection } from "@/components/forms/use-spam-shield";
 import { showErrorToast } from "@/utils/toast";
-
-const NEWSLETTER_FORM_ID = "2149464042";
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const validateEmail = (value: string) =>
   EMAIL_REGEX.test(value.trim()) ? undefined : "Enter a valid email address.";
@@ -51,9 +53,7 @@ const FooterNewsletterForm = () => {
     } catch (submitError) {
       setStatus("idle");
       showErrorToast(
-        submitError instanceof Error
-          ? submitError.message
-          : "Something went wrong. Please try again.",
+        submitError instanceof Error ? submitError.message : GENERIC_ERROR,
       );
     }
   };

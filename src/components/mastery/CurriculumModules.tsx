@@ -62,7 +62,6 @@ const CurriculumModules = (props: Props) => {
                 value={isOpen()}
                 class="overflow-hidden transition-all duration-300 ease-in-out"
                 id={regionId}
-                role="region"
                 aria-labelledby={buttonId}
               >
                 <div class="px-4 pb-5 sm:px-6 sm:pb-6">

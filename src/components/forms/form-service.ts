@@ -1,9 +1,12 @@
 const SUBSCRIBE_ENDPOINT =
   "https://europe-west1-arjancodes-gcp.cloudfunctions.net/gen2_subscribe_to_form";
-// const SUBSCRIBE_ENDPOINT = "http://localhost:8080";
 const REQUEST_TIMEOUT = 10000; // 10 seconds
 
-export interface SubscribePayload {
+export const NEWSLETTER_FORM_ID = "2149464042";
+export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const GENERIC_ERROR = "Something went wrong. Please try again.";
+
+interface SubscribePayload {
   form_id: string;
   email: string;
   source: string;
@@ -21,7 +24,7 @@ export const subscribeToForm = async (
   });
 
   if (!response.ok) {
-    let errorMessage = "Something went wrong. Please try again.";
+    let errorMessage = GENERIC_ERROR;
 
     if (response.status === 400) {
       errorMessage =

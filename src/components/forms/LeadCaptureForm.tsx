@@ -2,7 +2,7 @@ import type { AnyFieldApi } from "@tanstack/solid-form";
 import { createForm } from "@tanstack/solid-form";
 import { onMount, Show } from "solid-js";
 import { showErrorToast } from "@/utils/toast";
-import { type SubscribePayload, subscribeToForm } from "./form-service";
+import { EMAIL_REGEX, GENERIC_ERROR, subscribeToForm } from "./form-service";
 import { useSpamDetection } from "./use-spam-shield";
 
 type Props = {
@@ -10,7 +10,6 @@ type Props = {
   instanceId: string;
   submitButtonLabel?: string;
   thankYouUrl: string;
-  errorToastMessage?: string;
 };
 
 interface FieldInfoProps {
@@ -37,7 +36,6 @@ const LeadCaptureForm = (props: Props) => {
     instanceId,
     submitButtonLabel = "Submit",
     thankYouUrl,
-    errorToastMessage = "Something went wrong. Please try again.",
   } = props;
 
   const { calculateSpamScore } = useSpamDetection();
@@ -49,40 +47,28 @@ const LeadCaptureForm = (props: Props) => {
       website: "",
     },
     onSubmit: async ({ value }) => {
-      if (value.website && value.website.trim().length > 0) {
+      if (value.website.trim().length > 0 || calculateSpamScore() >= 0.7) {
         return;
       }
-
-      const spamScore = calculateSpamScore();
-      if (spamScore >= 0.7) {
-        return;
-      }
-
-      const payload: SubscribePayload = {
-        form_id: formId,
-        email: value.email,
-        source: value.source || "",
-      };
 
       try {
-        await subscribeToForm(payload);
-        if (typeof window !== "undefined") {
-          window.location.href = thankYouUrl;
-        }
+        await subscribeToForm({
+          form_id: formId,
+          email: value.email,
+          source: value.source,
+        });
+        window.location.href = thankYouUrl;
       } catch (error) {
-        showErrorToast(
-          error instanceof Error ? error.message : errorToastMessage,
-        );
+        showErrorToast(error instanceof Error ? error.message : GENERIC_ERROR);
       }
     },
   }));
 
   onMount(() => {
-    const urlSearchParams = new URLSearchParams(window.location.search);
-    const params = Object.fromEntries(urlSearchParams.entries());
-    if (params.utm_source && typeof params.utm_source === "string") {
-      form.setFieldValue("source", params.utm_source);
-    }
+    const utmSource = new URLSearchParams(window.location.search).get(
+      "utm_source",
+    );
+    if (utmSource) form.setFieldValue("source", utmSource);
   });
 
   const emailId = `${instanceId}-email`;
@@ -103,7 +89,6 @@ const LeadCaptureForm = (props: Props) => {
         name="email"
         validators={{
           onBlur: ({ value }) => {
-            const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!EMAIL_REGEX.test(value)) {
               return "Please enter a valid email address";
             }
