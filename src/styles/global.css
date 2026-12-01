@@ -1,10 +1,8 @@
-/* The integration's default injected base.css file */
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @custom-variant dark (&:is(.dark *));
 
-:root,
-.light {
+:root {
   --background: var(--color-slate-50);
   --foreground: var(--color-slate-950);
 
@@ -91,7 +89,7 @@
 
 @font-face {
   font-family: "Inter Variable";
-  src: url("/fonts/inter-latin-wght-normal.ttf") format("truetype");
+  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -99,7 +97,7 @@
 
 @font-face {
   font-family: "Inter Variable";
-  src: url("/fonts/inter-italic-variable.ttf") format("truetype");
+  src: url("/fonts/inter-latin-wght-italic.woff2") format("woff2");
   font-weight: 100 900;
   font-style: italic;
   font-display: swap;
@@ -229,10 +227,6 @@
     @apply text-foreground bg-background;
     max-width: 52rem;
     line-height: 1.65;
-
-    &.prose-lg {
-      line-height: 1.65;
-    }
 
     p {
       line-height: inherit;

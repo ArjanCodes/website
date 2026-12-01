@@ -1,27 +1,21 @@
 import type { ParentComponent } from "solid-js";
 import { createEffect, createSignal, mergeProps, untrack } from "solid-js";
-import { Dynamic } from "solid-js/web";
 
 type CollapseProps = {
   /** Reactive boolean to trigger collapse. */
   value: boolean;
   /** Class with a transition (height) property. */
   class?: string;
-  /** Element tag to render instead of div. */
-  as?: keyof HTMLElementTagNameMap;
   /** Callback on expand transition completed. */
   onExpanded?: () => void;
-  /** Callback on collapse transition completed. */
-  onCollapsed?: () => void;
   id?: string;
-  role?: string;
   "aria-labelledby"?: string;
 };
 
 const fixedStyles = {
-  padding: 0,
-  border: 0,
-  margin: 0,
+  padding: "0",
+  border: "0",
+  margin: "0",
 };
 
 const collapsedStyles = {
@@ -35,7 +29,7 @@ const performanceStyles = {
 
 const hiddenStyles = {
   overflow: "hidden",
-  height: 0,
+  height: "0px",
 };
 
 const nextFrame =
@@ -47,9 +41,7 @@ export const Collapse: ParentComponent<CollapseProps> = (props) => {
   const mergedProps = mergeProps(
     {
       class: "",
-      as: "div",
       value: true,
-      onCollapsed: () => {},
       onExpanded: () => {},
     },
     props,
@@ -112,40 +104,26 @@ export const Collapse: ParentComponent<CollapseProps> = (props) => {
       } else {
         if (collapseElem?.style.height === "0px") {
           setStyle(collapsedStyles);
-          mergedProps.onCollapsed();
         }
       }
     }
   }
 
   return (
-    <Dynamic
+    <div
       style={style()}
       id={mergedProps.id}
       ref={(ref: HTMLElement) => (collapseElem = ref)}
       aria-labelledby={mergedProps["aria-labelledby"]}
-      role={mergedProps.role}
-      component={mergedProps.as}
+      role="region"
       class={mergedProps.class}
       onTransitionEnd={onTransitionEnd}
     >
       {mergedProps.children}
-    </Dynamic>
+    </div>
   );
 };
 
 function getHeightStyles(height = 0) {
-  return {
-    "--sc-auto-duration": `${getAutoDuration(height)}ms`,
-    height: `${height}px`,
-  };
-}
-
-function getAutoDuration(height = 0) {
-  if (height === 0) {
-    return 0;
-  }
-
-  const constant = height / 36;
-  return Math.round((4 + 15 * constant ** 0.25 + constant / 5) * 10);
+  return { height: `${height}px` };
 }

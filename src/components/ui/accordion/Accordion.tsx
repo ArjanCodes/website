@@ -95,7 +95,6 @@ const Accordion = (props: { items: AccordionItem[] }) => {
   function getCollapseAriaAttrs(index: number) {
     return {
       id: `${items()[index].id ?? `accordion_${index}`}_region`,
-      role: "region",
       "aria-labelledby": `${items()[index].id ?? `accordion_${index}`}_btn`,
     };
   }

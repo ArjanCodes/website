@@ -130,8 +130,8 @@ anything reported as broken before changing it.
 
 ### 5. Security headers and HTTPS
 
-Headers come from Cloudflare Pages (there's no `public/_headers` yet), so
-check the live site or a PR preview, not `astro preview`:
+Cloudflare Pages sends the headers in `public/_headers`; `astro preview`
+doesn't, so check the live site or a PR preview:
 
 ```sh
 curl -sI https://arjancodes.com/

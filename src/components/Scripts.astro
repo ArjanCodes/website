@@ -1,51 +1,30 @@
+---
+// The theme saved by ModeToggle wins; otherwise the OS setting decides.
+---
+
 <script is:inline>
-  (() => {
-    const style = document.createElement("style");
-    style.id = "theme-init-style";
-    style.textContent = "body{visibility:hidden}";
-    document.head.appendChild(style);
-
-    const theme =
-      localStorage.getItem("theme") ||
-      (window.matchMedia("(prefers-color-scheme: dark)").matches
+  // Runs before the body renders, so the page never shows the wrong theme.
+  document.documentElement.classList.toggle(
+    "dark",
+    (localStorage.getItem("theme") ??
+      (matchMedia("(prefers-color-scheme: dark)").matches
         ? "dark"
-        : "light");
-
-    document.documentElement.classList.toggle("dark", theme === "dark");
-
-    window.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("theme-init-style").remove();
-    });
-  })();
+        : "light")) === "dark",
+  );
 </script>
 
 <script>
-  function init() {
-    const theme = (() => {
-      const localStorageTheme = localStorage?.getItem("theme") ?? "";
-      if (["dark", "light"].includes(localStorageTheme)) {
-        return localStorageTheme;
-      }
-      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        return "dark";
-      }
-      return "light";
-    })();
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
 
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    window.localStorage.setItem("theme", theme);
-  }
+  const applyTheme = () => {
+    const saved = localStorage.getItem("theme");
+    document.documentElement.classList.toggle(
+      "dark",
+      saved ? saved === "dark" : prefersDark.matches,
+    );
+  };
 
-  window
-    .matchMedia("(prefers-color-scheme: dark)")
-    .addEventListener("change", (e) => {
-      if (!localStorage.getItem("theme")) {
-        const newTheme = e.matches ? "dark" : "light";
-        document.documentElement.classList.toggle("dark", e.matches);
-        localStorage.setItem("theme", newTheme);
-      }
-    });
-
-  document.addEventListener("DOMContentLoaded", () => init());
-  document.addEventListener("astro:after-swap", () => init());
+  // The client router swaps in an <html> element without the class.
+  document.addEventListener("astro:after-swap", applyTheme);
+  prefersDark.addEventListener("change", applyTheme);
 </script>

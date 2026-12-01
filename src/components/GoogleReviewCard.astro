@@ -25,8 +25,7 @@ const { date, rating, comment, image, initials, nameLength = 8 } = Astro.props;
             class="h-full w-full object-cover"
             width={40}
             height={40}
-            widths={[40, 80]}
-            sizes={`(max-width: 768px) 40px, 80px`}
+            densities={[1, 2]}
             loading="lazy"
           />
         ) : (

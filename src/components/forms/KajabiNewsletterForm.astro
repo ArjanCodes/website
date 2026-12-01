@@ -1,4 +1,5 @@
 ---
+import { NEWSLETTER_FORM_ID } from "./form-service";
 import LeadCaptureForm from "./LeadCaptureForm";
 
 interface Props {
@@ -10,7 +11,7 @@ const { instanceId } = Astro.props;
 
 <LeadCaptureForm
   client:visible
-  formId="2149464042"
+  formId={NEWSLETTER_FORM_ID}
   instanceId={instanceId}
   submitButtonLabel="Subscribe"
   thankYouUrl="/newsletter/thank-you"

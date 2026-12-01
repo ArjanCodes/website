@@ -39,23 +39,21 @@ const currentPath = Astro.url.pathname;
           href="/"
           class:list={[
             "text-2xl underline-offset-8 hover:underline",
-            currentPath === "/" && "border-primary text-primary underline",
+            currentPath === "/" && "text-primary underline",
           ]}
-          data-mobile-link
         >
           Home
         </a>
       </li>
       {headerLinks.map(({ href, text, external }) => (
-        <li class="text-xl">
+        <li>
           <a
             href={href}
             class:list={[
               "text-2xl underline-offset-8 hover:underline",
-              href === currentPath && "border-primary text-primary underline",
+              href === currentPath && "text-primary underline",
             ]}
             {...(external ? { target: "_blank", rel: "noopener" } : {})}
-            data-mobile-link
           >
             {text}
           </a>
@@ -113,41 +111,21 @@ const currentPath = Astro.url.pathname;
 </style>
 
 <script>
-  document.addEventListener("astro:page-load", () => {
-    // Get DOM elements
-    const menuButton = document.getElementById(
-      "menu-button",
-    ) as HTMLButtonElement;
-    const closeButton = document.getElementById(
-      "close-button",
-    ) as HTMLButtonElement;
-    const sheet = document.getElementById("sheet") as HTMLDivElement;
-    const overlay = document.getElementById("sheet-overlay") as HTMLDivElement;
+  // Listen on the document once, so the listeners survive client-side
+  // navigation (which replaces the menu) without piling up.
+  const setOpen = (open: boolean) => {
+    document.getElementById("sheet")?.classList.toggle("active", open);
+    document.getElementById("sheet-overlay")?.classList.toggle("active", open);
+    document.body.style.overflow = open ? "hidden" : "";
+  };
 
-    // Function to open the sheet
-    function openSheet() {
-      sheet.classList.add("active");
-      overlay.classList.add("active");
-      document.body.style.overflow = "hidden"; // Prevent scrolling
-    }
+  document.addEventListener("click", (event) => {
+    const target = event.target as Element;
+    if (target.closest("#menu-button")) setOpen(true);
+    else if (target.closest("#close-button, #sheet-overlay")) setOpen(false);
+  });
 
-    // Function to close the sheet
-    function closeSheet() {
-      sheet.classList.remove("active");
-      overlay.classList.remove("active");
-      document.body.style.overflow = ""; // Re-enable scrolling
-    }
-
-    // Add event listeners
-    menuButton.addEventListener("click", openSheet);
-    closeButton.addEventListener("click", closeSheet);
-    overlay.addEventListener("click", closeSheet);
-
-    // Close on escape key
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && sheet.classList.contains("active")) {
-        closeSheet();
-      }
-    });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
   });
 </script>
