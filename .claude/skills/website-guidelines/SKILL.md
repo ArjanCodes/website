@@ -48,6 +48,32 @@ files. Hosted on Cloudflare Pages. Node 22, pnpm 10.
   from MongoDB into `src/content/blog/` and `src/assets/images/blog/`.
   `pnpm generate-md` syncs posts from Notion to MongoDB.
 
+## Work in a worktree
+
+Several development jobs run at the same time, so each one gets its own
+git worktree; nobody edits the main checkout directly.
+
+- **Before changing any file**, get a worktree on a new branch from the
+  latest `origin/main`, and do all the work there. Questions that only read
+  the code need none.
+  - **In T3 Code** (its `t3_*` tools are there): move the thread into one
+    with `t3_worktree_handoff` (`startFromOrigin: true`), so T3's own run
+    command starts the dev server from the same folder. A worktree made
+    with `git worktree add` is unknown to T3: its run command then starts
+    the main checkout, without the change. `t3_worktree_status` says
+    whether the thread has one.
+  - **Elsewhere:** `git fetch origin && git worktree add
+    .claude/worktrees/<name> -b <branch> origin/main` (or `EnterWorktree`).
+- A new worktree has no `node_modules`: run `pnpm install` there before
+  building, linting or testing.
+- **When the PR is merged**, clean up: leave the worktree, remove it (`git
+  worktree remove <path>`, the path `t3_worktree_status` or `git worktree
+  list` gives), delete the branch locally and on GitHub (`git branch -D
+  <branch>`, `git push origin --delete <branch>` if the merge didn't),
+  `git worktree prune`, and `git pull` on `main` in the main checkout. The
+  main checkout's `node_modules` may be behind after a pull that changed
+  packages: run `pnpm install` there too.
+
 ## Code quality: the housekeeping skill
 
 - The rules for simple, well-designed code (shortest solution, KISS, YAGNI,
@@ -169,8 +195,9 @@ Bugs, features and chores are tracked as issues on `ArjanCodes/astro-website`.
 - In the PR description, say what changed and why, how you checked it, and
   anything someone still has to confirm (Kajabi prices especially).
 - Auto-merge is off: merge by hand once CI passes. Squash-merge.
-- After merging, switch the checkout back to `main`, pull, and delete the
-  local branch.
+- After merging, clean up its worktree and branch and pull `main` in the
+  main checkout (see "Work in a worktree") **before** settling/organizing
+  the thread.
 
 ## How it ships
 
