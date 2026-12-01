@@ -1,7 +1,6 @@
 import { fileURLToPath } from "node:url";
 import type { PageObjectResponse } from "@notionhq/client";
 import { Client, isFullDatabase, isFullPage } from "@notionhq/client";
-import axios from "axios";
 import * as yaml from "js-yaml";
 import { MongoClient } from "mongodb";
 import { NotionToMarkdown } from "notion-to-md";
@@ -130,21 +129,22 @@ async function processImage(image: {
   url: string;
   tag: string;
 }): Promise<Image> {
-  const response = await axios({
-    url: image.url,
-    method: "get",
-    responseType: "arraybuffer",
-  });
+  const response = await fetch(image.url);
+  if (!response.ok) {
+    throw new Error(
+      `Image request for ${image.url} failed with status ${response.status}`,
+    );
+  }
 
-  const contentType = response.headers["content-type"];
-  if (typeof contentType !== "string") {
+  const contentType = response.headers.get("content-type");
+  if (!contentType) {
     throw new Error(
       `Image response for ${image.url} had no content-type header`,
     );
   }
 
   const extension = contentType.split("/")[1];
-  const encoding = Buffer.from(response.data).toString("base64");
+  const encoding = Buffer.from(await response.arrayBuffer()).toString("base64");
 
   return {
     tag: `${image.tag}.${extension}`,
