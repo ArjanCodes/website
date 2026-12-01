@@ -1,9 +1,10 @@
 name: Deploy to Cloudflare Pages
 
-# Pull requests deploy a preview to the `develop` branch; pushes to main deploy
-# production. Both only run when the site, its tests or its build config
-# change. A `trigger_build` dispatch rebuilds production with fresh blog
-# content and skips the tests, which only use fixture content.
+# Pull requests are linted, type checked and tested, then deploy a preview to
+# the `develop` branch; pushes to main do the same and deploy production. Both
+# only run when the site, its tests, its build config or anything Biome or
+# Prettier checks changes. A `trigger_build` dispatch rebuilds production with
+# fresh blog content and skips the checks, which only use fixture content.
 on:
   pull_request:
     branches: [main]
@@ -12,12 +13,13 @@ on:
       - "public/**"
       - "e2e/**"
       - "scripts/**"
-      - "package.json"
+      # Includes package.json and tsconfig.json; Biome lints JSON anywhere.
+      - "**/*.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
       - "astro.config.mjs"
-      - "tsconfig.json"
       - "playwright.config.ts"
+      - ".prettierrc.mjs"
       - ".github/workflows/deploy.yml"
   push:
     branches: [main]
@@ -31,7 +33,7 @@ concurrency:
 
 jobs:
   test:
-    name: End-to-end tests
+    name: Lint, type check and end-to-end tests
     if: github.event_name != 'repository_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -55,6 +57,12 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Type check
+        run: pnpm exec astro check
 
       - name: Install Playwright browsers
         run: pnpm exec playwright install --with-deps chromium
