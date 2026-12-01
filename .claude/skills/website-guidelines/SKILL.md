@@ -32,8 +32,8 @@ files. Hosted on Cloudflare Pages. Node 22 or newer and pnpm 10, both set in
 
 ## Where things live
 
-- `src/content.config.ts` defines the collections. `BLOG_DIR` and
-  `CAMPAIGNS_DIR` override where blog posts and campaigns load from.
+- `src/content.config.ts` defines the collections. `CAMPAIGNS_DIR`
+  overrides where campaigns load from.
 - `src/content/campaigns/`: one JSON file per campaign (banner, sale
   prices, countdown).
 - `src/content/pricing/`: price data. Campaign `salePrices` refer to these
@@ -44,10 +44,7 @@ files. Hosted on Cloudflare Pages. Node 22 or newer and pnpm 10, both set in
   data, used by `Meta.astro`.
 - `e2e/`: Playwright specs. `e2e/fixtures.ts` blocks external requests and
   mocks the location and currency rate lookups. `e2e/content/` holds the
-  fixture blog posts and campaign.
-- `scripts/deployment/`: content scripts. `pnpm scripts` pulls blog posts
-  from MongoDB into `src/content/blog/` and `src/assets/images/blog/`.
-  `pnpm generate-md` syncs posts from Notion to MongoDB.
+  fixture campaign.
 
 ## Work in a worktree
 
@@ -134,14 +131,8 @@ git worktree; nobody edits the main checkout directly.
 - Campaign start and end times are checked in the browser, not at build
   time. A campaign starts at 09:00 Amsterdam time on its start date and
   ends at midnight Pacific time at the end of its end date.
-- Blog posts come from Notion through MongoDB and aren't in git: only one
-  sample post is committed, so a local build shows just that post. To get
-  the real posts, run `pnpm scripts`, which needs
-  `MONGO_DB_CONNECTION_STRING` in `.env`; `pnpm generate-md` also needs
-  `NOTION_API_KEY` and `NOTION_DATABASE_ID`. Never commit pulled posts or
-  their images.
-- The e2e build needs no database or `.env`: it uses the fixture content
-  only.
+- There is no blog any more: `public/_redirects` sends old `/blog` URLs
+  to the home page. The build needs no database or `.env`.
 
 ## Capture lessons as skills
 
@@ -219,9 +210,4 @@ Bugs, features and chores are tracked as issues on `ArjanCodes/astro-website`.
   failure fails the PR. Then it deploys: a PR to the Cloudflare
   Pages `develop` branch (look at the preview for visible changes), a push
   to `main` to production. A newer push to a PR cancels its older run.
-- Deploys pull blog content from MongoDB, with a GitHub Actions cache in
-  between. A `repository_dispatch` event of type `trigger_build` rebuilds
-  production only, with fresh content and without the checks (they use
-  fixture content, so new posts can't change their result).
-- Never deploy by hand, and never run the deploy scripts against
-  production data.
+- Never deploy by hand.

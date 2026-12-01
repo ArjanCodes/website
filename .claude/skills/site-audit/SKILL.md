@@ -10,9 +10,8 @@ slower (build, serve, run tools on every page), so it isn't part of every
 change. Run it:
 
 - before a release or after a larger visible change,
-- after changes to `MainLayout.astro`, `BlogPostLayout.astro`,
-  `Meta.astro`, `Scripts.astro`, images, fonts or scripts loaded on every
-  page,
+- after changes to `MainLayout.astro`, `Meta.astro`, `Scripts.astro`,
+  images, fonts or scripts loaded on every page,
 - in a full housekeeping pass over the whole site,
 - when asked for an audit.
 
@@ -32,10 +31,7 @@ npx astro preview stop
 ```
 
 The pages are the `index.html` files in `dist/` (`dist/about/index.html`
-is served at `/about/`). Skip `404.html` and `~partytown/`. A local build
-has only the one committed blog post unless you've run `pnpm scripts`
-(see "Content, prices and campaigns" in website-guidelines); that's
-enough to check the blog templates.
+is served at `/about/`). Skip `404.html` and `~partytown/`.
 
 ## The checks
 

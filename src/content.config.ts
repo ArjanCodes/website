@@ -2,26 +2,6 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-const blog = defineCollection({
-  loader: glob({
-    pattern: "**/*.md",
-    base: process.env.BLOG_DIR ?? "./src/content/blog",
-  }),
-  schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      description: z.string(),
-      // Transform string to Date object
-      pubDate: z.coerce.date(),
-      updatedDate: z.coerce.date().optional(),
-      image: image(),
-      alt: z.string().optional(),
-      tags: z.array(z.string()).optional(),
-      videoUrl: z.string().optional(),
-      authorName: z.string().optional(),
-    }),
-});
-
 const legal = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/legal" }),
 });
@@ -79,7 +59,6 @@ const campaigns = defineCollection({
 });
 
 export const collections = {
-  blog,
   legal,
   pricing,
   campaigns,

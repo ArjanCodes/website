@@ -6,8 +6,6 @@ const paths = [
   "/",
   "/404",
   "/about",
-  "/blog",
-  "/blog/walrus-operator-tricks",
   "/designguide",
   "/designguide/thank-you",
   "/legal/privacy",
