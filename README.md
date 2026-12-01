@@ -18,10 +18,6 @@ Inside of this Astro project, you'll see the following folders and files:
 │   ├── layouts/
 │   ├── pages/
 │   └── styles/
-├── scripts/
-    ├── deployment/
-        ├── create_course_price_card_data
-        ├── generate_md_from_notion
 ├── astro.config.mjs
 ├── README.md
 ├── package.json
@@ -30,7 +26,7 @@ Inside of this Astro project, you'll see the following folders and files:
 
 ### Content folder
 
-The `content` folder contains all of the content for the site. This includes the markdown files for the blog posts. The config file in this folder is for defining collections of content. The `blog` collection is used for the blog posts. For more information on collections, see the [Astro documentation](https://docs.astro.build/en/guides/content-collections/). Dynamic routes are used to generate static paths for the blog posts. For more information on dynamic routes, see the [Astro documentation](https://docs.astro.build/reference/routing/#dynamic-routes).
+The `content` folder contains all of the content for the site. `src/content.config.ts` defines its collections: the legal pages, the prices and the campaigns. For more information on collections, see the [Astro documentation](https://docs.astro.build/en/guides/content-collections/).
 
 ### Campaigns
 
@@ -59,7 +55,7 @@ A campaign starts at 09:00 Amsterdam time on the start date and ends at midnight
 
 The build fails when a sale price refers to an unknown pricing id, when a sale price is not lower than the regular EUR price, when a campaign ends before it starts, when a countdown has no end date, when two campaigns overlap, or when a campaign without dates is not the only campaign.
 
-The test build sets `CAMPAIGNS_DIR` to `e2e/content/campaigns` and `BLOG_DIR` to `e2e/content/blog`, so the Playwright specs use a fixture campaign and four fixture blog posts that do not change. The test build needs no database. A normal build does not set them and reads `src/content/campaigns/` and `src/content/blog/`.
+The test build sets `CAMPAIGNS_DIR` to `e2e/content/campaigns`, so the Playwright specs use a fixture campaign that does not change. A normal build does not set it and reads `src/content/campaigns/`.
 
 Checkout prices live in Kajabi and must match the site. Lower the Kajabi prices before the campaign starts and restore them only after it has ended, never earlier.
 

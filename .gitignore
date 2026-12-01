@@ -30,12 +30,6 @@ pnpm-debug.log*
 !.yarn/versions
 
 
-# content 
-src/content/blog/*
-!src/content/blog/best-practices-for-class-design-in-object-oriented-programming.md
-
-src/assets/images/blog/*
-!src/assets/images/best-practices-for-class-design-in-object-oriented-programming.jpeg
 # Local Claude Code config
 .claude/settings.local.json
 .claude/worktrees/

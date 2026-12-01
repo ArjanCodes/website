@@ -1,6 +1,4 @@
+# Versions must be at least 3 days old (in minutes) before pnpm installs them.
+minimumReleaseAge: 4320
 allowBuilds:
   esbuild: true
-minimumReleaseAgeExclude:
-  - '@astrojs/ts-plugin@1.10.12'
-  - astro@7.3.3
-  - prettier-plugin-astro@1.0.1

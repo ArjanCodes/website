@@ -13,7 +13,6 @@ export const linkGroups: { heading: string; links: FooterLink[] }[] = [
     heading: "Free resources",
     links: [
       { title: "Software Design Guide", href: "/designguide" },
-      { title: "Blog", href: "/blog" },
       { title: "YouTube channel", href: "https://www.youtube.com/arjancodes" },
     ],
   },
