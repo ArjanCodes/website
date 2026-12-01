@@ -1,12 +1,17 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
-    "includes": ["**", "!src/assets"]
+    "includes": ["**", "!src/assets", "!**/*.md"]
   },
   "formatter": { "enabled": true, "indentStyle": "space" },
   "html": { "experimentalFullSupportEnabled": true },
   "css": { "parser": { "tailwindDirectives": true } },
+  "tailwind": {
+    "stylesheet": "src/styles/global.css",
+    "attributes": ["class", "class:list"],
+    "variantFunctions": ["cva"]
+  },
   "linter": {
     "enabled": true,
     "rules": {
@@ -16,14 +21,7 @@
       "style": { "noNonNullAssertion": "off" },
       "suspicious": { "noDocumentCookie": "off" },
       "nursery": {
-        "useSortedClasses": {
-          "level": "warn",
-          "fix": "safe",
-          "options": {
-            "attributes": ["class", "class:list"],
-            "functions": ["cva", "cn", "clsx"]
-          }
-        }
+        "useTailwindSortedClasses": { "level": "warn", "fix": "safe" }
       }
     }
   },
