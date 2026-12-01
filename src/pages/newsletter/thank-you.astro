@@ -2,10 +2,11 @@
 import MainLayout from "@/layouts/MainLayout.astro";
 
 const title = "Friday Loop";
-const description = "Thank you for subscribing to the Friday Loop!";
+const description =
+  "Thanks for subscribing to The Friday Loop, my weekly newsletter with Python and coding news. The next issue arrives on Friday.";
 ---
 
-<MainLayout title={title} description={description}>
+<MainLayout title={title} description={description} noIndex={true}>
   <section id="thank-you" class="flex grow flex-col">
     <div class="bg-background text-foreground flex flex-grow flex-col items-center justify-center p-6">
       <div class="container flex max-w-5xl flex-col gap-12 py-12 lg:py-18">

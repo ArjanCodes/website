@@ -58,6 +58,8 @@ for (const file of pages) {
     ["title", title],
     ["description", description],
   ]) {
+    // Pages kept out of search may share a title or description.
+    if (noindex) continue;
     if (seen[key].has(value))
       issues.push(`same ${key} as ${seen[key].get(value)}`);
     else seen[key].set(value, file);
