@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.arjancodes.com/sitemap-0.xml
-Sitemap: https://arjancodes.com/sitemap-0.xml
+Sitemap: https://arjancodes.com/sitemap-index.xml
