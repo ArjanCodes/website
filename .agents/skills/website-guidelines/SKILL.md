@@ -138,7 +138,12 @@ git worktree; nobody edits the main checkout directly.
 
 - When you learn something during development that would make the work go
   better next time (a gotcha, a working command, a pattern that fits this
-  codebase, a mistake to avoid), record it as a skill in `.claude/skills/`.
+  codebase, a mistake to avoid), record it as a skill in `.agents/skills/`.
+  That folder works for every agent: `AGENTS.md` points Codex and other
+  agents to it (`CLAUDE.md` imports it), and `.claude/skills` is a symlink
+  to it for Claude Code.
+  Edit skills there, never through a copy, and keep them free of
+  agent-specific assumptions where a plain alternative exists.
 - Add it to an existing skill when it fits one (including this file);
   otherwise create a new skill with a focused name and a clear
   `description` saying when to use it.
