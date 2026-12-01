@@ -3,8 +3,7 @@ name: Deploy to Cloudflare Pages
 # Pull requests are linted, type checked and tested, then deploy a preview to
 # the `develop` branch; pushes to main do the same and deploy production. Both
 # only run when the site, its tests, its build config or anything Biome or
-# Prettier checks changes. A `trigger_build` dispatch rebuilds production with
-# fresh blog content and skips the checks, which only use fixture content.
+# Prettier checks changes.
 on:
   pull_request:
     branches: [main]
@@ -12,7 +11,6 @@ on:
       - "src/**"
       - "public/**"
       - "e2e/**"
-      - "scripts/**"
       # Includes package.json and tsconfig.json; Biome lints JSON anywhere.
       - "**/*.json"
       - "pnpm-lock.yaml"
@@ -24,8 +22,6 @@ on:
   push:
     branches: [main]
     paths: *site-paths
-  repository_dispatch:
-    types: [trigger_build]
 
 concurrency:
   group: deploy-${{ github.ref }}
@@ -34,7 +30,6 @@ concurrency:
 jobs:
   test:
     name: Lint, type check and end-to-end tests
-    if: github.event_name != 'repository_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -80,9 +75,8 @@ jobs:
   publish:
     name: Publish to Cloudflare Pages
     needs: test
-    # Runs after passing tests, or without them on a dispatch. Dependabot PRs
-    # get no repository secrets, so they stop after the tests.
-    if: ${{ !failure() && !cancelled() && github.actor != 'dependabot[bot]' }}
+    # Dependabot PRs get no repository secrets, so they stop after the tests.
+    if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -104,33 +98,6 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install
-
-      - name: Create env file
-        run: echo "${{secrets.ENV_FILE}}" | base64 --decode > .env
-
-      - name: Restore blog content
-        id: blog-cache
-        if: github.event_name != 'repository_dispatch'
-        uses: actions/cache/restore@v6
-        with:
-          path: |
-            src/content/blog
-            src/assets/images/blog
-          key: blog-content-${{ github.run_id }}
-          restore-keys: blog-content-
-
-      - name: Pull blog content from MongoDB
-        if: steps.blog-cache.outputs.cache-matched-key == ''
-        run: pnpm scripts
-
-      - name: Save blog content
-        if: steps.blog-cache.outputs.cache-matched-key == ''
-        uses: actions/cache/save@v6
-        with:
-          path: |
-            src/content/blog
-            src/assets/images/blog
-          key: blog-content-${{ github.run_id }}
 
       - name: Build Astro
         run: pnpm build

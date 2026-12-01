@@ -250,26 +250,8 @@
       @apply mt-10 mb-3 text-xl font-semibold tracking-tight;
     }
 
-    code {
-      @apply bg-muted text-foreground rounded-sm px-1.5 py-0.5 font-mono text-[0.9em];
-    }
-    code::after,
-    code::before {
-      content: "";
-    }
-
-    pre code {
-      @apply bg-transparent px-0 py-0;
-      color: inherit;
-      font-size: inherit;
-    }
-
     a {
       @apply text-foreground underline-offset-4;
-    }
-
-    img {
-      @apply rounded-xl;
     }
   }
 }
