@@ -23,7 +23,7 @@ const hasFieldError = (field: AnyFieldApi) =>
 const FieldInfo = (props: FieldInfoProps) => {
   return (
     <Show when={hasFieldError(props.field)}>
-      <p id={props.id} class="mt-1.5 text-destructive text-xs">
+      <p id={props.id} class="mt-1.5 text-xs text-destructive">
         {props.field.state.meta.errors.join(",")}
       </p>
     </Show>
@@ -153,7 +153,7 @@ const LeadCaptureForm = (props: Props) => {
                 children={(state) => (
                   <button
                     type="submit"
-                    class="inline-flex h-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-5 font-semibold text-primary-foreground text-sm uppercase tracking-wide transition-[transform,background-color] duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.97] disabled:cursor-wait disabled:opacity-80 motion-reduce:transition-none motion-reduce:active:scale-100"
+                    class="inline-flex h-full shrink-0 items-center justify-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold tracking-wide whitespace-nowrap text-primary-foreground uppercase transition-[transform,background-color] duration-150 hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none active:scale-[0.97] disabled:cursor-wait disabled:opacity-80 motion-reduce:transition-none motion-reduce:active:scale-100"
                     disabled={state().isSubmitting || !state().canSubmit}
                     aria-busy={state().isSubmitting}
                   >

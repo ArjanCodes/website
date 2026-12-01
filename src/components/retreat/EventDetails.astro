@@ -9,16 +9,16 @@ const { class: className } = Astro.props;
 
 <p
   class:list={[
-    "text-foreground flex flex-wrap items-center gap-x-6 gap-y-2 text-base font-medium md:text-lg",
+    "flex flex-wrap items-center gap-x-6 gap-y-2 text-base font-medium text-foreground md:text-lg",
     className,
   ]}
 >
   <span class="inline-flex items-center gap-2">
-    <CalendarDays class="text-muted-foreground size-5" aria-hidden="true" />
+    <CalendarDays class="size-5 text-muted-foreground" aria-hidden="true" />
     <time datetime={retreatEvent.startDate}>{retreatEvent.dates}</time>
   </span>
   <span class="inline-flex items-center gap-2">
-    <MapPin class="text-muted-foreground size-5" aria-hidden="true" />
+    <MapPin class="size-5 text-muted-foreground" aria-hidden="true" />
     {retreatEvent.location}
   </span>
 </p>

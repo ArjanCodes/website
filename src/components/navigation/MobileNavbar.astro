@@ -10,7 +10,7 @@ const currentPath = Astro.url.pathname;
 <button
   type="button"
   id="menu-button"
-  class="hover:bg-foreground/10 rounded-md p-2"
+  class="rounded-md p-2 hover:bg-foreground/10"
   aria-label="Open menu"
 >
   <span class="sr-only">Open menu</span>
@@ -18,13 +18,13 @@ const currentPath = Astro.url.pathname;
 </button>
 
 <div id="sheet-overlay" class="sheet-overlay"></div>
-<div id="sheet" class="sheet bg-card rounded-t-xl shadow-lg">
-  <div class="border-muted flex items-center justify-between border-b p-4">
+<div id="sheet" class="sheet rounded-t-xl bg-card shadow-lg">
+  <div class="flex items-center justify-between border-b border-muted p-4">
     <Brand />
     <button
       type="button"
       id="close-button"
-      class="hover:bg-muted-foreground/10 dark:hover:bg-foreground/10 rounded-md p-2"
+      class="rounded-md p-2 hover:bg-muted-foreground/10 dark:hover:bg-foreground/10"
       aria-label="Close menu"
     >
       <span class="sr-only">Close menu</span>

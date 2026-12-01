@@ -14,7 +14,7 @@ interface Props {
 const { date, rating, comment, image, initials, nameLength = 8 } = Astro.props;
 ---
 
-<div class="bg-card w-full overflow-hidden rounded-lg border-none shadow-sm">
+<div class="w-full overflow-hidden rounded-lg border-none bg-card shadow-sm">
   <div class="p-4">
     <div class="flex items-start gap-3">
       <div class="flex size-10 items-center justify-center overflow-hidden rounded-full">
@@ -29,7 +29,7 @@ const { date, rating, comment, image, initials, nameLength = 8 } = Astro.props;
             loading="lazy"
           />
         ) : (
-          <div class="flex h-full w-full items-center justify-center bg-secondary font-medium text-base text-secondary-foreground">
+          <div class="flex h-full w-full items-center justify-center bg-secondary text-base font-medium text-secondary-foreground">
             {initials}
           </div>
         )}
@@ -40,7 +40,7 @@ const { date, rating, comment, image, initials, nameLength = 8 } = Astro.props;
           <div class="flex items-center gap-2">
             <div class="inline-flex h-5 items-center">
               <span
-                class="bg-card-foreground h-4 rounded-sm"
+                class="h-4 rounded-sm bg-card-foreground"
                 style={`width: ${nameLength * 8}px`}
               ></span>
             </div>
@@ -60,10 +60,10 @@ const { date, rating, comment, image, initials, nameLength = 8 } = Astro.props;
                   />
                 ))}
             </div>
-            <span class="text-muted-foreground text-sm">• {date}</span>
+            <span class="text-sm text-muted-foreground">• {date}</span>
           </div>
         </div>
-        <p class="text-card-foreground text-base leading-6 font-medium">
+        <p class="text-base leading-6 font-medium text-card-foreground">
           {comment}
         </p>
       </div>

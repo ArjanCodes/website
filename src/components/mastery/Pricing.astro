@@ -64,11 +64,11 @@ const toggleOptions = [
   <div class="container mx-auto px-4 py-12 md:py-24">
     <div class="mx-auto max-w-2xl text-center">
       <h2 class="type-heading">Choose your plan</h2>
-      <p class="type-lead mx-auto mt-4">
+      <p class="mx-auto mt-4 type-lead">
         Start with the pathway or get everything. Upgrade at any time.
       </p>
       <div
-        class="bg-muted relative mt-8 inline-flex items-center rounded-full p-1"
+        class="relative mt-8 inline-flex items-center rounded-full bg-muted p-1"
         role="group"
         aria-label="Billing period"
         data-billing-toggle
@@ -76,18 +76,18 @@ const toggleOptions = [
         <span
           aria-hidden="true"
           data-billing-thumb
-          class="bg-card absolute top-1 bottom-1 left-0 rounded-full shadow-sm transition-[transform,width] duration-[450ms] ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none"
+          class="absolute top-1 bottom-1 left-0 rounded-full bg-card shadow-sm transition-[transform,width] duration-[450ms] ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none"
         ></span>
         {toggleOptions.map(({ interval, label }) => (
           <button
             type="button"
             data-interval={interval}
             aria-pressed={interval === "year"}
-            class="relative inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 font-semibold text-muted-foreground text-sm transition-colors duration-[450ms] aria-pressed:text-foreground"
+            class="relative inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold text-muted-foreground transition-colors duration-[450ms] aria-pressed:text-foreground"
           >
             {label}
             {interval === "year" && yearlySavingsPercent > 0 && (
-              <span class="rounded-full bg-primary/10 px-2 py-0.5 font-bold text-primary text-xs">
+              <span class="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary">
                 Save {yearlySavingsPercent}%
               </span>
             )}
@@ -110,7 +110,7 @@ const toggleOptions = [
         />
       ))}
     </div>
-    <p class="text-muted-foreground mt-10 text-center text-sm">
+    <p class="mt-10 text-center text-sm text-muted-foreground">
       Prices in EUR. Buying for your team?{" "}
       <a href="/teams" class="whitespace-nowrap underline underline-offset-4">
         Team seats and invoicing

@@ -24,7 +24,7 @@ const code = [
         year="1977"
         lead="I was born in a small village in the north of The Netherlands."
       >
-        <p class="type-lead mt-0">
+        <p class="mt-0 type-lead">
           From a young age I was fascinated by technology, especially
           electronics. I was always tinkering and inventing things that nearly
           electrocuted me, or my little sister.
@@ -35,7 +35,7 @@ const code = [
         year="1986"
         lead="At nine, I convinced my parents to buy me a Commodore 16."
       >
-        <p class="type-lead mt-0">
+        <p class="mt-0 type-lead">
           This sparked my love for coding. I spent my days and weekends playing
           games and writing code in Basic.
         </p>
@@ -45,14 +45,14 @@ const code = [
         year="1987"
         lead="At ten, I was already keeping data away from logic."
       >
-        <p class="type-lead mt-0">
+        <p class="mt-0 type-lead">
           I was fascinated by how I could make my programs run faster, and how I
           could organize code so it was easy to change. Finding beautiful
           solutions is still why I love writing code.
         </p>
         <figure class="mt-2 w-fit max-w-full md:mt-4">
-          <div class="border-border bg-muted/40 overflow-hidden rounded-md border">
-            <pre class="text-foreground overflow-x-auto px-5 py-5 font-mono text-sm leading-6 whitespace-nowrap">
+          <div class="overflow-hidden rounded-md border border-border bg-muted/40">
+            <pre class="overflow-x-auto px-5 py-5 font-mono text-sm leading-6 whitespace-nowrap text-foreground">
               {
                 code.map(({ line, comment, data }) => (
                   <span class:list={["block", comment && "text-muted-foreground"]}>
@@ -69,7 +69,7 @@ const code = [
               }
             </pre>
           </div>
-          <figcaption class="type-caption mt-3 w-min min-w-full">
+          <figcaption class="mt-3 w-min min-w-full type-caption">
             A data block from one of my first programs, written on the Commodore
             16.
           </figcaption>
@@ -80,7 +80,7 @@ const code = [
         year="University"
         lead="I studied Computer Science and earned a PhD in Computer Graphics."
       >
-        <p class="type-lead mt-0">
+        <p class="mt-0 type-lead">
           Then I spent ten years teaching at the university, developing
           effective ways to present information so that students could easily
           understand it.
@@ -91,7 +91,7 @@ const code = [
         year="Founder"
         lead="I resigned to start a software company with a friend."
       >
-        <p class="type-lead mt-0">
+        <p class="mt-0 type-lead">
           We built several products from scratch that served thousands of users.
           That is where I developed my own methodology for designing software
           that scales, with architectures that adapt quickly.
@@ -99,7 +99,7 @@ const code = [
       </Beat>
 
       <Beat year="2020" lead="When COVID hit, I started ArjanCodes on YouTube.">
-        <p class="type-lead mt-0">
+        <p class="mt-0 type-lead">
           Hundreds of educational videos, free for anyone. Since then I have
           helped thousands of developers become better at what they do.
         </p>
@@ -113,7 +113,7 @@ const code = [
         lead="I teach through courses, a community, and the companies I work with."
       >
         {/* prettier-ignore */}
-        <p class="type-lead mt-0">
+        <p class="mt-0 type-lead">
           The <a class="text-foreground underline underline-offset-4" href="https://discord.arjan.codes" target="_blank" rel="noopener">Discord server</a> grew around the channel. I combined teaching and coding into <a class="text-foreground underline underline-offset-4" href="/mastery">online courses</a> for developers, and I help <a class="text-foreground underline underline-offset-4" href="/teams">businesses</a> improve their teams and processes.
         </p>
       </Beat>

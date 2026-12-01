@@ -62,7 +62,7 @@ const FooterNewsletterForm = () => {
     <Show
       when={status() !== "success"}
       fallback={
-        <p role="status" class="mt-0 text-foreground text-sm">
+        <p role="status" class="mt-0 text-sm text-foreground">
           Thanks for subscribing. See you on Friday.
         </p>
       }
@@ -96,7 +96,7 @@ const FooterNewsletterForm = () => {
               }}
               aria-invalid={error() ? "true" : undefined}
               aria-describedby={error() ? errorId : undefined}
-              class="h-full min-w-0 flex-1 bg-transparent text-foreground text-sm placeholder:text-muted-foreground/70 focus-visible:outline-none"
+              class="h-full min-w-0 flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground/70 focus-visible:outline-none"
             />
             <input
               type="text"
@@ -112,7 +112,7 @@ const FooterNewsletterForm = () => {
               type="submit"
               disabled={status() === "pending"}
               aria-busy={status() === "pending"}
-              class="inline-flex h-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-3 font-semibold text-primary-foreground text-xs uppercase tracking-wide transition-[transform,background-color] duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.97] disabled:cursor-wait disabled:opacity-80 motion-reduce:transition-none motion-reduce:active:scale-100"
+              class="inline-flex h-full shrink-0 items-center justify-center gap-2 rounded-md bg-primary px-3 text-xs font-semibold tracking-wide whitespace-nowrap text-primary-foreground uppercase transition-[transform,background-color] duration-150 hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none active:scale-[0.97] disabled:cursor-wait disabled:opacity-80 motion-reduce:transition-none motion-reduce:active:scale-100"
             >
               <Show when={status() === "pending"}>
                 <svg
@@ -133,12 +133,12 @@ const FooterNewsletterForm = () => {
             </button>
           </div>
           <Show when={error()}>
-            <p id={errorId} class="mt-1.5 text-destructive text-xs">
+            <p id={errorId} class="mt-1.5 text-xs text-destructive">
               {error()}
             </p>
           </Show>
         </div>
-        <p class="mt-2 text-muted-foreground text-xs">
+        <p class="mt-2 text-xs text-muted-foreground">
           Free. Unsubscribe at any time.
         </p>
       </form>

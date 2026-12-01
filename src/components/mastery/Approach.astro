@@ -28,7 +28,7 @@ const rows = [
     <h2 class="type-heading">
       Build the judgment to make better design decisions.
     </h2>
-    <p class="text-muted-foreground mt-6 max-w-2xl text-lg leading-relaxed md:text-xl">
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
       Work through real design decisions and learn to recognize which patterns
       fit your problem, how to weigh the trade-offs, and why a solution works.
     </p>
@@ -37,11 +37,11 @@ const rows = [
       {rows.map(({ title, body }, index) => (
         <div
           class:list={[
-            "grid gap-x-10 gap-y-2 border-border border-t py-5 md:grid-cols-[16rem_1fr] md:items-baseline md:py-7",
+            "grid gap-x-10 gap-y-2 border-t border-border py-5 md:grid-cols-[16rem_1fr] md:items-baseline md:py-7",
             index === rows.length - 1 && "border-b",
           ]}
         >
-          <h3 class="font-semibold text-xl">{title}</h3>
+          <h3 class="text-xl font-semibold">{title}</h3>
           <p class="mt-0 text-muted-foreground">{body}</p>
         </div>
       ))}
