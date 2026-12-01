@@ -185,7 +185,8 @@ Bugs, features and chores are tracked as issues on `ArjanCodes/astro-website`.
   `documentation`.
 - **Keep issues short:** what and why in a few lines, then "Done when"
   with what has to be true. For a bug: the steps, what happens, what
-  should happen.
+  should happen. Writing, splitting and linking issues: the `file-issue`
+  skill, whose template has this shape.
 - **Found something you won't fix now?** Open an issue for it instead of
   leaving it only in a PR description, and mention its number in the PR.
 - **PRs close their issue:** the `file-pr` template starts with
