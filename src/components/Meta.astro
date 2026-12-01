@@ -65,8 +65,8 @@ const appleTouchIcon = await getImage({
 <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 <link rel="canonical" href={canonical} />
 
-<meta property="og:locale" content="tr_TR" />
-<meta property="og:url" content={URL} />
+<meta property="og:locale" content={OG.locale} />
+<meta property="og:url" content={canonical} />
 <meta property="og:type" content="website" />
 <meta property="og:title" content={ogTitle} />
 <meta property="og:site_name" content={SITE.title} />
@@ -78,7 +78,7 @@ const appleTouchIcon = await getImage({
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta property="twitter:domain" content={URL} />
-<meta property="twitter:url" content={URL} />
+<meta property="twitter:url" content={canonical} />
 <meta name="twitter:title" content={ogTitle} />
 <meta name="twitter:description" content={ogDescription} />
 <meta name="twitter:image" content={socialImage} />

@@ -5,9 +5,11 @@ import Story from "@/components/about/Story.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
 
 const title = "About";
+const description =
+  "Meet Arjan Egges, the software developer and educator behind ArjanCodes, who teaches developers to design clean, maintainable software.";
 ---
 
-<MainLayout title={title}>
+<MainLayout title={title} description={description}>
   <Hero1 />
   <Story />
   <CTA />

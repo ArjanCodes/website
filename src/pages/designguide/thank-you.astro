@@ -8,9 +8,11 @@ const image = await getImage({
 });
 
 const title = "Thank you for subscribing to the Design Guide";
+const description =
+  "Thanks for requesting the Software Design Guide. Check your inbox: the email with your download link is on its way.";
 ---
 
-<MainLayout title={title}>
+<MainLayout title={title} description={description} noIndex={true}>
   <section id="thank-you" class="flex grow flex-col">
     <div
       id="overlay"
@@ -19,7 +21,9 @@ const title = "Thank you for subscribing to the Design Guide";
       <div class="text-foreground container mx-4 rounded-md px-4 py-36 text-center md:px-8">
         <div class="space-y-8 sm:space-y-10">
           <div class="space-y-4">
-            <h2 class="text-3xl sm:text-4xl">Thank you!</h2>
+            <h1 class="text-3xl font-semibold tracking-normal sm:text-4xl">
+              Thank you!
+            </h1>
             <p class="mb-5 text-lg">
               You'll get an email from me shortly with your download link.
             </p>

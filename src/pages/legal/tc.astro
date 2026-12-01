@@ -11,7 +11,10 @@ const termsAndConditions = (await getEntry(
 const { Content } = await render(termsAndConditions);
 ---
 
-<MainLayout title="Terms and Conditions">
+<MainLayout
+  title="Terms and Conditions"
+  description="The general terms and conditions that apply when you use the ArjanCodes website or order courses and other products through it."
+>
   <LegalLayout>
     <Content />
   </LegalLayout>

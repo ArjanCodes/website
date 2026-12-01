@@ -11,9 +11,11 @@ import Testimonials from "@/components/home/Testimonials.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
 
 const title = "Home";
+const description =
+  "Become a better software developer with ArjanCodes: Python and software design courses, a free design guide, and the weekly Friday Loop newsletter.";
 ---
 
-<MainLayout title={title}>
+<MainLayout title={title} description={description}>
   <Hero />
   <Problem />
   <Mastery />

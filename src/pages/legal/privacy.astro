@@ -11,7 +11,10 @@ const privacyPolicy = (await getEntry(
 const { Content } = await render(privacyPolicy);
 ---
 
-<MainLayout title="Privacy">
+<MainLayout
+  title="Privacy"
+  description="How ArjanCodes collects, uses and protects your personal data when you visit the website, contact us or subscribe to the newsletter."
+>
   <LegalLayout>
     <Content />
   </LegalLayout>

@@ -13,7 +13,11 @@ export default defineConfig({
     defaultStrategy: "viewport",
   },
   integrations: [
-    sitemap(),
+    // Leave out the pages that are noindex (thank-you pages, /not-available/).
+    sitemap({
+      filter: (page) =>
+        !page.includes("/thank-you/") && !page.endsWith("/not-available/"),
+    }),
     solid(),
     partytown({
       config: {
