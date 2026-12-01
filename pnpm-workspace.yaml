@@ -1,2 +1,4 @@
+# Versions must be at least 3 days old (in minutes) before pnpm installs them.
+minimumReleaseAge: 4320
 allowBuilds:
   esbuild: true

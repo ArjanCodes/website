@@ -80,8 +80,9 @@ jobs:
   publish:
     name: Publish to Cloudflare Pages
     needs: test
-    # Runs after passing tests, or without them on a dispatch.
-    if: ${{ !failure() && !cancelled() }}
+    # Runs after passing tests, or without them on a dispatch. Dependabot PRs
+    # get no repository secrets, so they stop after the tests.
+    if: ${{ !failure() && !cancelled() && github.actor != 'dependabot[bot]' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

@@ -116,6 +116,11 @@ git worktree; nobody edits the main checkout directly.
 - Before a major update, check the peer dependencies of what builds on it
   (`pnpm view <pkg>@latest peerDependencies`).
 - Run `pnpm lint`, `pnpm build` and the e2e specs after updating.
+- Dependabot (`.github/dependabot.yml`) opens weekly PRs: one grouped PR
+  per ecosystem for minor and patch updates, one per major. Its `cooldown`
+  matches `minimumReleaseAge` (3 days) in `pnpm-workspace.yaml`; change
+  both together. Its PRs run the checks but deploy no preview (Dependabot
+  gets no secrets).
 
 ## Content, prices and campaigns
 
