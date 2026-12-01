@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://arjancodes.com",
+  site: "https://www.arjancodes.com",
   compressHTML: true,
   image: { dangerouslyProcessSVG: true },
   vite: { plugins: [tailwindcss()] },
