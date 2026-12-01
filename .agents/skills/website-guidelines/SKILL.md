@@ -107,6 +107,9 @@ git worktree; nobody edits the main checkout directly.
 - Some packages are pinned to an exact version (`astro`,
   `@astrojs/solid-js`, `@astrojs/check`, `@biomejs/biome`). Keep them
   exact when updating.
+- Biome stays on 2.5 for now: 2.6's Tailwind class sorter doesn't know
+  the theme tokens and reorders classes across the site, and it formats
+  the skills' Markdown frontmatter (#127).
 - `dependencies` holds what Astro needs to build the pages and what ships
   to the browser; type checking, linting, tests and the content scripts in
   `scripts/` go in `devDependencies`.
