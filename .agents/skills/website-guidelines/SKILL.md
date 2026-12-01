@@ -23,7 +23,10 @@ files. Hosted on Cloudflare Pages. Node 22 or newer and pnpm 10, both set in
   `astro build`.
 - Lint: `pnpm lint` (Biome, then a Prettier check on `.astro`). Fix with
   `pnpm format`.
-- Unit tests: none.
+- Unit tests: `pnpm test` (`node --test` on `src/**/*.test.ts`, no build
+  needed). Node runs the TypeScript directly, so a tested module and what
+  it imports at runtime use relative imports with `.ts` extensions, not
+  `@/` or `astro:*` (type-only imports are fine).
 - End-to-end tests: `pnpm test:e2e e2e/<name>.spec.ts`. Needs
   `pnpm exec playwright install chromium` once. Always pass a spec path:
   locally it runs four browser projects. The script builds the site with
@@ -219,7 +222,7 @@ Bugs, features and chores are tracked as issues on `ArjanCodes/astro-website`.
   touches the site, tests, scripts, build config or any JSON file (its
   `paths` list). Markdown-only changes (README, skills, `AGENTS.md`) run no
   CI at all. Add a path there when a new file affects the build or lint.
-- It runs `pnpm lint`, `astro check` and the e2e suite in Chromium; any
+- It runs `pnpm lint`, `astro check`, `pnpm test` and the e2e suite in Chromium; any
   failure fails the PR. Then it deploys: a PR to the Cloudflare
   Pages `develop` branch (look at the preview for visible changes), a push
   to `main` to production. A newer push to a PR cancels its older run.

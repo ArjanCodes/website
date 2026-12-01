@@ -14,7 +14,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "lint": "biome check . && prettier --check \"src/**/*.astro\"",
-    "test:e2e": "CAMPAIGNS_DIR=e2e/content/campaigns astro build && playwright test"
+    "test:e2e": "CAMPAIGNS_DIR=e2e/content/campaigns astro build && playwright test",
+    "test": "node --test \"src/**/*.test.ts\""
   },
   "dependencies": {
     "@astrojs/partytown": "^2.1.7",
