@@ -18,7 +18,7 @@ files. Hosted on Cloudflare Pages. Node 22 or newer and pnpm 10, both set in
 ## Commands
 
 - Install: `pnpm install`
-- Dev server: `pnpm dev` (runs `astro sync` first, serves on port 4321).
+- Dev server: `pnpm dev` (serves on port 4321).
 - Typecheck: `pnpm exec astro check`. `pnpm build` also runs it before
   `astro build`.
 - Lint: `pnpm lint` (Biome, then a Prettier check on `.astro`). Fix with

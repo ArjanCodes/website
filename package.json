@@ -8,8 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "astro sync && astro dev",
-    "start": "astro sync && astro dev",
+    "dev": "astro dev",
     "format": "biome check --write . && prettier --write \"src/**/*.astro\"",
     "build": "astro check && astro build",
     "preview": "astro preview",
