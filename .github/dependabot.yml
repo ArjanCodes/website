@@ -1,0 +1,31 @@
+# Weekly dependency updates. Minor and patch updates arrive as one grouped PR
+# per ecosystem; majors get their own PR. The cooldown matches
+# minimumReleaseAge in pnpm-workspace.yaml, so Dependabot never proposes a
+# version pnpm would refuse to install.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      actions-minor-and-patch:
+        update-types: [minor, patch]
