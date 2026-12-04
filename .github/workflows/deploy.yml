@@ -3,9 +3,12 @@ name: Deploy to Cloudflare Pages
 # Every run is linted, type checked and tested, then deploys to Cloudflare
 # Pages (project `arjancodes`):
 # - a pull request: a preview on the `develop` branch,
-# - a push to main: the development site on the `dev` branch
-#   (www-dev.arjancodes.com),
-# - a published release: production (the `main` branch, www.arjancodes.com).
+# - a push to main: the development site on the `main` branch
+#   (main.arjancodes.pages.dev, www-dev.arjancodes.com),
+# - a published release: production, the `production` branch (the project's
+#   production branch, www.arjancodes.com).
+# The branch names match the projects Cloudflare builds from Git (the
+# Eggflame and Sawmill websites): `main` is the dev site, `production` live.
 # To redeploy or roll back production, run this workflow by hand and pick a
 # release tag under "Use workflow from".
 # Pull requests and pushes only run when the site, its tests, its build config
@@ -130,4 +133,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=arjancodes --branch=${{ env.PRODUCTION == 'true' && 'main' || github.event_name == 'pull_request' && 'develop' || 'dev' }}
+          command: pages deploy dist --project-name=arjancodes --branch=${{ env.PRODUCTION == 'true' && 'production' || github.event_name == 'pull_request' && 'develop' || 'main' }}
