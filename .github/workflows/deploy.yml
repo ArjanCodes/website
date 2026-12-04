@@ -1,9 +1,16 @@
 name: Deploy to Cloudflare Pages
 
-# Pull requests are linted, type checked and tested, then deploy a preview to
-# the `develop` branch; pushes to main do the same and deploy production. Both
-# only run when the site, its tests, its build config or anything Biome or
-# Prettier checks changes.
+# Every run is linted, type checked and tested, then deploys to Cloudflare
+# Pages (project `arjancodes`):
+# - a pull request: a preview on the `develop` branch,
+# - a push to main: the development site on the `dev` branch
+#   (www-dev.arjancodes.com),
+# - a published release: production (the `main` branch, www.arjancodes.com).
+# To redeploy or roll back production, run this workflow by hand and pick a
+# release tag under "Use workflow from".
+# Pull requests and pushes only run when the site, its tests, its build config
+# or anything Biome or Prettier checks changes. Everything but production is
+# built with NOINDEX=true, so search engines never index it.
 on:
   pull_request:
     branches: [main]
@@ -22,9 +29,12 @@ on:
   push:
     branches: [main]
     paths: *site-paths
+  release:
+    types: [published]
+  workflow_dispatch:
 
 concurrency:
-  group: deploy-${{ github.ref }}
+  group: deploy-${{ (github.event_name == 'release' || github.event_name == 'workflow_dispatch') && 'production' || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -84,7 +94,15 @@ jobs:
     permissions:
       contents: read
       deployments: write
+    env:
+      PRODUCTION: ${{ github.event_name == 'release' || github.event_name == 'workflow_dispatch' }}
     steps:
+      - name: Refuse a manual run that is not on a tag
+        if: github.event_name == 'workflow_dispatch' && github.ref_type != 'tag'
+        run: |
+          echo "::error::Production deploys only a release tag. Start this workflow from a tag, not $GITHUB_REF."
+          exit 1
+
       - name: Checkout
         uses: actions/checkout@v7
 
@@ -104,10 +122,12 @@ jobs:
 
       - name: Build Astro
         run: pnpm build
+        env:
+          NOINDEX: ${{ env.PRODUCTION != 'true' }}
 
       - name: Publish to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=arjancodes --branch=${{ github.event_name == 'pull_request' && 'develop' || 'main' }}
+          command: pages deploy dist --project-name=arjancodes --branch=${{ env.PRODUCTION == 'true' && 'main' || github.event_name == 'pull_request' && 'develop' || 'dev' }}

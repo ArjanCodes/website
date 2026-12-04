@@ -86,4 +86,10 @@ Run one or more specs with `pnpm test:e2e e2e/smoke.spec.ts`. The script builds 
 
 ## 🚀 Deployment
 
-The site is deployed to [Cloudflare Pages](https://pages.cloudflare.com/) using the [Cloudflare Pages GitHub Action](https://github.com/marketplace/actions/cloudflare-pages-github-action). The site is deployed to the `main` branch and is automatically deployed when a new commit is pushed to the `main` branch. The build process includes running `pnpm build` and then deploying the contents of the `dist` folder to Cloudflare Pages.
+The site is hosted on [Cloudflare Pages](https://pages.cloudflare.com/) (project `arjancodes`) and deployed by `.github/workflows/deploy.yml`, after the lint, type check and tests pass:
+
+- **Development site:** every push to `main` deploys to [www-dev.arjancodes.com](https://www-dev.arjancodes.com) (the Pages branch `dev`). It can't be crawled or indexed: its `robots.txt` disallows everything, every page has `<meta name="robots" content="noindex, nofollow">`, and every response has an `X-Robots-Tag: noindex, nofollow` header. Pull request previews (the branch `develop`) get the same.
+- **Production:** publishing a GitHub release (for example `gh release create v1.2.0 --generate-notes`) deploys that release to [www.arjancodes.com](https://www.arjancodes.com) (the Pages branch `main`).
+- **Redeploy or roll back:** run the workflow by hand in GitHub Actions and pick the release tag under "Use workflow from".
+
+The workflow builds everything except production with `NOINDEX=true` (`src/indexing.mjs`); a local build counts as production.
