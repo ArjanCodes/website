@@ -227,12 +227,16 @@ Bugs, features and chores are tracked as issues on `ArjanCodes/astro-website`.
 
 ## How it ships
 
-- One workflow, `deploy.yml`, runs only when a PR or a push to `main`
-  touches the site, tests, scripts, build config or any JSON file (its
+- One workflow, `deploy.yml`, runs on a published release and, only
+  when a PR or a push to `main` touches the site, tests, scripts, build config or any JSON file (its
   `paths` list). Markdown-only changes (README, skills, `AGENTS.md`) run no
   CI at all. Add a path there when a new file affects the build or lint.
 - It runs `pnpm lint`, `astro check`, `pnpm test` and the e2e suite in Chromium; any
   failure fails the PR. Then it deploys: a PR to the Cloudflare
   Pages `develop` branch (look at the preview for visible changes), a push
-  to `main` to production. A newer push to a PR cancels its older run.
-- Never deploy by hand.
+  to `main` to the development site (www-dev.arjancodes.com, never
+  indexed), and a published GitHub release to production
+  (www.arjancodes.com). Check a change on the development site before
+  releasing it. A newer push to a PR cancels its older run.
+- Never deploy by hand with `wrangler`. To redeploy or roll back
+  production, run `deploy.yml` from GitHub Actions on a release tag.
