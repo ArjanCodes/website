@@ -2,7 +2,7 @@ name: Deploy to Cloudflare Pages
 
 # Every run is linted, type checked and tested, then deploys to Cloudflare
 # Pages (project `arjancodes`):
-# - a pull request: a preview on the `develop` branch,
+# - a pull request: a preview of its own at <branch>.arjancodes.pages.dev,
 # - a push to main: the development site on the `dev` branch
 #   (www-dev.arjancodes.com),
 # - a published release: production (the `main` branch, www.arjancodes.com).
@@ -126,8 +126,14 @@ jobs:
           NOINDEX: ${{ env.PRODUCTION != 'true' }}
 
       - name: Publish to Cloudflare Pages
+        id: upload
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=arjancodes --branch=${{ env.PRODUCTION == 'true' && 'main' || github.event_name == 'pull_request' && 'develop' || 'dev' }}
+          command: pages deploy dist --project-name=arjancodes --branch=${{ env.PRODUCTION == 'true' && 'main' || github.event_name == 'pull_request' && github.head_ref || 'dev' }}
+
+      - name: Show the address
+        env:
+          URL: ${{ steps.upload.outputs.pages-deployment-alias-url || steps.upload.outputs.deployment-url }}
+        run: echo "Deployed to $URL" >> "$GITHUB_STEP_SUMMARY"

@@ -88,7 +88,7 @@ Run one or more specs with `pnpm test:e2e e2e/smoke.spec.ts`. The script builds 
 
 The site is hosted on [Cloudflare Pages](https://pages.cloudflare.com/) (project `arjancodes`) and deployed by `.github/workflows/deploy.yml`, after the lint, type check and tests pass:
 
-- **Development site:** every push to `main` deploys to [www-dev.arjancodes.com](https://www-dev.arjancodes.com) (the Pages branch `dev`). It can't be crawled or indexed: its `robots.txt` disallows everything, every page has `<meta name="robots" content="noindex, nofollow">`, and every response has an `X-Robots-Tag: noindex, nofollow` header. Pull request previews (the branch `develop`) get the same.
+- **Development site:** every push to `main` deploys to [www-dev.arjancodes.com](https://www-dev.arjancodes.com) (the Pages branch `dev`). It can't be crawled or indexed: its `robots.txt` disallows everything, every page has `<meta name="robots" content="noindex, nofollow">`, and every response has an `X-Robots-Tag: noindex, nofollow` header. Each pull request gets a preview of its own at `<branch>.arjancodes.pages.dev`, with the same protections.
 - **Production:** publishing a GitHub release (for example `gh release create v1.2.0 --generate-notes`) deploys that release to [www.arjancodes.com](https://www.arjancodes.com) (the Pages branch `main`).
 - **Redeploy or roll back:** run the workflow by hand in GitHub Actions and pick the release tag under "Use workflow from".
 
