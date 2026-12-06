@@ -98,7 +98,7 @@ Only a build of `main` may be indexed: `src/indexing.mjs` tells by `CF_PAGES_BRA
 
 The old Pages project, `arjancodes`, took uploads from GitHub Actions. Cloudflare can't connect an upload project to Git, so the site moves to a new project:
 
-1. **Workers & Pages › Create › Pages › Connect to Git**, pick `ArjanCodes/astro-website`, production branch `main`, framework preset Astro (build command `pnpm build`, output directory `dist`). Pages reads the Node version from `.node-version`; pnpm switches itself to the version in `package.json` (`packageManager`). The project name can't be `arjancodes` while the old project exists.
+1. **Workers & Pages › Create › Pages › Connect to Git**, pick `ArjanCodes/website`, production branch `main`, framework preset Astro (build command `pnpm build`, output directory `dist`). Pages reads the Node version from `.node-version`; pnpm switches itself to the version in `package.json` (`packageManager`). The project name can't be `arjancodes` while the old project exists.
 2. Leave preview deployments on for all branches: the Cloudflare app then comments on every pull request with its preview's address.
 3. Check the first build at `<project>.pages.dev`.
 4. Move the custom domains: remove `www.arjancodes.com` (and any other domain on it, like `arjancodes.com`) from the old project, then add them under the new project's **Custom domains**. As the DNS is on Cloudflare, it updates the records and certificates itself. The Redirect Rule from `arjancodes.com` to `www` stays as it is. Remove `www-dev.arjancodes.com` and its DNS record: there's no development site any more.

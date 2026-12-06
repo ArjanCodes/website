@@ -182,7 +182,7 @@ git worktree; nobody edits the main checkout directly.
 
 ## Tracking work in GitHub issues
 
-Bugs, features and chores are tracked as issues on `ArjanCodes/astro-website`.
+Bugs, features and chores are tracked as issues on `ArjanCodes/website`.
 
 - **Before starting larger work**, look for its issue (`gh issue list
 --search "<words>" --state all`). Open one if there is none, unless the
