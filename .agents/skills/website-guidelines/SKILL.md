@@ -13,7 +13,8 @@ campaigns field by field.
 The marketing site for arjancodes.com: a static Astro 7 site with Tailwind
 CSS 4 and a few Solid islands. TypeScript, Biome, and Prettier for `.astro`
 files. Hosted on Cloudflare Pages. Node 22 or newer and pnpm 10, both set in
-`package.json` (`engines` and `packageManager`).
+`package.json` (`engines` and `packageManager`); CI and Cloudflare build
+with the Node version in `.node-version`.
 
 ## Commands
 
@@ -119,8 +120,7 @@ git worktree; nobody edits the main checkout directly.
 - Dependabot (`.github/dependabot.yml`) opens weekly PRs: one grouped PR
   per ecosystem for minor and patch updates, one per major. Its `cooldown`
   matches `minimumReleaseAge` (3 days) in `pnpm-workspace.yaml`; change
-  both together. Its PRs run the checks but deploy no preview (Dependabot
-  gets no secrets).
+  both together. Its PRs run the checks and get a preview like any other.
 
 ## Content, prices and campaigns
 
@@ -227,16 +227,18 @@ Bugs, features and chores are tracked as issues on `ArjanCodes/astro-website`.
 
 ## How it ships
 
-- One workflow, `deploy.yml`, runs on a published release and, only
-  when a PR or a push to `main` touches the site, tests, scripts, build config or any JSON file (its
-  `paths` list). Markdown-only changes (README, skills, `AGENTS.md`) run no
-  CI at all. Add a path there when a new file affects the build or lint.
-- It runs `pnpm lint`, `astro check`, `pnpm test` and the e2e suite in Chromium; any
-  failure fails the PR. Then it deploys: a PR to a preview of its own at
-  `<branch>.arjancodes.pages.dev` (the run summary links it; look at it for
-  visible changes), a push to `main` to the development site
-  (www-dev.arjancodes.com, never indexed), and a published GitHub release to production
-  (www.arjancodes.com). Check a change on the development site before
-  releasing it. A newer push to a PR cancels its older run.
-- Never deploy by hand with `wrangler`. To redeploy or roll back
-  production, run `deploy.yml` from GitHub Actions on a release tag.
+- Cloudflare Pages builds the site from Git by itself (setup in the
+  README): every branch gets a preview at `<branch>.<project>.pages.dev`
+  (the Cloudflare app comments its address on the PR; look at it for
+  visible changes, it's never indexed), and a merge to `main` deploys
+  production (www.arjancodes.com). Cloudflare deploys `main` whether or not
+  CI passed, so never merge on red or pending checks.
+- One workflow, `ci.yml`, runs only when a PR or a push to `main` touches
+  the site, tests, scripts, build config or any JSON file (its `paths`
+  list). Markdown-only changes (README, skills, `AGENTS.md`) run no CI at
+  all. Add a path there when a new file affects the build or lint.
+- It runs `pnpm lint`, `astro check`, `pnpm test` and the e2e suite in
+  Chromium; any failure fails the PR. A newer push to a PR cancels its
+  older run.
+- Never deploy by hand with `wrangler`. To roll back, revert on `main`, or
+  roll back to an earlier deployment in the Pages project in Cloudflare.

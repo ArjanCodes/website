@@ -86,10 +86,20 @@ Run one or more specs with `pnpm test:e2e e2e/smoke.spec.ts`. The script builds 
 
 ## 🚀 Deployment
 
-The site is hosted on [Cloudflare Pages](https://pages.cloudflare.com/) (project `arjancodes`) and deployed by `.github/workflows/deploy.yml`, after the lint, type check and tests pass:
+The site is hosted on [Cloudflare Pages](https://pages.cloudflare.com/), which builds it from this repository itself: no deploy workflow, no tokens. GitHub Actions (`.github/workflows/ci.yml`) only runs the lint, type check and tests.
 
-- **Development site:** every push to `main` deploys to [www-dev.arjancodes.com](https://www-dev.arjancodes.com) (the Pages branch `dev`). It can't be crawled or indexed: its `robots.txt` disallows everything, every page has `<meta name="robots" content="noindex, nofollow">`, and every response has an `X-Robots-Tag: noindex, nofollow` header. Each pull request gets a preview of its own at `<branch>.arjancodes.pages.dev`, with the same protections.
-- **Production:** publishing a GitHub release (for example `gh release create v1.2.0 --generate-notes`) deploys that release to [www.arjancodes.com](https://www.arjancodes.com) (the Pages branch `main`).
-- **Redeploy or roll back:** run the workflow by hand in GitHub Actions and pick the release tag under "Use workflow from".
+- **Pull requests** get a preview at `<branch>.<project>.pages.dev`, linked in a comment on the pull request. Previews can't be crawled or indexed: their `robots.txt` disallows everything, every page has `<meta name="robots" content="noindex, nofollow">`, and every response has an `X-Robots-Tag: noindex, nofollow` header.
+- **A merge to `main`** deploys [www.arjancodes.com](https://www.arjancodes.com). Cloudflare builds it whether or not CI passed, so merge only on green checks.
+- **A rollback:** revert the change on `main`, or, faster, roll back to an earlier deployment under the Pages project's Deployments in Cloudflare.
 
-The workflow builds everything except production with `NOINDEX=true` (`src/indexing.mjs`); a local build counts as production.
+Only a build of `main` may be indexed: `src/indexing.mjs` tells by `CF_PAGES_BRANCH`, which Cloudflare sets when it builds. A local build counts as production.
+
+### Setting up Cloudflare Pages (once)
+
+The old Pages project, `arjancodes`, took uploads from GitHub Actions. Cloudflare can't connect an upload project to Git, so the site moves to a new project:
+
+1. **Workers & Pages › Create › Pages › Connect to Git**, pick `ArjanCodes/astro-website`, production branch `main`, framework preset Astro (build command `pnpm build`, output directory `dist`). Pages reads the Node version from `.node-version`; pnpm switches itself to the version in `package.json` (`packageManager`). The project name can't be `arjancodes` while the old project exists.
+2. Leave preview deployments on for all branches: the Cloudflare app then comments on every pull request with its preview's address.
+3. Check the first build at `<project>.pages.dev`.
+4. Move the custom domains: remove `www.arjancodes.com` (and any other domain on it, like `arjancodes.com`) from the old project, then add them under the new project's **Custom domains**. As the DNS is on Cloudflare, it updates the records and certificates itself. The Redirect Rule from `arjancodes.com` to `www` stays as it is. Remove `www-dev.arjancodes.com` and its DNS record: there's no development site any more.
+5. Delete the old `arjancodes` project, and the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.

@@ -1,4 +1,6 @@
-// deploy.yml builds the development site (www-dev.arjancodes.com) and pull
-// request previews with NOINDEX=true. Only production (www.arjancodes.com)
-// may be crawled and indexed; a local build counts as production.
-export const INDEXABLE = process.env.NOINDEX !== "true";
+// Only production (www.arjancodes.com, built from main) may be crawled and
+// indexed. Cloudflare Pages sets CF_PAGES_BRANCH when it builds; every other
+// branch is a preview. A local build counts as production, so audits see the
+// real site.
+const branch = process.env.CF_PAGES_BRANCH;
+export const INDEXABLE = !branch || branch === "main";

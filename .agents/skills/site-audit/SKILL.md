@@ -62,7 +62,7 @@ at:
 
 Local scores run against `astro preview`, without Cloudflare's compression
 and CDN. For real-world numbers, run Lighthouse on the PR's Cloudflare Pages
-preview (`<branch>.arjancodes.pages.dev`) or on https://www.arjancodes.com.
+preview (`<branch>.<project>.pages.dev`) or on https://www.arjancodes.com.
 
 ### 2. Accessibility: axe and by hand
 
