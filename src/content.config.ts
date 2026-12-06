@@ -38,6 +38,14 @@ const pricing = defineCollection({
     ),
 });
 
+const masteryFaq = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/mastery-faq" }),
+  schema: z.object({
+    order: z.number(),
+    question: z.string(),
+  }),
+});
+
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 const campaigns = defineCollection({
@@ -61,5 +69,6 @@ const campaigns = defineCollection({
 export const collections = {
   legal,
   pricing,
+  masteryFaq,
   campaigns,
 };

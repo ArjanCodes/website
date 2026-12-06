@@ -146,9 +146,9 @@ const Accordion = (props: { items: AccordionItem[] }) => {
               class={`overflow-hidden transition-all duration-300 ease-in-out ${item().isExpanded ? "shadow-md" : "shadow-none"}`}
               {...getCollapseAriaAttrs(index)}
             >
-              <p class="block text-base text-foreground sm:text-lg">
+              <div class="text-base text-foreground sm:text-lg">
                 {item().content}
-              </p>
+              </div>
               <div class="flex justify-end px-4 pb-3">
                 <Show when={item().id}>
                   {(id) => (

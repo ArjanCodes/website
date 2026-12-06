@@ -1,5 +1,6 @@
 import type { CollectionEntry } from "astro:content";
 import { SITE } from "@/site-meta";
+import type { FaqItem } from "./faq";
 
 type Plan = CollectionEntry<"pricing">["data"][number];
 
@@ -32,7 +33,18 @@ const offer = (plan: Plan) =>
     hasMerchantReturnPolicy: returnPolicy(plan.interval),
   }));
 
-export const masteryStructuredData = ({
+const faqPage = (faq: FaqItem[]) => ({
+  "@type": "FAQPage",
+  "@id": `${MASTERY_URL}#faq`,
+  url: MASTERY_URL,
+  mainEntity: faq.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+});
+
+const product = ({
   description,
   image,
   plans,
@@ -41,7 +53,6 @@ export const masteryStructuredData = ({
   image: string;
   plans: Plan[];
 }) => ({
-  "@context": "https://schema.org",
   "@type": "Product",
   "@id": MASTERY_URL,
   name: "Software Design Mastery",
@@ -55,4 +66,19 @@ export const masteryStructuredData = ({
     bestRating: 5,
   },
   offers: plans.filter((plan) => !plan.unavailable).flatMap(offer),
+});
+
+export const masteryStructuredData = ({
+  description,
+  image,
+  plans,
+  faq,
+}: {
+  description: string;
+  image: string;
+  plans: Plan[];
+  faq: FaqItem[];
+}) => ({
+  "@context": "https://schema.org",
+  "@graph": [product({ description, image, plans }), faqPage(faq)],
 });

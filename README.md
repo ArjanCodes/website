@@ -26,7 +26,7 @@ Inside of this Astro project, you'll see the following folders and files:
 
 ### Content folder
 
-The `content` folder contains all of the content for the site. `src/content.config.ts` defines its collections: the legal pages, the prices and the campaigns. For more information on collections, see the [Astro documentation](https://docs.astro.build/en/guides/content-collections/).
+The `content` folder contains all of the content for the site. `src/content.config.ts` defines its collections: the legal pages, the prices, the Mastery FAQ and the campaigns. Each Mastery FAQ answer is a Markdown file in `src/content/mastery-faq/`, with its `question` and its `order` on the page in the frontmatter; the file name becomes the question's link anchor (`/mastery#faq-<name>`), so keep it when editing. For more information on collections, see the [Astro documentation](https://docs.astro.build/en/guides/content-collections/).
 
 ### Campaigns
 
