@@ -6,14 +6,14 @@ const subscribeEndpoint =
 
 type SubscribeBody = { form_id: string; email: string; source: string };
 
-type LeadForm = {
+type EmailForm = {
   name: string;
   path: string;
   instanceId: string;
-  formId: string;
   buttonLabel: string;
-  thankYouPath: string;
 };
+
+type LeadForm = EmailForm & { formId: string; thankYouPath: string };
 
 const forms: LeadForm[] = [
   {
@@ -42,6 +42,13 @@ const forms: LeadForm[] = [
   },
 ];
 
+const footer: EmailForm = {
+  name: "footer newsletter",
+  path: "/",
+  instanceId: "footer",
+  buttonLabel: "Subscribe",
+};
+
 const [newsletter] = forms;
 const validEmail = "playwright-run@example.com";
 
@@ -59,16 +66,21 @@ const mockSubscribe = async (page: Page, status = 200) => {
   return requests;
 };
 
-const formParts = (page: Page, form: LeadForm) => ({
-  island: page.locator(`astro-island:has(#${form.instanceId}-form)`),
+const formElementId = (form: EmailForm) =>
+  form === footer ? "footer-newsletter-form" : `${form.instanceId}-form`;
+
+const formParts = (page: Page, form: EmailForm) => ({
+  form: page.locator(`#${formElementId(form)}`),
+  island: page.locator(`astro-island:has(#${formElementId(form)})`),
   email: page.locator(`#${form.instanceId}-email`),
   honeypot: page.locator(`#${form.instanceId}-website`),
+  error: page.locator(`#${form.instanceId}-email-error`),
   button: page
-    .locator(`#${form.instanceId}-form`)
+    .locator(`#${formElementId(form)}`)
     .getByRole("button", { name: form.buttonLabel }),
 });
 
-const openForm = async (page: Page, form: LeadForm, query = "") => {
+const openForm = async (page: Page, form: EmailForm, query = "") => {
   await page.clock.install();
   await page.goto(`${form.path}${query}`);
   const parts = formParts(page, form);
@@ -84,38 +96,108 @@ const actLikeAPerson = async (page: Page) => {
   await page.clock.runFor(3000);
 };
 
-const typeEmail = async (page: Page, form: LeadForm, email: string) => {
+const typeEmail = async (page: Page, form: EmailForm, email: string) => {
   const { email: input } = formParts(page, form);
   await input.click();
   await input.pressSequentially(email);
 };
 
-const submitValidEmail = async (page: Page, form: LeadForm) => {
+const submitValidEmail = async (page: Page, form: EmailForm) => {
   await typeEmail(page, form, validEmail);
   await actLikeAPerson(page);
   await formParts(page, form).button.click();
 };
 
-for (const form of forms) {
-  test.describe(`the ${form.name} form`, () => {
-    test("an invalid email shows the validation message and sends no request", async ({
+const errorText = "Enter a valid email address.";
+
+for (const form of [...forms, footer]) {
+  test.describe(`the ${form.name} form validation`, () => {
+    test("turns off browser validation", async ({ page }) => {
+      const parts = await openForm(page, form);
+      await expect(parts.form).toHaveAttribute("novalidate");
+      await expect(parts.email).not.toHaveAttribute("required");
+      await expect(parts.email).toHaveAttribute("type", "email");
+    });
+
+    test("leaving the empty field shows no error", async ({ page }) => {
+      const parts = await openForm(page, form);
+      await parts.email.click();
+      await page.keyboard.press("Tab");
+      await expect(parts.error).toBeHidden();
+      await expect(parts.email).not.toHaveAttribute("aria-invalid");
+      await expect(parts.button).toBeEnabled();
+    });
+
+    test("leaving the field with an invalid email shows the error", async ({
+      page,
+    }) => {
+      const parts = await openForm(page, form);
+      await typeEmail(page, form, "not-an-email");
+      await page.keyboard.press("Tab");
+      await expect(parts.error).toHaveText(errorText);
+      await expect(parts.email).toHaveAttribute("aria-invalid", "true");
+      await expect(parts.email).toHaveAttribute(
+        "aria-describedby",
+        `${form.instanceId}-email-error`,
+      );
+      await expect(parts.button).toBeEnabled();
+    });
+
+    test("submitting an empty field shows the error, focuses the field and sends no request", async ({
       page,
     }) => {
       const requests = await mockSubscribe(page);
-      const { button } = await openForm(page, form);
-      await typeEmail(page, form, "not-an-email");
-      await page.keyboard.press("Tab");
-      await expect(
-        page
-          .locator(`#${form.instanceId}-form`)
-          .getByText("Please enter a valid email address"),
-      ).toBeVisible();
+      const parts = await openForm(page, form);
       await actLikeAPerson(page);
-      if (await button.isEnabled()) await button.click();
-      await expect(button).not.toHaveAttribute("aria-busy", "true");
+      await parts.button.click();
+      await expect(parts.error).toHaveText(errorText);
+      await expect(parts.email).toBeFocused();
+      await expect(parts.button).not.toHaveAttribute("aria-busy", "true");
       expect(requests).toEqual([]);
     });
 
+    test("submitting an invalid email shows the error and sends no request", async ({
+      page,
+    }) => {
+      const requests = await mockSubscribe(page);
+      const parts = await openForm(page, form);
+      await typeEmail(page, form, "not-an-email");
+      await actLikeAPerson(page);
+      await parts.button.click();
+      await expect(parts.error).toHaveText(errorText);
+      await expect(parts.email).toBeFocused();
+      expect(requests).toEqual([]);
+    });
+
+    test("the error clears while typing a valid email", async ({ page }) => {
+      const parts = await openForm(page, form);
+      await typeEmail(page, form, "not-an-email");
+      await page.keyboard.press("Tab");
+      await expect(parts.error).toBeVisible();
+      await parts.email.click();
+      await parts.email.press("ControlOrMeta+a");
+      await parts.email.pressSequentially(validEmail);
+      await expect(parts.email).toBeFocused();
+      await expect(parts.error).toBeHidden();
+      await expect(parts.email).not.toHaveAttribute("aria-invalid");
+    });
+
+    test("pressing Enter with a valid email sends the request", async ({
+      page,
+    }) => {
+      const requests = await mockSubscribe(page);
+      const parts = await openForm(page, form);
+      await typeEmail(page, form, validEmail);
+      await actLikeAPerson(page);
+      await parts.email.press("Enter");
+      await expect.poll(() => requests.length).toBe(1);
+      expect(requests[0].email).toBe(validEmail);
+    });
+  });
+}
+
+for (const form of forms) {
+  test.describe(`the ${form.name} form`, () => {
     test("a valid submit sends the form id and email and opens the thank-you page", async ({
       page,
     }) => {
@@ -171,7 +253,7 @@ test.describe("the newsletter form edge cases", () => {
     });
     await typeEmail(page, newsletter, validEmail);
     await actLikeAPerson(page);
-    if (await button.isEnabled()) await button.click();
+    await button.click();
     await expect(button).not.toHaveAttribute("aria-busy", "true");
     await expect(page).toHaveURL(new RegExp(`${newsletter.path}$`));
     expect(requests).toEqual([]);

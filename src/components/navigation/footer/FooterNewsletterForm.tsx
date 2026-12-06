@@ -1,66 +1,21 @@
-import { createSignal, onMount, Show } from "solid-js";
-import {
-  EMAIL_REGEX,
-  GENERIC_ERROR,
-  NEWSLETTER_FORM_ID,
-  subscribeToForm,
-} from "@/components/forms/form-service";
-import { useSpamDetection } from "@/components/forms/use-spam-shield";
-import { showErrorToast } from "@/utils/toast";
-
-const validateEmail = (value: string) =>
-  EMAIL_REGEX.test(value.trim()) ? undefined : "Enter a valid email address.";
+import { createSignal, Show } from "solid-js";
+import { NEWSLETTER_FORM_ID } from "@/components/forms/form-service";
+import { useSubscribeForm } from "@/components/forms/use-subscribe-form";
 
 const FooterNewsletterForm = () => {
-  const { calculateSpamScore } = useSpamDetection();
-  const [email, setEmail] = createSignal("");
-  const [website, setWebsite] = createSignal("");
-  const [source, setSource] = createSignal("");
-  const [error, setError] = createSignal<string>();
-  const [status, setStatus] = createSignal<"idle" | "pending" | "success">(
-    "idle",
-  );
-  let input: HTMLInputElement | undefined;
+  const [subscribed, setSubscribed] = createSignal(false);
+  const { email, error, pending, setWebsite, handleSubmit, emailInput } =
+    useSubscribeForm({
+      formId: NEWSLETTER_FORM_ID,
+      onSuccess: () => setSubscribed(true),
+    });
 
   const emailId = "footer-email";
   const errorId = "footer-email-error";
 
-  onMount(() => {
-    const utmSource = new URLSearchParams(window.location.search).get(
-      "utm_source",
-    );
-    if (utmSource) setSource(utmSource);
-  });
-
-  const handleSubmit = async (event: SubmitEvent) => {
-    event.preventDefault();
-    const validationError = validateEmail(email());
-    setError(validationError);
-    if (validationError) {
-      input?.focus();
-      return;
-    }
-    if (website().trim().length > 0 || calculateSpamScore() >= 0.7) return;
-
-    setStatus("pending");
-    try {
-      await subscribeToForm({
-        form_id: NEWSLETTER_FORM_ID,
-        email: email().trim(),
-        source: source(),
-      });
-      setStatus("success");
-    } catch (submitError) {
-      setStatus("idle");
-      showErrorToast(
-        submitError instanceof Error ? submitError.message : GENERIC_ERROR,
-      );
-    }
-  };
-
   return (
     <Show
-      when={status() !== "success"}
+      when={!subscribed()}
       fallback={
         <p role="status" class="mt-0 text-sm text-foreground">
           Thanks for subscribing. See you on Friday.
@@ -80,20 +35,15 @@ const FooterNewsletterForm = () => {
               Email address
             </label>
             <input
-              ref={input}
+              ref={emailInput.ref}
               id={emailId}
               name="email"
               type="email"
               autocomplete="email"
               placeholder="you@example.com"
               value={email()}
-              onInput={(event) => {
-                setEmail(event.currentTarget.value);
-                if (error()) setError(validateEmail(event.currentTarget.value));
-              }}
-              onBlur={() => {
-                if (email().length > 0) setError(validateEmail(email()));
-              }}
+              onInput={emailInput.onInput}
+              onBlur={emailInput.onBlur}
               aria-invalid={error() ? "true" : undefined}
               aria-describedby={error() ? errorId : undefined}
               class="h-full min-w-0 flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground/70 focus-visible:outline-none"
@@ -101,7 +51,6 @@ const FooterNewsletterForm = () => {
             <input
               type="text"
               name="website"
-              value={website()}
               onInput={(event) => setWebsite(event.currentTarget.value)}
               autocomplete="off"
               tabIndex={-1}
@@ -110,11 +59,11 @@ const FooterNewsletterForm = () => {
             />
             <button
               type="submit"
-              disabled={status() === "pending"}
-              aria-busy={status() === "pending"}
+              disabled={pending()}
+              aria-busy={pending()}
               class="inline-flex h-full shrink-0 items-center justify-center gap-2 rounded-md bg-primary px-3 text-xs font-semibold tracking-wide whitespace-nowrap text-primary-foreground uppercase transition-[transform,background-color] duration-150 hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none active:scale-[0.97] disabled:cursor-wait disabled:opacity-80 motion-reduce:transition-none motion-reduce:active:scale-100"
             >
-              <Show when={status() === "pending"}>
+              <Show when={pending()}>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"

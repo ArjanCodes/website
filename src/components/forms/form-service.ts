@@ -3,8 +3,11 @@ const SUBSCRIBE_ENDPOINT =
 const REQUEST_TIMEOUT = 10000; // 10 seconds
 
 export const NEWSLETTER_FORM_ID = "2149464042";
-export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const GENERIC_ERROR = "Something went wrong. Please try again.";
+
+export const validateEmail = (value: string) =>
+  EMAIL_REGEX.test(value.trim()) ? undefined : "Enter a valid email address.";
 
 interface SubscribePayload {
   form_id: string;
