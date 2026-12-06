@@ -109,7 +109,7 @@ Article 5. Registration
 
 12.2. ArjanCodes Services B.V. will respond to the complaint as soon as possible, and in any case within 14 days after having received it. If it is not yet possible for ArjanCodes Services B.V. to formulate a substantive reaction to the complaint by that time, ArjanCodes Services B.V. will confirm receipt of the complaint within 14 days after having received it and give an indication of the term within which it expects to be able to give a substantive or definitive reaction to Customer's complaint.
 
-12.3. The Consumer can file a complaint through the European Online Dispute Resolution platform, available at: http://ec.europa.eu/odr/.
+12.3. If a complaint is not resolved to the Consumer's satisfaction, the Consumer can contact the European Consumer Centre Netherlands (https://www.eccnederland.nl) for advice on cross-border disputes, or ACM ConsuWijzer (https://www.consuwijzer.nl) if the Consumer lives in the Netherlands. This does not affect the Consumer's right to submit the dispute to the competent court as described in Article 15.
 
 ## Article 13. Liability
 
