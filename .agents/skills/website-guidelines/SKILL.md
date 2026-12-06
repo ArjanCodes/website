@@ -42,6 +42,10 @@ with the Node version in `.node-version`.
   prices, countdown).
 - `src/content/pricing/`: price data. Campaign `salePrices` refer to these
   pricing ids.
+- `src/content/mastery-faq/`: one Markdown file per Mastery FAQ question
+  (`question` and `order` in the frontmatter). The file name is the link
+  anchor (`#faq-<name>`); the answers also feed the page's `FAQPage`
+  structured data.
 - `src/components/campaigns/`: campaign loading, validation, and the
   active-campaign logic.
 - `src/site-meta.ts`: site title, description, Open Graph and structured

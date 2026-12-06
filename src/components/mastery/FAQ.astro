@@ -1,12 +1,15 @@
 ---
 import FAQAccordion from "./FAQAccordion";
+import type { FaqItem } from "./faq";
+
+const { items } = Astro.props as { items: FaqItem[] };
 ---
 
 <section id="faq">
   <div class="container mx-auto flex flex-col items-center space-y-6 px-4 py-12 md:py-24">
     <h2 class="text-center type-heading">Frequently Asked Questions</h2>
     <div class="mx-auto w-full max-w-6xl py-4">
-      <FAQAccordion client:load />
+      <FAQAccordion client:load items={items} />
     </div>
   </div>
 </section>
