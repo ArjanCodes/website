@@ -1,0 +1,76 @@
+name: CI
+
+# Lints, type checks and tests pull requests and pushes to main, but only when
+# the site, its tests, its build config or anything Biome or Prettier checks
+# changes. Cloudflare Pages builds and deploys the site from Git by itself.
+on:
+  pull_request:
+    branches: [main]
+    paths: &site-paths
+      - "src/**"
+      - "public/**"
+      - "e2e/**"
+      # Includes package.json and tsconfig.json; Biome lints JSON anywhere.
+      - "**/*.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "astro.config.mjs"
+      - "playwright.config.ts"
+      - ".prettierrc.mjs"
+      - ".node-version"
+      - ".github/workflows/ci.yml"
+  push:
+    branches: [main]
+    paths: *site-paths
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Lint, type check, unit and end-to-end tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Type check
+        run: pnpm exec astro check
+
+      - name: Run unit tests
+        run: pnpm test
+
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run Playwright tests
+        run: pnpm test:e2e
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14

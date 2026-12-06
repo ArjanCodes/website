@@ -6,7 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { INDEXABLE } from "./src/indexing.mjs";
 
-// Outside production, also tell crawlers by header not to index anything:
+// In previews, also tell crawlers by header not to index anything:
 // it covers files without a robots <meta>, like images and the sitemap.
 /** @type {import("astro").AstroIntegration} */
 const noindexHeader = {
