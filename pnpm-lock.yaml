@@ -26,9 +26,6 @@ importers:
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
-      '@tanstack/solid-form':
-        specifier: ^1.33.6
-        version: 1.33.6(solid-js@1.9.20)
       astro:
         specifier: 7.4.13
         version: 7.4.13(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
@@ -1225,30 +1222,6 @@ packages:
     resolution: {integrity: sha512-BCNiY0a1ZjdOHVqw7kyb7U72BwfMF3dfUuN+tQsLWky/J5JOI/r7abibglXfygrZhVO/3u3V+E25kkKTeMkXaQ==}
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
-
-  '@tanstack/devtools-event-client@0.5.1':
-    resolution: {integrity: sha512-MiBx6Ybr65MFatCnk8IJzhGxd4hvsvEap4aT0gXOC274rV4hm0UPNHxznB5KGYtu84aXrIAsJEBElqzdPe+eeg==}
-    engines: {node: '>=18'}
-
-  '@tanstack/form-core@1.33.6':
-    resolution: {integrity: sha512-kyJN+qYVIxv4dXatQzKkay++NwEDkwS2hmZe80lRGxs4i+AbWKAucbKPndYgwSczbEoZms2VRqNeR+WnM4jucg==}
-
-  '@tanstack/pacer-lite@0.1.1':
-    resolution: {integrity: sha512-y/xtNPNt/YeyoVxE/JCx+T7yjEzpezmbb+toK8DDD1P4m7Kzs5YR956+7OKexG3f8aXgC3rLZl7b1V+yNUSy5w==}
-    engines: {node: '>=18'}
-
-  '@tanstack/solid-form@1.33.6':
-    resolution: {integrity: sha512-jfCMSFaiaNaAJRvYs8Tz89OKfVVqfM6DyV8DRsBAooY7eAuYtEW3AdW0Wa+ufq3xNVfizKXb9LOK+qwhDP9diA==}
-    peerDependencies:
-      solid-js: ^1.9.9
-
-  '@tanstack/solid-store@0.11.3':
-    resolution: {integrity: sha512-xbzxFo/xx/0aN10BLEpS+yxVxzk4Mf5zjbxF6lqjqTc4HAuGw5+wylPKhxDOUtGakpBwC88R/LZgI5QLrSLi1A==}
-    peerDependencies:
-      solid-js: ^1.6.0
-
-  '@tanstack/store@0.11.3':
-    resolution: {integrity: sha512-/Mt3h2Qe67HmRMc5SJ+8jM2Fp7O4fBbwOlS0ujUvx34KgAvkvdLSHrJatv0PJG5fbvlDsACTawMMY4ptCpVI8w==}
 
   '@tybys/wasm-util@0.10.5':
     resolution: {integrity: sha512-dOGOPxlaNV+G046mZzN+9C0dAcQZeSKcXiVaM0TYy/LM4ttTmgSBDxYfovcYI8Em3+eAbiAYpvWLOv8+ZVRJKA==}
@@ -3454,29 +3427,6 @@ snapshots:
       '@tailwindcss/oxide': 4.3.5
       tailwindcss: 4.3.5
       vite: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
-
-  '@tanstack/devtools-event-client@0.5.1': {}
-
-  '@tanstack/form-core@1.33.6':
-    dependencies:
-      '@tanstack/devtools-event-client': 0.5.1
-      '@tanstack/pacer-lite': 0.1.1
-      '@tanstack/store': 0.11.3
-
-  '@tanstack/pacer-lite@0.1.1': {}
-
-  '@tanstack/solid-form@1.33.6(solid-js@1.9.20)':
-    dependencies:
-      '@tanstack/form-core': 1.33.6
-      '@tanstack/solid-store': 0.11.3(solid-js@1.9.20)
-      solid-js: 1.9.20
-
-  '@tanstack/solid-store@0.11.3(solid-js@1.9.20)':
-    dependencies:
-      '@tanstack/store': 0.11.3
-      solid-js: 1.9.20
-
-  '@tanstack/store@0.11.3': {}
 
   '@tybys/wasm-util@0.10.5':
     dependencies:
