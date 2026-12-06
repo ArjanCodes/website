@@ -12,7 +12,7 @@ campaigns field by field.
 
 The marketing site for arjancodes.com: a static Astro 7 site with Tailwind
 CSS 4 and a few Solid islands. TypeScript, Biome, and Prettier for `.astro`
-files. Hosted on Cloudflare Pages. Node 22 or newer and pnpm 10, both set in
+files. Hosted on Cloudflare Pages. Node 26 or newer and pnpm 10, both set in
 `package.json` (`engines` and `packageManager`); CI and Cloudflare build
 with the Node version in `.node-version`.
 
