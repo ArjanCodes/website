@@ -135,7 +135,10 @@ const code = [
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       .story-line {
-        animation: grow linear both;
+        /* Longhands only: see "Motion" in global.css. */
+        animation-name: grow;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
         animation-timeline: view();
         animation-range: cover 50vh cover calc(100% - 50vh);
       }
