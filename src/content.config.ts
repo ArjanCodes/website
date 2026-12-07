@@ -8,34 +8,31 @@ const legal = defineCollection({
 
 const pricing = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "./src/content/pricing" }),
-  schema: ({ image }) =>
-    z.array(
-      z.object({
-        id: z.string(),
-        name: z.string(),
-        description: z.string(),
-        image: image().optional(),
-        interval: z.string().optional(),
-        features: z.array(
-          z.union([
-            z.string(),
-            z.object({
-              text: z.string(),
-              items: z.array(z.string()),
-            }),
-          ]),
-        ),
-        highlight: z.boolean().default(false),
-        payment_link: z.string(),
-        unavailable: z.boolean().default(false),
-        prices: z.array(
+  schema: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      description: z.string(),
+      interval: z.string().optional(),
+      features: z.array(
+        z.union([
+          z.string(),
           z.object({
-            currency: z.string(),
-            amount: z.number(),
+            text: z.string(),
+            items: z.array(z.string()),
           }),
-        ),
-      }),
-    ),
+        ]),
+      ),
+      highlight: z.boolean().default(false),
+      payment_link: z.string(),
+      prices: z.array(
+        z.object({
+          currency: z.string(),
+          amount: z.number(),
+        }),
+      ),
+    }),
+  ),
 });
 
 const masteryFaq = defineCollection({
