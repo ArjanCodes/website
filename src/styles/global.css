@@ -242,9 +242,10 @@
      scrolls into view.
    - `grow`: a line grows from its `origin-*` as it scrolls into view.
    - `glow-pulse`: a backdrop that slowly breathes.
-   The load-in animations (`rise`, `scribble`) play only on the first page
-   opened. After a link click `<html data-navigated>` skips them, or the new
-   page's text would vanish and fade back in, which reads as a flicker. */
+   The load-in animations (`rise`, `scribble`) play on every page you open,
+   except when a link reopens the page you're on (`<html data-same-page>`):
+   then the text you were reading would vanish and fade back in, which reads
+   as a flicker. */
 @media (prefers-reduced-motion: no-preference) {
   .rise {
     animation: rise 800ms var(--ease-out-expo) var(--delay, 0ms) both;
@@ -259,8 +260,8 @@
       both;
   }
 
-  [data-navigated] .rise,
-  [data-navigated] .scribble::after {
+  [data-same-page] .rise,
+  [data-same-page] .scribble::after {
     animation: none;
   }
 
