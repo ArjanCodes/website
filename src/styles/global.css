@@ -154,10 +154,6 @@
   }
 }
 
-@utility type-display {
-  @apply text-5xl font-extrabold tracking-[-0.04em] text-balance md:text-7xl lg:text-8xl;
-}
-
 @utility type-heading {
   @apply text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.1];
 }

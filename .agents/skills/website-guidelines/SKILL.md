@@ -142,6 +142,23 @@ git worktree; nobody edits the main checkout directly.
 - There is no blog any more: `public/_redirects` sends old `/blog` URLs
   to the home page. The build needs no database or `.env`.
 
+## Writing copy
+
+- The voice is Arjan's, in the first person, and matches The Coding Agent
+  Guide (the `coding-agent-guide` repo, whose writing rules are in its
+  `.agents/skills/guidelines/SKILL.md`): plain sentences, the problem
+  first, no "it's not X, it's Y" contrasts, no one-line closers, no em
+  dashes, no hype words ("seamless", "empower", "obsolete").
+- Run new or changed copy through the `humanizer:humanizer` skill.
+- Nothing is made up. A fact about Arjan comes from the existing copy, the
+  guide, or the story bank in the video pipeline repo
+  (`docs/stories.md`); ask when it isn't there. Keep the facts consistent
+  across pages: he taught at university for ten years and has taught for
+  25+ years in total.
+- The free lead magnet the site promotes is The Coding Agent Guide
+  (`/agentguide`); it replaced the Software Design Guide, whose page
+  stays up without links to it.
+
 ## Capture lessons as skills
 
 - When you learn something during development that would make the work go
@@ -181,6 +198,10 @@ git worktree; nobody edits the main checkout directly.
   `src/components/Backdrop.astro` for the glow and dot grid behind a hero or
   card; `src/components/Book.astro` for a cover shown as a 3D book. Keep a
   glow's centre (`at`) away from a clipped edge, or it shows a flat line.
+  An element turned in 3D (like the book's page edge) gets jagged edges
+  and z-fights with a surface it touches: give it a 1px transparent border
+  with its background on `padding-box`, and avoid hard 1px stripes on it,
+  which shimmer as it moves.
   A load-in animation that hides content first must also stop under
   `[data-same-page]` (set when a link reopens the current page), or the
   text you were reading vanishes and fades back in, which looks like a

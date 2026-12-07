@@ -86,11 +86,20 @@ const {
     left: calc(var(--w) - var(--t) / 2 - 3px);
     width: var(--t);
     transform: rotateY(90deg);
+    /* Soft stripes: hard 1px lines shimmer once the strip is turned
+       sideways and floating. The transparent border keeps the painted
+       edge off the polygon's edge, so the browser blends it instead of
+       drawing jagged steps, and keeps the strip 1px clear of the covers
+       (touching them made white ticks show through the front). */
+    box-sizing: border-box;
+    border: 1px solid transparent;
     background: repeating-linear-gradient(
-      90deg,
-      #f8fafc 0 2px,
-      #cbd5e1 2px 3px
-    );
+        90deg,
+        #f8fafc 0,
+        #e2e8f0 2px,
+        #f8fafc 4px
+      )
+      padding-box;
   }
 
   .book::after {

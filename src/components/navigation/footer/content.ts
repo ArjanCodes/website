@@ -12,7 +12,7 @@ export const linkGroups: { heading: string; links: FooterLink[] }[] = [
   {
     heading: "Free resources",
     links: [
-      { title: "Software Design Guide", href: "/designguide" },
+      { title: "Coding Agent Guide", href: "/agentguide" },
       { title: "YouTube channel", href: "https://www.youtube.com/arjancodes" },
     ],
   },
@@ -29,7 +29,7 @@ export const newsletterCopy = {
   heading: "The Friday Loop",
   href: "/newsletter",
   sentence:
-    "My weekly recap of the most important Python news, updates from the channel, and a heads-up on new courses and limited offers.",
+    "Every Friday: the Python and coding news worth knowing, what's new on the channel, and any new courses or limited offers.",
 };
 
 export const labelClass =

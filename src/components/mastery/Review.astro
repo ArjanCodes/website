@@ -1,0 +1,133 @@
+---
+// A change an agent made, reviewed the way the program teaches: the notes
+// appear next to the code as the section scrolls into view, each pinned to
+// the lines it is about.
+type Line = { added?: boolean; code: string; note?: number };
+
+const lines: Line[] = [
+  { code: "class OrderService:" },
+  { code: "    def place_order(self, order):" },
+  { code: "        self.db.save(order)" },
+  { added: true, code: '        smtp = SMTP("mail.example.com")', note: 1 },
+  { added: true, code: "        smtp.send(receipt(order))" },
+  { added: true, code: "" },
+  { added: true, code: '    def export_csv(self, path, sep=",",', note: 2 },
+  { added: true, code: '            header=True, fmt="csv"):', note: 3 },
+  { added: true, code: "        rows = self.db.all_orders()" },
+  { added: true, code: "        write_csv(path, rows, sep, header)" },
+];
+
+const notes = [
+  {
+    title: "Coupling",
+    text: "Placing an order now depends on the mail server. You can't test it, or switch mail providers, without touching the order logic.",
+  },
+  {
+    title: "Responsibility",
+    text: "Exporting orders is a second job for this class. It belongs with the other reporting code.",
+  },
+  {
+    title: "YAGNI",
+    text: "Nobody asked for a separator, a header switch or other formats. That's code for needs you don't have.",
+  },
+];
+
+const moments = [
+  {
+    when: "A colleague proposes a different architecture.",
+    result:
+      "You can discuss the trade-offs and say which approach suits your requirements.",
+  },
+  {
+    when: "The requirements change.",
+    result: "You know how to reshape the system without rewriting it.",
+  },
+  {
+    when: "Someone asks why it's built this way.",
+    result: "You can explain your reasoning.",
+  },
+];
+---
+
+<section class="container mx-auto px-4 py-12 md:py-24">
+  <div class="mx-auto max-w-5xl">
+    <h2 class="reveal max-w-3xl type-heading">
+      Read the agent's code the way a senior developer does.
+    </h2>
+    <p class="reveal mt-6 max-w-2xl type-lead">
+      Every change comes with design decisions: where the code goes, what it
+      depends on, and what it keeps hidden. With AI you make more changes per
+      day, so you make more of those decisions too. Software Design Mastery
+      teaches you to see them, so you can tell whether a change fits your
+      system.
+    </p>
+
+    <div class="mt-12 grid gap-8 md:mt-16 md:grid-cols-[1.35fr_1fr] md:gap-10">
+      <figure class="reveal overflow-hidden rounded-2xl border border-border bg-card shadow-sm md:sticky md:top-28 md:self-start">
+        <figcaption class="flex items-center justify-between gap-4 border-b border-border px-4 py-3 font-mono text-xs text-muted-foreground">
+          <span>orders/service.py</span>
+          <span class="text-primary">+7 lines by the agent</span>
+        </figcaption>
+        <div class="overflow-x-auto py-3 font-mono text-[0.6875rem] leading-6 sm:text-[0.8125rem]">
+          <div class="w-full min-w-max">
+            {lines.map(({ added, code, note }) => (
+              <div
+                class:list={[
+                  "flex items-center pr-3",
+                  added && "bg-primary/10",
+                ]}
+              >
+                <span
+                  aria-hidden="true"
+                  class:list={[
+                    "w-6 shrink-0 text-center select-none sm:w-8",
+                    added ? "text-primary" : "text-muted-foreground/50",
+                  ]}
+                >
+                  {added ? "+" : " "}
+                </span>
+                <code class="flex-1 pr-2 whitespace-pre text-foreground sm:pr-4">
+                  {code}
+                </code>
+                <span class="flex size-5 shrink-0 items-center justify-center">
+                  {note && (
+                    <span class="flex size-5 grow items-center justify-center rounded-full bg-primary text-[0.6875rem] font-bold text-primary-foreground">
+                      {note}
+                    </span>
+                  )}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </figure>
+
+      <ol class="m-0 flex list-none flex-col gap-4">
+        {notes.map(({ title, text }, index) => (
+          <li class="reveal mt-0 flex gap-4 rounded-xl border border-border bg-card p-5">
+            <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+              {index + 1}
+            </span>
+            <div>
+              <h3 class="text-lg font-semibold">{title}</h3>
+              <p class="mt-1 text-base text-pretty text-muted-foreground">
+                {text}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <ul class="m-0 mt-12 grid list-none gap-6 md:mt-16 md:grid-cols-3">
+      {moments.map(({ when, result }) => (
+        <li class="reveal mt-0 border-t-2 border-primary pt-5">
+          <p class="mt-0 text-lg font-semibold text-foreground">{when}</p>
+          <p class="mt-2 text-base text-pretty text-muted-foreground">
+            {result}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

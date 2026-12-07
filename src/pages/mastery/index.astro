@@ -4,7 +4,6 @@ import Approach from "@/components/mastery/Approach.astro";
 import ContentLibrary from "@/components/mastery/ContentLibrary.astro";
 import CTA from "@/components/mastery/CTA.astro";
 import Curriculum from "@/components/mastery/Curriculum.astro";
-import DesignGap from "@/components/mastery/DesignGap.astro";
 import FAQ from "@/components/mastery/FAQ.astro";
 import { getMasteryFaq } from "@/components/mastery/faq";
 import Guarantee from "@/components/mastery/Guarantee.astro";
@@ -12,9 +11,9 @@ import Hero from "@/components/mastery/Hero.astro";
 import Outcomes from "@/components/mastery/Outcomes.astro";
 import Philosophy from "@/components/mastery/Philosophy.astro";
 import Pricing from "@/components/mastery/Pricing.astro";
+import Review from "@/components/mastery/Review.astro";
 import { masteryStructuredData } from "@/components/mastery/structured-data";
 import TeamOffer from "@/components/mastery/TeamOffer.astro";
-import Transformation from "@/components/mastery/Transformation.astro";
 import WhyItExists from "@/components/mastery/WhyItExists.astro";
 import Reviews from "@/components/Reviews.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
@@ -22,7 +21,7 @@ import { socialImageUrl } from "@/site-meta";
 
 const title = "Software Design Mastery";
 const description =
-  "Go from making code work to thinking like a senior developer. Develop the judgment to understand, change, and defend your software design with Arjan Egges.";
+  "Learn to design software you understand and can change, and to judge the code an AI agent writes for you. An online program by Arjan Egges.";
 
 const pricing = await getEntry("pricing", "mastery");
 if (!pricing) {
@@ -45,8 +44,7 @@ const structuredData = masteryStructuredData({
 >
   <Hero />
   <Philosophy />
-  <DesignGap />
-  <Transformation />
+  <Review />
   <Approach />
   <WhyItExists />
   <Curriculum />

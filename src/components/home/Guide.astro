@@ -1,8 +1,8 @@
 ---
-import cover from "@/assets/images/lm/design-guide/cover.jpg";
+import cover from "@/assets/images/lm/coding-agent-guide/cover.jpg";
 import Backdrop from "@/components/Backdrop.astro";
 import Book from "@/components/Book.astro";
-import DesignGuideForm from "@/components/forms/DesignGuideForm.astro";
+import CodingAgentGuideForm from "@/components/forms/CodingAgentGuideForm.astro";
 ---
 
 <section id="guide" class="relative overflow-hidden">
@@ -12,31 +12,31 @@ import DesignGuideForm from "@/components/forms/DesignGuideForm.astro";
       <div class="flex justify-center md:pl-6">
         <Book
           cover={cover}
-          alt="Cover of the Software Design Guide by Arjan Egges"
-          back="#151a2e"
+          alt="Cover of The Coding Agent Guide by Arjan Egges"
           width={240}
         />
       </div>
       <div class="reveal">
         <p class="type-eyebrow">Not ready for Mastery yet?</p>
         <h2 class="mt-3 type-heading">
-          Start with my free Software Design Guide.
+          Start with my free Coding Agent Guide.
         </h2>
         <p class="mt-6 max-w-xl type-lead">
-          The guide covers the key principles I use to design maintainable
-          software. A practical introduction to the thinking I teach inside
-          Software Design Mastery.
+          A coding agent writes most of my code now. The guide shows how I keep
+          that code easy to work on: the design principles I hold every change
+          to, how my projects are set up, and the instructions I give the agent,
+          ready to copy into your own project.
         </p>
         <div class="mt-8 max-w-md">
-          <p class="type-eyebrow">Free PDF, 7-step plan</p>
+          <p class="type-eyebrow">Free PDF, 32 pages</p>
           <p class="mt-2 text-xl font-semibold text-foreground">
             Get the guide in your inbox
           </p>
           <div class="mt-4">
-            <DesignGuideForm instanceId="home-guide" />
+            <CodingAgentGuideForm instanceId="home-guide" />
           </div>
           <p class="mt-3 text-sm text-muted-foreground">
-            Delivered right away. Unsubscribe at any time.
+            Sent right away. Unsubscribe at any time.
           </p>
         </div>
       </div>

@@ -3,10 +3,8 @@ order: 3
 question: "Does software design still matter when AI can write code?"
 ---
 
-**AI makes software design judgment even more valuable.**
+Yes, and more than before. An AI agent writes code much faster than you can read it, so an unclear design turns into a lot of unclear code very quickly. The agent also continues in the style of the code it finds: in a messy codebase, every task adds to the mess.
 
-AI can produce code extremely quickly. Evaluating that code takes judgment, which you develop through practice and experience.
+You still decide where responsibilities belong, which abstractions make sense, how components work together, which trade-offs are acceptable, and whether the generated code fits your system.
 
-You still need to decide where responsibilities belong, which abstractions make sense, how components should interact, what trade-offs are acceptable, and whether the generated code actually fits your system.
-
-Software Design Mastery teaches you how to make those decisions and use AI without giving up control of your codebase. AI is integrated throughout the program, so you'll see where it can help and where you need to be especially careful.
+Software Design Mastery teaches you to make those decisions. AI comes up throughout the program, so you'll see where it helps and where you need to check its work carefully.

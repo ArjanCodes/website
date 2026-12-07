@@ -4,7 +4,7 @@ import ogImage from "@/assets/images/meta/og.jpeg";
 export const SITE = {
   title: "ArjanCodes | Become a better software developer",
   description:
-    "I'm Arjan Egges, a software developer and educator with a passion for building beautiful, efficient, and reliable software.",
+    "I'm Arjan Egges, a software developer and educator. I teach developers to design software that stays easy to change, including when an AI agent writes the code.",
   url: "https://www.arjancodes.com",
   author: "ArjanCodes",
 };

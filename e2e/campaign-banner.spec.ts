@@ -150,7 +150,7 @@ test.describe("the campaign banner", () => {
     expect(await canvasesAdded()).toBe(1);
 
     await page.evaluate((key) => sessionStorage.removeItem(key), confettiKey);
-    await navigateInSite(page, "Software Design Guide", "/designguide");
+    await navigateInSite(page, "Coding Agent Guide", "/agentguide");
     await expect(banner(page)).toBeVisible();
     expect(await canvasesAdded()).toBe(2);
   });
