@@ -220,6 +220,10 @@ Bugs, features and chores are tracked as issues on `ArjanCodes/website`.
   it as soon as every check is green, without asking again. A PR you open
   on your own, as part of a larger task the user hasn't seen, still goes
   back for review.
+- The one exception: work done unattended (scheduled or background runs)
+  in the categories the `unattended-work` skill approves in advance, or
+  on an issue the user labelled `automerge`. Everything else goes back
+  for review.
 - Once the user approves (in the chat or with a GitHub review), merge it
   yourself without asking again, as soon as every check is green.
   Squash-merge. GitHub's auto-merge isn't available here (private repo,
