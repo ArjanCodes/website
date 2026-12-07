@@ -27,10 +27,16 @@ const testimonials = [
 >
   <div class="container bg-transparent px-4 py-12 md:px-8 md:py-24">
     <div class="mx-auto max-w-5xl">
-      <h2 class="type-heading">What my students say</h2>
+      <h2 class="reveal type-heading">What my students say</h2>
       <div class="mt-12 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-8">
         {testimonials.map(({ quote, name, title }) => (
-          <figure class="flex flex-col border-t-2 border-primary pt-6">
+          <figure class="reveal relative flex flex-col border-t-2 border-primary pt-6">
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute top-3 right-0 font-serif text-8xl leading-none text-primary/15 select-none"
+            >
+              &ldquo;
+            </span>
             <blockquote class="my-0 border-0 pl-0 text-lg font-medium text-pretty text-foreground not-italic">
               {quote}
             </blockquote>

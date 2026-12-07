@@ -1,21 +1,26 @@
 ---
+import Backdrop from "@/components/Backdrop.astro";
 import Button from "@/components/Button.astro";
 import Youtube from "@/components/Youtube.astro";
 ---
 
-<section class="bg-gradient-to-b from-background via-muted/30 to-background">
-  <div class="mx-auto max-w-4xl bg-transparent px-4 pt-16 pb-12 text-center md:pt-28 md:pb-16">
-    <h1 class="text-4xl font-extrabold tracking-[-0.035em] text-balance text-foreground sm:text-5xl md:text-6xl">
+<section class="relative overflow-hidden">
+  <Backdrop at="50% 45%" dots pulse />
+  <div class="relative mx-auto max-w-4xl px-4 pt-16 pb-12 text-center md:pt-28 md:pb-16">
+    <h1 class="rise text-4xl font-extrabold tracking-[-0.035em] text-balance text-foreground sm:text-5xl md:text-6xl">
       You can write code. Now learn to
       <span class="text-primary">think like a senior developer.</span>
     </h1>
-    <div class="mx-auto mt-6 max-w-2xl space-y-5 text-lg leading-relaxed text-muted-foreground md:text-xl">
+    <div
+      style="--delay: 120ms"
+      class="rise mx-auto mt-6 max-w-2xl space-y-5 text-lg leading-relaxed text-muted-foreground md:text-xl"
+    >
       <p>
         Go from making code work to confidently designing software you
         understand, can change, and can defend.
       </p>
     </div>
-    <div class="mt-10 flex justify-center">
+    <div style="--delay: 240ms" class="rise mt-10 flex justify-center">
       <Button
         href="#offers"
         variant="contained"
@@ -24,7 +29,7 @@ import Youtube from "@/components/Youtube.astro";
         Join Software Design Mastery
       </Button>
     </div>
-    <p class="mt-5 text-sm text-muted-foreground">
+    <p style="--delay: 300ms" class="rise mt-5 text-sm text-muted-foreground">
       Money-back guarantee: 7 days on monthly plans, 30 days on yearly and
       lifetime plans.
     </p>
@@ -40,7 +45,7 @@ import Youtube from "@/components/Youtube.astro";
 <style>
   @media (prefers-reduced-motion: no-preference) {
     .hero-video {
-      animation: hero-video-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: hero-video-in 900ms var(--ease-out-expo) 350ms both;
     }
   }
 

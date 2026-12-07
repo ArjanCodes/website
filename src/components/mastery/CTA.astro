@@ -1,9 +1,11 @@
 ---
+import Backdrop from "@/components/Backdrop.astro";
 import Button from "@/components/Button.astro";
 ---
 
-<section class="bg-gradient-to-t from-background via-muted/15 to-background">
-  <div class="mx-auto max-w-4xl bg-transparent px-4 py-12 text-center md:py-24">
+<section class="relative overflow-hidden">
+  <Backdrop at="50% 60%" dots pulse />
+  <div class="reveal relative mx-auto max-w-4xl px-4 py-12 text-center md:py-24">
     <h2 class="text-3xl font-bold tracking-tight text-balance text-foreground md:text-5xl">
       Stop being dependent on
       <span class="text-primary">the code in front of you.</span>

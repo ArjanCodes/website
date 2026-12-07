@@ -29,8 +29,8 @@ const stages = [
 >
   <div class="container bg-transparent px-4 py-12 md:px-8 md:py-24">
     <div class="mx-auto max-w-5xl">
-      <h2 class="type-heading">Software Design Mastery</h2>
-      <div class="mt-6 max-w-2xl type-lead">
+      <h2 class="reveal type-heading">Software Design Mastery</h2>
+      <div class="reveal mt-6 max-w-2xl type-lead">
         <p>
           Software Design Mastery teaches you those skills and helps you develop
           the engineering judgment to use them confidently.
@@ -42,16 +42,21 @@ const stages = [
         </p>
       </div>
 
-      <ol class="my-0 mt-12 ml-0 grid list-none gap-10 md:mt-16 md:grid-cols-3 md:gap-0">
+      <ol class="stages my-0 mt-12 ml-0 grid list-none gap-10 md:mt-16 md:grid-cols-3 md:gap-0">
         {stages.map((stage, index) => (
-          <li class="mt-0 grid grid-cols-[1.5rem_1fr] gap-x-4 md:block md:pr-10">
+          <li
+            style={`--step: ${index}`}
+            class="mt-0 grid grid-cols-[1.5rem_1fr] gap-x-4 md:block md:pr-10"
+          >
             <div class="flex flex-col items-center md:-mr-7 md:flex-row">
-              <span class="mt-1.5 size-2.5 shrink-0 rounded-full bg-primary md:mt-0" />
+              <span class="stage-dot mt-1.5 size-2.5 shrink-0 rounded-full bg-primary ring-4 ring-primary/15 md:mt-0" />
               {index < stages.length - 1 && (
-                <span class="mt-3 w-px flex-1 bg-border md:mt-0 md:ml-3 md:h-px md:w-auto" />
+                <span class="relative mt-3 w-px flex-1 bg-border md:mt-0 md:ml-3 md:h-px md:w-auto">
+                  <span class="stage-line absolute inset-0 origin-top bg-primary md:origin-left" />
+                </span>
               )}
             </div>
-            <div class="md:mt-6">
+            <div class="stage-text md:mt-6">
               <h3 class="text-2xl font-bold tracking-tight md:text-3xl">
                 {stage.title}
               </h3>
@@ -74,3 +79,66 @@ const stages = [
     </div>
   </div>
 </section>
+
+<style>
+  /* Progress through the stages as the list scrolls up: each dot lights up
+     and its text comes into focus, then the line to the next stage fills.
+     Without scroll-driven animations everything shows completed. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .stages {
+        view-timeline: --stages block;
+      }
+
+      .stage-dot {
+        animation: stage-dot linear both;
+      }
+
+      .stage-text {
+        animation: stage-text linear both;
+      }
+
+      .stage-line {
+        animation: stage-line linear both;
+      }
+
+      /* After the shorthands, which reset the timeline and range. */
+      .stage-dot,
+      .stage-text,
+      .stage-line {
+        animation-timeline: --stages;
+      }
+
+      .stage-dot,
+      .stage-text {
+        --from: calc(12% + var(--step) * 11%);
+        animation-range: cover var(--from) cover calc(var(--from) + 4%);
+      }
+
+      .stage-line {
+        --from: calc(16% + var(--step) * 11%);
+        animation-range: cover var(--from) cover calc(var(--from) + 7%);
+      }
+    }
+  }
+
+  @keyframes stage-dot {
+    from {
+      background-color: var(--border);
+      box-shadow: 0 0 0 0 transparent;
+      scale: 0.7;
+    }
+  }
+
+  @keyframes stage-text {
+    from {
+      opacity: 0.35;
+    }
+  }
+
+  @keyframes stage-line {
+    from {
+      scale: 0;
+    }
+  }
+</style>

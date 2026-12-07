@@ -1,6 +1,7 @@
 ---
-import { Image } from "astro:assets";
 import cover from "@/assets/images/lm/coding-agent-guide/cover.jpg";
+import Backdrop from "@/components/Backdrop.astro";
+import Book from "@/components/Book.astro";
 import CodingAgentGuideForm from "@/components/forms/CodingAgentGuideForm.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
 
@@ -60,10 +61,7 @@ const smallPrint =
 <MainLayout title={title} description={description}>
   <section>
     <div class="relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        class="glow pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_45%,rgb(16_185_129/0.14),transparent_55%)]"
-      ></div>
+      <Backdrop at="75% 45%" pulse />
       <div class="relative container px-4 pt-12 pb-10 md:px-8 lg:pt-20">
         <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div class="space-y-6">
@@ -93,19 +91,11 @@ const smallPrint =
             </div>
           </div>
           <div class="flex justify-center py-4 lg:py-0">
-            <div class="book-float">
-              <div class="book">
-                <Image
-                  src={cover}
-                  alt="Cover of The Coding Agent Guide by Arjan Egges"
-                  priority
-                  widths={[320, 480, 640, 800]}
-                  sizes="(min-width: 640px) 320px, 240px"
-                  format="webp"
-                />
-                <span aria-hidden="true" class="shine"></span>
-              </div>
-            </div>
+            <Book
+              cover={cover}
+              alt="Cover of The Coding Agent Guide by Arjan Egges"
+              priority
+            />
           </div>
         </div>
 
@@ -190,10 +180,7 @@ const smallPrint =
   <section>
     <div class="container px-4 py-16 md:px-8 lg:py-24">
       <div class="reveal relative overflow-hidden rounded-xl border border-border bg-card px-6 py-12 text-center shadow-sm sm:px-12 lg:py-16">
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_100%,rgb(16_185_129/0.12),transparent_60%)]"
-        ></div>
+        <Backdrop at="50% 100%" />
         <div class="relative mx-auto max-w-xl space-y-6">
           <h2 class="text-3xl font-semibold sm:text-4xl">
             Get <span class="text-primary">the guide</span> in your inbox
@@ -214,116 +201,7 @@ const smallPrint =
 </MainLayout>
 
 <style>
-  /* A cover photo turned into a book: the image is the front, ::before the
-     page edges and ::after the back cover. */
-  .book-float {
-    perspective: 1800px;
-  }
-
-  .book {
-    --w: 240px;
-    --t: 18px;
-    position: relative;
-    width: var(--w);
-    aspect-ratio: 1131 / 1600;
-    transform: rotateY(-24deg) rotateX(4deg);
-    transform-style: preserve-3d;
-  }
-
-  @media (min-width: 640px) {
-    .book {
-      --w: 320px;
-      --t: 22px;
-    }
-  }
-
-  .book :global(img) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border-radius: 2px 6px 6px 2px;
-    transform: translateZ(calc(var(--t) / 2));
-    box-shadow: inset 4px 0 6px rgb(0 0 0 / 0.25);
-  }
-
-  .book::before {
-    content: "";
-    position: absolute;
-    top: 4px;
-    bottom: 4px;
-    left: calc(var(--w) - var(--t) / 2 - 3px);
-    width: var(--t);
-    transform: rotateY(90deg);
-    background: repeating-linear-gradient(
-      90deg,
-      #f8fafc 0 2px,
-      #cbd5e1 2px 3px
-    );
-  }
-
-  .book::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 2px 6px 6px 2px;
-    background: #16294a;
-    transform: translateZ(calc(var(--t) / -2));
-    box-shadow:
-      -24px 30px 60px rgb(15 23 42 / 0.35),
-      0 0 80px rgb(16 185 129 / 0.15);
-  }
-
-  .shine {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    border-radius: 2px 6px 6px 2px;
-    transform: translateZ(calc(var(--t) / 2 + 1px));
-    pointer-events: none;
-  }
-
-  /* Motion. Everything here only animates into the final state, so the page
-     looks the same without it (reduced motion, or no scroll-driven
-     animations in the browser). */
   @media (prefers-reduced-motion: no-preference) {
-    .rise {
-      animation: rise 800ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay) both;
-    }
-
-    .book-float {
-      animation:
-        book-in 1200ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both,
-        float 7s ease-in-out 1350ms infinite;
-    }
-
-    .book {
-      transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .book:hover {
-      transform: rotateY(-10deg) rotateX(2deg);
-    }
-
-    .shine::before {
-      content: "";
-      position: absolute;
-      inset: -50% auto -50% -60%;
-      width: 40%;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgb(255 255 255 / 0.22),
-        transparent
-      );
-      transform: rotate(12deg) translateX(-100%);
-      animation: shine 1600ms ease-in-out 1300ms both;
-    }
-
-    .glow {
-      animation: glow 8s ease-in-out infinite alternate;
-    }
-
     .part {
       transition: background-color 300ms ease;
     }
@@ -338,49 +216,6 @@ const smallPrint =
 
     .part:hover .part-name {
       color: var(--primary);
-    }
-
-    @supports (animation-timeline: view()) {
-      .reveal {
-        animation: rise linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 80%;
-      }
-    }
-  }
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(1rem);
-    }
-  }
-
-  @keyframes book-in {
-    from {
-      opacity: 0;
-      transform: perspective(1800px) translateY(1.5rem) rotateY(20deg);
-    }
-  }
-
-  @keyframes float {
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-
-  @keyframes shine {
-    to {
-      transform: rotate(12deg) translateX(450%);
-    }
-  }
-
-  @keyframes glow {
-    from {
-      opacity: 0.7;
-    }
-    to {
-      opacity: 1;
     }
   }
 </style>

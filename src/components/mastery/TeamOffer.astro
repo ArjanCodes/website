@@ -1,11 +1,13 @@
 ---
+import Backdrop from "@/components/Backdrop.astro";
 import Button from "@/components/Button.astro";
 ---
 
 <section>
   <div class="container mx-auto px-4 pt-0 pb-12 md:pb-24">
-    <div class="mx-auto max-w-6xl items-center justify-between gap-10 rounded-2xl border border-border bg-card p-6 sm:p-10 md:flex md:p-14">
-      <div class="max-w-xl">
+    <div class="reveal relative mx-auto max-w-6xl items-center justify-between gap-10 overflow-hidden rounded-2xl border border-border bg-card p-6 sm:p-10 md:flex md:p-14">
+      <Backdrop at="100% 0%" />
+      <div class="relative max-w-xl">
         <h2 class="text-3xl font-bold tracking-tight text-balance">
           Bring Mastery to your team
         </h2>
@@ -14,7 +16,7 @@ import Button from "@/components/Button.astro";
           learns to design software the same way.
         </p>
       </div>
-      <div class="mt-8 shrink-0 max-md:w-full md:mt-0">
+      <div class="relative mt-8 shrink-0 max-md:w-full md:mt-0">
         <Button href="/teams" variant="outlined" class="max-md:w-full">
           Explore team packages
         </Button>

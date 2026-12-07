@@ -1,0 +1,177 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+// A cover image turned into a 3D book that floats and turns towards the
+// reader on hover: the image is the front, ::before the page edges and
+// ::after the back cover.
+
+interface Props {
+  cover: ImageMetadata;
+  alt: string;
+  priority?: boolean;
+  /** Colour of the back cover, seen past the page edges. */
+  back?: string;
+  /** Width in pixels from the `sm` breakpoint up; three quarters below it. */
+  width?: number;
+}
+
+const {
+  cover,
+  alt,
+  priority = false,
+  back = "#16294a",
+  width = 320,
+} = Astro.props;
+---
+
+<div
+  class="book-float"
+  style={{
+    "--w-lg": `${width}px`,
+    "--ratio": `${cover.width} / ${cover.height}`,
+    "--back": back,
+  }}
+>
+  <div class="book">
+    <Image
+      src={cover}
+      alt={alt}
+      priority={priority}
+      loading={priority ? undefined : "lazy"}
+      widths={[width, width * 2]}
+      sizes={`(min-width: 640px) ${width}px, ${Math.round(width * 0.75)}px`}
+      format="webp"
+    />
+    <span aria-hidden="true" class="shine"></span>
+  </div>
+</div>
+
+<style>
+  .book-float {
+    perspective: 1800px;
+  }
+
+  .book {
+    --w: calc(var(--w-lg) * 0.75);
+    --t: calc(var(--w) * 0.07);
+    position: relative;
+    width: var(--w);
+    aspect-ratio: var(--ratio);
+    transform: rotateY(-24deg) rotateX(4deg);
+    transform-style: preserve-3d;
+  }
+
+  @media (min-width: 640px) {
+    .book {
+      --w: var(--w-lg);
+    }
+  }
+
+  .book :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 2px 6px 6px 2px;
+    transform: translateZ(calc(var(--t) / 2));
+    box-shadow: inset 4px 0 6px rgb(0 0 0 / 0.25);
+  }
+
+  .book::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: calc(var(--w) - var(--t) / 2 - 3px);
+    width: var(--t);
+    transform: rotateY(90deg);
+    background: repeating-linear-gradient(
+      90deg,
+      #f8fafc 0 2px,
+      #cbd5e1 2px 3px
+    );
+  }
+
+  .book::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 2px 6px 6px 2px;
+    background: var(--back);
+    transform: translateZ(calc(var(--t) / -2));
+    box-shadow:
+      -24px 30px 60px rgb(15 23 42 / 0.35),
+      0 0 80px rgb(16 185 129 / 0.15);
+  }
+
+  /* A slate shadow would show up lighter than the dark background. */
+  :global(.dark) .book::after {
+    box-shadow:
+      -24px 30px 60px rgb(0 0 0 / 0.5),
+      0 0 80px rgb(16 185 129 / 0.15);
+  }
+
+  .shine {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 2px 6px 6px 2px;
+    transform: translateZ(calc(var(--t) / 2 + 1px));
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .book-float {
+      animation:
+        book-in 1200ms var(--ease-out-expo) 150ms both,
+        float 7s ease-in-out 1350ms infinite;
+    }
+
+    :global([data-same-page]) .book-float {
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .book {
+      transition: transform 700ms var(--ease-out-expo);
+    }
+
+    .book:hover {
+      transform: rotateY(-10deg) rotateX(2deg);
+    }
+
+    .shine::before {
+      content: "";
+      position: absolute;
+      inset: -50% auto -50% -60%;
+      width: 40%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgb(255 255 255 / 0.22),
+        transparent
+      );
+      transform: rotate(12deg) translateX(-100%);
+      animation: shine 1600ms ease-in-out 1300ms both;
+    }
+  }
+
+  @keyframes book-in {
+    from {
+      opacity: 0;
+      transform: perspective(1800px) translateY(1.5rem) rotateY(20deg);
+    }
+  }
+
+  @keyframes float {
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes shine {
+    to {
+      transform: rotate(12deg) translateX(450%);
+    }
+  }
+</style>

@@ -8,8 +8,10 @@ const objections = [
 
 <section class="container mx-auto px-4 py-12 md:py-24">
   <div class="mx-auto max-w-4xl">
-    <h2 class="text-foreground type-heading">The Cost of Inexperience</h2>
-    <p class="mt-6 max-w-2xl type-lead">
+    <h2 class="reveal text-foreground type-heading">
+      The Cost of Inexperience
+    </h2>
+    <p class="reveal mt-6 max-w-2xl type-lead">
       Here are a few things I often hear from software developers who lack the
       right knowledge:
     </p>
@@ -18,7 +20,7 @@ const objections = [
       {objections.map((quote, index) => (
         <p
           class:list={[
-            "mt-0 border-t border-border py-5 text-lg font-semibold text-pretty text-foreground italic md:py-7 md:text-xl",
+            "reveal mt-0 border-t border-border py-5 text-lg font-semibold text-pretty text-foreground italic md:py-7 md:text-xl",
             index === objections.length - 1 && "border-b",
           ]}
         >
@@ -27,7 +29,7 @@ const objections = [
       ))}
     </div>
 
-    <div class="mt-10 space-y-5 type-lead">
+    <div class="reveal mt-10 space-y-5 type-lead">
       <p>(Spoiler alert: that extra time never comes!)</p>
       <p>
         Without the right mindset, code quality deteriorates fast. Debugging

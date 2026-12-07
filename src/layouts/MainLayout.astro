@@ -39,7 +39,7 @@ const titleTag = title
       name="robots"
       content={noIndex || !INDEXABLE ? "noindex, nofollow" : "index, follow"}
     />
-    <ClientRouter fallback="animate" />
+    <ClientRouter fallback="swap" />
     <Meta description={description} structuredData={structuredData} />
     <Scripts />
   </head>

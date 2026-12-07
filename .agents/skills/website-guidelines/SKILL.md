@@ -175,6 +175,28 @@ git worktree; nobody edits the main checkout directly.
   accent is emerald. Reuse the tokens rather than new colours.
 - Animations go inside `@media (prefers-reduced-motion: no-preference)` or
   use `motion-safe:`; content must stay visible without JavaScript.
+  Reuse the shared pieces before writing new ones: `rise` (on load,
+  staggered with `--delay`), `reveal` and `draw` (scroll-driven),
+  `grow`, `glow-pulse` and `scribble` in `src/styles/global.css`;
+  `src/components/Backdrop.astro` for the glow and dot grid behind a hero or
+  card; `src/components/Book.astro` for a cover shown as a 3D book. Keep a
+  glow's centre (`at`) away from a clipped edge, or it shows a flat line.
+  A load-in animation that hides content first must also stop under
+  `[data-same-page]` (set when a link reopens the current page), or the
+  text you were reading vanishes and fades back in, which looks like a
+  flicker.
+- Cut-out photos of Arjan (like `src/assets/images/home/arjan-presenting.png`)
+  come from the thumbnail pose library in the `video-pipeline` repo: take a
+  pose's `cutout.png` and run its photo step (`pipeline.thumbnail.photo.apply`
+  with `poses.face_info(<pose id>)`), the same retouch the video thumbnails
+  get, then crop and scale it down to about 1200 px wide. For a photo with
+  the studio behind Arjan (the About hero), take the pose's full frame from
+  the recording at its `at` time, run the photo step on the cut-out, and
+  put it back on the frame (with the same film look on the background, and
+  without the key-light glow, which shows as a halo on a real room).
+- Prettier can move punctuation after an inline element onto its own line
+  (`</span>` then `.`), which renders as a space before the full stop. Put
+  `{/* prettier-ignore */}` above the element and keep it on one line.
 - Analytics run through Partytown (`Meta.astro`). A new third-party script
   usually belongs there too, with what it needs in `forward` in
   `astro.config.mjs`.

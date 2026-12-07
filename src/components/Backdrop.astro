@@ -1,0 +1,23 @@
+---
+// Decorative layers behind a section's content: a soft emerald glow, with
+// an optional dot grid and a slow pulse. Place it first inside a `relative`
+// parent; the content after it needs `relative` to sit on top.
+
+interface Props {
+  /** Where the glow centres, as a CSS position ("70% 30%"). */
+  at?: string;
+  dots?: boolean;
+  pulse?: boolean;
+}
+
+const { at = "50% 40%", dots = false, pulse = false } = Astro.props;
+---
+
+<div
+  aria-hidden="true"
+  style={`--glow-at: ${at}`}
+  class="pointer-events-none absolute inset-0"
+>
+  {dots && <div class="absolute inset-0 bg-dots" />}
+  <div class:list={["absolute inset-0 bg-glow", pulse && "glow-pulse"]} />
+</div>

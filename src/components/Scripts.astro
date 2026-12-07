@@ -26,5 +26,13 @@
 
   // The client router swaps in an <html> element without the class.
   document.addEventListener("astro:after-swap", applyTheme);
+
+  // A link to the page you're on skips the load-in animations (see Motion in
+  // global.css).
+  document.addEventListener("astro:before-swap", (event) => {
+    if (event.from.pathname === event.to.pathname) {
+      event.newDocument.documentElement.dataset.samePage = "";
+    }
+  });
   prefersDark.addEventListener("change", applyTheme);
 </script>

@@ -6,7 +6,10 @@ import GoogleReviewCard from "./GoogleReviewCard.astro";
 
 <section id="reviews">
   <div class="container px-4 py-8 md:px-8 lg:py-16">
-    <div id="review-header" class="mx-auto flex flex-col items-center gap-2">
+    <div
+      id="review-header"
+      class="reveal mx-auto flex flex-col items-center gap-2"
+    >
       <span class="text-3xl md:text-4xl">⭐️⭐️⭐️⭐️⭐️</span>
       <h2 class="text-center font-bold">
         My courses get 5-star Google reviews!
@@ -14,7 +17,7 @@ import GoogleReviewCard from "./GoogleReviewCard.astro";
     </div>
     <div class="space-y-4 py-2 sm:space-y-8 sm:py-4">
       <div class="flex flex-col items-center gap-4">
-        <div class="overflow-hidden rounded-md sm:w-2/3">
+        <div class="reveal overflow-hidden rounded-md sm:w-2/3">
           <GoogleReviewCard
             comment="Arjan delivers complex concepts in a an easy to understand way. His courses are full of good examples and ready-to-apply cases, which makes them totally recommended."
             date="a year ago"
@@ -24,7 +27,7 @@ import GoogleReviewCard from "./GoogleReviewCard.astro";
           />
         </div>
 
-        <div class="overflow-hidden rounded-md sm:w-2/3">
+        <div class="reveal overflow-hidden rounded-md sm:w-2/3">
           <GoogleReviewCard
             comment="Methodology and common sense combined. These courses are really excellent and have enabled me to look at code in an intelligent and structured way. Wikipython man has provided us with a wealth of content that I won't tire of revisiting over time. The youtube channel is a delight, these courses are a nectar. Thank you Arjan!"
             date="10 months ago"
@@ -33,7 +36,7 @@ import GoogleReviewCard from "./GoogleReviewCard.astro";
             image={avatar2}
           />
         </div>
-        <div class="overflow-hidden rounded-md sm:w-2/3">
+        <div class="reveal overflow-hidden rounded-md sm:w-2/3">
           <GoogleReviewCard
             comment="I very much enjoyed Arjan's courses (the 30-day challenge and Software design mindset)! I hope to see and learn from more great content from him in the future and would recommend his courses to anyone who's starting out in programming and want a more holistic view of how to write clean, extensible, and maintainable code!"
             date="a year ago"

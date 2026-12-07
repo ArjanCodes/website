@@ -25,10 +25,10 @@ const rows = [
 
 <section class="container mx-auto px-4 py-12 md:py-24">
   <div class="mx-auto max-w-4xl">
-    <h2 class="type-heading">
+    <h2 class="reveal type-heading">
       Build the judgment to make better design decisions.
     </h2>
-    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+    <p class="reveal mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
       Work through real design decisions and learn to recognize which patterns
       fit your problem, how to weigh the trade-offs, and why a solution works.
     </p>
@@ -37,12 +37,19 @@ const rows = [
       {rows.map(({ title, body }, index) => (
         <div
           class:list={[
-            "grid gap-x-10 gap-y-2 border-t border-border py-5 md:grid-cols-[16rem_1fr] md:items-baseline md:py-7",
+            "reveal group grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-2 border-t border-border py-5 md:grid-cols-[3rem_16rem_1fr] md:items-baseline md:gap-x-10 md:py-7",
             index === rows.length - 1 && "border-b",
           ]}
         >
-          <h3 class="text-xl font-semibold">{title}</h3>
-          <p class="mt-0 text-muted-foreground">{body}</p>
+          <span class="font-mono text-sm text-primary tabular-nums">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <h3 class="text-xl font-semibold transition-colors group-hover:text-primary motion-reduce:transition-none">
+            {title}
+          </h3>
+          <p class="col-start-2 mt-0 text-muted-foreground md:col-start-3">
+            {body}
+          </p>
         </div>
       ))}
     </div>

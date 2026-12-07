@@ -3,21 +3,87 @@ const body = [
   "As your projects grow, the challenge shifts from writing code to making good decisions about how that code fits together.",
   "Changes have unexpected consequences. Refactoring becomes harder. AI can suggest solutions, but you still need to judge which one actually fits your system.",
 ];
+
+// A small codebase whose modules all depend on each other: the edges draw
+// themselves as the section scrolls into view.
+const modules = [
+  { x: 16, y: 24 },
+  { x: 240, y: 16 },
+  { x: 128, y: 108 },
+  { x: 24, y: 196 },
+  { x: 232, y: 200 },
+];
+
+const edges = [
+  "M48 44 C 200 40, 100 230, 264 220",
+  "M272 36 C 120 60, 220 200, 56 216",
+  "M48 44 C 120 140, 200 -40, 272 36",
+  "M56 216 C 140 120, 180 300, 264 220",
+  "M160 128 C 60 150, 140 30, 48 44",
+  "M160 128 C 280 100, 180 260, 264 220",
+];
 ---
 
 <section id="problem">
   <div class="container px-4 py-12 md:px-8 md:py-24">
-    <div class="mx-auto max-w-5xl">
-      <h2 class="type-heading">Working code is only the beginning.</h2>
-      <div class="mt-6 max-w-2xl type-lead">
-        {body.map((text) => (
-          <p>{text}</p>
-        ))}
-        <p class="font-semibold text-foreground">
-          That requires a different set of skills: understanding structure,
-          dependencies, boundaries, and trade-offs.
-        </p>
+    <div class="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-[1.4fr_1fr] md:gap-16">
+      <div>
+        <h2 class="reveal type-heading">Working code is only the beginning.</h2>
+        <div class="reveal mt-6 max-w-2xl type-lead">
+          {body.map((text) => (
+            <p>{text}</p>
+          ))}
+          <p class="font-semibold text-foreground">
+            That requires a different set of skills: understanding structure,
+            dependencies, boundaries, and trade-offs.
+          </p>
+        </div>
       </div>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 320 260"
+        class="reveal mx-auto w-full max-w-xs overflow-visible md:max-w-none"
+      >
+        <g fill="none" stroke-width="2" stroke-linecap="round">
+          {edges.map((d, index) => (
+            <path
+              d={d}
+              pathLength="1"
+              class:list={[
+                "draw",
+                index === 0 ? "stroke-primary" : "stroke-muted-foreground/40",
+              ]}
+            />
+          ))}
+        </g>
+        {modules.map(({ x, y }) => (
+          <g transform={`translate(${x} ${y})`}>
+            <rect
+              width="64"
+              height="40"
+              rx="8"
+              class="fill-card stroke-border"
+              stroke-width="1.5"
+            />
+            <rect
+              x="12"
+              y="12"
+              width="32"
+              height="4"
+              rx="2"
+              class="fill-muted-foreground/40"
+            />
+            <rect
+              x="12"
+              y="22"
+              width="20"
+              height="4"
+              rx="2"
+              class="fill-primary/60"
+            />
+          </g>
+        ))}
+      </svg>
     </div>
   </div>
 </section>

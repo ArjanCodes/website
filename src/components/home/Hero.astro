@@ -1,22 +1,30 @@
 ---
 import { ArrowRight } from "@lucide/astro";
+import Backdrop from "@/components/Backdrop.astro";
 import Button from "@/components/Button.astro";
 ---
 
-<section id="hero">
-  <div class="container flex min-h-[calc(100svh-5rem)] flex-col justify-center px-4 pt-10 pb-16 sm:min-h-[calc(100svh-6rem)] md:min-h-0 md:px-8 md:pt-16 md:pb-20">
+<section id="hero" class="relative overflow-hidden">
+  <Backdrop at="70% 30%" dots pulse />
+  <div class="relative container flex min-h-[calc(100svh-5rem)] flex-col justify-center px-4 pt-10 pb-16 sm:min-h-[calc(100svh-6rem)] md:min-h-0 md:px-8 md:pt-16 md:pb-20">
     <div class="mx-auto w-full max-w-5xl">
-      <h1 class="text-foreground type-display">
-        Go from writing code to designing software with{" "}
-        <span class="text-primary">confidence</span>.
+      {/* prettier-ignore */}
+      <h1 class="rise text-foreground type-display">
+        Go from writing code to designing software with <span class="scribble relative inline-block text-primary">confidence</span>.
       </h1>
-      <p class="mt-8 max-w-2xl text-lg leading-snug text-pretty text-muted-foreground md:text-xl">
+      <p
+        style="--delay: 120ms"
+        class="rise mt-8 max-w-2xl text-lg leading-snug text-pretty text-muted-foreground md:text-xl"
+      >
         AI can help you write code faster than ever. But becoming a more senior
         developer means learning to make the decisions behind the code. Learn to
         structure software, make better design decisions, and develop your
         engineering judgment.
       </p>
-      <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <div
+        style="--delay: 240ms"
+        class="rise mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
+      >
         <Button href="/mastery/" variant="contained">
           <span class="sm:hidden">Explore Mastery</span>
           <span class="max-sm:hidden">Explore Software Design Mastery</span>
