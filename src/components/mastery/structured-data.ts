@@ -65,7 +65,7 @@ const product = ({
     ...GOOGLE_REVIEWS,
     bestRating: 5,
   },
-  offers: plans.filter((plan) => !plan.unavailable).flatMap(offer),
+  offers: plans.flatMap(offer),
 });
 
 export const masteryStructuredData = ({

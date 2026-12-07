@@ -10,7 +10,7 @@ export type Price = {
   currency: string;
 };
 
-export type UserData = {
+type UserData = {
   country: string;
   currency: string;
   locale: string;
@@ -31,7 +31,7 @@ export const resolveLocale = (locale: string) =>
   knownLocales.has(locale) ? locale : "en-US";
 
 export const resolveCurrency = (currency: string) =>
-  knownCurrencies.has(currency) ? currency : "USD";
+  knownCurrencies.has(currency) ? currency : "usd";
 
 export const currencySymbolOverride = (currency: string) =>
   currenciesWithDollarSign.get(currency);
@@ -109,7 +109,7 @@ export const getUserData = async (): Promise<UserData> => {
     const { country_code } = await fetch(LOCATION_API_URL).then((res) =>
       res.json(),
     );
-    const currency = currencyLookup.get(country_code) || "USD";
+    const currency = currencyLookup.get(country_code) || "usd";
     const locale = localeLookup.get(country_code) || "en-US";
 
     localStorage.setItem("country_code", country_code);

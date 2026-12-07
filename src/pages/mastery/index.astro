@@ -1,5 +1,4 @@
 ---
-import { getImage } from "astro:assets";
 import { getEntry } from "astro:content";
 import Approach from "@/components/mastery/Approach.astro";
 import ContentLibrary from "@/components/mastery/ContentLibrary.astro";
@@ -19,7 +18,7 @@ import Transformation from "@/components/mastery/Transformation.astro";
 import WhyItExists from "@/components/mastery/WhyItExists.astro";
 import Reviews from "@/components/Reviews.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
-import { OG } from "@/site-meta";
+import { socialImageUrl } from "@/site-meta";
 
 const title = "Software Design Mastery";
 const description =
@@ -31,10 +30,9 @@ if (!pricing) {
 }
 
 const faq = await getMasteryFaq();
-const ogImage = await getImage({ src: OG.image, width: 1200, height: 600 });
 const structuredData = masteryStructuredData({
   description,
-  image: Astro.url.origin + ogImage.src,
+  image: await socialImageUrl(Astro.url.origin),
   plans: pricing.data,
   faq,
 });

@@ -1,7 +1,7 @@
 ---
 import { getImage } from "astro:assets";
 import faviconSrc from "@/assets/images/meta/favicon.svg";
-import { OG, SEO, SITE } from "@/site-meta";
+import { OG, SEO, SITE, socialImageUrl } from "@/site-meta";
 
 interface Props {
   description?: string;
@@ -12,13 +12,7 @@ const { description = SITE.description, structuredData = SEO.structuredData } =
   Astro.props;
 
 const canonical = Astro.url.href;
-const socialImageRes = await getImage({
-  src: OG.image,
-  width: 1200,
-  height: 600,
-  format: "jpg",
-});
-const socialImage = Astro.url.origin + socialImageRes.src;
+const socialImage = await socialImageUrl(Astro.url.origin);
 
 // Generate and optimize the favicon images
 const faviconSvg = await getImage({
@@ -43,6 +37,14 @@ const appleTouchIcon = await getImage({
 />
 <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 <link rel="canonical" href={canonical} />
+<!-- Fetch the body font early, so text doesn't shift when it swaps in. -->
+<link
+  rel="preload"
+  href="/fonts/inter-latin-wght-normal.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
 
 <meta property="og:locale" content={OG.locale} />
 <meta property="og:url" content={canonical} />

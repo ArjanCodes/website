@@ -11,7 +11,6 @@ const paths = [
   "/legal/privacy",
   "/legal/tc",
   "/mastery",
-  "/mastery/thank-you",
   "/newsletter",
   "/newsletter/thank-you",
   "/not-available",

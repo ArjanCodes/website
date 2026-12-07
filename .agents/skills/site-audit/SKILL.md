@@ -107,9 +107,9 @@ tags, exactly one `<h1>`, `lang` on `<html>`, and that the sitemap
 includes every indexed page and leaves out `noindex` ones (`noIndex` on
 `MainLayout`). Then check by hand:
 
-- `robots.txt` (static, in `public/`) allows every crawler and points to
-  `sitemap-index.xml`. Keep it the only source: a `src/pages/robots.txt.ts`
-  route would be shadowed by the public file.
+- `robots.txt` (the `src/pages/robots.txt.ts` route) allows every crawler
+  and points to `sitemap-index.xml`; in previews it disallows everything.
+  Keep it the only source: don't add a `public/robots.txt` next to it.
 - Titles and descriptions read well and say what the page offers. They're
   what people see in search results.
 - Structured data (JSON-LD from `SEO.structuredData` in `src/site-meta.ts`,

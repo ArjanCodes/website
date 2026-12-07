@@ -1,3 +1,4 @@
+import { getImage } from "astro:assets";
 import ogImage from "@/assets/images/meta/og.jpeg";
 
 export const SITE = {
@@ -30,5 +31,15 @@ export const OG = {
   locale: "en_US",
   title: SITE.title,
   description: SITE.description,
-  image: ogImage,
+};
+
+/** The share image at Open Graph size (1200×600 JPEG), as an absolute URL. */
+export const socialImageUrl = async (origin: string) => {
+  const { src } = await getImage({
+    src: ogImage,
+    width: 1200,
+    height: 600,
+    format: "jpg",
+  });
+  return origin + src;
 };
