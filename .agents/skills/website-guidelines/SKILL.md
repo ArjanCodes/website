@@ -206,6 +206,11 @@ git worktree; nobody edits the main checkout directly.
   `[data-same-page]` (set when a link reopens the current page), or the
   text you were reading vanishes and fades back in, which looks like a
   flicker.
+  Write a scroll-driven animation with longhands (`animation-name`,
+  `animation-timeline`, ...), never the `animation` shorthand: the build's
+  CSS minifier folds the timeline into the shorthand, which browsers reject,
+  so it animates in `astro dev` and not on the live site.
+  `e2e/scroll-animations.spec.ts` catches this.
 - Cut-out photos of Arjan (like `src/assets/images/home/arjan-presenting.png`)
   come from the thumbnail pose library in the `video-pipeline` repo: take a
   pose's `cutout.png` and run its photo step (`pipeline.thumbnail.photo.apply`

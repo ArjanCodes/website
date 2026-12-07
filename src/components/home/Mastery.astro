@@ -90,22 +90,24 @@ const stages = [
         view-timeline: --stages block;
       }
 
+      /* Longhands only: see "Motion" in global.css. */
       .stage-dot {
-        animation: stage-dot linear both;
+        animation-name: stage-dot;
       }
 
       .stage-text {
-        animation: stage-text linear both;
+        animation-name: stage-text;
       }
 
       .stage-line {
-        animation: stage-line linear both;
+        animation-name: stage-line;
       }
 
-      /* After the shorthands, which reset the timeline and range. */
       .stage-dot,
       .stage-text,
       .stage-line {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
         animation-timeline: --stages;
       }
 
