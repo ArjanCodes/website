@@ -1,4 +1,4 @@
-import { appendFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import partytown from "@astrojs/partytown";
 import sitemap from "@astrojs/sitemap";
 import solid from "@astrojs/solid-js";
@@ -8,15 +8,22 @@ import { INDEXABLE } from "./src/indexing.mjs";
 
 // In previews, also tell crawlers by header not to index anything:
 // it covers files without a robots <meta>, like images and the sitemap.
+// The header goes into the existing /* block: Cloudflare applies only one
+// block per path, so a second /* block would drop the security headers.
 /** @type {import("astro").AstroIntegration} */
 const noindexHeader = {
   name: "noindex-header",
   hooks: {
     "astro:build:done": async ({ dir }) => {
       if (INDEXABLE) return;
-      await appendFile(
-        new URL("_headers", dir),
-        "\n/*\n  X-Robots-Tag: noindex, nofollow\n",
+      const file = new URL("_headers", dir);
+      const headers = await readFile(file, "utf8");
+      if (!/^\/\*$/m.test(headers)) {
+        throw new Error("_headers has no /* block for X-Robots-Tag");
+      }
+      await writeFile(
+        file,
+        headers.replace(/^\/\*$/m, "/*\n  X-Robots-Tag: noindex, nofollow"),
       );
     },
   },

@@ -146,6 +146,11 @@ change of its own: Partytown, Google Tag Manager, YouTube embeds and the lead
 forms all load from other domains, so it needs testing on a
 preview.
 
+A PR preview sends the same headers plus `X-Robots-Tag: noindex, nofollow`,
+which the `noindexHeader` integration in `astro.config.mjs` adds to the `/*`
+block. Keep `_headers` to one block per path: with two `/*` blocks,
+Cloudflare applies only one of them.
+
 ## Gotchas
 
 - **pa11y and "needs review":** pa11y lists axe's _incomplete_ results
