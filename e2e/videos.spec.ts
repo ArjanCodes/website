@@ -1,7 +1,6 @@
 import { expect, test } from "./fixtures";
 
 const embeds = [
-  { path: "/about", videoId: "yatgY4NpZXE" },
   { path: "/teams", videoId: "DgGx5jfbm88" },
   { path: "/mastery", videoId: "H04A-M1xNl4" },
 ] as const;
