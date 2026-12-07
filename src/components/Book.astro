@@ -128,6 +128,10 @@ const {
         float 7s ease-in-out 1350ms infinite;
     }
 
+    :global([data-navigated]) .book-float {
+      animation: float 7s ease-in-out infinite;
+    }
+
     .book {
       transition: transform 700ms var(--ease-out-expo);
     }

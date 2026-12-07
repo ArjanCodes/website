@@ -241,7 +241,10 @@
    - `draw`: an SVG stroke (with `pathLength="1"`) draws itself as it
      scrolls into view.
    - `grow`: a line grows from its `origin-*` as it scrolls into view.
-   - `glow-pulse`: a backdrop that slowly breathes. */
+   - `glow-pulse`: a backdrop that slowly breathes.
+   The load-in animations (`rise`, `scribble`) play only on the first page
+   opened. After a link click `<html data-navigated>` skips them, or the new
+   page's text would vanish and fade back in, which reads as a flicker. */
 @media (prefers-reduced-motion: no-preference) {
   .rise {
     animation: rise 800ms var(--ease-out-expo) var(--delay, 0ms) both;
@@ -254,6 +257,11 @@
   .scribble::after {
     animation: scribble 900ms var(--ease-out-expo) var(--scribble-delay, 600ms)
       both;
+  }
+
+  [data-navigated] .rise,
+  [data-navigated] .scribble::after {
+    animation: none;
   }
 
   @supports (animation-timeline: view()) {
@@ -284,8 +292,7 @@
 
 /* Page transitions (ClientRouter): swap pages instantly. Any fade between
    the old and new page shows both pages' text at once for a moment, and
-   Safari blends them visibly even when they barely overlap. The new page's
-   own `rise` and `reveal` animations are the transition. */
+   Safari blends them visibly even when they barely overlap. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;

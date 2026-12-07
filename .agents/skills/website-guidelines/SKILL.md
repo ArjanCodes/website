@@ -181,6 +181,9 @@ git worktree; nobody edits the main checkout directly.
   `src/components/Backdrop.astro` for the glow and dot grid behind a hero or
   card; `src/components/Book.astro` for a cover shown as a 3D book. Keep a
   glow's centre (`at`) away from a clipped edge, or it shows a flat line.
+  A load-in animation that hides content first must also stop under
+  `[data-navigated]` (set after a link click), or every click makes the new
+  page's text vanish and fade back in, which looks like a flicker.
 - Cut-out photos of Arjan (like `src/assets/images/home/arjan-presenting.png`)
   come from the thumbnail pose library in the `video-pipeline` repo: take a
   pose's `cutout.png` and run its photo step (`pipeline.thumbnail.photo.apply`

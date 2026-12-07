@@ -42,6 +42,10 @@ import aboutArjan from "@/assets/images/about/arjan.png";
     .hero-photo {
       animation: settle 1600ms var(--ease-out-expo) both;
     }
+
+    :global([data-navigated]) .hero-photo {
+      animation: none;
+    }
   }
 
   @keyframes settle {
