@@ -1,20 +1,20 @@
 ---
 import { Image } from "astro:assets";
-import aboutArjan from "@/assets/images/about/arjan.png";
+import aboutArjan from "@/assets/images/about/arjan-studio.jpg";
 ---
 
 <section id="hero">
   <div class="relative flex flex-col lg:min-h-[32rem] lg:justify-center xl:min-h-[40rem]">
-    <div class="aspect-4/3 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[30%] lg:aspect-auto">
+    <div class="aspect-4/3 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[20%] lg:aspect-auto">
       <Image
-        class="hero-photo size-full object-cover object-[62%_20%] lg:object-[50%_30%]"
+        class="hero-photo size-full object-cover object-[55%_30%] lg:object-[50%_40%]"
         src={aboutArjan}
-        alt="Arjan"
+        alt="Arjan at his desk in the ArjanCodes studio"
         loading="eager"
         decoding="sync"
         priority={true}
-        widths={[600, 900, 1280]}
-        sizes="(max-width: 1024px) 100vw, 70vw"
+        widths={[600, 900, 1280, 1800, 2400]}
+        sizes="(max-width: 1024px) 100vw, 80vw"
       />
     </div>
     <div class="absolute inset-0 hidden bg-gradient-to-r from-background from-26% via-background/80 via-42% to-transparent to-58% lg:block"></div>
