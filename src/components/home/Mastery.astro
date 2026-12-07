@@ -29,8 +29,8 @@ const stages = [
 >
   <div class="container bg-transparent px-4 py-12 md:px-8 md:py-24">
     <div class="mx-auto max-w-5xl">
-      <h2 class="type-heading">Software Design Mastery</h2>
-      <div class="mt-6 max-w-2xl type-lead">
+      <h2 class="reveal type-heading">Software Design Mastery</h2>
+      <div class="reveal mt-6 max-w-2xl type-lead">
         <p>
           Software Design Mastery teaches you those skills and helps you develop
           the engineering judgment to use them confidently.
@@ -44,11 +44,11 @@ const stages = [
 
       <ol class="my-0 mt-12 ml-0 grid list-none gap-10 md:mt-16 md:grid-cols-3 md:gap-0">
         {stages.map((stage, index) => (
-          <li class="mt-0 grid grid-cols-[1.5rem_1fr] gap-x-4 md:block md:pr-10">
+          <li class="reveal mt-0 grid grid-cols-[1.5rem_1fr] gap-x-4 md:block md:pr-10">
             <div class="flex flex-col items-center md:-mr-7 md:flex-row">
-              <span class="mt-1.5 size-2.5 shrink-0 rounded-full bg-primary md:mt-0" />
+              <span class="mt-1.5 size-2.5 shrink-0 rounded-full bg-primary ring-4 ring-primary/15 md:mt-0" />
               {index < stages.length - 1 && (
-                <span class="mt-3 w-px flex-1 bg-border md:mt-0 md:ml-3 md:h-px md:w-auto" />
+                <span class="stage-line mt-3 w-px flex-1 origin-top bg-border md:mt-0 md:ml-3 md:h-px md:w-auto md:origin-left" />
               )}
             </div>
             <div class="md:mt-6">
@@ -74,3 +74,21 @@ const stages = [
     </div>
   </div>
 </section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .stage-line {
+        animation: grow linear both;
+        animation-timeline: view();
+        animation-range: entry 40% cover 50%;
+      }
+    }
+  }
+
+  @keyframes grow {
+    from {
+      scale: 0;
+    }
+  }
+</style>

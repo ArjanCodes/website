@@ -175,6 +175,14 @@ git worktree; nobody edits the main checkout directly.
   accent is emerald. Reuse the tokens rather than new colours.
 - Animations go inside `@media (prefers-reduced-motion: no-preference)` or
   use `motion-safe:`; content must stay visible without JavaScript.
+  Reuse the shared pieces before writing new ones: `rise` (on load,
+  staggered with `--delay`), `reveal` and `draw` (scroll-driven),
+  `glow-pulse`, and the `bg-glow` / `bg-dots` backdrops (placed with
+  `--glow-at`) in `src/styles/global.css`, and `src/components/Book.astro`
+  for a cover shown as a 3D book.
+- Prettier can move punctuation after an inline element onto its own line
+  (`</span>` then `.`), which renders as a space before the full stop. Put
+  `{/* prettier-ignore */}` above the element and keep it on one line.
 - Analytics run through Partytown (`Meta.astro`). A new third-party script
   usually belongs there too, with what it needs in `forward` in
   `astro.config.mjs`.
