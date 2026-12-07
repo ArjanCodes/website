@@ -180,6 +180,11 @@ git worktree; nobody edits the main checkout directly.
   `glow-pulse`, and the `bg-glow` / `bg-dots` backdrops (placed with
   `--glow-at`) in `src/styles/global.css`, and `src/components/Book.astro`
   for a cover shown as a 3D book.
+- Cut-out photos of Arjan (like `src/assets/images/home/arjan-presenting.png`)
+  come from the thumbnail pose library in the `video-pipeline` repo: take a
+  pose's `cutout.png` and run its photo step (`pipeline.thumbnail.photo.apply`
+  with `poses.face_info(<pose id>)`), the same retouch the video thumbnails
+  get, then crop and scale it down to about 1200 px wide.
 - Prettier can move punctuation after an inline element onto its own line
   (`</span>` then `.`), which renders as a space before the full stop. Put
   `{/* prettier-ignore */}` above the element and keep it on one line.
