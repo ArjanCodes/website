@@ -88,7 +88,7 @@ Run one or more specs with `pnpm test:e2e e2e/smoke.spec.ts`. The script builds 
 
 The site is hosted on [Cloudflare Pages](https://pages.cloudflare.com/), which builds it from this repository itself: no deploy workflow, no tokens. GitHub Actions (`.github/workflows/ci.yml`) only runs the lint, type check and tests.
 
-- **Pull requests** get a preview at `<branch>.<project>.pages.dev`, linked in a comment on the pull request. Previews can't be crawled or indexed: their `robots.txt` disallows everything, every page has `<meta name="robots" content="noindex, nofollow">`, and every response has an `X-Robots-Tag: noindex, nofollow` header.
+- **Pull requests** get a preview, linked in a comment on the pull request (the address is the branch name with `/` turned into `-`, cut to 28 characters, then `.<project>.pages.dev`). Previews can't be crawled or indexed: their `robots.txt` disallows everything, every page has `<meta name="robots" content="noindex, nofollow">`, and every response has an `X-Robots-Tag: noindex, nofollow` header.
 - **A merge to `main`** deploys [www.arjancodes.com](https://www.arjancodes.com). Cloudflare builds it whether or not CI passed, so merge only on green checks.
 - **A rollback:** revert the change on `main`, or, faster, roll back to an earlier deployment under the Pages project's Deployments in Cloudflare.
 

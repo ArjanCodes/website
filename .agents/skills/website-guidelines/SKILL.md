@@ -237,11 +237,16 @@ Bugs, features and chores are tracked as issues on `ArjanCodes/website`.
 ## How it ships
 
 - Cloudflare Pages builds the site from Git by itself (setup in the
-  README): every branch gets a preview at `<branch>.<project>.pages.dev`
-  (the Cloudflare app comments its address on the PR; look at it for
-  visible changes, it's never indexed), and a merge to `main` deploys
+  README): every branch gets a preview (the Cloudflare app comments its
+  address on the PR; look at it for visible changes, it's never indexed), and a merge to `main` deploys
   production (www.arjancodes.com). Cloudflare deploys `main` whether or not
   CI passed, so never merge on red or pending checks.
+- Copy a preview's address from the Cloudflare app's comment on the PR
+  (`gh pr view <n> --comments`; it comes once the "Cloudflare Pages" check
+  passes). Never build it from the branch name: Cloudflare turns `/` into
+  `-` and cuts the branch part to 28 characters
+  (`t3/update-creators-page-number` becomes `t3-update-creators-page-numb`),
+  and a wrong address answers 404 for every page.
 - One workflow, `ci.yml`, runs only when a PR or a push to `main` touches
   the site, tests, scripts, build config or any JSON file (its `paths`
   list). Markdown-only changes (README, skills, `AGENTS.md`) run no CI at
