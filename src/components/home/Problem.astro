@@ -1,11 +1,12 @@
 ---
 const body = [
-  "As your projects grow, the challenge shifts from writing code to making good decisions about how that code fits together.",
-  "Changes have unexpected consequences. Refactoring becomes harder. AI can suggest solutions, but you still need to judge which one actually fits your system.",
+  "An agent reads the code around a change and continues in the same style. In a tidy codebase that helps you. In a messy one, every task adds to the mess.",
+  "As the project grows, a change in one place breaks something somewhere else, and refactoring gets harder. The agent can suggest three fixes, but you have to judge which one fits your system.",
 ];
 
 // A small codebase whose modules all depend on each other: the edges draw
-// themselves as the section scrolls into view.
+// themselves as the section scrolls into view. Then the agent's new module
+// (highlighted) appears and wires itself into the same tangle.
 const modules = [
   { x: 16, y: 24 },
   { x: 240, y: 16 },
@@ -22,20 +23,29 @@ const edges = [
   "M160 128 C 60 150, 140 30, 48 44",
   "M160 128 C 280 100, 180 260, 264 220",
 ];
+
+const added = { x: 128, y: 200 };
+
+const addedEdges = [
+  "M160 220 C 100 160, 0 120, 48 44",
+  "M160 220 C 230 150, 320 120, 272 36",
+];
 ---
 
 <section id="problem">
   <div class="container px-4 py-12 md:px-8 md:py-24">
     <div class="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-[1.4fr_1fr] md:gap-16">
       <div>
-        <h2 class="reveal type-heading">Working code is only the beginning.</h2>
+        <h2 class="reveal type-heading">
+          A coding agent copies the design it finds.
+        </h2>
         <div class="reveal mt-6 max-w-2xl type-lead">
           {body.map((text) => (
             <p>{text}</p>
           ))}
           <p class="font-semibold text-foreground">
-            That requires a different set of skills: understanding structure,
-            dependencies, boundaries, and trade-offs.
+            Judging that takes design skills: knowing where code belongs, what
+            depends on what, and which trade-offs you're making.
           </p>
         </div>
       </div>
@@ -45,15 +55,15 @@ const edges = [
         class="reveal mx-auto w-full max-w-xs overflow-visible md:max-w-none"
       >
         <g fill="none" stroke-width="2" stroke-linecap="round">
-          {edges.map((d, index) => (
+          {edges.map((d) => (
             <path
               d={d}
               pathLength="1"
-              class:list={[
-                "draw",
-                index === 0 ? "stroke-primary" : "stroke-muted-foreground/40",
-              ]}
+              class="draw stroke-muted-foreground/40"
             />
+          ))}
+          {addedEdges.map((d) => (
+            <path d={d} pathLength="1" class="draw added stroke-primary" />
           ))}
         </g>
         {modules.map(({ x, y }) => (
@@ -83,7 +93,58 @@ const edges = [
             />
           </g>
         ))}
+        <g transform={`translate(${added.x} ${added.y})`}>
+          <g class="added added-module grow">
+            <rect
+              width="64"
+              height="40"
+              rx="8"
+              class="fill-card stroke-primary"
+              stroke-width="2"
+            />
+            <rect
+              x="12"
+              y="12"
+              width="32"
+              height="4"
+              rx="2"
+              class="fill-primary/60"
+            />
+            <rect
+              x="12"
+              y="22"
+              width="20"
+              height="4"
+              rx="2"
+              class="fill-primary/60"
+            />
+            <text
+              x="32"
+              y="56"
+              text-anchor="middle"
+              class="fill-primary text-[11px] font-semibold"
+            >
+              the agent's change
+            </text>
+          </g>
+        </g>
       </svg>
     </div>
   </div>
 </section>
+
+<style>
+  .added-module {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* The agent's module and its edges come in after the rest has drawn. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .added {
+        animation-range: cover 40% cover 55%;
+      }
+    }
+  }
+</style>
