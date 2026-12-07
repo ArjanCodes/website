@@ -37,6 +37,14 @@ const appleTouchIcon = await getImage({
 />
 <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 <link rel="canonical" href={canonical} />
+<!-- Fetch the body font early, so text doesn't shift when it swaps in. -->
+<link
+  rel="preload"
+  href="/fonts/inter-latin-wght-normal.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
 
 <meta property="og:locale" content={OG.locale} />
 <meta property="og:url" content={canonical} />
