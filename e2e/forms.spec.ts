@@ -33,6 +33,14 @@ const forms: LeadForm[] = [
     thankYouPath: "/designguide/thank-you",
   },
   {
+    name: "coding agent guide",
+    path: "/agentguide",
+    instanceId: "agentguide-page",
+    formId: "2149805878",
+    buttonLabel: "Send guide",
+    thankYouPath: "/agentguide/thank-you",
+  },
+  {
     name: "retreat waitlist",
     path: "/retreat",
     instanceId: "retreat-waitlist",

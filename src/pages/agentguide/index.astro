@@ -1,0 +1,386 @@
+---
+import { Image } from "astro:assets";
+import cover from "@/assets/images/lm/coding-agent-guide/cover.jpg";
+import CodingAgentGuideForm from "@/components/forms/CodingAgentGuideForm.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+
+const title = "The Coding Agent Guide";
+const description =
+  "Get the free Coding Agent Guide: how to build software with AI that stays easy to work on, sent straight to your inbox.";
+
+const numbers = [
+  { value: 8, label: "design principles" },
+  { value: 5, label: "skills you can copy" },
+  { value: 10, label: "steps from idea to release" },
+  { value: 13, label: "prompts from my own sessions" },
+];
+
+const parts = [
+  {
+    name: "Part 1",
+    title: "Principles",
+    text: "The design principles I hold every change to.",
+  },
+  {
+    name: "Part 2",
+    title: "The setup",
+    text: "How my projects are set up, starting from zero.",
+  },
+  {
+    name: "Part 3",
+    title: "The skills",
+    text: "The instructions I give the agent in every repository.",
+  },
+  {
+    name: "Part 4",
+    title: "The workflow",
+    text: "One change, from idea to release.",
+  },
+  {
+    name: "Part 5",
+    title: "Talking to the agent",
+    text: "How to talk to an agent, with prompts from my own sessions.",
+  },
+  {
+    name: "Part 6",
+    title: "Beyond code",
+    text: "The same approach, applied to work that isn't code.",
+  },
+  {
+    name: "Appendix",
+    title: "The baseline repo",
+    text: "The skills, ready to copy into your own project.",
+  },
+];
+
+const smallPrint =
+  "When you sign up, you'll get an email from me regularly with additional free content. You can unsubscribe at any time.";
+---
+
+<MainLayout title={title} description={description}>
+  <section>
+    <div class="relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        class="glow pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_45%,rgb(16_185_129/0.14),transparent_55%)]"
+      ></div>
+      <div class="relative container px-4 pt-12 pb-10 md:px-8 lg:pt-20">
+        <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+          <div class="space-y-6">
+            <span
+              style="--delay: 0ms"
+              class="rise inline-block rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-sm font-medium text-primary"
+            >
+              Free PDF guide · 32 pages
+            </span>
+            <h1
+              style="--delay: 80ms"
+              class="rise text-5xl leading-[1.05] font-extrabold tracking-tight sm:text-6xl xl:text-7xl"
+            >
+              The <span class="text-primary">Coding Agent</span> Guide
+            </h1>
+            <span
+              style="--delay: 160ms"
+              class="rise block text-xl text-pretty text-muted-foreground sm:text-2xl"
+            >
+              How to build software with AI that stays easy to work on.
+            </span>
+            <div style="--delay: 240ms" class="rise max-w-xl space-y-3 pt-2">
+              <CodingAgentGuideForm instanceId="agentguide-page" />
+              <span class="block text-sm text-muted-foreground">
+                {smallPrint}
+              </span>
+            </div>
+          </div>
+          <div class="flex justify-center py-4 lg:py-0">
+            <div class="book-float">
+              <div class="book">
+                <Image
+                  src={cover}
+                  alt="Cover of The Coding Agent Guide by Arjan Egges"
+                  priority
+                  widths={[320, 480, 640, 800]}
+                  sizes="(min-width: 640px) 320px, 240px"
+                  format="webp"
+                />
+                <span aria-hidden="true" class="shine"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ul
+          style="--delay: 360ms"
+          class="rise mt-14 grid list-none grid-cols-2 gap-x-6 gap-y-8 border-t border-border pt-10 lg:mt-20 lg:grid-cols-4"
+        >
+          {numbers.map(({ value, label }) => (
+            <li class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-3">
+              <span class="text-4xl font-semibold text-primary tabular-nums sm:text-5xl">
+                {value}
+              </span>
+              <span class="text-base text-muted-foreground">{label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container px-4 py-16 md:px-8 lg:py-24">
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <h2 class="reveal text-3xl font-semibold text-balance sm:text-4xl">
+          With a coding agent, software design matters
+          <span class="text-primary">more</span>
+        </h2>
+        <div class="reveal max-w-2xl space-y-4 text-lg text-pretty">
+          <p>
+            I barely write code by hand anymore. A coding agent writes it. I
+            decide what gets built, read what the agent made, and try it out.
+          </p>
+          <p>
+            An agent writes code much faster than you can read it. If the design
+            is unclear, you get a lot of unclear code in a very short time. It
+            also follows what it finds: it continues in the style of the code
+            around a change. In a tidy codebase that works in your favour. In a
+            messy one, <b>the mess grows with every task</b>.
+          </p>
+          <p>
+            So the agent needs what a new colleague needs: clear principles, a
+            project that is set up to be checked, and written instructions for
+            how the work goes. This guide shows <b>how I do that</b>, with the
+            instructions from my own projects, ready to copy into yours.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="border-y border-border bg-muted/40">
+      <div class="container px-4 py-16 md:px-8 lg:py-24">
+        <div class="reveal mb-10 max-w-2xl space-y-3">
+          <h2 class="text-3xl font-semibold sm:text-4xl">What's inside</h2>
+          <span class="block text-lg text-muted-foreground">
+            Six short parts and an appendix, one idea per page.
+          </span>
+        </div>
+        <ol class="reveal grid list-none gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          {parts.map(({ name, title, text }) => (
+            <li class="part flex flex-col gap-2 bg-card p-6">
+              <span class="part-name text-sm font-medium tracking-wide text-muted-foreground uppercase">
+                {name}
+              </span>
+              <h3 class="text-xl">{title}</h3>
+              <span class="text-base text-muted-foreground">{text}</span>
+            </li>
+          ))}
+          <li class="flex flex-col justify-center gap-2 bg-primary p-6 text-primary-foreground">
+            <span class="text-lg font-semibold">New to coding agents?</span>
+            <span class="text-base">
+              No experience needed. Part 2 starts with what to install and a
+              good first task.
+            </span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container px-4 py-16 md:px-8 lg:py-24">
+      <div class="reveal relative overflow-hidden rounded-xl border border-border bg-card px-6 py-12 text-center shadow-sm sm:px-12 lg:py-16">
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_100%,rgb(16_185_129/0.12),transparent_60%)]"
+        ></div>
+        <div class="relative mx-auto max-w-xl space-y-6">
+          <h2 class="text-3xl font-semibold sm:text-4xl">
+            Get <span class="text-primary">the guide</span> in your inbox
+          </h2>
+          <span class="block text-lg text-muted-foreground">
+            Enter your email address and I'll send it to you right away.
+          </span>
+          <div class="space-y-3 text-left">
+            <CodingAgentGuideForm instanceId="agentguide-bottom" />
+            <span class="block text-center text-sm text-muted-foreground">
+              {smallPrint}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  /* A cover photo turned into a book: the image is the front, ::before the
+     page edges and ::after the back cover. */
+  .book-float {
+    perspective: 1800px;
+  }
+
+  .book {
+    --w: 240px;
+    --t: 18px;
+    position: relative;
+    width: var(--w);
+    aspect-ratio: 1131 / 1600;
+    transform: rotateY(-24deg) rotateX(4deg);
+    transform-style: preserve-3d;
+  }
+
+  @media (min-width: 640px) {
+    .book {
+      --w: 320px;
+      --t: 22px;
+    }
+  }
+
+  .book :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 2px 6px 6px 2px;
+    transform: translateZ(calc(var(--t) / 2));
+    box-shadow: inset 4px 0 6px rgb(0 0 0 / 0.25);
+  }
+
+  .book::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: calc(var(--w) - var(--t) / 2 - 3px);
+    width: var(--t);
+    transform: rotateY(90deg);
+    background: repeating-linear-gradient(
+      90deg,
+      #f8fafc 0 2px,
+      #cbd5e1 2px 3px
+    );
+  }
+
+  .book::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 2px 6px 6px 2px;
+    background: #16294a;
+    transform: translateZ(calc(var(--t) / -2));
+    box-shadow:
+      -24px 30px 60px rgb(15 23 42 / 0.35),
+      0 0 80px rgb(16 185 129 / 0.15);
+  }
+
+  .shine {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 2px 6px 6px 2px;
+    transform: translateZ(calc(var(--t) / 2 + 1px));
+    pointer-events: none;
+  }
+
+  /* Motion. Everything here only animates into the final state, so the page
+     looks the same without it (reduced motion, or no scroll-driven
+     animations in the browser). */
+  @media (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: rise 800ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay) both;
+    }
+
+    .book-float {
+      animation:
+        book-in 1200ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both,
+        float 7s ease-in-out 1350ms infinite;
+    }
+
+    .book {
+      transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .book:hover {
+      transform: rotateY(-10deg) rotateX(2deg);
+    }
+
+    .shine::before {
+      content: "";
+      position: absolute;
+      inset: -50% auto -50% -60%;
+      width: 40%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgb(255 255 255 / 0.22),
+        transparent
+      );
+      transform: rotate(12deg) translateX(-100%);
+      animation: shine 1600ms ease-in-out 1300ms both;
+    }
+
+    .glow {
+      animation: glow 8s ease-in-out infinite alternate;
+    }
+
+    .part {
+      transition: background-color 300ms ease;
+    }
+
+    .part:hover {
+      background-color: var(--secondary);
+    }
+
+    .part-name {
+      transition: color 300ms ease;
+    }
+
+    .part:hover .part-name {
+      color: var(--primary);
+    }
+
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 80%;
+      }
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+
+  @keyframes book-in {
+    from {
+      opacity: 0;
+      transform: perspective(1800px) translateY(1.5rem) rotateY(20deg);
+    }
+  }
+
+  @keyframes float {
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes shine {
+    to {
+      transform: rotate(12deg) translateX(450%);
+    }
+  }
+
+  @keyframes glow {
+    from {
+      opacity: 0.7;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+</style>

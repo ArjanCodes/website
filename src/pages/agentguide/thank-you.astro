@@ -1,0 +1,22 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+
+const title = "Thank you for requesting the Coding Agent Guide";
+const description =
+  "Thanks for requesting The Coding Agent Guide. Check your inbox: the email with your download link is on its way.";
+---
+
+<MainLayout title={title} description={description} noIndex={true}>
+  <section class="flex grow flex-col">
+    <div class="container flex flex-grow flex-col items-center justify-center px-4 py-36 text-center md:px-8">
+      <div class="max-w-2xl space-y-4">
+        <h1 class="text-3xl font-semibold sm:text-4xl">Thank you!</h1>
+        <p class="text-lg">
+          You'll get an email from me shortly with your download link for{" "}
+          <span class="font-semibold text-primary">The Coding Agent Guide</span>
+          .
+        </p>
+      </div>
+    </div>
+  </section>
+</MainLayout>
