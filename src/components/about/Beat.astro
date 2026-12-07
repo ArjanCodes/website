@@ -7,7 +7,11 @@ interface Props {
 const { year, lead } = Astro.props;
 ---
 
-<article class="flex flex-col gap-3 md:gap-4">
+<article class="reveal relative flex flex-col gap-3 md:gap-4">
+  <span
+    aria-hidden="true"
+    class="beat-dot absolute top-1 -left-8 size-3 rounded-full bg-primary ring-4 ring-background md:-left-14"
+  ></span>
   <p class="mt-0 text-sm font-medium text-muted-foreground tabular-nums">
     {year}
   </p>
@@ -16,3 +20,24 @@ const { year, lead } = Astro.props;
   </h2>
   <slot />
 </article>
+
+<style>
+  /* The dot on the About timeline lights up as it reaches the middle of the
+     screen. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .beat-dot {
+        animation: beat-dot linear both;
+        animation-timeline: view();
+        animation-range: cover 40% cover 50%;
+      }
+    }
+  }
+
+  @keyframes beat-dot {
+    from {
+      background-color: var(--border);
+      scale: 0.7;
+    }
+  }
+</style>

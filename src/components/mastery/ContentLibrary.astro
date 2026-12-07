@@ -33,11 +33,13 @@ const content = [
 
 <section class="container mx-auto px-4 py-12 md:py-24">
   <div class="mx-auto max-w-4xl">
-    <p class="mb-3 text-sm font-bold tracking-wider text-primary uppercase">
+    <p class="reveal mb-3 text-sm font-bold tracking-wider text-primary uppercase">
       Included in Complete and Complete Lifetime
     </p>
-    <h2 class="type-heading">Go deeper with the Mastery Content Library</h2>
-    <p class="mt-6 text-lg leading-relaxed text-muted-foreground md:text-xl">
+    <h2 class="reveal type-heading">
+      Go deeper with the Mastery Content Library
+    </h2>
+    <p class="reveal mt-6 text-lg leading-relaxed text-muted-foreground md:text-xl">
       Build on the core pathway with additional courses and practical design
       examples. Revisit the topics you need as new challenges come up in your
       projects.
@@ -45,11 +47,11 @@ const content = [
 
     <div class="mt-10 grid gap-6 sm:grid-cols-2">
       {content.map(({ title, description, image }) => (
-        <article class="overflow-hidden rounded-xl border border-border bg-card">
+        <article class="reveal group overflow-hidden rounded-xl border border-border bg-card transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none">
           <Image
             src={image}
             alt=""
-            class="aspect-video h-auto w-full"
+            class="aspect-video h-auto w-full transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
             format="webp"
             widths={[480, 880]}
             sizes="(min-width: 640px) 440px, calc(100vw - 32px)"

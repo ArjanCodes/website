@@ -23,7 +23,7 @@ const photos = [
 
 <section class="overflow-hidden">
   <div class="container mx-auto px-4 pt-12 pb-12 md:pt-16 md:pb-20">
-    <h1 class="text-center text-5xl font-extrabold tracking-[-0.04em] text-balance text-foreground md:text-7xl">
+    <h1 class="rise text-center text-5xl font-extrabold tracking-[-0.04em] text-balance text-foreground md:text-7xl">
       Software Design Retreat
     </h1>
 
@@ -44,7 +44,10 @@ const photos = [
       ))}
     </div>
 
-    <div class="mx-auto mt-10 max-w-3xl text-center md:mt-14">
+    <div
+      style="--delay: 300ms"
+      class="rise mx-auto mt-10 max-w-3xl text-center md:mt-14"
+    >
       <EventDetails class="mb-6 justify-center md:mb-8" />
       <p class="text-2xl font-bold tracking-tight text-balance text-foreground md:text-4xl md:leading-[1.15]">
         Two days in Utrecht to solve the design problems holding you back.
@@ -73,7 +76,7 @@ const photos = [
 <style>
   @media (prefers-reduced-motion: no-preference) {
     .collage {
-      animation: collage-in 900ms ease-out both;
+      animation: collage-in 900ms var(--ease-out-expo) 120ms both;
     }
   }
 

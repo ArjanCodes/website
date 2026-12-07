@@ -1,5 +1,6 @@
 ---
 import cover from "@/assets/images/lm/coding-agent-guide/cover.jpg";
+import Backdrop from "@/components/Backdrop.astro";
 import Book from "@/components/Book.astro";
 import CodingAgentGuideForm from "@/components/forms/CodingAgentGuideForm.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
@@ -60,11 +61,7 @@ const smallPrint =
 <MainLayout title={title} description={description}>
   <section>
     <div class="relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        style="--glow-at: 75% 45%"
-        class="glow-pulse pointer-events-none absolute inset-0 bg-glow"
-      ></div>
+      <Backdrop at="75% 45%" pulse />
       <div class="relative container px-4 pt-12 pb-10 md:px-8 lg:pt-20">
         <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div class="space-y-6">
@@ -183,11 +180,7 @@ const smallPrint =
   <section>
     <div class="container px-4 py-16 md:px-8 lg:py-24">
       <div class="reveal relative overflow-hidden rounded-xl border border-border bg-card px-6 py-12 text-center shadow-sm sm:px-12 lg:py-16">
-        <div
-          aria-hidden="true"
-          style="--glow-at: 50% 100%"
-          class="pointer-events-none absolute inset-0 bg-glow"
-        ></div>
+        <Backdrop at="50% 100%" />
         <div class="relative mx-auto max-w-xl space-y-6">
           <h2 class="text-3xl font-semibold sm:text-4xl">
             Get <span class="text-primary">the guide</span> in your inbox

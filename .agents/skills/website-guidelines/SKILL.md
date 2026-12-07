@@ -177,9 +177,10 @@ git worktree; nobody edits the main checkout directly.
   use `motion-safe:`; content must stay visible without JavaScript.
   Reuse the shared pieces before writing new ones: `rise` (on load,
   staggered with `--delay`), `reveal` and `draw` (scroll-driven),
-  `glow-pulse`, and the `bg-glow` / `bg-dots` backdrops (placed with
-  `--glow-at`) in `src/styles/global.css`, and `src/components/Book.astro`
-  for a cover shown as a 3D book.
+  `grow`, `glow-pulse` and `scribble` in `src/styles/global.css`;
+  `src/components/Backdrop.astro` for the glow and dot grid behind a hero or
+  card; `src/components/Book.astro` for a cover shown as a 3D book. Keep a
+  glow's centre (`at`) away from a clipped edge, or it shows a flat line.
 - Cut-out photos of Arjan (like `src/assets/images/home/arjan-presenting.png`)
   come from the thumbnail pose library in the `video-pipeline` repo: take a
   pose's `cutout.png` and run its photo step (`pipeline.thumbnail.photo.apply`

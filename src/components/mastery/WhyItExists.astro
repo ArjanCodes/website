@@ -1,15 +1,16 @@
 ---
 import { Image } from "astro:assets";
-import aboutArjan from "@/assets/images/about/arjan.png";
+import arjan from "@/assets/images/mastery/arjan-confident.png";
+import Backdrop from "@/components/Backdrop.astro";
 ---
 
 <section class="container mx-auto px-4 py-12 md:py-24">
   <div class="mx-auto max-w-4xl">
-    <h2 class="type-heading">
+    <h2 class="reveal type-heading">
       Twenty-five years of teaching software design, in one program
     </h2>
-    <div class="mt-10 md:grid md:grid-cols-[1fr_24rem] md:items-stretch md:gap-12">
-      <div class="space-y-5 text-lg leading-relaxed text-muted-foreground">
+    <div class="mt-10 md:grid md:grid-cols-[1fr_20rem] md:items-end md:gap-12">
+      <div class="reveal space-y-5 text-lg leading-relaxed text-muted-foreground md:self-center">
         <p>
           I taught software design at university for{" "}
           <strong class="font-semibold text-foreground">25 years</strong>. My
@@ -31,11 +32,22 @@ import aboutArjan from "@/assets/images/about/arjan.png";
         </p>
         <p>I wish I'd had access to this when I was learning.</p>
       </div>
-      <div class="relative max-md:mt-8 max-md:aspect-[4/3]">
+      {/* A cut-out retouched like the video thumbnails, its head rising
+          above the card (as on the home page's About section). */}
+      <div class="reveal relative mx-auto w-full max-w-xs max-md:mt-10">
+        <div
+          aria-hidden="true"
+          class="absolute inset-x-0 top-1/4 bottom-0 overflow-hidden rounded-2xl border border-border bg-card"
+        >
+          <Backdrop at="50% 0%" dots pulse />
+        </div>
         <Image
-          class="h-full w-full rounded-xl object-cover object-[48%_30%] md:absolute md:inset-0"
-          src={aboutArjan}
-          alt="Arjan Egges"
+          src={arjan}
+          alt="Arjan Egges, arms crossed"
+          class="relative w-full rounded-b-2xl"
+          loading="lazy"
+          widths={[320, 640, 900]}
+          sizes="320px"
         />
       </div>
     </div>

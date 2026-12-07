@@ -7,7 +7,7 @@ import aboutArjan from "@/assets/images/about/arjan.png";
   <div class="relative flex flex-col lg:min-h-[32rem] lg:justify-center xl:min-h-[40rem]">
     <div class="aspect-4/3 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[30%] lg:aspect-auto">
       <Image
-        class="size-full object-cover object-[62%_20%] lg:object-[50%_30%]"
+        class="hero-photo size-full object-cover object-[62%_20%] lg:object-[50%_30%]"
         src={aboutArjan}
         alt="Arjan"
         loading="eager"
@@ -21,10 +21,13 @@ import aboutArjan from "@/assets/images/about/arjan.png";
     <div class="absolute inset-0 hidden bg-gradient-to-t from-background to-transparent to-28% lg:block"></div>
     <div class="relative container px-4 pt-7 pb-2 md:px-8 lg:py-16">
       <div class="max-w-lg xl:max-w-3xl">
-        <h1 class="text-4xl font-extrabold tracking-[-0.035em] text-balance text-foreground sm:text-5xl md:text-6xl xl:text-7xl">
+        <h1 class="rise text-4xl font-extrabold tracking-[-0.035em] text-balance text-foreground sm:text-5xl md:text-6xl xl:text-7xl">
           Hi there, I'm Arjan.
         </h1>
-        <p class="mt-5 max-w-lg text-xl font-semibold text-pretty text-foreground md:text-2xl xl:max-w-xl">
+        <p
+          style="--delay: 120ms"
+          class="rise mt-5 max-w-lg text-xl font-semibold text-pretty text-foreground md:text-2xl xl:max-w-xl"
+        >
           A <span class="text-primary">software developer and educator</span>{" "}
           with a passion for building beautiful, efficient, and reliable
           software.
@@ -33,3 +36,18 @@ import aboutArjan from "@/assets/images/about/arjan.png";
     </div>
   </div>
 </section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-photo {
+      animation: settle 1600ms var(--ease-out-expo) both;
+    }
+  }
+
+  @keyframes settle {
+    from {
+      opacity: 0;
+      scale: 1.04;
+    }
+  }
+</style>

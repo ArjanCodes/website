@@ -1,15 +1,12 @@
 ---
+import Backdrop from "@/components/Backdrop.astro";
 import KajabiNewsletterForm from "@/components/forms/KajabiNewsletterForm.astro";
 ---
 
 <section id="newsletter-form">
   <div class="container px-4 py-12 md:px-8 md:py-24">
     <div class="reveal relative mx-auto max-w-4xl overflow-hidden rounded-xl border border-border bg-card px-6 py-12 text-center shadow-sm sm:px-12 lg:py-16">
-      <div
-        aria-hidden="true"
-        style="--glow-at: 50% 100%"
-        class="pointer-events-none absolute inset-0 bg-glow"
-      ></div>
+      <Backdrop at="50% 100%" />
       <div class="relative mx-auto max-w-2xl">
         <p class="type-eyebrow">Free weekly newsletter</p>
         <h2 class="mt-3 type-heading">Subscribe to The Friday Loop</h2>

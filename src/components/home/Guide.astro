@@ -1,15 +1,12 @@
 ---
 import cover from "@/assets/images/lm/design-guide/cover.jpg";
+import Backdrop from "@/components/Backdrop.astro";
 import Book from "@/components/Book.astro";
 import DesignGuideForm from "@/components/forms/DesignGuideForm.astro";
 ---
 
 <section id="guide" class="relative overflow-hidden">
-  <div
-    aria-hidden="true"
-    style="--glow-at: 25% 50%"
-    class="pointer-events-none absolute inset-0 bg-glow"
-  ></div>
+  <Backdrop at="25% 50%" />
   <div class="relative container px-4 py-12 md:px-8 md:py-24">
     <div class="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-[auto_1fr] md:gap-20">
       <div class="flex justify-center md:pl-6">

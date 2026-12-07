@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import arjan from "@/assets/images/home/arjan-presenting.png";
+import Backdrop from "@/components/Backdrop.astro";
 
 const credentials = [
   { value: "25+", label: "years teaching" },
@@ -21,14 +22,7 @@ const credentials = [
             aria-hidden="true"
             class="absolute top-1/5 right-[12%] bottom-0 left-0 overflow-hidden rounded-2xl border border-border bg-card"
           >
-            <div
-              style="--glow-at: 60% 10%"
-              class="absolute inset-0 bg-dots"
-            ></div>
-            <div
-              style="--glow-at: 60% 0%"
-              class="glow-pulse absolute inset-0 bg-glow"
-            ></div>
+            <Backdrop at="60% 10%" dots pulse />
           </div>
           <Image
             src={arjan}
