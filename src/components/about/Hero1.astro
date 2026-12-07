@@ -5,7 +5,7 @@ import aboutArjan from "@/assets/images/about/arjan-studio.jpg";
 
 <section id="hero">
   <div class="relative flex flex-col lg:min-h-[32rem] lg:justify-center xl:min-h-[40rem]">
-    <div class="aspect-4/3 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[20%] lg:aspect-auto">
+    <div class="aspect-4/3 overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:left-[20%] lg:aspect-auto">
       <Image
         class="hero-photo size-full object-cover object-[55%_30%] lg:object-[50%_40%]"
         src={aboutArjan}
@@ -19,6 +19,7 @@ import aboutArjan from "@/assets/images/about/arjan-studio.jpg";
     </div>
     <div class="absolute inset-0 hidden bg-gradient-to-r from-background from-26% via-background/80 via-42% to-transparent to-58% lg:block"></div>
     <div class="absolute inset-0 hidden bg-gradient-to-t from-background to-transparent to-28% lg:block"></div>
+    <div class="absolute inset-0 hidden bg-gradient-to-b from-background to-transparent to-12% lg:block"></div>
     <div class="relative container px-4 pt-7 pb-2 md:px-8 lg:py-16">
       <div class="max-w-lg xl:max-w-3xl">
         <h1 class="rise text-4xl font-extrabold tracking-[-0.035em] text-balance text-foreground sm:text-5xl md:text-6xl xl:text-7xl">
