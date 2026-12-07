@@ -14,9 +14,12 @@ in `website-guidelines` still applies; this only adds an exception to
 ## What to pick up
 
 - Open issues, oldest first, opened by a repo collaborator
-  (`authorAssociation` is `OWNER`, `MEMBER` or `COLLABORATOR` in
-  `gh issue list --json`). No label is needed: every one gets a PR, and the
-  categories below decide whether it merges or waits for review.
+  (`author_association` is `OWNER`, `MEMBER` or `COLLABORATOR`).
+  `gh issue list --json` has no such field, so list them with the REST API
+  and drop the entries that have a `pull_request` key, which are PRs:
+  `gh api 'repos/{owner}/{repo}/issues?state=open&sort=created&direction=asc&per_page=100'`.
+  No label is needed: every one gets a PR, and the categories below decide
+  whether it merges or waits for review.
 - Open Dependabot PRs.
 - Skip an issue that's assigned to someone, already has an open PR, or
   has the `question` or `wontfix` label.
