@@ -189,7 +189,11 @@ git worktree; nobody edits the main checkout directly.
   come from the thumbnail pose library in the `video-pipeline` repo: take a
   pose's `cutout.png` and run its photo step (`pipeline.thumbnail.photo.apply`
   with `poses.face_info(<pose id>)`), the same retouch the video thumbnails
-  get, then crop and scale it down to about 1200 px wide.
+  get, then crop and scale it down to about 1200 px wide. For a photo with
+  the studio behind Arjan (the About hero), take the pose's full frame from
+  the recording at its `at` time, run the photo step on the cut-out, and
+  put it back on the frame (with the same film look on the background, and
+  without the key-light glow, which shows as a halo on a real room).
 - Prettier can move punctuation after an inline element onto its own line
   (`</span>` then `.`), which renders as a space before the full stop. Put
   `{/* prettier-ignore */}` above the element and keep it on one line.
