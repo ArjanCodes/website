@@ -254,6 +254,33 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Page transitions (ClientRouter). The browser's default cross-fades the old
+   and new page, which shows both pages' text on top of each other for a
+   moment, and the new page's `rise` makes that read as flicker. Fade the old
+   page out first, then the new one in. The header has its own transition
+   name, so it stays put. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: 120ms ease-out both page-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 180ms ease-out 100ms both page-in;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;
