@@ -253,8 +253,11 @@ There are no releases or version tags: a merge to `main` is the release.
   Markdown-only changes (README, skills, `AGENTS.md`) run no CI at all.
   Add a path there when a new file affects the build or lint.
 - It runs `pnpm lint`, `astro check`, `pnpm test` and the e2e suite in
-  Chromium; any failure fails the PR. A newer push to a PR cancels its
-  older run.
+  Chromium, then checks the built pages with the `site-audit` skill's
+  `seo-check.mjs` and linkinator (internal links only); any failure fails
+  the PR. CI runs that script from `.agents/skills/site-audit/`, so a
+  baseline update that moves or renames it breaks CI. A newer push to a PR
+  cancels its older run.
 - `shared-skills.yml` opens the daily "Update the shared skills" PR. A PR
   a workflow opens starts no other workflows, but it only touches
   Markdown, which runs no CI anyway.
