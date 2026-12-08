@@ -10,9 +10,10 @@ Inside of this Astro project, you'll see the following folders and files:
 
 ```text
 ├── public/
-│   ├── images/
-│   ├── fonts/
+│   ├── _headers
+│   ├── _redirects
 ├── src/
+│   ├── assets/
 │   ├── components/
 │   ├── content/
 │   ├── layouts/
