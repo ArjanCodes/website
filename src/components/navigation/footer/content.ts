@@ -36,7 +36,7 @@ export const labelClass =
   "m-0 font-semibold text-foreground text-sm uppercase leading-5 tracking-wide";
 
 export const legalLinkClass =
-  "rounded-sm transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 motion-reduce:transition-none dark:hover:text-white";
+  "rounded-sm transition-colors duration-150 hover:text-foreground motion-reduce:transition-none dark:hover:text-white";
 
 export const linkClass =
-  "rounded-sm text-muted-foreground text-sm transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 motion-reduce:transition-none dark:hover:text-white";
+  "rounded-sm text-muted-foreground text-sm transition-colors duration-150 hover:text-foreground motion-reduce:transition-none dark:hover:text-white";

@@ -13,13 +13,13 @@ const units = [
 ---
 
 <div
-  class="z-30 hidden border-y border-emerald-400/40 bg-[color-mix(in_oklab,var(--color-emerald-400)_8%,var(--color-slate-950))] text-white md:sticky md:top-0"
+  class="z-30 hidden border-y border-emerald-400/40 bg-[color-mix(in_oklab,var(--color-emerald-400)_8%,var(--color-slate-950))] text-white [--ring:var(--color-emerald-400)] md:sticky md:top-0"
   data-campaign-banner
   data-campaigns={JSON.stringify(campaigns)}
 >
   <a
     href="/"
-    class="group/banner container flex flex-col items-center gap-y-1.5 px-4 py-3 text-center leading-tight focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none focus-visible:ring-inset md:flex-row md:justify-center md:gap-x-5 md:px-8 md:text-left"
+    class="group/banner container flex flex-col items-center gap-y-1.5 px-4 py-3 text-center leading-tight -outline-offset-2 md:flex-row md:justify-center md:gap-x-5 md:px-8 md:text-left"
     data-campaign-link
   >
     <span
