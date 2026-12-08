@@ -1,4 +1,4 @@
-import { createSignal, onMount } from "solid-js";
+import { createSignal } from "solid-js";
 import { showErrorToast } from "@/utils/toast";
 import { GENERIC_ERROR, subscribeToForm, validateEmail } from "./form-service";
 import { useSpamDetection } from "./use-spam-shield";
@@ -9,23 +9,15 @@ import { useSpamDetection } from "./use-spam-shield";
  * an error shows, so the error clears as soon as the address is valid.
  */
 export const useSubscribeForm = (options: {
-  formId: string;
+  formId: () => string;
   onSuccess: () => void;
 }) => {
   const { calculateSpamScore } = useSpamDetection();
   const [email, setEmail] = createSignal("");
   const [website, setWebsite] = createSignal("");
-  const [source, setSource] = createSignal("");
   const [error, setError] = createSignal<string>();
   const [pending, setPending] = createSignal(false);
   let input: HTMLInputElement | undefined;
-
-  onMount(() => {
-    const utmSource = new URLSearchParams(window.location.search).get(
-      "utm_source",
-    );
-    if (utmSource) setSource(utmSource);
-  });
 
   const handleSubmit = async (event: SubmitEvent) => {
     event.preventDefault();
@@ -40,9 +32,10 @@ export const useSubscribeForm = (options: {
     setPending(true);
     try {
       await subscribeToForm({
-        form_id: options.formId,
+        form_id: options.formId(),
         email: email().trim(),
-        source: source(),
+        source:
+          new URLSearchParams(window.location.search).get("utm_source") ?? "",
       });
       options.onSuccess();
     } catch (submitError) {

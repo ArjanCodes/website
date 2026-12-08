@@ -1,4 +1,4 @@
-import { onCleanup, onMount } from "solid-js";
+import { onSettled } from "solid-js";
 
 /**
  * Counts how a visitor interacts with the page. `calculateSpamScore` returns
@@ -14,16 +14,16 @@ export const useSpamDetection = () => {
   const onKeyDown = () => keystrokes++;
   const onPaste = () => pastes++;
 
-  onMount(() => {
+  onSettled(() => {
     document.addEventListener("mousemove", onMouseMove);
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("paste", onPaste);
 
-    onCleanup(() => {
+    return () => {
       document.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("paste", onPaste);
-    });
+    };
   });
 
   const calculateSpamScore = () => {
