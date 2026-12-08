@@ -29,7 +29,12 @@ export const subscribeToForm = async (
   if (!response.ok) {
     let errorMessage = GENERIC_ERROR;
 
-    if (response.status === 400) {
+    // The service also answers 400 for an unknown form or a malformed
+    // payload; only "Invalid email." means the address itself was rejected.
+    if (
+      response.status === 400 &&
+      (await response.text()).trim() === "Invalid email."
+    ) {
       errorMessage =
         "Invalid email. Please try again with a different email address.";
     } else if (response.status >= 500) {

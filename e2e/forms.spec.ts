@@ -60,14 +60,16 @@ const footer: EmailForm = {
 const [newsletter] = forms;
 const validEmail = "playwright-run@example.com";
 
-const mockSubscribe = async (page: Page, status = 200) => {
+// The service answers with a plain-text message, such as "Invalid email.".
+const mockSubscribe = async (page: Page, status = 200, body = "") => {
   const requests: SubscribeBody[] = [];
   await page.route(subscribeEndpoint, async (route) => {
     requests.push(route.request().postDataJSON());
     await new Promise((resolve) => setTimeout(resolve, 300));
     await route.fulfill({
       status,
-      json: { status },
+      body,
+      contentType: "text/plain",
       headers: { "access-control-allow-origin": "*" },
     });
   });
@@ -232,14 +234,29 @@ test.describe("the newsletter form edge cases", () => {
     expect(requests[0].source).toBe("playwright");
   });
 
-  test("a 400 response shows the invalid email toast", async ({ page }) => {
-    await mockSubscribe(page, 400);
+  test("a 400 for a rejected email shows the invalid email toast", async ({
+    page,
+  }) => {
+    await mockSubscribe(page, 400, "Invalid email.");
     await openForm(page, newsletter);
     await submitValidEmail(page, newsletter);
     await expect(page.locator(".toastify")).toContainText(
       "Invalid email. Please try again with a different email address.",
     );
   });
+
+  for (const body of ["Invalid form.", "Invalid payload."]) {
+    test(`a 400 with "${body}" shows the generic error toast`, async ({
+      page,
+    }) => {
+      await mockSubscribe(page, 400, body);
+      await openForm(page, newsletter);
+      await submitValidEmail(page, newsletter);
+      await expect(page.locator(".toastify")).toContainText(
+        "Something went wrong. Please try again.",
+      );
+    });
+  }
 
   test("a 500 response shows the technical difficulties toast", async ({
     page,
