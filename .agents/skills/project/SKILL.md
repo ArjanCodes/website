@@ -341,7 +341,10 @@ For the `site-audit` skill:
   A PR preview adds `X-Robots-Tag: noindex, nofollow` through the
   `noindexHeader` integration in `astro.config.mjs`, in the `/*` block.
   Keep `_headers` to one block per path: with two `/*` blocks, Cloudflare
-  applies only one. `http://` and `arjancodes.com` redirect to
+  applies only one. Blocks for different paths add up: `/_astro/*` (the
+  hashed build files) gets a year-long immutable `Cache-Control` on top of
+  the `/*` headers; everything else revalidates. `src/headers.test.ts`
+  checks this. `http://` and `arjancodes.com` redirect to
   `https://www.arjancodes.com` (a Cloudflare Redirect Rule).
 - Adding headers or a CSP is a change of its own: Partytown, Google Tag
   Manager, YouTube embeds and the lead forms all load from other domains,
