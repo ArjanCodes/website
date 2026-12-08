@@ -97,8 +97,7 @@ git worktree; nobody edits the main checkout directly.
   - Icons: `@lucide/astro` in Astro files.
   - Variants: `class-variance-authority`.
   - Email forms: `src/components/forms/use-subscribe-form.ts`; toasts:
-    `src/utils/toast.ts`; dates and time zones: `date-fns` and
-    `@date-fns/tz`.
+    `src/utils/toast.ts`; dates in a time zone: `@date-fns/tz`.
 - Use an existing dependency (or the platform: CSS, plain Astro) when it
   can do the job reasonably. Only add a new one when nothing in place fits,
   and say why in your summary.

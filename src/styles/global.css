@@ -266,7 +266,7 @@
 
   @supports (animation-timeline: view()) {
     .reveal {
-      animation-name: rise;
+      animation-name: reveal;
       animation-range: entry 0% entry 80%;
     }
 
@@ -303,7 +303,18 @@
   animation: none;
 }
 
+/* `rise` starts at 0.01, not 0: Chrome ignores text painted at opacity 0
+   for Largest Contentful Paint, so a hero that rises in would leave the page
+   without an LCP, which counts against it in search. `reveal` starts at 0,
+   so text below the fold isn't measured as faint text before it scrolls in. */
 @keyframes rise {
+  from {
+    opacity: 0.01;
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes reveal {
   from {
     opacity: 0;
     transform: translateY(1rem);
