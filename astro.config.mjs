@@ -1,10 +1,41 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { readdir, readFile, writeFile } from "node:fs/promises";
 import partytown from "@astrojs/partytown";
 import sitemap from "@astrojs/sitemap";
 import solid from "@astrojs/solid-js";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
+import { contentSecurityPolicy, inlineScriptHashes } from "./src/csp.mjs";
 import { INDEXABLE } from "./src/indexing.mjs";
+
+// Replaces the placeholder Content-Security-Policy in _headers with the full
+// policy (src/csp.mjs), allowing the inline scripts of every built page by
+// hash. Partytown's own folder is left out: its service worker serves the
+// sandbox, so the static copy is never loaded.
+/** @type {import("astro").AstroIntegration} */
+const cspHeader = {
+  name: "csp-header",
+  hooks: {
+    "astro:build:done": async ({ dir }) => {
+      const hashes = new Set();
+      for (const path of await readdir(dir, { recursive: true })) {
+        if (!path.endsWith(".html") || path.startsWith("~partytown")) continue;
+        const html = await readFile(new URL(path, dir), "utf8");
+        for (const hash of inlineScriptHashes(html)) hashes.add(hash);
+      }
+      const file = new URL("_headers", dir);
+      const headers = await readFile(file, "utf8");
+      const placeholder = /^ {2}Content-Security-Policy: .*$/m;
+      if (!placeholder.test(headers)) {
+        throw new Error("_headers has no Content-Security-Policy line");
+      }
+      const policy = contentSecurityPolicy([...hashes].sort());
+      await writeFile(
+        file,
+        headers.replace(placeholder, `  Content-Security-Policy: ${policy}`),
+      );
+    },
+  },
+};
 
 // In previews, also tell crawlers by header not to index anything:
 // it covers files without a robots <meta>, like images and the sitemap.
@@ -38,7 +69,15 @@ export default defineConfig({
   trailingSlash: "never",
   build: { format: "file" },
   image: { dangerouslyProcessSVG: true },
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    // Bundle every script as a file, never inline: the Content-Security-Policy
+    // then needs fewer hashes, and the client router adds no data: URL script
+    // to wait for an inline module script, which the policy would block.
+    build: {
+      assetsInlineLimit: (file) => (file.endsWith(".js") ? false : undefined),
+    },
+  },
   prefetch: {
     defaultStrategy: "viewport",
   },
@@ -54,6 +93,7 @@ export default defineConfig({
         forward: ["dataLayer.push"],
       },
     }),
+    cspHeader,
     noindexHeader,
   ],
   // Served from our own domain and loaded with <Font /> in Meta.astro.
@@ -98,7 +138,4 @@ export default defineConfig({
       },
     },
   ],
-  experimental: {
-    clientPrerender: true,
-  },
 });
