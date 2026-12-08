@@ -26,3 +26,6 @@ playwright-report/
 playwright/.cache/
 
 package-lock.json
+
+# Worktrees made by hand (see the guidelines skill)
+.worktrees/
