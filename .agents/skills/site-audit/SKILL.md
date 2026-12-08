@@ -160,6 +160,15 @@ Cloudflare applies only one of them.
 - **axe's own CLI** (`@axe-core/cli`) fails when its ChromeDriver doesn't
   match the installed Chrome. pa11y with `PUPPETEER_EXECUTABLE_PATH`
   avoids that, and so does a broken cached Puppeteer browser.
+- **Text caught mid-animation:** axe and Lighthouse check the page as it
+  loads, so they can report contrast of about 1:1 or 2:1 on text that is
+  still fading in: `.reveal` blocks below the fold, or late `rise` items
+  such as the home page's agent session (up to 3.4 s). The colours they
+  report are the token colours faded toward the background. Check those by
+  hand in both themes instead of changing them.
+- **No LCP on mobile:** if Lighthouse reports `NO_LCP` (performance 0), the
+  hero's text is probably painted at opacity 0, which Chrome skips. That's
+  why `rise` starts at 0.01 in `src/styles/global.css`.
 - **Wait for the page:** without `--wait`, pa11y can check while
   animations, the cookie banner or the price cards' currency lookup are
   still running.

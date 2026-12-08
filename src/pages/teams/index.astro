@@ -9,14 +9,12 @@ import SkillsGap from "@/components/teams/SkillsGap.astro";
 import Solution from "@/components/teams/Solution.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
 
-const metadata = {
-  title: "For Teams",
-  description:
-    "Train your developers to design software that stays easy to change, also when AI writes the code. Buy Software Design Mastery for your team, handle invoicing and connect your own systems with the ArjanCodes Business Portal.",
-};
+const title = "For Teams";
+const description =
+  "Train your developers to design software that stays easy to change, also when AI writes the code: Software Design Mastery for teams, with invoicing built in.";
 ---
 
-<MainLayout title={metadata.title} description={metadata.description}>
+<MainLayout title={title} description={description}>
   <Hero />
   <SkillsGap />
   <CostOfInexperience />
