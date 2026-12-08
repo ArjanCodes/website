@@ -229,6 +229,36 @@
   }
 }
 
+/* Disclosures. A `<details class="disclosure">` with a `<summary>` opens and
+   closes without JavaScript; give a group the same `name` to keep one open at
+   a time. Its content slides open where the browser can animate to `auto`
+   height (`interpolate-size`) and snaps open elsewhere. */
+.disclosure > summary {
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .disclosure {
+    interpolate-size: allow-keywords;
+
+    &::details-content {
+      block-size: 0;
+      overflow-y: clip;
+      transition:
+        block-size 300ms ease-in-out,
+        content-visibility 300ms allow-discrete;
+    }
+
+    &[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+
 /* Motion. Every animation here only animates *into* the final state, so the
    page looks the same without it: with reduced motion, or in browsers
    without scroll-driven animations.
