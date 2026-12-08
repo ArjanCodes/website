@@ -277,6 +277,9 @@ There are no releases or version tags: a merge to `main` is the release.
   is a tracking and privacy question, and goes to review.
 - **`public/_headers` and `public/_redirects`**: an open redirect, or a
   header block that drops the preview's `noindex`.
+- **The Content-Security-Policy** (`src/csp.mjs`): a new source, and
+  above all `'unsafe-inline'` or `'unsafe-eval'` in `script-src`, needs a
+  reason.
 
 ## Unattended work
 
@@ -343,9 +346,16 @@ For the `site-audit` skill:
   Keep `_headers` to one block per path: with two `/*` blocks, Cloudflare
   applies only one. `http://` and `arjancodes.com` redirect to
   `https://www.arjancodes.com` (a Cloudflare Redirect Rule).
-- Adding headers or a CSP is a change of its own: Partytown, Google Tag
-  Manager, YouTube embeds and the lead forms all load from other domains,
-  so it needs testing on a preview.
+- The Content-Security-Policy lives in `src/csp.mjs`. The `cspHeader`
+  integration in `astro.config.mjs` hashes the inline scripts of every
+  built page and writes the policy into the `/*` block of `_headers`, so
+  previews and production send the same one. A new outside source (an
+  embed, an API, an image host) goes into `src/csp.mjs`, or the browser
+  blocks it. `e2e/content-security-policy.spec.ts` serves the policy and
+  fails on any violation, but it mocks the outside requests: check a new
+  third party in the preview's console too. Google Analytics and Tag
+  Manager run in Partytown's worker, which the policy doesn't reach.
+- Adding headers is a change of its own and needs testing on a preview.
 - Give pa11y `--wait 2000`: before that, animations, the cookie banner or
   the price cards' currency lookup may still be running.
 - **Text caught mid-animation:** axe and Lighthouse can report contrast of
@@ -437,6 +447,11 @@ For the `site-audit` skill:
 - Analytics run through Partytown (`Meta.astro`). A new third-party script
   usually belongs there too, with what it needs in `forward` in
   `astro.config.mjs`.
+- Scripts are never inlined (`assetsInlineLimit` in `astro.config.mjs`):
+  an inline module script makes the client router add a `data:` URL
+  script, which the Content-Security-Policy blocks. Astro's
+  `clientPrerender` can't be used either: its speculation rules are inline,
+  and Chrome ignores `'inline-speculation-rules'` in a policy with hashes.
 - `pnpm` may not be on the shell's `PATH`; `npx -y pnpm@10 <command>`
   works then. In zsh, a `P="npx -y pnpm@10"; $P …` variable doesn't
   split into words: use a function (`p(){ npx -y pnpm@10 "$@"; }`).
