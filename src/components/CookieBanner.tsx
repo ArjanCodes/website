@@ -1,4 +1,4 @@
-import { createSignal, onCleanup, onMount } from "solid-js";
+import { createSignal, onSettled } from "solid-js";
 
 const cookieName = "cookiebanner-accepted";
 const scrollThreshold = 80;
@@ -40,13 +40,13 @@ const CookieBanner = () => {
     setIsInitialized(true);
   };
 
-  onMount(() => {
+  onSettled(() => {
     checkCookieStatus();
     document.addEventListener("astro:after-swap", checkCookieStatus);
-    onCleanup(() => {
+    return () => {
       document.removeEventListener("astro:after-swap", checkCookieStatus);
       window.removeEventListener("scroll", onScroll);
-    });
+    };
   });
 
   return (

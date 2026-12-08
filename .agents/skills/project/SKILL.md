@@ -418,6 +418,13 @@ For the `site-audit` skill:
 - Prettier can move punctuation after an inline element onto its own line
   (`</span>` then `.`), which renders as a space before the full stop. Put
   `{/* prettier-ignore */}` above the element and keep it on one line.
+- The islands use Solid 2, not 1.x (`node_modules/solid-js/CHEATSHEET.md`
+  lists the changes): `onSettled` with a returned cleanup instead of
+  `onMount`/`onCleanup`, `props.x` instead of destructured props, lowercase
+  attributes (`tabindex`), and string values for `aria-*` (`"true"` or
+  `undefined`, not a boolean). Its warnings (a signal written in a
+  component body, a prop read outside JSX) only show in `pnpm dev`, so
+  check the browser console there after changing an island.
 - Analytics run through Partytown (`Meta.astro`). A new third-party script
   usually belongs there too, with what it needs in `forward` in
   `astro.config.mjs`.

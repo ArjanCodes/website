@@ -6,7 +6,7 @@ const FooterNewsletterForm = () => {
   const [subscribed, setSubscribed] = createSignal(false);
   const { email, error, pending, setWebsite, handleSubmit, emailInput } =
     useSubscribeForm({
-      formId: NEWSLETTER_FORM_ID,
+      formId: () => NEWSLETTER_FORM_ID,
       onSuccess: () => setSubscribed(true),
     });
 
@@ -53,14 +53,14 @@ const FooterNewsletterForm = () => {
               name="website"
               onInput={(event) => setWebsite(event.currentTarget.value)}
               autocomplete="off"
-              tabIndex={-1}
+              tabindex={-1}
               aria-hidden="true"
               class="hidden"
             />
             <button
               type="submit"
               disabled={pending()}
-              aria-busy={pending()}
+              aria-busy={pending() ? "true" : undefined}
               class="inline-flex h-full shrink-0 items-center justify-center gap-2 rounded-md bg-primary px-3 text-xs font-semibold tracking-wide whitespace-nowrap text-primary-foreground uppercase transition-[transform,background-color] duration-150 hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none active:scale-[0.97] disabled:cursor-wait disabled:opacity-80 motion-reduce:transition-none motion-reduce:active:scale-100"
             >
               <Show when={pending()}>
