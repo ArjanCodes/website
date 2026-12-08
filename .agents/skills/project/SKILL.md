@@ -214,11 +214,15 @@ Differences from `guidelines` ("Merging PRs"):
 - Pushing, opening and describing a PR, watching its CI and stacking PRs
   are in the `file-pr` skill; its template is the PR description and
   starts with `Closes #N`.
-- When the user asks to create the PR ("create the PR") after looking at
-  the work, that request is the approval: open it, watch CI and merge as
-  soon as every check is green, without asking again. A PR you open on
-  your own, as part of a larger task the user hasn't seen, still goes back
-  for review.
+- **Open the PR as soon as the work is done**, without being asked (this
+  replaces "Open a PR only when asked" in `guidelines`): push, open it
+  with the `file-pr` skill, wait for CI and the Cloudflare preview, and
+  hand back with the PR and the preview address, so the user can look at
+  the preview right away. Don't merge it yet.
+- **Merge only once the user approves** after looking at the work: in
+  chat ("merge it", "approved", or "create the PR" for a PR that is
+  already open) or in a GitHub review. Then merge as soon as every check
+  is green, without asking again.
 - Squash-merge (`gh pr merge <n> --squash --delete-branch`), not the
   merge commit `guidelines` uses: there is no `release` skill here that
   needs one. GitHub's auto-merge isn't available (private repo, no branch
