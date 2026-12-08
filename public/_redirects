@@ -1,4 +1,4 @@
 /blog / 301
 /blog/* / 301
-/mastery/thank-you /mastery/ 301
-/mastery/thank-you/ /mastery/ 301
+/mastery/thank-you /mastery 301
+/mastery/thank-you/ /mastery 301

@@ -36,3 +36,16 @@ for (const path of paths) {
     );
   });
 }
+
+// Pages are served without a trailing slash, and say so in their canonical URL.
+for (const path of paths.filter((path) => path !== missingPath)) {
+  test(`${path} has a canonical URL without a trailing slash`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `https://www.arjancodes.com${path}`,
+    );
+  });
+}

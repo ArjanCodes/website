@@ -221,6 +221,14 @@ git worktree; nobody edits the main checkout directly.
   the recording at its `at` time, run the photo step on the cut-out, and
   put it back on the frame (with the same film look on the background, and
   without the key-light glow, which shows as a halo on a real room).
+- Pages are served without a trailing slash (`/mastery`, never
+  `/mastery/`): Astro builds `mastery.html` (`build.format: "file"`,
+  `trailingSlash: "never"`), and Cloudflare Pages serves it at `/mastery`
+  and sends `/mastery/` there with a 308. Link internally without the
+  slash; CI's linkinator step fails on any internal link that redirects.
+  During the build `Astro.url` ends in `.html`: use `pagePath` from
+  `src/utils/page-path.ts` for the page's public path. `astro preview`
+  answers 404 for the slash URLs (only Cloudflare redirects them).
 - Prettier can move punctuation after an inline element onto its own line
   (`</span>` then `.`), which renders as a space before the full stop. Put
   `{/* prettier-ignore */}` above the element and keep it on one line.

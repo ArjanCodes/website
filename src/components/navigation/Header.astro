@@ -1,11 +1,12 @@
 ---
 import { headerLinks } from "@/consts";
+import { pagePath } from "@/utils/page-path";
 import Button from "../Button.astro";
 import Brand from "./Brand.astro";
 import MobileNavbar from "./MobileNavbar.astro";
 import ModeToggle from "./ModeToggle.astro";
 
-const { pathname } = Astro.url;
+const pathname = pagePath(Astro.url);
 
 const isActivePath = (path: string) => {
   if (path === "/") return pathname === "/";
@@ -39,7 +40,7 @@ const isActivePath = (path: string) => {
     <div class="hidden items-center gap-4 lg:flex">
       <Button
         variant="contained"
-        href="/mastery/"
+        href="/mastery"
         size="medium"
         class="whitespace-nowrap"
       >

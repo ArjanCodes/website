@@ -32,16 +32,21 @@ const noindexHeader = {
 export default defineConfig({
   site: "https://www.arjancodes.com",
   compressHTML: true,
+  // Build pages as mastery.html, which Cloudflare Pages serves at /mastery
+  // and reaches from /mastery/ with one permanent redirect. With
+  // mastery/index.html it would redirect /mastery to /mastery/ instead.
+  trailingSlash: "never",
+  build: { format: "file" },
   image: { dangerouslyProcessSVG: true },
   vite: { plugins: [tailwindcss()] },
   prefetch: {
     defaultStrategy: "viewport",
   },
   integrations: [
-    // Leave out the pages that are noindex (thank-you pages, /not-available/).
+    // Leave out the pages that are noindex (thank-you pages, /not-available).
     sitemap({
       filter: (page) =>
-        !page.includes("/thank-you/") && !page.endsWith("/not-available/"),
+        !page.endsWith("/thank-you") && !page.endsWith("/not-available"),
     }),
     solid(),
     partytown({

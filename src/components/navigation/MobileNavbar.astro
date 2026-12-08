@@ -1,10 +1,11 @@
 ---
 import { Menu, X } from "@lucide/astro";
 import { headerLinks } from "@/consts";
+import { pagePath } from "@/utils/page-path";
 import Button from "../Button.astro";
 import Brand from "./Brand.astro";
 
-const currentPath = Astro.url.pathname;
+const currentPath = pagePath(Astro.url);
 ---
 
 <button
@@ -62,7 +63,7 @@ const currentPath = Astro.url.pathname;
       <li>
         <Button
           variant="contained"
-          href="/mastery/"
+          href="/mastery"
           size="large"
           class="w-full text-xl whitespace-nowrap"
         >

@@ -1,6 +1,6 @@
 export const headerLinks = [
-  { href: "/about/", text: "About" },
-  { href: "/teams/", text: "For Teams" },
+  { href: "/about", text: "About" },
+  { href: "/teams", text: "For Teams" },
   {
     href: "https://academy.arjancodes.com/login",
     text: "Login",
