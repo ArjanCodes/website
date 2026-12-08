@@ -1,17 +1,30 @@
-// Checks the built pages in dist/ for the SEO and sharing tags every page
-// needs. Run after `pnpm build`: node .agents/skills/site-audit/seo-check.mjs
-import { readdirSync, readFileSync } from "node:fs";
+// Checks the built pages of a static site for the SEO and sharing tags
+// every page needs. Run after a build, from the repository root:
+//   node .agents/skills/site-audit/seo-check.mjs [build folder] [skip...]
+// The build folder defaults to dist. Each skip is the start of a path in it
+// that holds no real pages (a vendor folder, say).
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-// The Partytown sandbox and the 404 page aren't pages people search for.
-const skip = (file) => file.startsWith("~partytown/") || file === "404.html";
-const pages = readdirSync("dist", { recursive: true })
-  .filter((file) => file.endsWith(".html") && !skip(file))
-  .map((file) => join("dist", file))
-  .sort();
-const sitemap = readFileSync("dist/sitemap-0.xml", "utf8");
+const [root = "dist", ...skips] = process.argv.slice(2);
+const skip = (file) =>
+  file === "404.html" || skips.some((start) => file.startsWith(start));
+const pages = existsSync(root)
+  ? readdirSync(root, { recursive: true })
+      .filter((file) => file.endsWith(".html") && !skip(file))
+      .sort()
+  : [];
+if (pages.length === 0) {
+  console.log(`✗ no pages in ${root}/: build the site first`);
+  process.exit(1);
+}
+const sitemap = readdirSync(root)
+  .filter((file) => /^sitemap.*\.xml$/.test(file))
+  .map((file) => readFileSync(join(root, file), "utf8"))
+  .join("\n");
 
-// Decode the entities Astro writes, so lengths match what search results show.
+// Decode the entities a site generator writes, so lengths match what
+// search results show.
 const decode = (text) =>
   text
     .replaceAll("&quot;", '"')
@@ -30,8 +43,13 @@ const attr = (html, tag, marker, attribute) => {
 const seen = { title: new Map(), description: new Map() };
 let problems = 0;
 
+if (!sitemap) {
+  console.log(`✗ no sitemap in ${root}/: sitemap checks skipped\n`);
+  problems++;
+}
+
 for (const file of pages) {
-  const html = readFileSync(file, "utf8");
+  const html = readFileSync(join(root, file), "utf8");
   if (html.includes('http-equiv="refresh"')) continue; // redirect stub
   const title = decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "");
   const description = attr(html, "meta", 'name="description"', "content");
@@ -50,9 +68,11 @@ for (const file of pages) {
   const h1s = (html.match(/<h1[\s>]/g) ?? []).length;
   if (h1s !== 1) issues.push(`${h1s} <h1> elements`);
   if (!/<html[^>]* lang="/.test(html)) issues.push("no lang on <html>");
-  const inSitemap = sitemap.includes(`<loc>${canonical}</loc>`);
-  if (noindex === inSitemap)
-    issues.push(noindex ? "noindex but in sitemap" : "missing from sitemap");
+  if (sitemap) {
+    const inSitemap = sitemap.includes(`<loc>${canonical}</loc>`);
+    if (noindex === inSitemap)
+      issues.push(noindex ? "noindex but in sitemap" : "missing from sitemap");
+  }
 
   for (const [key, value] of [
     ["title", title],

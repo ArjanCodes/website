@@ -6,8 +6,9 @@ description: Write and file GitHub issues, either one issue or a parent split in
 # File an issue
 
 This skill covers how to write and split issues. When an issue is needed,
-its labels and its shape are set in `website-guidelines` ("Tracking work
-in GitHub issues"); follow them, don't restate them here.
+its labels and its shape are set in the `guidelines` skill ("Tracking
+work in GitHub issues") and the `project` skill, which wins; follow them,
+don't restate them here.
 
 A small change is one issue. A big feature is a parent issue plus one sub-issue per tracer bullet.
 
@@ -35,5 +36,5 @@ Show a numbered list (title, blocked by, what it delivers) and ask: is the size 
 
 - Write each body with [issue-template.md](issue-template.md), which follows that shape: behavior from the user's view, not a list of changes per layer. Blockers and parents are links (below), not body text. Then `gh issue create --title <title> --body-file body.md`.
 - Create in dependency order, blockers first, and link: `gh issue create --parent <n> --blocked-by <n>`. Fix links with `gh issue edit --parent / --add-blocked-by / --add-sub-issue`. When the source was an existing issue, file the slices as its sub-issues and leave its body as it is.
-- Label each issue as `website-guidelines` says.
+- Label each issue as the `project` skill says.
 - No file paths or code snippets. They go stale. The exception is a snippet from a prototype that states a decision better than prose (a schema, a type, a state machine). Trim it to the decision and say it came from a prototype.
