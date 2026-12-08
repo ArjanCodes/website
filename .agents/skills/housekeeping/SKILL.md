@@ -27,7 +27,8 @@ something to show: "nothing to tidy" is a fine answer.
 
 1. **Shortest solution.** Looking at the problem as a whole, is this the
    shortest solution that fully solves it? Could an existing component
-   (`src/components/ui/`, `Button.astro`), a Tailwind utility or plain CSS
+   (`Button.astro`, a `<details class="disclosure">`), a Tailwind utility
+   or plain CSS
    make most of the new code unnecessary?
 2. **Simpler, same behaviour.** Can code be removed, merged or straightened
    without losing functionality? Fewer branches, fewer states, fewer

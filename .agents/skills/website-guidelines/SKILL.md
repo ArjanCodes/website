@@ -92,8 +92,10 @@ git worktree; nobody edits the main checkout directly.
 
 - Before adding a dependency, check `package.json` and what's already in
   the repo:
-  - UI pieces: `src/components/ui/` (accordion) and
-    `src/components/Button.astro`.
+  - UI pieces: `src/components/Button.astro`; for anything that opens
+    and closes, a `<details class="disclosure">` (styles in
+    `src/styles/global.css`; a shared `name` keeps one open at a time),
+    which works without JavaScript.
   - Icons: `@lucide/astro` in Astro files.
   - Variants: `class-variance-authority`.
   - Email forms: `src/components/forms/use-subscribe-form.ts`; toasts:
