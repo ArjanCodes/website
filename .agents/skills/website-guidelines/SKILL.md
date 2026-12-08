@@ -212,6 +212,15 @@ git worktree; nobody edits the main checkout directly.
   CSS minifier folds the timeline into the shorthand, which browsers reject,
   so it animates in `astro dev` and not on the live site.
   `e2e/scroll-animations.spec.ts` catches this.
+- Inter is loaded through Astro's Fonts API (`fonts` in
+  `astro.config.mjs`, `<Font />` in `Meta.astro`); the files live in
+  `src/assets/fonts/`. Until it loads, text shows in "Inter fallback"
+  (`src/styles/global.css`): Arial faces sized per weight so lines break
+  as they do in Inter. Astro's own optimized fallback only fits the
+  regular weight, which made bold headlines rewrap. After changing a
+  heading's weight or tracking, or the fonts, recheck layout shift with
+  the font requests delayed (e.g. a Playwright route that holds `.woff2`
+  for 1.5 s) at phone, tablet and desktop width.
 - Cut-out photos of Arjan (like `src/assets/images/home/arjan-presenting.png`)
   come from the thumbnail pose library in the `video-pipeline` repo: take a
   pose's `cutout.png` and run its photo step (`pipeline.thumbnail.photo.apply`

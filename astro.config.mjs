@@ -3,7 +3,7 @@ import partytown from "@astrojs/partytown";
 import sitemap from "@astrojs/sitemap";
 import solid from "@astrojs/solid-js";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import { INDEXABLE } from "./src/indexing.mjs";
 
 // In previews, also tell crawlers by header not to index anything:
@@ -50,6 +50,48 @@ export default defineConfig({
       },
     }),
     noindexHeader,
+  ],
+  // Served from our own domain and loaded with <Font /> in Meta.astro.
+  // "Inter fallback" (src/styles/global.css) is Arial sized to Inter's
+  // metrics, so text barely moves when Inter swaps in. Astro's own optimized
+  // fallback only fits the regular weight: bold text would rewrap.
+  fonts: [
+    {
+      provider: fontProviders.local(),
+      name: "Inter",
+      cssVariable: "--font-inter",
+      fallbacks: [
+        "Inter fallback",
+        "system-ui",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica Neue",
+        "Arial",
+        "Noto Sans",
+        "sans-serif",
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        "Segoe UI Symbol",
+        "Noto Color Emoji",
+      ],
+      optimizedFallbacks: false,
+      options: {
+        variants: [
+          {
+            src: ["./src/assets/fonts/inter-latin-wght-normal.woff2"],
+            weight: "100 900",
+            style: "normal",
+          },
+          {
+            src: ["./src/assets/fonts/inter-latin-wght-italic.woff2"],
+            weight: "100 900",
+            style: "italic",
+          },
+        ],
+      },
+    },
   ],
   experimental: {
     clientPrerender: true,
