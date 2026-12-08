@@ -4,7 +4,7 @@ import { expect, test } from "./fixtures";
 // ones) only run in browsers with `animation-timeline`. If a CSS build step
 // turns a rule into something the browser rejects, the page still looks fine,
 // it just stops animating, so check that every one of them gets an animation.
-const pages = ["/", "/mastery/", "/about/"];
+const pages = ["/", "/mastery", "/about"];
 
 for (const path of pages) {
   test(`the scroll animations on ${path} run`, async ({ page }) => {

@@ -67,6 +67,15 @@ jobs:
       - name: Run Playwright tests
         run: pnpm test:e2e
 
+      # Every internal link must point straight at a page, without a redirect
+      # (pages are served without a trailing slash).
+      - name: Check internal links
+        run: |
+          pnpm exec astro preview --port 4399 &
+          curl -s -o /dev/null --retry 20 --retry-connrefused --retry-delay 1 http://localhost:4399/
+          npx -y linkinator@6 http://localhost:4399/ --recurse \
+            --skip "^(?!http://localhost)" --redirects error --verbosity error
+
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@v7
