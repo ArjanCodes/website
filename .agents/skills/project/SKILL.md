@@ -368,6 +368,12 @@ For the `site-audit` skill:
   `ModeToggle.astro` from the saved choice or the OS setting. Use
   Tailwind's `dark:` variant (`@custom-variant dark` in
   `src/styles/global.css`), and check every change in both themes.
+- The keyboard focus style is one global `:focus-visible` outline in the
+  `--ring` colour (`src/styles/global.css`). Don't give a component its own
+  `focus-visible:ring-*` or `outline-none`: on a surface the theme doesn't
+  colour, set `--ring` there (the campaign banner); where a parent clips the
+  outline, use `-outline-offset-2`; a box drawn around a bare input gets
+  the `field` class. `e2e/focus.spec.ts` tabs through pages to check it.
 - Colours come from the theme tokens in `src/styles/global.css`
   (`background`, `foreground`, `primary`, `muted`, …). The dark-mode
   accent is emerald. Reuse the tokens rather than new colours.

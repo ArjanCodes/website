@@ -30,7 +30,7 @@ const FooterNewsletterForm = () => {
         data-astro-reload
       >
         <div class="max-w-xs">
-          <div class="flex h-10 items-center rounded-lg border border-input bg-background p-1 pl-3 transition-[border-color,box-shadow] duration-150 focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/30 has-[input[aria-invalid=true]]:border-destructive motion-reduce:transition-none">
+          <div class="field flex h-10 items-center rounded-lg border border-input bg-background p-1 pl-3 has-[input[aria-invalid=true]]:border-destructive">
             <label for={emailId} class="sr-only">
               Email address
             </label>
@@ -46,7 +46,7 @@ const FooterNewsletterForm = () => {
               onBlur={emailInput.onBlur}
               aria-invalid={error() ? "true" : undefined}
               aria-describedby={error() ? errorId : undefined}
-              class="h-full min-w-0 flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground/70 focus-visible:outline-none"
+              class="h-full min-w-0 flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground/70"
             />
             <input
               type="text"
@@ -61,7 +61,7 @@ const FooterNewsletterForm = () => {
               type="submit"
               disabled={pending()}
               aria-busy={pending() ? "true" : undefined}
-              class="inline-flex h-full shrink-0 items-center justify-center gap-2 rounded-md bg-primary px-3 text-xs font-semibold tracking-wide whitespace-nowrap text-primary-foreground uppercase transition-[transform,background-color] duration-150 hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none active:scale-[0.97] disabled:cursor-wait disabled:opacity-80 motion-reduce:transition-none motion-reduce:active:scale-100"
+              class="inline-flex h-full shrink-0 items-center justify-center gap-2 rounded-md bg-primary px-3 text-xs font-semibold tracking-wide whitespace-nowrap text-primary-foreground uppercase transition-[transform,background-color] duration-150 hover:bg-primary/90 active:scale-[0.97] disabled:cursor-wait disabled:opacity-80 motion-reduce:transition-none motion-reduce:active:scale-100"
             >
               <Show when={pending()}>
                 <svg
