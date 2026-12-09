@@ -21,7 +21,7 @@
       "style": { "noNonNullAssertion": "off" },
       "suspicious": { "noDocumentCookie": "off" },
       "nursery": {
-        "useTailwindSortedClasses": { "level": "warn", "fix": "safe" }
+        "useTailwindSortedClasses": { "level": "error", "fix": "safe" }
       }
     }
   },

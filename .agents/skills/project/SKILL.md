@@ -372,7 +372,9 @@ For the `site-audit` skill:
 ## Gotchas
 
 - Biome sorts Tailwind classes in `class`, `class:list` and `cva()`,
-  in Tailwind's official order. It reads the theme tokens from
+  in Tailwind's official order (the lint rule
+  `useTailwindSortedClasses`; an unsorted list fails `pnpm lint`, and
+  `pnpm format` sorts it). It reads the theme tokens from
   `tailwind.stylesheet` in `biome.json` (`src/styles/global.css`); without
   that it treats them as unknown classes and moves them to the front.
   Biome doesn't format `.astro` files (Prettier does) or Markdown (it adds
