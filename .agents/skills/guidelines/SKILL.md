@@ -74,6 +74,9 @@ the shared ones (often `.github/workflows/shared-skills.yml`).
   maintainer: it's another repo); one only right here goes in the
   `project` skill. The `project` skill and the repo's own skills are
   never shared.
+- **A shared skill's scripts may run in a repo's CI**, so in the baseline
+  a script keeps its name, path and arguments. A breaking change gets a
+  new name, not a rename.
 - **The update PR** ("Update the shared skills") comes once a day when the
   baseline changed. Check it doesn't clash with the `project` skill, and
   merge when the maintainer asks. A diff that undoes something means a
@@ -130,9 +133,9 @@ the reasons for it, and changes to it, are dated entries in
 
 - **The maintainer approves the work first.** When the work is done, say
   so and stop; they review and try it. Open a PR only when asked.
-- **The one exception** is unattended work in the categories the
-  `unattended-work` skill approves in advance, or on an issue labelled
-  `automerge`.
+- **The one exception** is unattended work: the `unattended-work` skill
+  opens a PR for each issue it takes, and merges only the categories it
+  approves in advance, or an issue labelled `automerge`.
 - **Once you've opened a PR you were asked for,** watch it and merge it
   when every check passes, without asking again: `gh pr merge <number>
   --merge --delete-branch` (a merge commit, which the `release` skill
