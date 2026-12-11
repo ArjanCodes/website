@@ -206,7 +206,7 @@ Differences from `guidelines` ("Tracking work in GitHub issues"):
 ## Branches, commits and merging
 
 `.agents/settings.yml` sets `merge-method: squash` and `review:
-low-risk-only`: a PR that fits a category under `unattended` there (and
+all-but-low-risk`: a PR that fits a category under `unattended` there (and
 nothing under "Unattended work" below that always goes to review) merges
 on green without waiting. On top of `guidelines` ("Merging PRs"):
 
@@ -296,7 +296,7 @@ For the `unattended-work` skill:
 - The categories that merge without review are under `unattended` in
   `.agents/settings.yml`: the defaults plus `docs`, `new-tests`,
   `unused-code`, `refactors` and `performance`. They apply in the user's
-  own sessions too (`review: low-risk-only`).
+  own sessions too (`review: all-but-low-risk`).
 - Take Dependabot's grouped minor and patch PRs too (`dependencies`):
   check them, and merge on green.
 - Always for review, here: prices, `src/content/pricing/`, campaigns, and

@@ -14,7 +14,7 @@ merge-method: squash                      # merge | squash | rebase: how a PR la
 
 involvement:
 #   plan: never                           # never | larger | always: a plan to approve before building
-  review: low-risk-only                   # on-pr | before-pr | low-risk-only: where you look at the work
+  review: all-but-low-risk                # on-pr | before-pr | all-but-low-risk: where you look at the work
 #   merge: agent                          # agent | maintainer: who merges an approved PR
 
 unattended:
