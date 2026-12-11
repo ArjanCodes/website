@@ -205,8 +205,10 @@ Differences from `guidelines` ("Tracking work in GitHub issues"):
 
 ## Branches, commits and merging
 
-`.agents/settings.yml` sets `merge-method: squash` and leaves `review` at
-`on-pr`. On top of `guidelines` ("Merging PRs"):
+`.agents/settings.yml` sets `merge-method: squash` and `review:
+low-risk-only`: a PR that fits a category under `unattended` there (and
+nothing under "Unattended work" below that always goes to review) merges
+on green without waiting. On top of `guidelines` ("Merging PRs"):
 
 - Branches are named after the kind of change (`feat/…`, `fix/…`,
   `docs/…`). One change per PR: a content update and a dependency update
@@ -218,7 +220,8 @@ Differences from `guidelines` ("Tracking work in GitHub issues"):
   starts with `Closes #N`.
 - **Hand back with the preview:** when the PR is open, wait for CI and the
   Cloudflare preview, and hand back with the PR and the preview address,
-  so the user can look at it right away.
+  so the user can look at it right away (also after merging one without
+  review).
 - **Approval** comes in chat ("merge it", "approved", or "create the PR"
   for a PR that is already open) or as an approving GitHub review by the
   user. Then merge as soon as every check is green, without asking again.
@@ -290,8 +293,10 @@ There are no releases or version tags: a merge to `main` is the release.
 
 For the `unattended-work` skill:
 
-- The categories that merge without review are the defaults (no
-  `unattended` in `.agents/settings.yml`).
+- The categories that merge without review are under `unattended` in
+  `.agents/settings.yml`: the defaults plus `docs`, `new-tests`,
+  `unused-code`, `refactors` and `performance`. They apply in the user's
+  own sessions too (`review: low-risk-only`).
 - Take Dependabot's grouped minor and patch PRs too (`dependencies`):
   check them, and merge on green.
 - Always for review, here: prices, `src/content/pricing/`, campaigns, and

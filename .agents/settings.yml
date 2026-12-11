@@ -12,17 +12,19 @@ skills:
 # branch: main                            # the branch work starts from and merges into
 merge-method: squash                      # merge | squash | rebase: how a PR lands on it
 
-# involvement:
+involvement:
 #   plan: never                           # never | larger | always: a plan to approve before building
-#   review: on-pr                         # on-pr | before-pr | low-risk-only: where you look at the work
+  review: low-risk-only                   # on-pr | before-pr | low-risk-only: where you look at the work
 #   merge: agent                          # agent | maintainer: who merges an approved PR
 
-# unattended:
-#   # What may merge without review: a list of categories, all or none.
-#   # Off unless named here: docs, seo, new-tests, unused-code, refactors,
-#   # performance, ui-fixes, wording, features, major-updates,
-#   # new-dependencies. The unattended-work skill says what each one covers.
-#   merge-without-review: [dependencies, typos, links, accessibility, bug-fixes, tests, lessons, reverts]
+unattended:
+  # What may merge without review: a list of categories, all or none.
+  # Off unless named here: docs, seo, new-tests, unused-code, refactors,
+  # performance, ui-fixes, wording, features, major-updates,
+  # new-dependencies. The unattended-work skill says what each one covers.
+  # Here: the defaults, plus the ones where nothing a visitor sees changes
+  # (seo stays off: the project skill keeps SEO for review).
+  merge-without-review: [dependencies, typos, links, accessibility, bug-fixes, tests, lessons, reverts, docs, new-tests, unused-code, refactors, performance]
 #   prs-per-run: 5                        # the most PRs one run opens
 #   review-queue: 5                       # with this many PRs waiting for you, a run opens no more for review
 #   max-lines: 300                        # an issue likely to change more is too big for a run
