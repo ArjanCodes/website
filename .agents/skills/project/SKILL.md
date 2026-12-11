@@ -9,7 +9,8 @@ description: What the ArjanCodes website is and how it's built — the stack, it
      housekeeping, ui-consistency, architecture, site-audit,
      unattended-work) come from
      ArjanCodes/agent-baseline and are updated by
-     .github/workflows/shared-skills.yml. Change those there, never here.
+     .github/workflows/shared-skills.yml (which ones: `skills` in
+     .agents/settings.yml). Change those there, never here.
      Where this file says something different from another skill, this
      file wins. -->
 
@@ -204,7 +205,8 @@ Differences from `guidelines` ("Tracking work in GitHub issues"):
 
 ## Branches, commits and merging
 
-Differences from `guidelines` ("Merging PRs"):
+`.agents/settings.yml` sets `merge-method: squash` and leaves `review` at
+`on-pr`. On top of `guidelines` ("Merging PRs"):
 
 - Branches are named after the kind of change (`feat/…`, `fix/…`,
   `docs/…`). One change per PR: a content update and a dependency update
@@ -214,18 +216,13 @@ Differences from `guidelines` ("Merging PRs"):
 - Pushing, opening and describing a PR, watching its CI and stacking PRs
   are in the `file-pr` skill; its template is the PR description and
   starts with `Closes #N`.
-- **Open the PR as soon as the work is done**, without being asked (this
-  replaces "Open a PR only when asked" in `guidelines`): push, open it
-  with the `file-pr` skill, wait for CI and the Cloudflare preview, and
-  hand back with the PR and the preview address, so the user can look at
-  the preview right away. Don't merge it yet.
-- **Merge only once the user approves** after looking at the work: in
-  chat ("merge it", "approved", or "create the PR" for a PR that is
-  already open) or in a GitHub review. Then merge as soon as every check
-  is green, without asking again.
-- Squash-merge (`gh pr merge <n> --squash --delete-branch`), not the
-  merge commit `guidelines` uses: there is no `release` skill here that
-  needs one. GitHub's auto-merge isn't available (private repo, no branch
+- **Hand back with the preview:** when the PR is open, wait for CI and the
+  Cloudflare preview, and hand back with the PR and the preview address,
+  so the user can look at it right away.
+- **Approval** comes in chat ("merge it", "approved", or "create the PR"
+  for a PR that is already open) or as an approving GitHub review by the
+  user. Then merge as soon as every check is green, without asking again.
+- GitHub's auto-merge isn't available (private repo, no branch
   protection), so the agent does the merge; never on red or pending
   checks. A PR that runs no CI (Markdown only, see "How it ships") merges
   once it's approved.
@@ -258,9 +255,12 @@ There are no releases or version tags: a merge to `main` is the release.
   the PR. CI runs that script from `.agents/skills/site-audit/`, so a
   baseline update that moves or renames it breaks CI. A newer push to a PR
   cancels its older run.
-- `shared-skills.yml` opens the daily "Update the shared skills" PR. A PR
-  a workflow opens starts no other workflows, but it only touches
-  Markdown, which runs no CI anyway.
+- `shared-skills.yml` opens the daily "Update the shared skills" PR, and
+  fails when `.agents/settings.yml` holds a setting or value the skills
+  don't know. A PR a workflow opens starts no other workflows, and it
+  mostly touches Markdown; a skill script it changes (`seo-check.mjs`)
+  is only tested once the PR's branch gets another push, or after the
+  merge.
 - Never deploy by hand with `wrangler`. To roll back, revert on `main`, or
   roll back to an earlier deployment in the Pages project in Cloudflare.
 
@@ -285,8 +285,10 @@ There are no releases or version tags: a merge to `main` is the release.
 
 For the `unattended-work` skill:
 
-- Take Dependabot's grouped minor and patch PRs too (category 1): check
-  them, and merge on green.
+- The categories that merge without review are the defaults (no
+  `unattended` in `.agents/settings.yml`).
+- Take Dependabot's grouped minor and patch PRs too (`dependencies`):
+  check them, and merge on green.
 - Always for review, here: prices, `src/content/pricing/`, campaigns, and
   anything that needs a change in Kajabi; the legal pages
   (`src/pages/legal/`), analytics, Partytown, third-party scripts,
@@ -296,7 +298,6 @@ For the `unattended-work` skill:
   else about how the site builds or deploys. The `automerge` label doesn't
   override the first group (prices, campaigns, Kajabi, legal pages).
 - "Every check is green" includes the Cloudflare Pages preview.
-  Squash-merge, as "Branches, commits and merging" says.
 - A merge to `main` is a production deploy: a PR that breaks the site is
   reverted on `main` right away.
 

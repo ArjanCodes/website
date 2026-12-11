@@ -1,8 +1,9 @@
 name: Shared skills
 
 # Copies the shared skills from ArjanCodes/agent-baseline once a day and
-# opens a PR when they changed. The project skill and this repo's own
-# skills (file-issue, file-pr) are never touched.
+# opens a PR when they changed. Which ones is under `skills` in
+# .agents/settings.yml. The project skill and this repo's own skills
+# (file-issue, file-pr) are never touched.
 on:
   schedule:
     - cron: "0 6 * * *"
@@ -11,8 +12,6 @@ on:
 jobs:
   sync:
     uses: ArjanCodes/agent-baseline/.github/workflows/sync-skills.yml@main
-    with:
-      skills: guidelines housekeeping ui-consistency architecture site-audit unattended-work
     permissions:
       contents: write
       pull-requests: write
