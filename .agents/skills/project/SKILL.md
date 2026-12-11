@@ -255,12 +255,17 @@ There are no releases or version tags: a merge to `main` is the release.
   the PR. CI runs that script from `.agents/skills/site-audit/`, so a
   baseline update that moves or renames it breaks CI. A newer push to a PR
   cancels its older run.
-- `shared-skills.yml` opens the daily "Update the shared skills" PR, and
-  fails when `.agents/settings.yml` holds a setting or value the skills
-  don't know. A PR a workflow opens starts no other workflows, and it
-  mostly touches Markdown; a skill script it changes (`seo-check.mjs`)
-  is only tested once the PR's branch gets another push, or after the
-  merge.
+- `shared-skills.yml` opens the daily "Update the shared skills" PR and
+  **merges it itself** (this replaces the update PR rule under "Shared
+  skills" in `guidelines`), but only a PR the bot opened that
+  touches nothing outside `.agents/skills/`. It merges nothing when the
+  sync fails: a setting or value in `.agents/settings.yml` the skills
+  don't know, a clash with this repo's own skills, or a script path CI
+  uses that would go. A clash with the `project` skill isn't caught:
+  after an update, a session that notices one fixes the `project` skill.
+  The merge, made with the workflow's token, starts no CI on `main`; a
+  changed skill script (`seo-check.mjs`) is first tested by the next PR
+  that runs CI.
 - Never deploy by hand with `wrangler`. To roll back, revert on `main`, or
   roll back to an earlier deployment in the Pages project in Cloudflare.
 

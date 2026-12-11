@@ -4,6 +4,11 @@ name: Shared skills
 # opens a PR when they changed. Which ones is under `skills` in
 # .agents/settings.yml. The project skill and this repo's own skills
 # (file-issue, file-pr) are never touched.
+#
+# The update then merges itself: the baseline is reviewed in its own repo,
+# and the skills aren't part of the site's build. The sync job fails, and
+# nothing merges, on an unknown setting, a clash with one of this repo's
+# own skills, or a script path CI uses that the update would remove.
 on:
   schedule:
     - cron: "0 6 * * *"
@@ -15,3 +20,31 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+
+  merge:
+    needs: sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge the update PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          pr=$(gh pr list --head shared-skills --state open --json number --jq '.[0].number // empty')
+          if [ -z "$pr" ]; then
+            echo "No update PR to merge."
+            exit 0
+          fi
+          # Only the bot's own PR, and only skill files: anything else waits
+          # for review.
+          author=$(gh pr view "$pr" --json author --jq .author.login)
+          others=$(gh pr view "$pr" --json files --jq '.files[].path | select(startswith(".agents/skills/") | not)')
+          if [ "$author" != "app/github-actions" ] || [ -n "$others" ]; then
+            echo "::warning::PR #$pr was opened by $author or touches more than .agents/skills/: leaving it for review."
+            exit 0
+          fi
+          gh pr merge "$pr" --squash --delete-branch
