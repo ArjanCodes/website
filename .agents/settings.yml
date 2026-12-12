@@ -8,6 +8,7 @@ skills:
 #   ref: main                             # its branch, or a tag or commit to pin
 #   use: all                              # or a list: [guidelines, housekeeping, release]
   ignore: [release]                       # a merge to main is the release here (project skill, "How it ships")
+  updates: merge                          # review | merge: the daily update PR merges itself
 
 # branch: main                            # the branch work starts from and merges into
 merge-method: squash                      # merge | squash | rebase: how a PR lands on it
