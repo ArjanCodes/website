@@ -6,9 +6,8 @@ import Book from "@/components/Book.astro";
 import CodingAgentGuideForm from "@/components/forms/CodingAgentGuideForm.astro";
 
 const benefits = [
-  "Judge every change by eight design principles",
-  "Catch what nobody asked for before it's merged",
-  "Turn a correction into a rule, so you give it once",
+  "Hand the busy work to the agent and keep your reviews for what matters",
+  "Start from a working setup: the agent's instructions, ready to copy",
 ];
 ---
 
@@ -29,8 +28,9 @@ const benefits = [
           Start with my free Coding Agent Guide.
         </h2>
         <p class="mt-6 max-w-xl type-lead">
-          Your agent finishes a task in minutes. Is the code any good, and what
-          did it change that you didn't ask for? The guide shows you how to:
+          Your agent finishes a task in minutes, and then it waits for your
+          review. Soon your reviews are the slowest part of the work. The guide
+          shows you how to:
         </p>
         <ul class="mt-5 max-w-xl list-none space-y-2 pl-0 text-lg text-foreground">
           {benefits.map((benefit) => (
