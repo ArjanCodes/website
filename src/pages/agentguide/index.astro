@@ -11,8 +11,8 @@ const description =
 
 const numbers = [
   { value: 8, label: "design principles" },
-  { value: 5, label: "skills you can copy" },
-  { value: 10, label: "steps from idea to release" },
+  { value: 6, label: "decisions that stay yours" },
+  { value: 4, label: "moments where you come in" },
   { value: 13, label: "prompts from my own sessions" },
 ];
 
@@ -20,7 +20,7 @@ const parts = [
   {
     name: "Part 1",
     title: "Principles",
-    text: "The design principles I hold every change to.",
+    text: "The design principles I judge every change by.",
   },
   {
     name: "Part 2",
@@ -29,13 +29,13 @@ const parts = [
   },
   {
     name: "Part 3",
-    title: "The skills",
-    text: "The instructions I give the agent in every repository.",
+    title: "Your side of the skills",
+    text: "The decisions the agent's instructions leave to you.",
   },
   {
     name: "Part 4",
     title: "The workflow",
-    text: "One change, from idea to release.",
+    text: "One change, from idea to release, from your seat.",
   },
   {
     name: "Part 5",
@@ -44,13 +44,18 @@ const parts = [
   },
   {
     name: "Part 6",
+    title: "Handing over",
+    text: "Letting the agent finish more of the work without you.",
+  },
+  {
+    name: "Part 7",
     title: "Beyond code",
     text: "The same approach, applied to work that isn't code.",
   },
   {
     name: "Appendix",
     title: "The baseline repo",
-    text: "The skills, ready to copy into your own project.",
+    text: "The agent's side, ready to copy into your own project.",
   },
 ];
 
@@ -69,7 +74,7 @@ const smallPrint =
               style="--delay: 0ms"
               class="rise inline-block rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-sm font-medium text-primary"
             >
-              Free PDF guide · 32 pages
+              Free PDF guide · 30 pages
             </span>
             <h1
               style="--delay: 80ms"
@@ -133,13 +138,17 @@ const smallPrint =
             is unclear, you get a lot of unclear code in a very short time. It
             also follows what it finds: it continues in the style of the code
             around a change. In a tidy codebase that works in your favour. In a
-            messy one, <b>the mess grows with every task</b>.
+            messy one, <b>the mess grows with every task</b>. And an agent does
+            things you didn't ask for. I once asked one to update the landing
+            page of my website, and it also changed the favicon.
           </p>
           <p>
             So the agent needs what a new colleague needs: clear principles, a
             project that is set up to be checked, and written instructions for
-            how the work goes. This guide shows <b>how I do that</b>, with the
-            instructions from my own projects, ready to copy into yours.
+            how the work goes. I keep those instructions in a public repository,
+            ready to copy into your project. This guide is for you:{" "}
+            <b>the decisions that stay yours</b>, how to review what the agent
+            made, how to talk to it, and how to hand work over.
           </p>
         </div>
       </div>
@@ -152,10 +161,10 @@ const smallPrint =
         <div class="reveal mb-10 max-w-2xl space-y-3">
           <h2 class="text-3xl font-semibold sm:text-4xl">What's inside</h2>
           <span class="block text-lg text-muted-foreground">
-            Six short parts and an appendix, one idea per page.
+            Seven short parts and an appendix, one idea per page.
           </span>
         </div>
-        <ol class="reveal grid list-none gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <ol class="reveal grid list-none gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {parts.map(({ name, title, text }) => (
             <li class="part flex flex-col gap-2 bg-card p-6">
               <span class="part-name text-sm font-medium tracking-wide text-muted-foreground uppercase">
@@ -165,7 +174,7 @@ const smallPrint =
               <span class="text-base text-muted-foreground">{text}</span>
             </li>
           ))}
-          <li class="flex flex-col justify-center gap-2 bg-primary p-6 text-primary-foreground">
+          <li class="flex flex-col justify-center gap-2 bg-primary p-6 text-primary-foreground sm:col-span-2 lg:col-span-1">
             <span class="text-lg font-semibold">New to coding agents?</span>
             <span class="text-base">
               No experience needed. Part 2 starts with what to install and a
