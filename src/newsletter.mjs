@@ -11,4 +11,5 @@ export const NEWSLETTER_API_URL = (
 ).replace(/\/+$/, "");
 
 /** The public site key of the Cloudflare Turnstile widget on signup forms. */
-export const TURNSTILE_SITE_KEY = process.env.PUBLIC_TURNSTILE_SITE_KEY || "";
+export const TURNSTILE_SITE_KEY =
+  process.env.PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAGvFqsdiGj11ZwhV";
