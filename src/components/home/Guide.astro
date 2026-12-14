@@ -9,8 +9,6 @@ const benefits = [
   "Judge every change by eight design principles",
   "Catch what nobody asked for before it's merged",
   "Turn a correction into a rule, so you give it once",
-  "Hand the busy work to the agent and keep your reviews for what matters",
-  "Start from a working setup: the agent's instructions, ready to copy",
 ];
 ---
 
@@ -31,10 +29,8 @@ const benefits = [
           Start with my free Coding Agent Guide.
         </h2>
         <p class="mt-6 max-w-xl type-lead">
-          Your agent finishes a task in minutes. Then you have to work out
-          whether the code is any good, what it changed that you didn't ask for,
-          and how to stop it from making the same mistake tomorrow. The guide
-          shows you how to:
+          Your agent finishes a task in minutes. Is the code any good, and what
+          did it change that you didn't ask for? The guide shows you how to:
         </p>
         <ul class="mt-5 max-w-xl list-none space-y-2 pl-0 text-lg text-foreground">
           {benefits.map((benefit) => (
@@ -49,10 +45,7 @@ const benefits = [
         </ul>
         <div class="mt-8 max-w-md">
           <p class="type-eyebrow">Free PDF, 30 pages</p>
-          <p class="mt-2 text-xl font-semibold text-foreground">
-            Get the guide in your inbox
-          </p>
-          <div class="mt-4">
+          <div class="mt-3">
             <CodingAgentGuideForm instanceId="home-guide" />
           </div>
           <p class="mt-3 text-sm text-muted-foreground">
