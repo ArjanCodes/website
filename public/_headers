@@ -19,3 +19,16 @@
 # /* headers above to these files too.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The newsletter pages an email links to carry a token after the #: they send
+# no referrer. Cloudflare joins this with the /* block's Referrer-Policy as
+# "strict-origin-when-cross-origin, no-referrer", and browsers use the last
+# policy they know; the pages also set it with a <meta name="referrer">.
+/newsletter/confirm
+  Referrer-Policy: no-referrer
+
+/newsletter/unsubscribe
+  Referrer-Policy: no-referrer
+
+/newsletter/preferences
+  Referrer-Policy: no-referrer

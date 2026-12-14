@@ -115,6 +115,13 @@ ships").
 - `e2e/`: Playwright specs. `e2e/fixtures.ts` blocks external requests and
   mocks the location and currency rate lookups. `e2e/content/` holds the
   fixture campaign.
+- `src/pages/newsletter/{subscribe,confirm,unsubscribe,preferences}.astro`:
+  the pages of the new newsletter system (the `newsletter` repo's API),
+  with `src/components/newsletter/`. Not linked from the site, `noindex`,
+  out of the sitemap. The API's address and the Turnstile site key come
+  from `src/newsletter.mjs` (`PUBLIC_NEWSLETTER_API_URL`,
+  `PUBLIC_TURNSTILE_SITE_KEY` in the build's environment, default
+  production); the development API's address never goes in the repo.
 - This repo has no `docs/roadmap.md` or `docs/decisions.md`: the work is
   tracked in GitHub issues only.
 
@@ -482,6 +489,12 @@ For the `site-audit` skill:
 - `pnpm` may not be on the shell's `PATH`; `npx -y pnpm@12 <command>`
   works then. In zsh, a `P="npx -y pnpm@12"; $P …` variable doesn't
   split into words: use a function (`p(){ npx -y pnpm@12 "$@"; }`).
+- The newsletter API answers browser calls only from the site's own
+  origin, so the newsletter pages can't call it from `localhost`. Check
+  them against Playwright route mocks (`e2e/newsletter-pages.spec.ts`), or
+  build with `PUBLIC_NEWSLETTER_API_URL` pointing at a local mock server
+  and Cloudflare's always-pass Turnstile test key
+  (`1x00000000000000000000AA`).
 - Before a `git checkout <file>` or `git restore` to undo a failed
   experiment, check `git diff` for other changes in that file: it throws
   them away too.

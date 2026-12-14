@@ -1,0 +1,223 @@
+---
+import Button from "@/components/Button.astro";
+import InvalidLink from "@/components/newsletter/InvalidLink.astro";
+import NewsletterPage from "@/components/newsletter/NewsletterPage.astro";
+---
+
+<NewsletterPage
+  title="Your email preferences"
+  description="Choose which emails you get from me, unsubscribe, or delete your data."
+  page="preferences"
+  link
+>
+  <p data-state="loading" class="text-center text-muted-foreground">
+    Loading your preferences…
+  </p>
+
+  <div
+    data-state="ready"
+    data-title="Your email preferences"
+    hidden
+    class="space-y-8"
+  >
+    <div class="space-y-2 text-center">
+      <p class="text-lg text-pretty">
+        Choose the emails you want to get at{" "}
+        <span data-email class="font-semibold break-words text-primary"></span>.
+      </p>
+    </div>
+
+    <form data-choose class="space-y-6" novalidate>
+      <fieldset class="space-y-3">
+        <legend class="sr-only">Emails</legend>
+        <div data-categories class="space-y-3"></div>
+      </fieldset>
+      <template data-category-template>
+        <!-- biome-ignore lint/a11y/noLabelWithoutControl: the script fills in the category's name -->
+        <label class="flex cursor-pointer gap-3 rounded-lg border border-border bg-card p-4 has-checked:border-primary">
+          <input
+            type="checkbox"
+            name="category"
+            class="mt-1 size-4 shrink-0 accent-primary"
+          />
+          <span class="space-y-1">
+            <span data-name class="block font-semibold"></span>
+            <span
+              data-description
+              class="block text-sm text-muted-foreground"
+            ></span>
+          </span>
+        </label>
+      </template>
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <Button variant="contained" type="submit" data-save>
+          Save preferences
+        </Button>
+        <Button variant="outlined" type="button" data-unsubscribe-all>
+          Unsubscribe from everything
+        </Button>
+      </div>
+      <p data-status role="status" class="text-sm text-muted-foreground"></p>
+    </form>
+
+    <div class="space-y-3 border-t border-border pt-6">
+      <h2 class="text-xl font-semibold">Delete my data</h2>
+      <p class="text-muted-foreground">
+        This deletes your email address and everything I store about you. I keep
+        only a one-way hash of the address, so it can't be added again by
+        mistake.
+      </p>
+      <Button variant="outlined" type="button" data-erase>
+        Delete my data
+      </Button>
+      <div data-erase-confirm hidden class="space-y-3">
+        <p class="font-semibold">
+          Are you sure? You can't undo this, and you'll stop getting every email
+          from me.
+        </p>
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <Button variant="contained" type="button" data-erase-yes>
+            Yes, delete my data
+          </Button>
+          <Button variant="outlined" type="button" data-erase-cancel>
+            Cancel
+          </Button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    data-state="erased"
+    data-title="Your data is deleted"
+    hidden
+    class="space-y-4 text-center"
+  >
+    <p class="text-lg text-pretty">
+      I've deleted your email address and your subscriptions. You won't get any
+      more email from me.
+    </p>
+  </div>
+
+  <div
+    data-state="failed"
+    data-title="Your preferences didn't load"
+    hidden
+    class="space-y-4 text-center"
+  >
+    <p class="text-lg text-pretty text-muted-foreground">
+      Something went wrong on my side. Reload the page to try again.
+    </p>
+  </div>
+
+  <InvalidLink />
+</NewsletterPage>
+
+<script>
+  import { type Preferences, readToken } from "@/components/newsletter/api";
+  import {
+    busy,
+    GENERIC_ERROR,
+    isInvalidLink,
+    isSuppressed,
+    onNewsletterPage,
+  } from "@/components/newsletter/page";
+
+  const SUPPRESSED =
+    "Email to this address bounced or was reported as spam, so I can't send you anything.";
+
+  // Reading the preferences on load changes nothing; saving, unsubscribing
+  // and deleting happen only on a click.
+  onNewsletterPage("preferences", async (page) => {
+    const token = readToken(location.hash);
+    if (!token) return page.show("invalid");
+
+    const list = page.part("categories");
+    const template = page.part<HTMLTemplateElement>("category-template");
+    const status = page.part("status");
+    const save = page.part<HTMLButtonElement>("save");
+    const unsubscribeAll = page.part<HTMLButtonElement>("unsubscribe-all");
+    const erase = page.part<HTMLButtonElement>("erase");
+    const eraseConfirm = page.part("erase-confirm");
+    const eraseYes = page.part<HTMLButtonElement>("erase-yes");
+
+    const render = (preferences: Preferences) => {
+      page.part("email").textContent = preferences.email;
+      list.replaceChildren(
+        ...preferences.categories.map((category) => {
+          const item = template.content.cloneNode(true) as DocumentFragment;
+          const box = item.querySelector("input") as HTMLInputElement;
+          box.value = category.slug;
+          box.checked = category.subscribed;
+          (item.querySelector("[data-name]") as HTMLElement).textContent =
+            category.name;
+          (
+            item.querySelector("[data-description]") as HTMLElement
+          ).textContent = category.description;
+          return item;
+        }),
+      );
+    };
+
+    // Saves a choice of categories; none at all unsubscribes from everything.
+    const choose = async (
+      button: HTMLButtonElement,
+      categories: string[],
+      done: string,
+    ) => {
+      page.error();
+      status.textContent = "";
+      try {
+        render(await busy(button, () => page.api.choose(token, categories)));
+        status.textContent = done;
+      } catch (error) {
+        if (isInvalidLink(error)) page.show("invalid");
+        else page.error(isSuppressed(error) ? SUPPRESSED : GENERIC_ERROR);
+      }
+    };
+
+    page.part<HTMLFormElement>("choose").onsubmit = (event) => {
+      event.preventDefault();
+      const chosen = [
+        ...list.querySelectorAll<HTMLInputElement>("input:checked"),
+      ].map((box) => box.value);
+      void choose(
+        save,
+        chosen,
+        chosen.length > 0
+          ? "Saved. You'll get the emails you ticked."
+          : "Saved. You're unsubscribed from everything.",
+      );
+    };
+    unsubscribeAll.onclick = () =>
+      choose(unsubscribeAll, [], "You're unsubscribed from everything.");
+
+    erase.onclick = () => {
+      erase.hidden = true;
+      eraseConfirm.hidden = false;
+      eraseYes.focus();
+    };
+    page.part<HTMLButtonElement>("erase-cancel").onclick = () => {
+      eraseConfirm.hidden = true;
+      erase.hidden = false;
+      erase.focus();
+    };
+    eraseYes.onclick = async () => {
+      page.error();
+      try {
+        await busy(eraseYes, () => page.api.erase(token));
+        page.show("erased");
+      } catch (error) {
+        if (isInvalidLink(error)) page.show("invalid");
+        else page.error(GENERIC_ERROR);
+      }
+    };
+
+    try {
+      render(await page.api.preferences(token));
+      page.show("ready");
+    } catch (error) {
+      page.show(isInvalidLink(error) ? "invalid" : "failed");
+    }
+  });
+</script>

@@ -1,0 +1,84 @@
+---
+import Button from "@/components/Button.astro";
+import InvalidLink from "@/components/newsletter/InvalidLink.astro";
+import NewsletterPage from "@/components/newsletter/NewsletterPage.astro";
+---
+
+<NewsletterPage
+  title="Confirm your signup"
+  description="Confirm your email address to start getting my emails."
+  page="confirm"
+  heading="Confirm your signup"
+  link
+>
+  <div
+    data-state="ready"
+    data-title="Confirm your signup"
+    class="space-y-6 text-center"
+  >
+    <p class="text-lg text-pretty">
+      Click the button to confirm your email address. Until you do, I won't send
+      you anything.
+    </p>
+    <Button variant="contained" type="button" data-confirm>
+      Confirm my email
+    </Button>
+  </div>
+
+  <div
+    data-state="done"
+    data-title="You're in!"
+    hidden
+    class="space-y-4 text-center"
+  >
+    <p class="text-lg text-pretty">
+      Thanks for confirming your email address. Every email I send has a link at
+      the bottom to change what you get or to unsubscribe.
+    </p>
+  </div>
+
+  <div
+    data-state="suppressed"
+    data-title="I can't send email to this address"
+    hidden
+    class="space-y-4 text-center"
+  >
+    <p class="text-lg text-pretty text-muted-foreground">
+      Email to this address bounced before, or was reported as spam, so I can't
+      add it to the list. Try signing up with another address.
+    </p>
+  </div>
+
+  <InvalidLink reason="A confirmation link works once and expires after 7 days. Sign up again to get a new one." />
+</NewsletterPage>
+
+<script>
+  import { readToken } from "@/components/newsletter/api";
+  import {
+    busy,
+    GENERIC_ERROR,
+    isInvalidLink,
+    isSuppressed,
+    onNewsletterPage,
+  } from "@/components/newsletter/page";
+
+  // Opening the page changes nothing: mail filters open every link, so the
+  // signup is confirmed only when the visitor clicks the button.
+  onNewsletterPage("confirm", (page) => {
+    const token = readToken(location.hash);
+    if (!token) return page.show("invalid");
+    page.show("ready");
+    const button = page.part<HTMLButtonElement>("confirm");
+    button.onclick = async () => {
+      page.error();
+      try {
+        await busy(button, () => page.api.confirm(token));
+        page.show("done");
+      } catch (error) {
+        if (isInvalidLink(error)) page.show("invalid");
+        else if (isSuppressed(error)) page.show("suppressed");
+        else page.error(GENERIC_ERROR);
+      }
+    };
+  });
+</script>

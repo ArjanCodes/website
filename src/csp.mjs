@@ -4,12 +4,17 @@
 // production send the same one. One policy covers the whole site: the client
 // router runs a page's inline scripts on the page you came from.
 import { createHash } from "node:crypto";
+import { NEWSLETTER_API_URL } from "./newsletter.mjs";
 
 // Google's documented sources for Google Analytics 4 and Tag Manager. The
 // tags run in Partytown's worker, which the service worker serves without
 // this policy; these cover the main-thread fallback (no service worker).
 // That fallback also sends Google Signals hits to a country domain
 // (www.google.nl), which a policy can't list; only those are blocked.
+// Cloudflare Turnstile, the check against bots on the newsletter signup page
+// (src/components/newsletter/turnstile.ts): its script and its iframe.
+const turnstile = "https://challenges.cloudflare.com";
+
 const google = [
   "https://*.googletagmanager.com",
   "https://*.google-analytics.com",
@@ -24,7 +29,7 @@ export function contentSecurityPolicy(scriptHashes) {
     "default-src": ["'self'"],
     // No 'inline-speculation-rules': Chrome ignores it next to a hash, so
     // Astro's clientPrerender can't be used with this policy.
-    "script-src": ["'self'", ...scriptHashes, ...google],
+    "script-src": ["'self'", ...scriptHashes, turnstile, ...google],
     // Inline style attributes (animation delays, the YouTube thumbnails, the
     // islands' styles) are everywhere; scripts are what the policy guards.
     "style-src": ["'self'", "'unsafe-inline'"],
@@ -38,6 +43,8 @@ export function contentSecurityPolicy(scriptHashes) {
       "https://ipapi.co",
       "https://cdn.jsdelivr.net",
       "https://latest.currency-api.pages.dev",
+      // The newsletter pages (src/pages/newsletter/).
+      new URL(NEWSLETTER_API_URL).origin,
       ...google,
     ],
     "frame-src": [
@@ -46,6 +53,7 @@ export function contentSecurityPolicy(scriptHashes) {
       "https://www.youtube-nocookie.com",
       "https://www.youtube.com",
       "https://latestvid.arjan.codes",
+      turnstile,
     ],
     // Partytown's service worker.
     "worker-src": ["'self'"],
