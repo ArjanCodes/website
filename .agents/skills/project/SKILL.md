@@ -397,6 +397,10 @@ For the `site-audit` skill:
   that it treats them as unknown classes and moves them to the front.
   Biome doesn't format `.astro` files (Prettier does) or Markdown (it adds
   a blank line inside the skills' frontmatter).
+  It does format YAML, so `biome.json` leaves out `.agents/`: the shared
+  skills and `.agents/settings.yml` keep the baseline's layout, and
+  `ci.yml` doesn't run for a change there, so a reformat would fail the
+  next unrelated PR instead.
 - Dark mode is the `dark` class on `<html>`, set by `Scripts.astro` and
   `ModeToggle.astro` from the saved choice or the OS setting. Use
   Tailwind's `dark:` variant (`@custom-variant dark` in
