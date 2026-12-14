@@ -16,7 +16,7 @@ description: What the ArjanCodes website is and how it's built — the stack, it
 
 The marketing site for arjancodes.com: a static Astro 7 site with Tailwind
 CSS 4 and a few Solid islands. TypeScript, Biome, and Prettier for `.astro`
-files. Hosted on Cloudflare Pages. Node 26 or newer and pnpm 10, both set in
+files. Hosted on Cloudflare Pages. Node 26 or newer and pnpm 12, both set in
 `package.json` (`engines` and `packageManager`); CI and Cloudflare build
 with the Node version in `.node-version`. The README documents campaigns
 field by field.
@@ -84,6 +84,13 @@ ships").
   get a preview like any other. In the housekeeping full pass, an update
   that an open Dependabot PR already covers gets no issue: name the PR in
   the summary instead.
+- **pnpm's own version** (`packageManager` in `package.json`) stays on
+  the pnpm version Dependabot's updater image bakes in (`PNPM_VERSION` in
+  dependabot-core's `npm_and_yarn/Dockerfile`; 12.22.0 when this was
+  written). With any other pnpm 12 pinned, every Dependabot npm job fails
+  trying to download that version (dependabot/dependabot-core#17187).
+  Move it when the image moves, or once that issue is fixed. pnpm 12
+  records its own version at the top of `pnpm-lock.yaml`.
 
 ## Where things live
 
@@ -468,9 +475,9 @@ For the `site-audit` skill:
   script, which the Content-Security-Policy blocks. Astro's
   `clientPrerender` can't be used either: its speculation rules are inline,
   and Chrome ignores `'inline-speculation-rules'` in a policy with hashes.
-- `pnpm` may not be on the shell's `PATH`; `npx -y pnpm@10 <command>`
-  works then. In zsh, a `P="npx -y pnpm@10"; $P …` variable doesn't
-  split into words: use a function (`p(){ npx -y pnpm@10 "$@"; }`).
+- `pnpm` may not be on the shell's `PATH`; `npx -y pnpm@12 <command>`
+  works then. In zsh, a `P="npx -y pnpm@12"; $P …` variable doesn't
+  split into words: use a function (`p(){ npx -y pnpm@12 "$@"; }`).
 - Before a `git checkout <file>` or `git restore` to undo a failed
   experiment, check `git diff` for other changes in that file: it throws
   them away too.
