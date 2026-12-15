@@ -1,6 +1,6 @@
 import { expect, test } from "./fixtures";
 
-// The scroll-driven animations (`reveal`, `draw`, `grow` and the page-specific
+// The scroll-driven animations (`reveal`, `draw`, `unfold` and the page-specific
 // ones) only run in browsers with `animation-timeline`. If a CSS build step
 // turns a rule into something the browser rejects, the page still looks fine,
 // it just stops animating, so check that every one of them gets an animation.
@@ -19,7 +19,7 @@ for (const path of pages) {
     const missing = await page.evaluate(() =>
       [
         ...document.querySelectorAll(
-          ".reveal, .draw, .beat-dot, .story-line, .stage-dot",
+          ".reveal, .draw, .unfold, .beat-dot, .story-line, .stage-dot",
         ),
       ]
         .filter((el) => el.getAnimations().length === 0)
@@ -28,3 +28,17 @@ for (const path of pages) {
     expect(missing).toEqual([]);
   });
 }
+
+// `grow` is Tailwind's flex-grow. An animation of that name once scaled every
+// element stretched with it, so a page whose height changed (a status line
+// appearing) shrank and moved as a whole.
+test("an element stretched with `grow` doesn't animate", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/newsletter");
+  const animated = await page.evaluate(() =>
+    [...document.querySelectorAll(".grow")]
+      .filter((el) => el.getAnimations().length > 0)
+      .map((el) => el.outerHTML.slice(0, 80)),
+  );
+  expect(animated).toEqual([]);
+});

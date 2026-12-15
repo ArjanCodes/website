@@ -425,7 +425,7 @@ For the `site-audit` skill:
   use `motion-safe:`; content must stay visible without JavaScript.
   Reuse the shared pieces before writing new ones: `rise` (on load,
   staggered with `--delay`), `reveal` and `draw` (scroll-driven),
-  `grow`, `glow-pulse` and `scribble` in `src/styles/global.css`;
+  `unfold`, `glow-pulse` and `scribble` in `src/styles/global.css`;
   `src/components/Backdrop.astro` for the glow and dot grid behind a hero or
   card; `src/components/Book.astro` for a cover shown as a 3D book. Keep a
   glow's centre (`at`) away from a clipped edge, or it shows a flat line.
@@ -437,6 +437,10 @@ For the `site-audit` skill:
   `[data-same-page]` (set when a link reopens the current page), or the
   text you were reading vanishes and fades back in, which looks like a
   flicker.
+  Never name an animation class after a Tailwind utility (`grow`,
+  `shrink`, `hidden`, ...): both rules apply, so every element using the
+  utility animates too (the old `grow` scaled whole sections with the
+  scroll).
   Write a scroll-driven animation with longhands (`animation-name`,
   `animation-timeline`, ...), never the `animation` shorthand: the build's
   CSS minifier folds the timeline into the shorthand, which browsers reject,
