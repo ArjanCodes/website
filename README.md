@@ -89,18 +89,16 @@ Run one or more specs with `pnpm test:e2e e2e/smoke.spec.ts`. The script builds 
 
 The site is hosted on [Cloudflare Pages](https://pages.cloudflare.com/), which builds it from this repository itself: no deploy workflow, no tokens. GitHub Actions (`.github/workflows/ci.yml`) only runs the lint, type check and tests.
 
-- **Pull requests** get a preview, linked in a comment on the pull request (the address is the branch name with `/` turned into `-`, cut to 28 characters, then `.<project>.pages.dev`). Previews can't be crawled or indexed: their `robots.txt` disallows everything, every page has `<meta name="robots" content="noindex, nofollow">`, and every response has an `X-Robots-Tag: noindex, nofollow` header.
+- **Pull requests** get a preview, linked in a comment on the pull request (the address is the branch name with `/` turned into `-`, cut to 28 characters, then `.arjancodes.pages.dev`). Previews can't be crawled or indexed: their `robots.txt` disallows everything, every page has `<meta name="robots" content="noindex, nofollow">`, and every response has an `X-Robots-Tag: noindex, nofollow` header.
 - **A merge to `main`** deploys [www.arjancodes.com](https://www.arjancodes.com). Cloudflare builds it whether or not CI passed, so merge only on green checks.
 - **A rollback:** revert the change on `main`, or, faster, roll back to an earlier deployment under the Pages project's Deployments in Cloudflare.
 
 Only a build of `main` may be indexed: `src/indexing.mjs` tells by `CF_PAGES_BRANCH`, which Cloudflare sets when it builds. A local build counts as production.
 
-### Setting up Cloudflare Pages (once)
+### The Cloudflare Pages project
 
-The old Pages project, `arjancodes`, took uploads from GitHub Actions. Cloudflare can't connect an upload project to Git, so the site moves to a new project:
+The Pages project is `arjancodes`, connected to Git:
 
-1. **Workers & Pages › Create › Pages › Connect to Git**, pick `ArjanCodes/website`, production branch `main`, framework preset Astro (build command `pnpm build`, output directory `dist`). Pages reads the Node version from `.node-version`; pnpm switches itself to the version in `package.json` (`packageManager`). The project name can't be `arjancodes` while the old project exists.
-2. Leave preview deployments on for all branches: the Cloudflare app then comments on every pull request with its preview's address.
-3. Check the first build at `<project>.pages.dev`.
-4. Move the custom domains: remove `www.arjancodes.com` (and any other domain on it, like `arjancodes.com`) from the old project, then add them under the new project's **Custom domains**. As the DNS is on Cloudflare, it updates the records and certificates itself. The Redirect Rule from `arjancodes.com` to `www` stays as it is. Remove `www-dev.arjancodes.com` and its DNS record: there's no development site any more.
-5. Delete the old `arjancodes` project, and the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+- **Source:** `ArjanCodes/website`, production branch `main`, framework preset Astro (build command `pnpm build`, output directory `dist`). Pages reads the Node version from `.node-version`; pnpm switches itself to the version in `package.json` (`packageManager`).
+- **Previews:** on for all branches, so the Cloudflare app comments on every pull request with its preview's address.
+- **Custom domains:** `www.arjancodes.com` and `arjancodes.com`. The DNS is on Cloudflare, which keeps the records and certificates up to date. A Redirect Rule sends `arjancodes.com` to `www`.
