@@ -137,7 +137,39 @@ test.describe("the signup page", () => {
     expect(await page.evaluate("window.turnstileResets")).toBe(1);
   });
 
+  test("shows the form before its consent text arrives", async ({ page }) => {
+    await mockTurnstile(page);
+    let answer = () => {};
+    const answered = new Promise<void>((resolve) => {
+      answer = resolve;
+    });
+    const calls = await mockApi(page, () => ({ status: 202 }));
+    await page.route(`${api}/public/forms/**`, async (route) => {
+      await answered;
+      await route.fulfill({
+        json: { slug: "friday-loop", consent_text: consent },
+        headers: { "access-control-allow-origin": "*" },
+      });
+    });
+    await page.goto("/newsletter/subscribe?form=friday-loop");
+    await email(page).fill("someone@simulator.amazonses.com");
+    await expect(page.getByText("Turnstile (")).toBeVisible();
+    await signUp(page);
+    await expect(page.getByRole("alert")).toHaveText(
+      "Wait a moment for the form to finish loading, then sign up again.",
+    );
+    expect(calls).toEqual([]);
+
+    answer();
+    await expect(page.getByText(consent)).toBeVisible();
+    await signUp(page);
+    await expect(
+      page.getByRole("heading", { name: "Check your inbox" }),
+    ).toBeVisible();
+  });
+
   test("an unknown form says so", async ({ page }) => {
+    await mockTurnstile(page);
     await mockApi(page, () => refusal(404, "not_found"));
     await page.goto("/newsletter/subscribe?form=nope");
     await expect(

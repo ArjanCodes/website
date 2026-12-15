@@ -11,14 +11,12 @@ const form: string | undefined = undefined;
   title="Sign up"
   description="Sign up for my emails: Python, software design and coding news, straight to your inbox."
   page="subscribe"
+  heading="Sign up"
+  turnstile
   data-form={form}
   data-sitekey={TURNSTILE_SITE_KEY}
 >
-  <p data-state="loading" class="text-center text-muted-foreground">
-    Loading the form…
-  </p>
-
-  <div data-state="ready" data-title="Sign up" hidden class="space-y-6">
+  <div data-state="ready" data-title="Sign up" class="space-y-6">
     <div class="space-y-2 text-center">
       <p class="text-lg text-pretty">
         Enter your email address and I'll send you a link to confirm your
@@ -63,7 +61,7 @@ const form: string | undefined = undefined;
       <div data-turnstile class="flex min-h-16 justify-center"></div>
       <p
         data-consent
-        class="text-center text-sm leading-normal whitespace-pre-line text-muted-foreground"
+        class="min-h-10 text-center text-sm leading-normal whitespace-pre-line text-muted-foreground"
       ></p>
     </form>
   </div>
@@ -113,24 +111,14 @@ const form: string | undefined = undefined;
   } from "@/components/newsletter/page";
   import { renderTurnstile } from "@/components/newsletter/turnstile";
 
-  onNewsletterPage("subscribe", async (page) => {
+  // The form shows at once. Its consent text and the Turnstile widget load
+  // side by side in the background; signing up waits for both.
+  onNewsletterPage("subscribe", (page) => {
     const form =
       page.root.dataset.form ||
       new URLSearchParams(location.search).get("form") ||
       "";
     if (!form) return page.show("missing");
-
-    try {
-      const { consent_text } = await page.api.form(form);
-      page.part("consent").textContent = consent_text;
-      page.show("ready");
-    } catch (error) {
-      return page.show(
-        error instanceof ApiError && error.status === 404
-          ? "missing"
-          : "failed",
-      );
-    }
 
     const signup = page.part<HTMLFormElement>("signup");
     const email = signup.elements.namedItem("email") as HTMLInputElement;
@@ -162,14 +150,28 @@ const form: string | undefined = undefined;
       page.root.dataset.sitekey ?? "",
     );
 
+    let consentShown = false;
+    page.api.form(form).then(
+      ({ consent_text }) => {
+        page.part("consent").textContent = consent_text;
+        consentShown = true;
+      },
+      (error) =>
+        page.show(
+          error instanceof ApiError && error.status === 404
+            ? "missing"
+            : "failed",
+        ),
+    );
+
     signup.onsubmit = async (event) => {
       event.preventDefault();
       page.error();
       if (!checkEmail()) return email.focus();
       const turnstileToken = widget.token();
-      if (!turnstileToken) {
+      if (!consentShown || !turnstileToken) {
         return page.error(
-          "Wait for the check below to finish, then sign up again.",
+          "Wait a moment for the form to finish loading, then sign up again.",
         );
       }
       try {

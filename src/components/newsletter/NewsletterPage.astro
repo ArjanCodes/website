@@ -2,7 +2,9 @@
 // The frame of the newsletter pages: never indexed, and not linked from the
 // rest of the site while the new newsletter system is being set up. The
 // pages a link in an email opens (`link`) send no referrer; public/_headers
-// sends the same policy as a header on Cloudflare.
+// sends the same policy as a header on Cloudflare. The browser opens its
+// connections to the API (and Turnstile, on a page with a signup form)
+// while the page loads, so the first request doesn't wait for them.
 import Backdrop from "@/components/Backdrop.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
 import { NEWSLETTER_API_URL } from "@/newsletter.mjs";
@@ -18,6 +20,8 @@ interface Props {
    * the `data-title` of each state it shows.
    */
   heading?: string;
+  /** The page shows the Cloudflare Turnstile widget. */
+  turnstile?: boolean;
   [key: `data-${string}`]: string | undefined;
 }
 
@@ -27,12 +31,26 @@ const {
   page,
   link = false,
   heading,
+  turnstile = false,
   ...data
 } = Astro.props;
 ---
 
 <MainLayout title={title} description={description} noIndex={true}>
   {link && <meta slot="head" name="referrer" content="no-referrer" />}
+  <link
+    slot="head"
+    rel="preconnect"
+    href={new URL(NEWSLETTER_API_URL).origin}
+    crossorigin
+  />
+  {turnstile && (
+    <link
+      slot="head"
+      rel="preconnect"
+      href="https://challenges.cloudflare.com"
+    />
+  )}
   <section class="relative flex grow flex-col overflow-hidden">
     <Backdrop at="50% 35%" dots />
     <div class="relative container flex flex-grow flex-col items-center justify-center px-4 py-16 sm:py-24 md:px-8">
