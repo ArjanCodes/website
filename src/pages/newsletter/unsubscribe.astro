@@ -1,0 +1,74 @@
+---
+import Button from "@/components/Button.astro";
+import InvalidLink from "@/components/newsletter/InvalidLink.astro";
+import NewsletterPage from "@/components/newsletter/NewsletterPage.astro";
+---
+
+<NewsletterPage
+  title="Unsubscribe"
+  description="Stop getting this kind of email from me with one click. The other emails you signed up for keep coming."
+  page="unsubscribe"
+  heading="Unsubscribe"
+  link
+>
+  <div
+    data-state="ready"
+    data-title="Unsubscribe"
+    class="space-y-6 text-center"
+  >
+    <p class="text-lg text-pretty">
+      Click the button to stop getting the kind of email this link came from.
+    </p>
+    <Button variant="contained" type="button" data-unsubscribe>
+      Unsubscribe
+    </Button>
+  </div>
+
+  <div
+    data-state="done"
+    data-title="You're unsubscribed"
+    hidden
+    class="space-y-4 text-center"
+  >
+    <p class="text-lg text-pretty">
+      You won't get{" "}
+      <span data-category class="font-semibold text-primary"></span> from me any
+      more. The other emails you signed up for keep coming; the link at the
+      bottom of each one lets you change that.
+    </p>
+  </div>
+
+  <InvalidLink />
+</NewsletterPage>
+
+<script>
+  import { readToken } from "@/components/newsletter/api";
+  import {
+    busy,
+    GENERIC_ERROR,
+    isInvalidLink,
+    onNewsletterPage,
+  } from "@/components/newsletter/page";
+
+  // Opening the page changes nothing: mail filters open every link, so the
+  // visitor leaves the category only when they click the button.
+  onNewsletterPage("unsubscribe", (page) => {
+    const token = readToken(location.hash);
+    if (!token) return page.show("invalid");
+    page.show("ready");
+    const button = page.part<HTMLButtonElement>("unsubscribe");
+    button.onclick = async () => {
+      page.error();
+      try {
+        const { category } = await busy(button, () =>
+          page.api.unsubscribe(token),
+        );
+        page.part("category").textContent = category.name;
+        page.show("done");
+      } catch (error) {
+        if (isInvalidLink(error)) page.show("invalid");
+        else page.error(GENERIC_ERROR);
+      }
+    };
+  });
+</script>

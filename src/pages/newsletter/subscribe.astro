@@ -1,0 +1,199 @@
+---
+import NewsletterPage from "@/components/newsletter/NewsletterPage.astro";
+import { TURNSTILE_SITE_KEY } from "@/newsletter.mjs";
+
+// The form to sign up with: set it here for a page with one form, or leave
+// it out to take it from the address (/newsletter/subscribe?form=<slug>).
+const form: string | undefined = undefined;
+---
+
+<NewsletterPage
+  title="Sign up"
+  description="Sign up for my emails: Python, software design and coding news, straight to your inbox."
+  page="subscribe"
+  heading="Sign up"
+  turnstile
+  data-form={form}
+  data-sitekey={TURNSTILE_SITE_KEY}
+>
+  <div data-state="ready" data-title="Sign up" class="space-y-6">
+    <div class="space-y-2 text-center">
+      <p class="text-lg text-pretty">
+        Enter your email address and I'll send you a link to confirm your
+        signup.
+      </p>
+    </div>
+
+    <form data-signup class="space-y-4" novalidate>
+      <div class="field flex h-14 items-center rounded-lg border border-input bg-background p-1.5 pl-4 has-[input[aria-invalid=true]]:border-destructive">
+        <label for="newsletter-email" class="sr-only">
+          Email address
+        </label>
+        <input
+          id="newsletter-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="Your email"
+          class="h-full min-w-0 flex-1 bg-transparent text-base text-foreground placeholder:text-muted-foreground/70"
+        />
+        <input
+          id="newsletter-website"
+          type="text"
+          name="website"
+          autocomplete="off"
+          tabindex="-1"
+          aria-hidden="true"
+          class="hidden"
+        />
+        <button
+          type="submit"
+          class="inline-flex h-full shrink-0 items-center justify-center rounded-md bg-primary px-5 text-sm font-semibold tracking-wide whitespace-nowrap text-primary-foreground uppercase transition-colors hover:bg-primary/90 disabled:cursor-wait disabled:opacity-80"
+        >
+          Sign up
+        </button>
+      </div>
+      <p
+        id="newsletter-email-error"
+        data-email-error
+        class="text-xs text-destructive empty:hidden"
+      ></p>
+      <div data-turnstile class="flex min-h-16 justify-center"></div>
+      <p
+        data-consent
+        class="min-h-10 text-center text-sm leading-normal whitespace-pre-line text-muted-foreground"
+      ></p>
+    </form>
+  </div>
+
+  <div
+    data-state="done"
+    data-title="Check your inbox"
+    hidden
+    class="space-y-4 text-center"
+  >
+    <p class="text-lg text-pretty">
+      I've sent you an email with a link to confirm your signup. Click it and
+      you're in. If it isn't there in a few minutes, look in your spam folder.
+    </p>
+  </div>
+
+  <div
+    data-state="missing"
+    data-title="This form doesn't exist"
+    hidden
+    class="space-y-4 text-center"
+  >
+    <p class="text-lg text-pretty text-muted-foreground">
+      The link you followed may be out of date.
+    </p>
+  </div>
+
+  <div
+    data-state="failed"
+    data-title="The form didn't load"
+    hidden
+    class="space-y-4 text-center"
+  >
+    <p class="text-lg text-pretty text-muted-foreground">
+      Something went wrong on my side. Reload the page to try again.
+    </p>
+  </div>
+</NewsletterPage>
+
+<script>
+  import { validateEmail } from "@/components/forms/form-service";
+  import { ApiError } from "@/components/newsletter/api";
+  import {
+    busy,
+    GENERIC_ERROR,
+    onNewsletterPage,
+  } from "@/components/newsletter/page";
+  import { renderTurnstile } from "@/components/newsletter/turnstile";
+
+  // The form shows at once. Its consent text and the Turnstile widget load
+  // side by side in the background; signing up waits for both.
+  onNewsletterPage("subscribe", (page) => {
+    const form =
+      page.root.dataset.form ||
+      new URLSearchParams(location.search).get("form") ||
+      "";
+    if (!form) return page.show("missing");
+
+    const signup = page.part<HTMLFormElement>("signup");
+    const email = signup.elements.namedItem("email") as HTMLInputElement;
+    const website = signup.elements.namedItem("website") as HTMLInputElement;
+    const button = signup.querySelector("button") as HTMLButtonElement;
+    const emailError = page.part("email-error");
+
+    const checkEmail = () => {
+      const message = validateEmail(email.value) ?? "";
+      emailError.textContent = message;
+      if (message) {
+        email.setAttribute("aria-invalid", "true");
+        email.setAttribute("aria-describedby", emailError.id);
+      } else {
+        email.removeAttribute("aria-invalid");
+        email.removeAttribute("aria-describedby");
+      }
+      return !message;
+    };
+    email.onblur = () => {
+      if (email.value) checkEmail();
+    };
+    email.oninput = () => {
+      if (emailError.textContent) checkEmail();
+    };
+
+    const widget = renderTurnstile(
+      page.part("turnstile"),
+      page.root.dataset.sitekey ?? "",
+    );
+
+    let consentShown = false;
+    page.api.form(form).then(
+      ({ consent_text }) => {
+        page.part("consent").textContent = consent_text;
+        consentShown = true;
+      },
+      (error) =>
+        page.show(
+          error instanceof ApiError && error.status === 404
+            ? "missing"
+            : "failed",
+        ),
+    );
+
+    signup.onsubmit = async (event) => {
+      event.preventDefault();
+      page.error();
+      if (!checkEmail()) return email.focus();
+      const turnstileToken = widget.token();
+      if (!consentShown || !turnstileToken) {
+        return page.error(
+          "Wait a moment for the form to finish loading, then sign up again.",
+        );
+      }
+      try {
+        await busy(button, () =>
+          page.api.subscribe(form, {
+            email: email.value.trim(),
+            turnstile_token: turnstileToken,
+            ...(website.value ? { website: website.value } : {}),
+          }),
+        );
+        page.show("done");
+      } catch (error) {
+        // A token works once, so every failed try needs a new one.
+        widget.reset();
+        if (error instanceof ApiError && error.code === "not_human") {
+          page.error("The check against bots failed. Please try again.");
+        } else if (error instanceof ApiError && error.status === 404) {
+          page.show("missing");
+        } else {
+          page.error(GENERIC_ERROR);
+        }
+      }
+    };
+  });
+</script>

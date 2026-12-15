@@ -41,3 +41,13 @@ test("sends the security headers to every path", () => {
   assert.ok(all.has("strict-transport-security"));
   assert.ok(all.has("x-content-type-options"));
 });
+
+test("sends no referrer from the newsletter pages an email links to", () => {
+  for (const page of ["confirm", "unsubscribe", "preferences"]) {
+    assert.equal(
+      blocks.get(`/newsletter/${page}`)?.get("referrer-policy"),
+      "no-referrer",
+      `/newsletter/${page}`,
+    );
+  }
+});

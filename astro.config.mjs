@@ -82,10 +82,13 @@ export default defineConfig({
     defaultStrategy: "viewport",
   },
   integrations: [
-    // Leave out the pages that are noindex (thank-you pages, /not-available).
+    // Leave out the pages that are noindex: thank-you pages, /not-available
+    // and the newsletter's pages under /newsletter/ (not /newsletter itself).
     sitemap({
       filter: (page) =>
-        !page.endsWith("/thank-you") && !page.endsWith("/not-available"),
+        !page.endsWith("/thank-you") &&
+        !page.endsWith("/not-available") &&
+        !page.includes("/newsletter/"),
     }),
     solid(),
     partytown({
