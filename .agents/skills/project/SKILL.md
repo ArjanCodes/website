@@ -424,8 +424,8 @@ For the `site-audit` skill:
 - Animations go inside `@media (prefers-reduced-motion: no-preference)` or
   use `motion-safe:`; content must stay visible without JavaScript.
   Reuse the shared pieces before writing new ones: `rise` (on load,
-  staggered with `--delay`), `reveal` and `draw` (scroll-driven),
-  `unfold`, `glow-pulse` and `scribble` in `src/styles/global.css`;
+  staggered with `--delay`), `reveal`, `draw`, `unfold` and `reveal-group`
+  (play once as they scroll into view), `glow-pulse` and `scribble` in `src/styles/global.css`;
   `src/components/Backdrop.astro` for the glow and dot grid behind a hero or
   card; `src/components/Book.astro` for a cover shown as a 3D book. Keep a
   glow's centre (`at`) away from a clipped edge, or it shows a flat line.
@@ -441,11 +441,14 @@ For the `site-audit` skill:
   `shrink`, `hidden`, ...): both rules apply, so every element using the
   utility animates too (the old `grow` scaled whole sections with the
   scroll).
-  Write a scroll-driven animation with longhands (`animation-name`,
-  `animation-timeline`, ...), never the `animation` shorthand: the build's
-  CSS minifier folds the timeline into the shorthand, which browsers reject,
-  so it animates in `astro dev` and not on the live site.
-  `e2e/scroll-animations.spec.ts` catches this.
+  A scroll reveal's `animation` shorthand also sets the play state, so the
+  `waiting` pause in `global.css` is `!important`; without it, content
+  below the fold fades in before you reach it.
+  Write a scroll-driven animation (only the About story line is one now)
+  with longhands (`animation-name`, `animation-timeline`, ...), never the
+  `animation` shorthand: the build's CSS minifier folds the timeline into
+  the shorthand, which browsers reject, so it animates in `astro dev` and
+  not on the live site.
 - Inter is loaded through Astro's Fonts API (`fonts` in
   `astro.config.mjs`, `<Font />` in `Meta.astro`); the files live in
   `src/assets/fonts/`. Until it loads, text shows in "Inter fallback"
