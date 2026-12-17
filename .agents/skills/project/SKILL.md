@@ -240,11 +240,18 @@ on green without waiting. On top of `guidelines` ("Merging PRs"):
 - **Approval** comes in chat ("merge it", "approved", or "create the PR"
   for a PR that is already open) or as an approving GitHub review by the
   user. Then merge as soon as every check is green, without asking again.
-- GitHub's auto-merge isn't available (private repo, no branch
-  protection), so the agent merges with `merge.sh` from `guidelines`,
-  which waits for every check. A PR that runs no CI (Markdown only, see
-  "How it ships") still gets the Cloudflare Pages check, so `merge.sh`
-  merges it once it's approved.
+- The agent merges with `merge.sh` from `guidelines`, which waits for
+  every check. A PR that runs no CI (Markdown only, see "How it ships")
+  still gets the Cloudflare Pages check, so `merge.sh` merges it once
+  it's approved.
+- The "Protect main" ruleset on GitHub (Settings → Rules) makes every
+  change to `main` go through a PR, squash-merged, with a passing
+  "Cloudflare Pages" check, and blocks force-pushes and deleting `main`.
+  It needs no approving review: the agents work under the maintainer's
+  own account, which can't approve its own PRs. CI isn't a required
+  check, because its path filter skips Markdown-only PRs and a required
+  check that never runs blocks the merge; `merge.sh` still waits for CI
+  whenever it runs.
 - After merging, run `worktree.sh done <branch>` from the main checkout
   **before** settling or organizing the thread.
 
