@@ -25,6 +25,10 @@
   --ring: var(--color-slate-900);
 
   --radius: 0.375rem;
+
+  /* The framed hero media: the agent session, the latest video, the
+     Mastery and Teams hero videos. */
+  --hero-shadow: 0 24px 60px -20px rgba(2, 6, 23, 0.35);
 }
 
 .dark {
@@ -48,6 +52,8 @@
   --border: var(--color-slate-800);
   --input: var(--color-slate-700);
   --ring: var(--color-emerald-400);
+
+  --hero-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.7);
 }
 
 @theme inline {
@@ -69,6 +75,7 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --shadow-hero: var(--hero-shadow);
 
   /* --font-inter and Inter's @font-face rules come from Astro's Fonts API
      (astro.config.mjs), loaded by <Font /> in Meta.astro. */
