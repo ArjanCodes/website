@@ -35,4 +35,29 @@
     }
   });
   prefersDark.addEventListener("change", applyTheme);
+
+  // Scroll reveals: see "Motion" in global.css. What's on screen when the
+  // page opens stays as it is: hiding what you've already seen would show it
+  // twice.
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  document.addEventListener("astro:page-load", () => {
+    if (reducedMotion.matches) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        const element = target as HTMLElement;
+        if (!isIntersecting) {
+          element.dataset.reveal = "waiting";
+          continue;
+        }
+        observer.unobserve(element);
+        if (element.dataset.reveal) element.dataset.reveal = "shown";
+      }
+    });
+    for (const element of document.querySelectorAll(
+      ".reveal, .draw, .unfold, .reveal-group",
+    )) {
+      observer.observe(element);
+    }
+  });
 </script>

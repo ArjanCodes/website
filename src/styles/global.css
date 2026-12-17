@@ -332,17 +332,21 @@
 }
 
 /* Motion. Every animation here only animates *into* the final state, so the
-   page looks the same without it: with reduced motion, or in browsers
-   without scroll-driven animations.
+   page looks the same without it: with reduced motion, or without
+   JavaScript.
    - `rise`: fades and slides in on load; stagger with `style="--delay: 80ms"`.
-   - `reveal`: the same, as the element scrolls into view.
+   - `reveal`: the same, once, as the element scrolls into view.
    - `draw`: an SVG stroke (with `pathLength="1"`) draws itself as it
      scrolls into view.
    - `unfold`: something grows from its `origin-*` as it scrolls into view.
+   - `reveal-group`: animates nothing itself, but its children's animations
+     (written as `.reveal-group[data-reveal] .child`) wait until it scrolls
+     into view.
    - `glow-pulse`: a backdrop that slowly breathes.
-   Scroll-driven animations are written as longhands, never with the
-   `animation` shorthand: the CSS minifier folds `animation-timeline` into
-   the shorthand, which browsers reject, and then nothing animates.
+   The scroll reveals (the last four) play once. A script in Scripts.astro
+   leaves alone what's on screen when the page opens, marks what's below it
+   `data-reveal="waiting"`, which holds its animation (and those inside it)
+   at the first frame, and switches it to `shown` when it scrolls into view.
    The load-in animations (`rise`, `scribble`) play on every page you open,
    except when a link reopens the page you're on (`<html data-same-page>`):
    then the text you were reading would vanish and fade back in, which reads
@@ -366,32 +370,26 @@
     animation: none;
   }
 
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation-name: reveal;
-      animation-range: entry 0% entry 80%;
-    }
+  .reveal[data-reveal] {
+    animation: reveal 800ms var(--ease-out-expo) var(--delay, 0ms) both;
+  }
 
-    /* Not `grow`: that is also Tailwind's flex-grow utility, so every
-       element stretched with it would scale with the scroll too. */
-    .unfold {
-      animation-name: unfold;
-      animation-range: entry 50% cover 50%;
-    }
+  /* Not `grow`: that is also Tailwind's flex-grow utility, so every
+     element stretched with it would grow in too. */
+  .unfold[data-reveal] {
+    animation: unfold 800ms var(--ease-out-expo) var(--delay, 0ms) both;
+  }
 
-    .draw {
-      stroke-dasharray: 1;
-      animation-name: draw;
-      animation-range: entry 20% cover 45%;
-    }
+  .draw[data-reveal] {
+    stroke-dasharray: 1;
+    animation: draw 1200ms ease-in-out var(--delay, 0ms) both;
+  }
 
-    .reveal,
-    .unfold,
-    .draw {
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view();
-    }
+  /* `!important`: the `animation` shorthands above, and the children's in a
+     `reveal-group`, set the play state too, and are more specific. */
+  [data-reveal="waiting"],
+  [data-reveal="waiting"] * {
+    animation-play-state: paused !important;
   }
 }
 
@@ -409,8 +407,8 @@
 
 /* `rise` starts at 0.01, not 0: Chrome ignores text painted at opacity 0
    for Largest Contentful Paint, so a hero that rises in would leave the page
-   without an LCP, which counts against it in search. `reveal` starts at 0,
-   so text below the fold isn't measured as faint text before it scrolls in. */
+   without an LCP, which counts against it in search. `reveal` starts at 0:
+   it only runs on what's below the fold when the page opens. */
 @keyframes rise {
   from {
     opacity: 0.01;

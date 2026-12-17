@@ -42,7 +42,7 @@ const stages = [
         </p>
       </div>
 
-      <ol class="stages my-0 mt-12 ml-0 grid list-none gap-10 md:mt-16 md:grid-cols-3 md:gap-0">
+      <ol class="reveal-group stages my-0 mt-12 ml-0 grid list-none gap-10 md:mt-16 md:grid-cols-3 md:gap-0">
         {stages.map((stage, index) => (
           <li
             style={`--step: ${index}`}
@@ -81,45 +81,30 @@ const stages = [
 </section>
 
 <style>
-  /* Progress through the stages as the list scrolls up: each dot lights up
-     and its text comes into focus, then the line to the next stage fills.
-     Without scroll-driven animations everything shows completed. */
+  /* Progress through the stages once the list scrolls into view: each dot
+     lights up and its text comes into focus, then the line to the next stage
+     fills. Without the reveal everything shows completed. */
   @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .stages {
-        view-timeline: --stages block;
-      }
-
-      /* Longhands only: see "Motion" in global.css. */
+    .stages[data-reveal] {
       .stage-dot {
-        animation-name: stage-dot;
+        animation: stage-dot 500ms var(--ease-out-expo) both;
       }
 
       .stage-text {
-        animation-name: stage-text;
+        animation: stage-text 500ms ease-out both;
       }
 
       .stage-line {
-        animation-name: stage-line;
-      }
-
-      .stage-dot,
-      .stage-text,
-      .stage-line {
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: --stages;
+        animation: stage-line 500ms ease-in-out both;
       }
 
       .stage-dot,
       .stage-text {
-        --from: calc(12% + var(--step) * 11%);
-        animation-range: cover var(--from) cover calc(var(--from) + 4%);
+        animation-delay: calc(200ms + var(--step) * 600ms);
       }
 
       .stage-line {
-        --from: calc(16% + var(--step) * 11%);
-        animation-range: cover var(--from) cover calc(var(--from) + 7%);
+        animation-delay: calc(500ms + var(--step) * 600ms);
       }
     }
   }
