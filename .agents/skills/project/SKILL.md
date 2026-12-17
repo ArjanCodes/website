@@ -204,8 +204,9 @@ asks:
   worktree with `t3_worktree_handoff` (`startFromOrigin: true`), so T3's
   own run command starts the dev server from the same folder.
   `t3_worktree_status` says whether the thread has one and where it is.
-- Elsewhere, `EnterWorktree` (under `.claude/worktrees/`) or the
-  `.worktrees/` path from `guidelines` both work; git ignores both.
+- Elsewhere, `EnterWorktree` (under `.claude/worktrees/`) or
+  `worktree.sh new` from `guidelines` (under `.worktrees/`) both work;
+  git ignores both.
 
 ## Tracking work in GitHub issues
 
@@ -230,8 +231,8 @@ on green without waiting. On top of `guidelines` ("Merging PRs"):
 - Commit messages and PR titles use Conventional Commits (`feat: …`,
   `fix: …`, `docs: …`, `test: …`, `ci: …`, `chore: …`).
 - Pushing, opening and describing a PR, watching its CI and stacking PRs
-  are in the `file-pr` skill; its template is the PR description and
-  starts with `Closes #N`.
+  are in the `file-pr` skill; its template, not the one in `guidelines`,
+  is the PR description and starts with `Closes #N`.
 - **Hand back with the preview:** when the PR is open, wait for CI and the
   Cloudflare preview, and hand back with the PR and the preview address,
   so the user can look at it right away (also after merging one without
@@ -240,11 +241,12 @@ on green without waiting. On top of `guidelines` ("Merging PRs"):
   for a PR that is already open) or as an approving GitHub review by the
   user. Then merge as soon as every check is green, without asking again.
 - GitHub's auto-merge isn't available (private repo, no branch
-  protection), so the agent does the merge; never on red or pending
-  checks. A PR that runs no CI (Markdown only, see "How it ships") merges
-  once it's approved.
-- After merging, clean up its worktree and branch and pull `main` in the
-  main checkout **before** settling or organizing the thread.
+  protection), so the agent merges with `merge.sh` from `guidelines`,
+  which waits for every check. A PR that runs no CI (Markdown only, see
+  "How it ships") still gets the Cloudflare Pages check, so `merge.sh`
+  merges it once it's approved.
+- After merging, run `worktree.sh done <branch>` from the main checkout
+  **before** settling or organizing the thread.
 
 ## How it ships
 
