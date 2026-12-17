@@ -22,18 +22,10 @@ const { year, lead } = Astro.props;
 </article>
 
 <style>
-  /* The dot on the About timeline lights up as it reaches the middle of the
-     screen. */
+  /* The dot on the About timeline lights up once its beat has faded in. */
   @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .beat-dot {
-        /* Longhands only: see "Motion" in global.css. */
-        animation-name: beat-dot;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: view();
-        animation-range: cover 40% cover 50%;
-      }
+    .reveal[data-reveal] .beat-dot {
+      animation: beat-dot 600ms var(--ease-out-expo) 500ms both;
     }
   }
 

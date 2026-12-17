@@ -140,11 +140,7 @@ const addedEdges = [
   }
 
   /* The agent's module and its edges come in after the rest has drawn. */
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .added {
-        animation-range: cover 40% cover 55%;
-      }
-    }
+  .added {
+    --delay: 1000ms;
   }
 </style>
